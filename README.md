@@ -1,0 +1,407 @@
+# Fractal atlas
+
+**150 fractals you can play with: 100 research topics and 50 everyday ones, each with a live simulation, the real mathematics, an honest verdict, and what (if anything) it is used for.**
+
+[**Open the atlas →**](https://az9713.github.io/fractal-atlas/) &nbsp;·&nbsp; [Everyday wing](https://az9713.github.io/fractal-atlas/#everyday) &nbsp;·&nbsp; [All 150 plates](https://az9713.github.io/fractal-atlas/#index) &nbsp;·&nbsp; [Dimension ladder](https://az9713.github.io/fractal-atlas/#ladder)
+
+[![The home page: the navigation map is itself a fractal](assets/screens/home.jpg)](https://az9713.github.io/fractal-atlas/)
+
+Is cauliflower a fractal? Is a coastline? Your heartbeat, a crumpled paper ball, a coffee spill? The atlas answers each question with a measurement you can run in your browser, and says plainly when the answer is "only partly" or "no".
+
+The home page map is part of the idea. It is a fractal: ten discs in a ring, each holding ten smaller discs, each smaller disc a plate. Mathematically it is the attractor of ten similitudes of ratio √5 − 2, with Hausdorff dimension ln 10 / ln(2 + √5) ≈ 1.5950. Click a disc to zoom in.
+
+## What is inside
+
+| | |
+|---|---|
+| **50 everyday plates** in five rooms: kitchen and garden, sky and water, your body, around the house, made by people | Each one opens with a verdict, *Is it fractal?* **yes / partly / no / only a model**, then a plain-words explanation, then the rigour. Of the 50: 3 yes, 35 partly, 10 no, 2 model only. |
+| **100 research plates** in ten domains, from pure analysis to cosmology, finance and machine learning | Each carries the claim, the mathematics, a live simulation, the status of the evidence (theorem, conjecture, empirical, contested, speculative), caveats, the open frontier, a project to build, and sources. |
+| **A practical-uses section on every page** | 46 plates name a documented real-world use (listed below). Where no use is known, the page says so; none is invented. |
+| **Every simulation runs live** | Play, Pause, Restart, Step and sliders on every plate. Finished runs replay automatically with a new seed or the next parameter value. |
+
+Each plate also works as a standalone file in [`topics/`](topics/), for example [`topics/11-1-cauliflower.html`](https://az9713.github.io/fractal-atlas/topics/11-1-cauliflower.html).
+
+## Gallery
+
+Click any picture to open that plate and watch it run.
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/#t11-1"><img src="assets/screens/plate-11-1.jpg" alt="Is cauliflower a fractal? Zoom through bud generations with a live box count"></a><br><sub><b>11.1</b> Is cauliflower a fractal? Zoom through bud generations with a live box count</sub></td>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/#t2-7"><img src="assets/screens/plate-2-7.jpg" alt="Newton basins: the Wada property, with a live dive into a boundary point"></a><br><sub><b>2.7</b> Newton basins: the Wada property, with a live dive into a boundary point</sub></td>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/#t12-1"><img src="assets/screens/plate-12-1.jpg" alt="How long is the coast of Britain? The ruler shrinks and the length grows"></a><br><sub><b>12.1</b> How long is the coast of Britain? The ruler shrinks and the length grows</sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/#t3-2"><img src="assets/screens/plate-3-2.jpg" alt="Diffusion-limited aggregation grows a dendrite of dimension about 1.71"></a><br><sub><b>3.2</b> Diffusion-limited aggregation grows a dendrite of dimension about 1.71</sub></td>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/#t4-1"><img src="assets/screens/plate-4-1.jpg" alt="The Hofstadter butterfly"></a><br><sub><b>4.1</b> The Hofstadter butterfly</sub></td>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/#t1-4"><img src="assets/screens/plate-1-4.jpg" alt="Integral Apollonian packing and its curvature residues"></a><br><sub><b>1.4</b> Integral Apollonian packing and its curvature residues</sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/#t15-1"><img src="assets/screens/plate-15-1.jpg" alt="Fractal terrain, the technique behind film and game landscapes"></a><br><sub><b>15.1</b> Fractal terrain, the technique behind film and game landscapes</sub></td>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/#t6-2"><img src="assets/screens/plate-6-2.jpg" alt="The airway tree and why it branches the way it does"></a><br><sub><b>6.2</b> The airway tree and why it branches the way it does</sub></td>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/#t14-9"><img src="assets/screens/plate-14-9.jpg" alt="Fold a paper strip ten times: the dragon curve"></a><br><sub><b>14.9</b> Fold a paper strip ten times: the dragon curve</sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/#t4-2"><img src="assets/screens/plate-4-2.jpg" alt="Quantum carpets: fractals in time from the Talbot effect"></a><br><sub><b>4.2</b> Quantum carpets: fractals in time from the Talbot effect</sub></td>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/#t7-2"><img src="assets/screens/plate-7-2.jpg" alt="Earthquakes: Gutenberg–Richter, Omori decay, fractal epicentres"></a><br><sub><b>7.2</b> Earthquakes: Gutenberg–Richter, Omori decay, fractal epicentres</sub></td>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/#t9-7"><img src="assets/screens/plate-9-7.jpg" alt="Hilbert curves keep nearby data close in memory"></a><br><sub><b>9.7</b> Hilbert curves keep nearby data close in memory</sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/#t4-10"><img src="assets/screens/plate-4-10.jpg" alt="Viscous fingering in a Hele-Shaw channel"></a><br><sub><b>4.10</b> Viscous fingering in a Hele-Shaw channel</sub></td>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/#t13-2"><img src="assets/screens/plate-13-2.jpg" alt="Blood vessels and Murray's cube law"></a><br><sub><b>13.2</b> Blood vessels and Murray's cube law</sub></td>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/#t10-4"><img src="assets/screens/plate-10-4.jpg" alt="A Sierpinski fractal antenna and its multiband response"></a><br><sub><b>10.4</b> A Sierpinski fractal antenna and its multiband response</sub></td>
+</tr>
+</table>
+
+<table><tr>
+<td width="50%"><a href="https://az9713.github.io/fractal-atlas/#everyday"><img src="assets/screens/everyday.jpg" alt="The everyday wing"></a><br><sub>The everyday wing: 50 plates, each with a verdict chip</sub></td>
+<td width="50%"><a href="https://az9713.github.io/fractal-atlas/#t11-1"><img src="assets/screens/plate-page-cauliflower.jpg" alt="A plate page"></a><br><sub>A plate page: verdict, plain words, then the mathematics and the live simulation</sub></td>
+</tr></table>
+
+## Real-world applications
+
+Fractals are often presented as pure mathematics or pretty pictures. These 46 plates have a documented use outside research, each with a source on the plate. Where the use comes from the underlying physics rather than from fractal geometry itself, the plate says so.
+
+
+### Engineering and industry
+
+| Plate | Use |
+|---|---|
+| [10.9 Fractal drums](https://az9713.github.io/fractal-atlas/#t10-9) | A road noise barrier with a fractal profile, developed from Sapoval's fractal-drum acoustics and patented by Colas (US 7,308,965). |
+| [10.4 Fractal antennas](https://az9713.github.io/fractal-atlas/#t10-4) | Compact multiband antennas (Cohen; Puente and colleagues), used in some devices and test equipment. |
+| [10.5 Fractal fluid distributors](https://az9713.github.io/fractal-atlas/#t10-5) | Branching distributors that spread liquid evenly across large ion-exchange and chromatography columns (Amalgamated Research). |
+| [15.10 Concert-hall diffusers](https://az9713.github.io/fractal-atlas/#t15-10) | Schroeder-type diffusers, installed in concert halls and studios; nested (fractal) versions are a published design. |
+| [4.9 Lichtenberg figures](https://az9713.github.io/fractal-atlas/#t4-9) | Electrical treeing, a branching breakdown that grows inside high-voltage cable insulation, is a major failure mode studied with fractal measures. |
+| [4.10 Viscous fingering](https://az9713.github.io/fractal-atlas/#t4-10) | Fingering bypasses oil during water flooding, which is why oil fields thicken the injected water (polymer flooding). |
+| [5.3 Electrodeposition fractals](https://az9713.github.io/fractal-atlas/#t5-3) | Dendrites short-circuit lithium-metal batteries, so charging protocols and additives are designed to suppress them. |
+| [3.3 Percolation](https://az9713.github.io/fractal-atlas/#t3-3) | Antistatic and EMI-shielding plastics are formulated around the percolation threshold of their conductive filler. |
+| [5.1 Colloidal aggregation](https://az9713.github.io/fractal-atlas/#t5-1) | Aggregate fractal dimension is measured to characterise carbon black and fumed silica, and to model settling flocs in water treatment. |
+| [5.8 Gelation as percolation](https://az9713.github.io/fractal-atlas/#t5-8) | Predicting the gel point in sol–gel processing, aerogels, coatings and food gels. |
+| [12.2 Frost ferns](https://az9713.github.io/fractal-atlas/#t12-2) | Dendritic-growth theory and phase-field simulation predict the microstructure of cast and welded metals. |
+| [11.10 Cream in coffee](https://az9713.github.io/fractal-atlas/#t11-10) | Turbulent premixed flames are modelled with a fractal flame surface to estimate how turbulence raises burning rate. |
+| [13.2 Blood vessels and Murray's law](https://az9713.github.io/fractal-atlas/#t13-2) | Murray's law is used as a design rule for engineered branching channels. |
+
+### Earth, climate and space
+
+| Plate | Use |
+|---|---|
+| [7.2 Earthquakes](https://az9713.github.io/fractal-atlas/#t7-2) | The Gutenberg–Richter law is a core input to seismic hazard maps, which set building-code design levels. |
+| [8.4 The Nile and the Hurst phenomenon](https://az9713.github.io/fractal-atlas/#t8-4) | Hurst's analysis of Nile flows was used to size reservoir storage for the Aswan High Dam. |
+| [7.1 River networks](https://az9713.github.io/fractal-atlas/#t7-1) | Horton–Strahler branching ratios feed the geomorphological unit hydrograph, used to estimate floods in ungauged basins. |
+| [4.8 Multifractal turbulence](https://az9713.github.io/fractal-atlas/#t4-8) | Cascade models downscale coarse rainfall to the fine scales needed for flood and drainage design (see also 12.3). |
+| [5.2 Soot aggregates](https://az9713.github.io/fractal-atlas/#t5-2) | Climate models treat black carbon as fractal aggregates (dimension about 1.8) to get its sunlight absorption right. |
+| [12.6 Craters on the Moon](https://az9713.github.io/fractal-atlas/#t12-6) | Crater size statistics date the surfaces of the Moon, Mars and asteroids. |
+| [12.7 Wildfire sizes](https://az9713.github.io/fractal-atlas/#t12-7) | Heavy-tailed fire-size statistics estimate the odds of fires larger than any on record. |
+| [12.5 Lakes and islands](https://az9713.github.io/fractal-atlas/#t12-5) | Size-distribution extrapolations count small lakes and ponds for global carbon budgets. |
+| [6.10 The species–area law](https://az9713.github.io/fractal-atlas/#t6-10) | Estimating extinctions from habitat loss and comparing reserve designs (with known biases). |
+| [7.8 Fractal escape basins](https://az9713.github.io/fractal-atlas/#t7-8) | Low-energy spacecraft transfers, like the one that rescued Japan's Hiten probe in 1991, ride the same sensitive three-body dynamics. |
+| [2.5 Lorenz-96](https://az9713.github.io/fractal-atlas/#t2-5) | A standard testbed for the data-assimilation methods used in weather forecasting research. |
+| [12.1 The coastline of Britain](https://az9713.github.io/fractal-atlas/#t12-1) | Why a coastline length means nothing without its map scale; used in cartographic line simplification. |
+
+### Medicine and biology
+
+| Plate | Use |
+|---|---|
+| [6.1 Metabolic scaling](https://az9713.github.io/fractal-atlas/#t6-1) | Allometric scaling converts animal doses to first-in-human doses in FDA guidance (exponent about 0.67, not Kleiber's 3/4). |
+| [6.2 The airway tree](https://az9713.github.io/fractal-atlas/#t6-2) | Branching airway models predict where inhaled particles land: inhaled-drug design and the ICRP radiation-dose model. |
+| [3.5 Self-avoiding walks](https://az9713.github.io/fractal-atlas/#t3-5) | The exponent ν ≈ 0.588 predicts how polymer size grows with molecular weight (see also 5.6). |
+
+### Computing, data and AI
+
+| Plate | Use |
+|---|---|
+| [9.7 Space-filling curves](https://az9713.github.io/fractal-atlas/#t9-7) | Google's S2 library numbers cells on the globe along a Hilbert curve; spatial databases and GPU memory use Hilbert and Morton order. |
+| [2.1 Quaternion Julia sets](https://az9713.github.io/fractal-atlas/#t2-1) | Rendering them gave birth to sphere tracing, now a standard way to render signed-distance scenes and shaders. |
+| [7.7 Self-affine topography](https://az9713.github.io/fractal-atlas/#t7-7) | Fractal terrain is the standard way to synthesise landscapes in films and games (see also 15.1). |
+| [15.1 Movie and game landscapes](https://az9713.github.io/fractal-atlas/#t15-1) | From Star Trek II's Genesis planet to Perlin noise, which won an Academy Award for Technical Achievement. |
+| [8.6 Self-similar network traffic](https://az9713.github.io/fractal-atlas/#t8-6) | Self-similar traffic models changed how internet buffers and links are sized. |
+| [3.8 Critical Ising clusters](https://az9713.github.io/fractal-atlas/#t3-8) | Swendsen–Wang and Wolff cluster algorithms, standard practice in Monte Carlo simulation. |
+| [9.3 Neural scaling laws](https://az9713.github.io/fractal-atlas/#t9-3) | AI labs use scaling laws to choose model size and data for a compute budget. |
+| [9.4 The edge of chaos in deep networks](https://az9713.github.io/fractal-atlas/#t9-4) | Initialisation at the order–chaos boundary; Xiao et al. trained a 10,000-layer network this way. |
+| [9.6 Pascal's triangle mod primes](https://az9713.github.io/fractal-atlas/#t9-6) | Lucas's theorem computes binomial coefficients modulo a prime quickly. |
+| [2.7 Newton basins](https://az9713.github.io/fractal-atlas/#t2-7) | An explicit, guaranteed set of starting points for finding every root of a polynomial (Hubbard, Schleicher and Sutherland 2001). |
+| [3.9 Lévy flights](https://az9713.github.io/fractal-atlas/#t3-9) | Heavy-tailed steps in optimisation metaheuristics such as cuckoo search. |
+| [9.5 Fractal image compression](https://az9713.github.io/fractal-atlas/#t9-5) | Sold commercially in the 1990s (Iterated Systems); now obsolete. |
+
+### Physics labs, sound and everyday life
+
+| Plate | Use |
+|---|---|
+| [4.2 Quantum carpets](https://az9713.github.io/fractal-atlas/#t4-2) | The Talbot effect drives X-ray grating interferometry and displacement Talbot lithography for nanopatterning. |
+| [15.5 Pink noise](https://az9713.github.io/fractal-atlas/#t15-5) | The standard test and calibration signal in audio engineering, because it has equal power per octave (see also 8.10). |
+| [2.6 Arnold tongues](https://az9713.github.io/fractal-atlas/#t2-6) | Phase locking runs radio and clock PLLs and the Josephson voltage standard (the fractal staircase itself is not used). |
+| [2.10 Feigenbaum constants](https://az9713.github.io/fractal-atlas/#t2-10) | Used to identify the period-doubling route to chaos in convection, circuit and laser experiments. |
+| [15.7 Camouflage](https://az9713.github.io/fractal-atlas/#t15-7) | Matching a background's statistics at several scales is used in modern camouflage patterns. |
+| [10.2 African fractals](https://az9713.github.io/fractal-atlas/#t10-2) | Culturally situated design tools that teach mathematics and computing in classrooms. |
+
+Just as useful are the honest negatives. Many famous "fractals in nature" claims (Elliott waves in markets, fractal Pollock authentication, fractal dimension as a clinical test) are presented on their plates with the evidence against them. Sunflowers, fingerprints, A4 paper and girih tiles get their own plates because they are *not* fractal, even though they are often said to be.
+
+## All 150 plates
+
+The status of each everyday plate is its verdict; the status of each research plate is the kind of claim it makes.
+
+<details><summary><b>Domain 1. Analysis and geometry</b></summary>
+
+| Plate | Title | Status |
+|---|---|---|
+| 1.1 | [Takagi–Landsberg functions](https://az9713.github.io/fractal-atlas/#t1-1) | mixed |
+| 1.2 | [The Weierstrass graph and Shen's theorem](https://az9713.github.io/fractal-atlas/#t1-2) | theorem |
+| 1.3 | [Rauzy fractals and Pisot substitutions](https://az9713.github.io/fractal-atlas/#t1-3) | mixed |
+| 1.4 | [Integral Apollonian packings and the local–global surprise](https://az9713.github.io/fractal-atlas/#t1-4) | mixed |
+| 1.5 | [Kleinian limit sets and the Riley slice](https://az9713.github.io/fractal-atlas/#t1-5) | mixed |
+| 1.6 | [Minkowski's question-mark function](https://az9713.github.io/fractal-atlas/#t1-6) | theorem |
+| 1.7 | [Bernoulli convolutions](https://az9713.github.io/fractal-atlas/#t1-7) | mixed |
+| 1.8 | [Furstenberg's x2,x3 and the projection theorems](https://az9713.github.io/fractal-atlas/#t1-8) | mixed |
+| 1.9 | [Kakeya sets: a needle turned in no area](https://az9713.github.io/fractal-atlas/#t1-9) | mixed |
+| 1.10 | [Fractal strings and complex dimensions](https://az9713.github.io/fractal-atlas/#t1-10) | theorem |
+
+</details>
+
+<details><summary><b>Domain 2. Dynamics and hyperdimensional iteration</b></summary>
+
+| Plate | Title | Status |
+|---|---|---|
+| 2.1 | [Quaternion Julia sets in four dimensions](https://az9713.github.io/fractal-atlas/#t2-1) | mixed |
+| 2.2 | [The Mandelbox](https://az9713.github.io/fractal-atlas/#t2-2) | empirical |
+| 2.3 | [The cubic connectedness locus in C^2](https://az9713.github.io/fractal-atlas/#t2-3) | theorem |
+| 2.4 | [The Hénon attractor](https://az9713.github.io/fractal-atlas/#t2-4) | mixed |
+| 2.5 | [Lorenz-96 and extensive chaos](https://az9713.github.io/fractal-atlas/#t2-5) | empirical |
+| 2.6 | [Arnold tongues and the devil's staircase](https://az9713.github.io/fractal-atlas/#t2-6) | empirical |
+| 2.7 | [Newton basins and the Wada property](https://az9713.github.io/fractal-atlas/#t2-7) | theorem |
+| 2.8 | [Riddled and intermingled basins](https://az9713.github.io/fractal-atlas/#t2-8) | mixed |
+| 2.9 | [Chaotic scattering and fractal exit basins](https://az9713.github.io/fractal-atlas/#t2-9) | empirical |
+| 2.10 | [The Feigenbaum attractor and renormalization](https://az9713.github.io/fractal-atlas/#t2-10) | mixed |
+
+</details>
+
+<details><summary><b>Domain 3. Probability and statistical mechanics</b></summary>
+
+| Plate | Title | Status |
+|---|---|---|
+| 3.1 | [The Brownian frontier has dimension 4/3](https://az9713.github.io/fractal-atlas/#t3-1) | theorem |
+| 3.2 | [Diffusion-limited aggregation](https://az9713.github.io/fractal-atlas/#t3-2) | empirical |
+| 3.3 | [Critical percolation clusters](https://az9713.github.io/fractal-atlas/#t3-3) | theorem |
+| 3.4 | [Gaussian free field and Liouville quantum gravity](https://az9713.github.io/fractal-atlas/#t3-4) | theorem |
+| 3.5 | [Self-avoiding walks](https://az9713.github.io/fractal-atlas/#t3-5) | conjecture |
+| 3.6 | [KPZ interfaces](https://az9713.github.io/fractal-atlas/#t3-6) | mixed |
+| 3.7 | [The abelian sandpile identity](https://az9713.github.io/fractal-atlas/#t3-7) | mixed |
+| 3.8 | [Critical Ising clusters](https://az9713.github.io/fractal-atlas/#t3-8) | mixed |
+| 3.9 | [Lévy flights and the foraging controversy](https://az9713.github.io/fractal-atlas/#t3-9) | contested |
+| 3.10 | [Analysis on fractals: the Sierpinski Laplacian](https://az9713.github.io/fractal-atlas/#t3-10) | theorem |
+
+</details>
+
+<details><summary><b>Domain 4. Quantum and condensed matter</b></summary>
+
+| Plate | Title | Status |
+|---|---|---|
+| 4.1 | [The Hofstadter butterfly and the Ten Martini problem](https://az9713.github.io/fractal-atlas/#t4-1) | theorem |
+| 4.2 | [Quantum carpets: fractals in time](https://az9713.github.io/fractal-atlas/#t4-2) | mixed |
+| 4.3 | [The Fibonacci Hamiltonian](https://az9713.github.io/fractal-atlas/#t4-3) | theorem |
+| 4.4 | [Electrons confined to a Sierpinski gasket](https://az9713.github.io/fractal-atlas/#t4-4) | theorem |
+| 4.5 | [Fractal symmetries and fracton codes](https://az9713.github.io/fractal-atlas/#t4-5) | mixed |
+| 4.6 | [Multifractal wavefunctions at the Anderson transition](https://az9713.github.io/fractal-atlas/#t4-6) | mixed |
+| 4.7 | [Fractal modes of unstable laser resonators](https://az9713.github.io/fractal-atlas/#t4-7) | mixed |
+| 4.8 | [Multifractal turbulence](https://az9713.github.io/fractal-atlas/#t4-8) | empirical |
+| 4.9 | [Dielectric breakdown and Lichtenberg figures](https://az9713.github.io/fractal-atlas/#t4-9) | empirical |
+| 4.10 | [Viscous fingering in a Hele-Shaw cell](https://az9713.github.io/fractal-atlas/#t4-10) | mixed |
+
+</details>
+
+<details><summary><b>Domain 5. Chemistry and materials</b></summary>
+
+| Plate | Title | Status |
+|---|---|---|
+| 5.1 | [Colloidal aggregation: DLCA and RLCA](https://az9713.github.io/fractal-atlas/#t5-1) | empirical |
+| 5.2 | [Soot aggregates](https://az9713.github.io/fractal-atlas/#t5-2) | empirical |
+| 5.3 | [Electrodeposition fractals](https://az9713.github.io/fractal-atlas/#t5-3) | empirical |
+| 5.4 | [Fractal reaction kinetics](https://az9713.github.io/fractal-atlas/#t5-4) | mixed |
+| 5.5 | [Surface fractal dimension and its critics](https://az9713.github.io/fractal-atlas/#t5-5) | contested |
+| 5.6 | [Polymers as fractals](https://az9713.github.io/fractal-atlas/#t5-6) | mixed |
+| 5.7 | [Molecular Sierpinski triangles](https://az9713.github.io/fractal-atlas/#t5-7) | mixed |
+| 5.8 | [Gelation as percolation](https://az9713.github.io/fractal-atlas/#t5-8) | mixed |
+| 5.9 | [Snow crystals and the limits of 'fractal'](https://az9713.github.io/fractal-atlas/#t5-9) | empirical |
+| 5.10 | [Vibrational fractons and the Alexander–Orbach conjecture](https://az9713.github.io/fractal-atlas/#t5-10) | mixed |
+
+</details>
+
+<details><summary><b>Domain 6. Life and medicine</b></summary>
+
+| Plate | Title | Status |
+|---|---|---|
+| 6.1 | [Metabolic scaling and the 3/4 law](https://az9713.github.io/fractal-atlas/#t6-1) | contested |
+| 6.2 | [The airway tree](https://az9713.github.io/fractal-atlas/#t6-2) | mixed |
+| 6.3 | [Multifractal heartbeat dynamics](https://az9713.github.io/fractal-atlas/#t6-3) | contested |
+| 6.4 | [DNA walks and long-range correlations](https://az9713.github.io/fractal-atlas/#t6-4) | contested |
+| 6.5 | [The fractal globule and chromatin](https://az9713.github.io/fractal-atlas/#t6-5) | contested |
+| 6.6 | [Retinal vascular fractal dimension](https://az9713.github.io/fractal-atlas/#t6-6) | empirical |
+| 6.7 | [Romanesco and the gene network of self-similarity](https://az9713.github.io/fractal-atlas/#t6-7) | mixed |
+| 6.8 | [Cortical folding as a universal scaling law](https://az9713.github.io/fractal-atlas/#t6-8) | empirical |
+| 6.9 | [Branching bacterial colonies](https://az9713.github.io/fractal-atlas/#t6-9) | mixed |
+| 6.10 | [The species–area law and self-similar habitats](https://az9713.github.io/fractal-atlas/#t6-10) | mixed |
+
+</details>
+
+<details><summary><b>Domain 7. Earth, sky and cosmos</b></summary>
+
+| Plate | Title | Status |
+|---|---|---|
+| 7.1 | [River networks and optimal channel networks](https://az9713.github.io/fractal-atlas/#t7-1) | mixed |
+| 7.2 | [Earthquakes: Gutenberg–Richter and fractal clustering](https://az9713.github.io/fractal-atlas/#t7-2) | empirical |
+| 7.3 | [The area–perimeter law of clouds](https://az9713.github.io/fractal-atlas/#t7-3) | mixed |
+| 7.4 | [The cosmic web and the homogeneity scale](https://az9713.github.io/fractal-atlas/#t7-4) | mixed |
+| 7.5 | [Fractal interstellar clouds](https://az9713.github.io/fractal-atlas/#t7-5) | contested |
+| 7.6 | [Dust aggregates and planet formation](https://az9713.github.io/fractal-atlas/#t7-6) | mixed |
+| 7.7 | [Self-affine topography](https://az9713.github.io/fractal-atlas/#t7-7) | mixed |
+| 7.8 | [Fractal escape basins in celestial mechanics](https://az9713.github.io/fractal-atlas/#t7-8) | mixed |
+| 7.9 | [Strange nonchaotic attractors in pulsating stars](https://az9713.github.io/fractal-atlas/#t7-9) | mixed |
+| 7.10 | [Eternal inflation and a fractal multiverse](https://az9713.github.io/fractal-atlas/#t7-10) | speculative |
+
+</details>
+
+<details><summary><b>Domain 8. Markets, societies and signs</b></summary>
+
+| Plate | Title | Status |
+|---|---|---|
+| 8.1 | [Markov-switching multifractal volatility](https://az9713.github.io/fractal-atlas/#t8-1) | mixed |
+| 8.2 | [Rough volatility](https://az9713.github.io/fractal-atlas/#t8-2) | contested |
+| 8.3 | [Fractional Brownian motion and arbitrage](https://az9713.github.io/fractal-atlas/#t8-3) | theorem |
+| 8.4 | [The Nile and the Hurst phenomenon](https://az9713.github.io/fractal-atlas/#t8-4) | mixed |
+| 8.5 | [Elliott waves: a self-similarity claim that fails](https://az9713.github.io/fractal-atlas/#t8-5) | contested |
+| 8.6 | [Self-similar network traffic](https://az9713.github.io/fractal-atlas/#t8-6) | theorem |
+| 8.7 | [Self-similarity of complex networks](https://az9713.github.io/fractal-atlas/#t8-7) | mixed |
+| 8.8 | [Fractal cities and Zipf's law](https://az9713.github.io/fractal-atlas/#t8-8) | contested |
+| 8.9 | [Multifractal sentence structure in literature](https://az9713.github.io/fractal-atlas/#t8-9) | empirical |
+| 8.10 | [1/f noise and fractal rhythm in music](https://az9713.github.io/fractal-atlas/#t8-10) | empirical |
+
+</details>
+
+<details><summary><b>Domain 9. Computation, information and AI</b></summary>
+
+| Plate | Title | Status |
+|---|---|---|
+| 9.1 | [The fractal boundary of neural network trainability](https://az9713.github.io/fractal-atlas/#t9-1) | empirical |
+| 9.2 | [Fractal dimension of SGD trajectories](https://az9713.github.io/fractal-atlas/#t9-2) | contested |
+| 9.3 | [Intrinsic dimension and neural scaling laws](https://az9713.github.io/fractal-atlas/#t9-3) | mixed |
+| 9.4 | [The order-to-chaos boundary in deep networks](https://az9713.github.io/fractal-atlas/#t9-4) | mixed |
+| 9.5 | [Fractal image compression and the collage theorem](https://az9713.github.io/fractal-atlas/#t9-5) | theorem |
+| 9.6 | [Pascal's triangle modulo prime powers](https://az9713.github.io/fractal-atlas/#t9-6) | theorem |
+| 9.7 | [Space-filling curves and data locality](https://az9713.github.io/fractal-atlas/#t9-7) | theorem |
+| 9.8 | [Effective dimension and the point-to-set principle](https://az9713.github.io/fractal-atlas/#t9-8) | theorem |
+| 9.9 | [Radix number systems and the twindragon tile](https://az9713.github.io/fractal-atlas/#t9-9) | theorem |
+| 9.10 | [Self-similarity of language for next-token prediction](https://az9713.github.io/fractal-atlas/#t9-10) | empirical |
+
+</details>
+
+<details><summary><b>Domain 10. Made things and hyperdimensions</b></summary>
+
+| Plate | Title | Status |
+|---|---|---|
+| 10.1 | [Pollock's drip paintings](https://az9713.github.io/fractal-atlas/#t10-1) | contested |
+| 10.2 | [African fractals](https://az9713.github.io/fractal-atlas/#t10-2) | mixed |
+| 10.3 | [Cosmati pavements](https://az9713.github.io/fractal-atlas/#t10-3) | empirical |
+| 10.4 | [Fractal antennas](https://az9713.github.io/fractal-atlas/#t10-4) | mixed |
+| 10.5 | [Fractal fluid distributors and constructal design](https://az9713.github.io/fractal-atlas/#t10-5) | mixed |
+| 10.6 | [Four-dimensional Sierpinski and Menger sets](https://az9713.github.io/fractal-atlas/#t10-6) | theorem |
+| 10.7 | [The bicomplex Mandelbrot set (Tetrabrot)](https://az9713.github.io/fractal-atlas/#t10-7) | theorem |
+| 10.8 | [The Mandelbrot set for a pair of linear maps](https://az9713.github.io/fractal-atlas/#t10-8) | mixed |
+| 10.9 | [Fractal drums and localized modes](https://az9713.github.io/fractal-atlas/#t10-9) | mixed |
+| 10.10 | [Voronin universality: the zeta function contains everything](https://az9713.github.io/fractal-atlas/#t10-10) | theorem |
+
+</details>
+
+<details open><summary><b>Room 1. Kitchen and garden</b></summary>
+
+| Plate | Title | Is it fractal? |
+|---|---|---|
+| 11.1 | [Is cauliflower a fractal?](https://az9713.github.io/fractal-atlas/#t11-1) | partly |
+| 11.2 | [Trees: branching, Leonardo's rule and wind](https://az9713.github.io/fractal-atlas/#t11-2) | partly |
+| 11.3 | [Real ferns and the Barnsley fern](https://az9713.github.io/fractal-atlas/#t11-3) | partly |
+| 11.4 | [Leaf veins: loops within loops](https://az9713.github.io/fractal-atlas/#t11-4) | partly |
+| 11.5 | [Ruffled lettuce and kale: wrinkles on wrinkles](https://az9713.github.io/fractal-atlas/#t11-5) | partly |
+| 11.6 | [Holes in bread and cake](https://az9713.github.io/fractal-atlas/#t11-6) | no |
+| 11.7 | [Mould and mushroom mycelium](https://az9713.github.io/fractal-atlas/#t11-7) | partly |
+| 11.8 | [Sunflowers and pineapples: spirals that are not fractal](https://az9713.github.io/fractal-atlas/#t11-8) | no |
+| 11.9 | [Cone-shell patterns: a cellular automaton you can hold](https://az9713.github.io/fractal-atlas/#t11-9) | partly |
+| 11.10 | [Cream stirred into coffee](https://az9713.github.io/fractal-atlas/#t11-10) | partly |
+
+</details>
+
+<details><summary><b>Room 2. Sky, land and water</b></summary>
+
+| Plate | Title | Is it fractal? |
+|---|---|---|
+| 12.1 | [How long is the coast of Britain?](https://az9713.github.io/fractal-atlas/#t12-1) | yes |
+| 12.2 | [Frost ferns on a window](https://az9713.github.io/fractal-atlas/#t12-2) | model |
+| 12.3 | [Rain: showers within storms](https://az9713.github.io/fractal-atlas/#t12-3) | partly |
+| 12.4 | [Gusts within gusts](https://az9713.github.io/fractal-atlas/#t12-4) | partly |
+| 12.5 | [Lakes and islands: Korcak's law](https://az9713.github.io/fractal-atlas/#t12-5) | partly |
+| 12.6 | [Craters on the Moon](https://az9713.github.io/fractal-atlas/#t12-6) | partly |
+| 12.7 | [Wildfire sizes and burned perimeters](https://az9713.github.io/fractal-atlas/#t12-7) | partly |
+| 12.8 | [Rice piles and avalanches](https://az9713.github.io/fractal-atlas/#t12-8) | partly |
+| 12.9 | [The dripping tap: chaos in your sink](https://az9713.github.io/fractal-atlas/#t12-9) | model |
+| 12.10 | [Why the night sky is dark: Charlier's fractal universe](https://az9713.github.io/fractal-atlas/#t12-10) | no |
+
+</details>
+
+<details><summary><b>Room 3. Your body</b></summary>
+
+| Plate | Title | Is it fractal? |
+|---|---|---|
+| 13.1 | [Neurons: trees that fill the brain](https://az9713.github.io/fractal-atlas/#t13-1) | partly |
+| 13.2 | [Blood vessels and Murray's cube law](https://az9713.github.io/fractal-atlas/#t13-2) | partly |
+| 13.3 | [Spongy bone](https://az9713.github.io/fractal-atlas/#t13-3) | partly |
+| 13.4 | [Tumour borders](https://az9713.github.io/fractal-atlas/#t13-4) | partly |
+| 13.5 | [Brain waves and 1/f](https://az9713.github.io/fractal-atlas/#t13-5) | partly |
+| 13.6 | [Walking: memory in your stride](https://az9713.github.io/fractal-atlas/#t13-6) | partly |
+| 13.7 | [Sleep and waking bouts](https://az9713.github.io/fractal-atlas/#t13-7) | partly |
+| 13.8 | [Reaction times and 1/f noise](https://az9713.github.io/fractal-atlas/#t13-8) | partly |
+| 13.9 | [Gut folds, villi and microvilli: hierarchy, not fractal](https://az9713.github.io/fractal-atlas/#t13-9) | no |
+| 13.10 | [Fingerprints: patterns that are not fractal](https://az9713.github.io/fractal-atlas/#t13-10) | no |
+
+</details>
+
+<details><summary><b>Room 4. Around the house</b></summary>
+
+| Plate | Title | Is it fractal? |
+|---|---|---|
+| 14.1 | [A crumpled paper ball](https://az9713.github.io/fractal-atlas/#t14-1) | partly |
+| 14.2 | [The edge of torn paper](https://az9713.github.io/fractal-atlas/#t14-2) | partly |
+| 14.3 | [A burning paper front](https://az9713.github.io/fractal-atlas/#t14-3) | partly |
+| 14.4 | [A coffee spill on a paper towel](https://az9713.github.io/fractal-atlas/#t14-4) | partly |
+| 14.5 | [A shattered plate](https://az9713.github.io/fractal-atlas/#t14-5) | partly |
+| 14.6 | [Cracks in drying mud and old paint](https://az9713.github.io/fractal-atlas/#t14-6) | partly |
+| 14.7 | [Soap foam and coarsening](https://az9713.github.io/fractal-atlas/#t14-7) | no |
+| 14.8 | [Kitchen sponges and the Menger sponge](https://az9713.github.io/fractal-atlas/#t14-8) | no |
+| 14.9 | [Fold a strip of paper: the dragon curve](https://az9713.github.io/fractal-atlas/#t14-9) | yes |
+| 14.10 | [Camera pointed at its own screen](https://az9713.github.io/fractal-atlas/#t14-10) | partly |
+
+</details>
+
+<details><summary><b>Room 5. Made by people</b></summary>
+
+| Plate | Title | Is it fractal? |
+|---|---|---|
+| 15.1 | [Movie and game landscapes](https://az9713.github.io/fractal-atlas/#t15-1) | yes |
+| 15.2 | [Temples and cathedrals](https://az9713.github.io/fractal-atlas/#t15-2) | partly |
+| 15.3 | [Gaudí's tree-like columns](https://az9713.github.io/fractal-atlas/#t15-3) | no |
+| 15.4 | [Hokusai's Great Wave](https://az9713.github.io/fractal-atlas/#t15-4) | partly |
+| 15.5 | [Pink noise: in music, sleep apps and audio testing](https://az9713.github.io/fractal-atlas/#t15-5) | partly |
+| 15.6 | [Traffic flow and 1/f noise](https://az9713.github.io/fractal-atlas/#t15-6) | partly |
+| 15.7 | [Fractal and digital camouflage](https://az9713.github.io/fractal-atlas/#t15-7) | partly |
+| 15.8 | [A4 paper: self-similar but not fractal](https://az9713.github.io/fractal-atlas/#t15-8) | no |
+| 15.9 | [Islamic girih tiles](https://az9713.github.io/fractal-atlas/#t15-9) | no |
+| 15.10 | [Concert-hall diffusers](https://az9713.github.io/fractal-atlas/#t15-10) | partly |
+
+</details>
+
+## How it is built
+
+- One self-contained HTML file ([`index.html`](index.html), no external dependencies) plus 150 standalone plate files in [`topics/`](topics/). Everything runs in the browser on a canvas.
+- The source is in [`source/`](source/): a small runtime (`source/src/runtime.js`), the roster, one JavaScript file per plate (`source/topics/`), and `build.mjs`, which assembles `index.html` and the standalone files. Run `node build.mjs` inside `source/`; output goes to `source/dist/`.
+- QA scripts (Playwright) check every plate for errors and frame rate, check that Play, Pause and every slider visibly change the picture, and walk the site the way a visitor would.
+- The planning, the case for each topic and the development log are in [`docs/`](docs/): [PLAN.md](docs/PLAN.md), [TOPICS.md](docs/TOPICS.md) and [JOURNEY.md](docs/JOURNEY.md).
+
+## Reading the plates
+
+Every plate states what kind of claim it makes. A *theorem* is proved; *empirical* means measured over a limited range of scales (often one or two decades, which the plate reports); *contested* means published work disagrees; *speculative* means there is no test yet.
