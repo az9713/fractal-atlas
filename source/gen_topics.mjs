@@ -11,7 +11,7 @@ for (const f of fs.readdirSync(path.join(root, 'topics')).filter(f => f.endsWith
 }
 const R = ctx.window.ATLAS_ROSTER;
 const strip = s => String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').replace(/\|/g, '/').trim();
-let out = `# Topic justifications\n\nWhy each of the 150 plates is in the atlas (100 research plates in domains 1–10, 50 everyday plates in rooms 11–15), what kind of claim it makes, and the dimension it is about. The status column follows the badge on each plate: theorem, conjecture, empirical, contested, speculative or mixed (parts of different kinds). Click a plate number to open it.\n\n`;
+let out = `# Topic justifications\n\nWhy each of the 200 plates is in the atlas (100 research plates in domains 1–10, 100 everyday plates in rooms 11–20), what kind of claim it makes, and the dimension it is about. The status column follows the badge on each plate: theorem, conjecture, empirical, contested, speculative or mixed (parts of different kinds). Click a plate number to open it.\n\n`;
 const counts = {};
 for (const d of R) {
   const ev = d.d > 10;

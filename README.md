@@ -1,25 +1,25 @@
 # Fractal atlas
 
-**150 fractals you can play with: 100 research topics and 50 everyday ones, each with a live simulation, the real mathematics, an honest verdict, and what (if anything) it is used for.**
+**200 fractals you can play with: 100 research topics and 100 everyday ones, each with a live simulation, the real mathematics, an honest verdict, and what (if anything) it is used for.**
 
-[**Open the atlas →**](https://az9713.github.io/fractal-atlas/) &nbsp;·&nbsp; [Everyday wing](https://az9713.github.io/fractal-atlas/#everyday) &nbsp;·&nbsp; [All 150 plates](https://az9713.github.io/fractal-atlas/#index) &nbsp;·&nbsp; [Dimension ladder](https://az9713.github.io/fractal-atlas/#ladder)
+[**Open the atlas →**](https://az9713.github.io/fractal-atlas/) &nbsp;·&nbsp; [Everyday wing](https://az9713.github.io/fractal-atlas/#everyday) &nbsp;·&nbsp; [All 200 plates](https://az9713.github.io/fractal-atlas/#index) &nbsp;·&nbsp; [Dimension ladder](https://az9713.github.io/fractal-atlas/#ladder)
 
 [![The home page: the navigation map is itself a fractal](assets/screens/home.jpg)](https://az9713.github.io/fractal-atlas/)
 
-Is cauliflower a fractal? Is a coastline? Your heartbeat, a crumpled paper ball, a coffee spill? The atlas answers each question with a measurement you can run in your browser, and says plainly when the answer is "only partly" or "no".
+Is cauliflower a fractal? Is a coastline? Your heartbeat, a crumpled paper ball, a coffee spill, a stock chart, lightning, a drop of ink in water? The atlas answers each question with a measurement you can run in your browser, and says plainly when the answer is "only partly" or "no".
 
-The home page map is part of the idea. It is a fractal: ten discs in a ring, each holding ten smaller discs, each smaller disc a plate. Mathematically it is the attractor of ten similitudes of ratio √5 − 2, with Hausdorff dimension ln 10 / ln(2 + √5) ≈ 1.5950. Click a disc to zoom in.
+The home page map is part of the idea. It is a fractal: ten discs in a ring, each holding ten smaller discs, each smaller disc a plate. Mathematically it is the attractor of ten similitudes of ratio √5 − 2, with Hausdorff dimension ln 10 / ln(2 + √5) ≈ 1.5950. Click a disc to zoom in. The everyday wing in the centre is a ring of ten rooms with the same ratio, so the atlas repeats itself in its own middle.
 
 ## What is inside
 
 | | |
 |---|---|
-| **50 everyday plates** in five rooms: kitchen and garden, sky and water, your body, around the house, made by people | Each one opens with a verdict, *Is it fractal?* **yes / partly / no / only a model**, then a plain-words explanation, then the rigour. Of the 50: 3 yes, 35 partly, 10 no, 2 model only. |
+| **100 everyday plates** in ten rooms: kitchen and garden; sky, land and water; your body; around the house; made by people; living things; Earth, ice and weather; health and mind; society and money; looking closely | Each one opens with a verdict, *Is it fractal?* **yes / partly / no / only a model**, then a plain-words explanation, then the rigour. Of the 100: 4 yes, 64 partly, 29 no, 3 model only. Every topic is something found in nature or met in daily life. |
 | **100 research plates** in ten domains, from pure analysis to cosmology, finance and machine learning | Each carries the claim, the mathematics, a live simulation, the status of the evidence (theorem, conjecture, empirical, contested, speculative), caveats, the open frontier, a project to build, and sources. |
-| **A practical-uses section on every page** | 46 plates name a documented real-world use (listed below). Where no use is known, the page says so; none is invented. |
+| **A practical-uses section on every page** | 49 plates name a documented real-world use (listed below). Where no use is known, the page says so; none is invented. |
 | **Every simulation runs live** | Play, Pause, Restart, Step and sliders on every plate. Finished runs replay automatically with a new seed or the next parameter value. |
 
-Each plate also works as a standalone file in [`topics/`](topics/), for example [`topics/11-1-cauliflower.html`](https://az9713.github.io/fractal-atlas/topics/11-1-cauliflower.html).
+Each of the 200 plates also works as a standalone file in [`topics/`](topics/), for example [`topics/11-1-cauliflower.html`](https://az9713.github.io/fractal-atlas/topics/11-1-cauliflower.html).
 
 ## Gallery
 
@@ -51,6 +51,16 @@ Click any picture to open that plate and watch it run.
 <td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/#t13-2"><img src="assets/screens/plate-13-2.jpg" alt="Blood vessels and Murray's cube law"></a><br><sub><b>13.2</b> Blood vessels and Murray's cube law</sub></td>
 <td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/#t10-4"><img src="assets/screens/plate-10-4.jpg" alt="A Sierpinski fractal antenna and its multiband response"></a><br><sub><b>10.4</b> A Sierpinski fractal antenna and its multiband response</sub></td>
 </tr>
+<tr>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/#t20-1"><img src="assets/screens/plate-20-1.jpg" alt="Four shiny Christmas baubles: light escapes through fractal Wada basins"></a><br><sub><b>20.1</b> Four shiny Christmas baubles: light escapes through fractal Wada basins</sub></td>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/#t17-1"><img src="assets/screens/plate-17-1.jpg" alt="Lightning grown by the dielectric-breakdown model, measured against photographs"></a><br><sub><b>17.1</b> Lightning grown by the dielectric-breakdown model, measured against photographs</sub></td>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/#t16-1"><img src="assets/screens/plate-16-1.jpg" alt="Branching coral grown toward food drifting down from above"></a><br><sub><b>16.1</b> Branching coral grown toward food drifting down from above</sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/#t20-9"><img src="assets/screens/plate-20-9.jpg" alt="Mineral 'fossil ferns': manganese dendrites on stone"></a><br><sub><b>20.9</b> Mineral 'fossil ferns': manganese dendrites on stone</sub></td>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/#t20-3"><img src="assets/screens/plate-20-3.jpg" alt="The Droste effect and Escher's Print Gallery spiral"></a><br><sub><b>20.3</b> The Droste effect and Escher's Print Gallery spiral</sub></td>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/#t16-8"><img src="assets/screens/plate-16-8.jpg" alt="Leopard spots and zebra stripes: one wavelength, so not fractal"></a><br><sub><b>16.8</b> Leopard spots and zebra stripes: one wavelength, so not fractal</sub></td>
+</tr>
 </table>
 
 <table><tr>
@@ -60,7 +70,7 @@ Click any picture to open that plate and watch it run.
 
 ## Real-world applications
 
-Fractals are often presented as pure mathematics or pretty pictures. These 46 plates have a documented use outside research, each with a source on the plate. Where the use comes from the underlying physics rather than from fractal geometry itself, the plate says so.
+Fractals are often presented as pure mathematics or pretty pictures. These 49 plates have a documented use outside research, each with a source on the plate. Where the use comes from the underlying physics rather than from fractal geometry itself, the plate says so.
 
 
 ### Engineering and industry
@@ -93,6 +103,7 @@ Fractals are often presented as pure mathematics or pretty pictures. These 46 pl
 | [12.6 Craters on the Moon](https://az9713.github.io/fractal-atlas/#t12-6) | Crater size statistics date the surfaces of the Moon, Mars and asteroids. |
 | [12.7 Wildfire sizes](https://az9713.github.io/fractal-atlas/#t12-7) | Heavy-tailed fire-size statistics estimate the odds of fires larger than any on record. |
 | [12.5 Lakes and islands](https://az9713.github.io/fractal-atlas/#t12-5) | Size-distribution extrapolations count small lakes and ponds for global carbon budgets. |
+| [17.8 Sea-ice floes](https://az9713.github.io/fractal-atlas/#t17-8) | Floe-size distributions now enter sea-ice models, because floe size controls how fast the ice melts from its edges. |
 | [6.10 The species–area law](https://az9713.github.io/fractal-atlas/#t6-10) | Estimating extinctions from habitat loss and comparing reserve designs (with known biases). |
 | [7.8 Fractal escape basins](https://az9713.github.io/fractal-atlas/#t7-8) | Low-energy spacecraft transfers, like the one that rescued Japan's Hiten probe in 1991, ride the same sensitive three-body dynamics. |
 | [2.5 Lorenz-96](https://az9713.github.io/fractal-atlas/#t2-5) | A standard testbed for the data-assimilation methods used in weather forecasting research. |
@@ -104,6 +115,8 @@ Fractals are often presented as pure mathematics or pretty pictures. These 46 pl
 |---|---|
 | [6.1 Metabolic scaling](https://az9713.github.io/fractal-atlas/#t6-1) | Allometric scaling converts animal doses to first-in-human doses in FDA guidance (exponent about 0.67, not Kleiber's 3/4). |
 | [6.2 The airway tree](https://az9713.github.io/fractal-atlas/#t6-2) | Branching airway models predict where inhaled particles land: inhaled-drug design and the ICRP radiation-dose model. |
+| [18.8 Ferning tests](https://az9713.github.io/fractal-atlas/#t18-8) | Dried amniotic fluid crystallises into a fern pattern: a bedside test for ruptured membranes; tear ferning is a dry-eye test. |
+| [18.1 Variable breathing](https://az9713.github.io/fractal-atlas/#t18-1) | Ventilators that add natural breath-to-breath variability, tested in animals and small patient pilots (not yet routine). |
 | [3.5 Self-avoiding walks](https://az9713.github.io/fractal-atlas/#t3-5) | The exponent ν ≈ 0.588 predicts how polymer size grows with molecular weight (see also 5.6). |
 
 ### Computing, data and AI
@@ -134,9 +147,9 @@ Fractals are often presented as pure mathematics or pretty pictures. These 46 pl
 | [15.7 Camouflage](https://az9713.github.io/fractal-atlas/#t15-7) | Matching a background's statistics at several scales is used in modern camouflage patterns. |
 | [10.2 African fractals](https://az9713.github.io/fractal-atlas/#t10-2) | Culturally situated design tools that teach mathematics and computing in classrooms. |
 
-Just as useful are the honest negatives. Many famous "fractals in nature" claims (Elliott waves in markets, fractal Pollock authentication, fractal dimension as a clinical test) are presented on their plates with the evidence against them. Sunflowers, fingerprints, A4 paper and girih tiles get their own plates because they are *not* fractal, even though they are often said to be.
+Just as useful are the honest negatives. A power law is not a fractal: wars, wealth, blackouts, email bursts and word counts follow scale-free distributions, but there is no fractal shape in them, and their plates say so. Many famous "fractals in nature" claims (Elliott waves in markets, fractal Pollock authentication, fractal dimension as a clinical test) are presented on their plates with the evidence against them. Sunflowers, fingerprints, A4 paper and girih tiles get their own plates because they are *not* fractal, even though they are often said to be.
 
-## All 150 plates
+## All 200 plates
 
 The status of each everyday plate is its verdict; the status of each research plate is the kind of claim it makes.
 
@@ -395,9 +408,94 @@ The status of each everyday plate is its verdict; the status of each research pl
 
 </details>
 
+<details><summary><b>Room 6. Living things</b></summary>
+
+| Plate | Title | Is it fractal? |
+|---|---|---|
+| 16.1 | [Branching corals](https://az9713.github.io/fractal-atlas/#t16-1) | partly |
+| 16.2 | [Plant roots underground](https://az9713.github.io/fractal-atlas/#t16-2) | partly |
+| 16.3 | [Slime mould networks](https://az9713.github.io/fractal-atlas/#t16-3) | no |
+| 16.4 | [Starling murmurations](https://az9713.github.io/fractal-atlas/#t16-4) | no |
+| 16.5 | [Plankton patches in the ocean](https://az9713.github.io/fractal-atlas/#t16-5) | partly |
+| 16.6 | [Gaps in a forest canopy](https://az9713.github.io/fractal-atlas/#t16-6) | partly |
+| 16.7 | [Ammonite suture lines](https://az9713.github.io/fractal-atlas/#t16-7) | partly |
+| 16.8 | [Leopard spots and zebra stripes: patterns that are not fractal](https://az9713.github.io/fractal-atlas/#t16-8) | no |
+| 16.9 | [The nautilus shell and the golden-ratio myth](https://az9713.github.io/fractal-atlas/#t16-9) | no |
+| 16.10 | [Lichens on rocks and trees](https://az9713.github.io/fractal-atlas/#t16-10) | partly |
+
+</details>
+
+<details><summary><b>Room 7. Earth, ice and weather</b></summary>
+
+| Plate | Title | Is it fractal? |
+|---|---|---|
+| 17.1 | [Lightning bolts](https://az9713.github.io/fractal-atlas/#t17-1) | partly |
+| 17.2 | [Fog on a bathroom mirror](https://az9713.github.io/fractal-atlas/#t17-2) | no |
+| 17.3 | [River deltas](https://az9713.github.io/fractal-atlas/#t17-3) | partly |
+| 17.4 | [River meanders](https://az9713.github.io/fractal-atlas/#t17-4) | partly |
+| 17.5 | [Cave systems](https://az9713.github.io/fractal-atlas/#t17-5) | partly |
+| 17.6 | [Soil: pores within crumbs](https://az9713.github.io/fractal-atlas/#t17-6) | partly |
+| 17.7 | [Star patterns on lake ice](https://az9713.github.io/fractal-atlas/#t17-7) | no |
+| 17.8 | [Sea ice: floes of every size](https://az9713.github.io/fractal-atlas/#t17-8) | partly |
+| 17.9 | [Dunes: ripples on ripples](https://az9713.github.io/fractal-atlas/#t17-9) | no |
+| 17.10 | [Basalt columns: cracks with one length](https://az9713.github.io/fractal-atlas/#t17-10) | no |
+
+</details>
+
+<details><summary><b>Room 8. Health and mind</b></summary>
+
+| Plate | Title | Is it fractal? |
+|---|---|---|
+| 18.1 | [Breathing: not a metronome](https://az9713.github.io/fractal-atlas/#t18-1) | partly |
+| 18.2 | [Posture: the sway of standing](https://az9713.github.io/fractal-atlas/#t18-2) | partly |
+| 18.3 | [Ageing: the heartbeat loses its memory](https://az9713.github.io/fractal-atlas/#t18-3) | partly |
+| 18.4 | [Glucose: a signal that corrects itself](https://az9713.github.io/fractal-atlas/#t18-4) | partly |
+| 18.5 | [Neuronal avalanches](https://az9713.github.io/fractal-atlas/#t18-5) | partly |
+| 18.6 | [Where your eyes go](https://az9713.github.io/fractal-atlas/#t18-6) | partly |
+| 18.7 | [Do fractal patterns calm us?](https://az9713.github.io/fractal-atlas/#t18-7) | partly |
+| 18.8 | [Ferning tests: fern patterns in dried fluids](https://az9713.github.io/fractal-atlas/#t18-8) | partly |
+| 18.9 | [Moles and melanoma borders](https://az9713.github.io/fractal-atlas/#t18-9) | partly |
+| 18.10 | [Dental plaque and biofilms](https://az9713.github.io/fractal-atlas/#t18-10) | partly |
+
+</details>
+
+<details><summary><b>Room 9. Society and money</b></summary>
+
+| Plate | Title | Is it fractal? |
+|---|---|---|
+| 19.1 | [Is a stock chart fractal?](https://az9713.github.io/fractal-atlas/#t19-1) | partly |
+| 19.2 | [Power blackouts](https://az9713.github.io/fractal-atlas/#t19-2) | partly |
+| 19.3 | [Epidemics and superspreaders](https://az9713.github.io/fractal-atlas/#t19-3) | no |
+| 19.4 | [Six degrees: small worlds are not fractal](https://az9713.github.io/fractal-atlas/#t19-4) | partly |
+| 19.5 | [Pareto's law of wealth: a power law is not a fractal](https://az9713.github.io/fractal-atlas/#t19-5) | no |
+| 19.6 | [Viral posts and information cascades](https://az9713.github.io/fractal-atlas/#t19-6) | no |
+| 19.7 | [Richardson's law of deadly quarrels](https://az9713.github.io/fractal-atlas/#t19-7) | no |
+| 19.8 | [Bursts of email and messages](https://az9713.github.io/fractal-atlas/#t19-8) | no |
+| 19.9 | [Metro and rail maps](https://az9713.github.io/fractal-atlas/#t19-9) | no |
+| 19.10 | [Zipf's law of word frequencies](https://az9713.github.io/fractal-atlas/#t19-10) | no |
+
+</details>
+
+<details><summary><b>Room 10. Looking closely</b></summary>
+
+| Plate | Title | Is it fractal? |
+|---|---|---|
+| 20.1 | [Four shiny Christmas baubles](https://az9713.github.io/fractal-atlas/#t20-1) | partly |
+| 20.2 | [Two mirrors facing each other](https://az9713.github.io/fractal-atlas/#t20-2) | no |
+| 20.3 | [The Droste cocoa tin and Escher's Print Gallery](https://az9713.github.io/fractal-atlas/#t20-3) | partly |
+| 20.4 | [A drop of ink in water](https://az9713.github.io/fractal-atlas/#t20-4) | no |
+| 20.5 | [Rust and corrosion fronts](https://az9713.github.io/fractal-atlas/#t20-5) | partly |
+| 20.6 | [Pulling apart a jam sandwich](https://az9713.github.io/fractal-atlas/#t20-6) | no |
+| 20.7 | [The coffee ring: a stain that is not fractal](https://az9713.github.io/fractal-atlas/#t20-7) | no |
+| 20.8 | [Dust bunnies under the bed](https://az9713.github.io/fractal-atlas/#t20-8) | model |
+| 20.9 | [Mineral 'fossil ferns' on stone](https://az9713.github.io/fractal-atlas/#t20-9) | yes |
+| 20.10 | [Mountains on the horizon](https://az9713.github.io/fractal-atlas/#t20-10) | partly |
+
+</details>
+
 ## How it is built
 
-- One self-contained HTML file ([`index.html`](index.html), no external dependencies) plus 150 standalone plate files in [`topics/`](topics/). Everything runs in the browser on a canvas.
+- One self-contained HTML file ([`index.html`](index.html); no libraries, only web fonts from Google Fonts) plus 200 standalone plate files in [`topics/`](topics/). Everything runs in the browser on a canvas.
 - The source is in [`source/`](source/): a small runtime (`source/src/runtime.js`), the roster, one JavaScript file per plate (`source/topics/`), and `build.mjs`, which assembles `index.html` and the standalone files. Run `node build.mjs` inside `source/`; output goes to `source/dist/`.
 - QA scripts (Playwright) check every plate for errors and frame rate, check that Play, Pause and every slider visibly change the picture, and walk the site the way a visitor would.
 - The planning, the case for each topic and the development log are in [`docs/`](docs/): [PLAN.md](docs/PLAN.md), [TOPICS.md](docs/TOPICS.md) and [JOURNEY.md](docs/JOURNEY.md).

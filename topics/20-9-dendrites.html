@@ -1,0 +1,1054 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Plate 20.9 | Fractal atlas</title>
+<meta name="claude:search" content="Standalone plate 20.9 of an interactive fractal atlas: mathematics, live simulation, evidence status and sources."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet"><style>/* VOICE: a scientific atlas plate, exact and quiet; the text is for a mathematician.
+   IDEA: an engraved atlas whose own table of contents is an iterated function system.
+   PICTURE: the decagonal necklace attractor (ratio sqrt5-2) that is the navigation itself; live simulations on every plate.
+   COLOUR and TYPE: white paper or night ink, ultramarine accent, ten domain hues; Newsreader text, Archivo headings.
+   LAYOUT: picture first on every plate, then a single calm reading column with fixed section order. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0d0e12);--bg2:light-dark(#f3f4f7,#16181f);--ink:light-dark(#15161a,#e9e9ee);
+ --mute:light-dark(#5b5f6b,#a2a6b3);--line:light-dark(#dfe1e7,#2a2d38);--acc:light-dark(#2b3ff0,#8f9cff);
+ --stage:light-dark(#0f1016,#07080b);
+ --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+ --sans:"Archivo","Helvetica Neue",Arial,sans-serif;}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--serif);overflow-x:clip}
+a{color:var(--acc)}
+h1,h2,h3{font-family:var(--sans);line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:750;letter-spacing:-.01em}
+h2{font-size:24px;font-weight:700;margin:42px 0 10px}
+h3{font-size:18px;font-weight:700;margin:24px 0 6px}
+p{margin:0 0 14px}
+.top{position:sticky;top:0;z-index:20;display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;padding:10px max(4vw,14px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:600 14px/1.3 var(--sans)}
+.top a{color:var(--ink);text-decoration:none;padding:6px 2px}
+.top a:hover,.top a:focus-visible{color:var(--acc)}
+.top .brand{font-weight:800;font-size:16px;margin-right:auto}
+.crumb{font:600 14px/1.4 var(--sans);color:var(--mute);display:flex;gap:8px;flex-wrap:wrap}
+.crumb a{color:var(--mute)}
+main{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px) 80px}
+.col{max-width:760px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:28px 0 10px}
+.hero .fig{aspect-ratio:1/1;min-height:0}
+.fig{position:relative}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lede{font-size:19px;color:var(--ink)}
+.small{font-size:14px;color:var(--mute)}
+.lenses{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);font:600 15px var(--sans);text-decoration:none;cursor:pointer}
+.btn:hover,.btn:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
+.btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px;margin:26px 0;background:var(--line);border:1px solid var(--line)}
+.dcell{background:var(--bg);padding:14px 16px;text-decoration:none;color:var(--ink);display:block}
+.dcell:hover,.dcell:focus-visible{background:var(--bg2);outline:none}
+.dcell b{font:700 15px/1.25 var(--sans);display:block;margin-bottom:4px}
+.dcell span{font-size:14px;color:var(--mute);line-height:1.4;display:block}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:0}
+/* topic plate */
+.plate-head{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:18px;align-items:start;padding:22px 0 14px}
+.mini{width:120px;height:120px;position:relative}
+.hook{font-size:19px;margin:10px 0 0;max-width:820px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;margin:14px 0 0;font:600 13px/1.3 var(--sans);color:var(--mute);align-items:center}
+.badge{display:inline-block;padding:4px 10px;border-radius:12px;font:700 13px var(--sans);color:#fff}
+.st-theorem{background:#1f7a4d}.st-conjecture{background:#8a5a00}.st-empirical{background:#2b5fb3}.st-contested{background:#b0322b}.st-speculative{background:#6b3fa0}.st-mixed{background:#3f4a5a}
+.stage{background:var(--stage);border-radius:6px;overflow:hidden;margin:6px 0 0}
+.stage .fig{aspect-ratio:16/10;max-height:72vh;width:100%}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-top:0;border-radius:0 0 6px 6px;font:600 14px var(--sans)}
+.ctrl label{display:flex;gap:8px;align-items:center}
+.ctrl input[type=range]{width:150px;accent-color:var(--acc)}
+.ctrl select{font:16px var(--sans);min-height:36px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.ctrl output{min-width:3.5em;font-variant-numeric:tabular-nums;color:var(--mute)}
+.ctrl .sp{margin-left:auto;display:flex;gap:8px}
+.ctrl button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px var(--sans);cursor:pointer}
+.ctrl button:hover,.ctrl button:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
+.cap{font:14px/1.45 var(--sans);color:var(--mute);margin:8px 2px 0;min-height:1.4em;font-variant-numeric:tabular-nums}
+.toc{display:flex;gap:6px 16px;flex-wrap:wrap;margin:22px 0 0;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:600 14px var(--sans);overflow-x:auto}
+.toc a{color:var(--mute);text-decoration:none;flex:none}
+.toc a:hover{color:var(--acc)}
+.body{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:48px}
+.aside{font:14px/1.5 var(--sans);color:var(--mute);padding-top:42px}
+.aside h3{color:var(--ink);font-size:15px;margin-top:0}
+.aside a{display:block;padding:5px 0;text-decoration:none}
+.eq{font-family:var(--serif);font-size:19px;text-align:center;margin:14px 0 18px;padding:10px 12px;overflow-x:auto;white-space:nowrap}
+.m{font-style:italic;white-space:nowrap}
+.thm,.conj,.emp,.warn{border-left:3px solid;padding:8px 0 8px 14px;margin:14px 0}
+.thm{border-color:#1f7a4d}.conj{border-color:#8a5a00}.emp{border-color:#2b5fb3}.warn{border-color:#b0322b}
+.src{padding-left:20px}.src li{margin:0 0 8px;font-size:15px}
+sub,sup{line-height:0}
+code{font-size:.9em;overflow-wrap:anywhere}
+.nav2{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:48px 0 0;padding-top:18px;border-top:1px solid var(--line);font:600 15px var(--sans)}
+.nav2 a{text-decoration:none}
+/* index & ladder */
+table{border-collapse:collapse;width:100%;font:14px/1.4 var(--sans)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:700}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.filters input{font:16px var(--sans);min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:240px}
+.lad{position:relative;margin:20px 0}
+.lrow{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) 64px;gap:12px;align-items:center;padding:3px 0;font:13px/1.3 var(--sans);border-bottom:1px solid var(--line)}
+.lrow a{color:var(--ink);text-decoration:none}.lrow a:hover{color:var(--acc)}
+.track{position:relative;height:16px}
+.track i{position:absolute;top:3px;width:10px;height:10px;border-radius:50%;transform:translateX(-5px)}
+.track b{position:absolute;top:7px;height:2px;opacity:.45}
+.axis{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) 64px;gap:12px;font:600 12px var(--sans);color:var(--mute)}
+.axis div{display:flex;justify-content:space-between}
+.doc{max-width:780px}
+.doc pre{background:var(--bg2);padding:12px;border-radius:6px;font-size:14px}
+.doc table{margin:12px 0}
+.foot{margin-top:64px;padding:24px 0;border-top:1px solid var(--line);font:14px var(--sans);color:var(--mute)}
+.tip{position:fixed;pointer-events:none;z-index:40;background:var(--ink);color:var(--bg);font:600 13px/1.3 var(--sans);padding:6px 9px;border-radius:5px;max-width:280px;display:none}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.body{grid-template-columns:minmax(0,1fr)}.aside{padding-top:0}}
+@media(max-width:600px){.plate-head{grid-template-columns:minmax(0,1fr) 72px}.mini{width:72px;height:72px}.stage .fig{aspect-ratio:1/1}.lrow,.axis{grid-template-columns:minmax(0,130px) minmax(0,1fr) 44px}.ctrl input[type=range]{width:110px}.eq{font-size:17px}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.sp .rp{font-size:12px;opacity:.7;margin-left:8px;white-space:nowrap}
+.verdict{margin:12px 0 4px;padding:10px 14px;border-left:4px solid var(--acc);background:color-mix(in oklab,var(--acc) 9%,transparent);border-radius:4px;font-size:17px;line-height:1.45}
+.verdict.v-yes{border-color:oklch(0.68 0.15 150)}.verdict.v-partly{border-color:oklch(0.75 0.14 85)}.verdict.v-no{border-color:oklch(0.62 0.18 25)}.verdict.v-model{border-color:oklch(0.65 0.12 260)}
+.vchip{display:inline-block;font:600 11px/1.6 Archivo,Arial,sans-serif;padding:0 7px;border-radius:9px;margin-right:4px;color:#111}
+.vchip.v-yes{background:oklch(0.8 0.12 150)}.vchip.v-partly{background:oklch(0.85 0.12 85)}.vchip.v-no{background:oklch(0.78 0.12 25)}.vchip.v-model{background:oklch(0.8 0.08 260)}
+#s-uses{border-left:3px solid var(--acc);padding-left:14px}
+</style></head><body><div id="app"></div><script>window.ATLAS_STANDALONE="20.9";</script><script>/* The roster: 10 domains x 10 topics. Address d.t is literally an IFS address:
+   topic t of domain d lives in disc f_d(f_t(D)) of the atlas's own attractor.
+   "why" = the one-line justification for including the topic (see TOPICS.md). */
+window.ATLAS_ROSTER = [
+ {d:1, name:"Analysis and geometry", blurb:"Pure mathematics where fractality is a theorem: nowhere-differentiable graphs, substitution tilings, circle packings, Kleinian groups, projections, Kakeya sets and complex dimensions.",
+  topics:[
+  ["takagi","Takagi–Landsberg functions","A one-line formula that is continuous, nowhere differentiable, and whose graph dimension slides from 1 to 2 as one weight w goes from 1/2 to 1 (2 + log2 w): the cleanest laboratory for graph dimension, and secretly a Bernoulli convolution."],
+  ["weierstrass","The Weierstrass graph and Shen's theorem","The 1872 monster's graph dimension was conjectured for a century and only proved (Shen, 2018): a live example of how hard 'obvious' fractal dimensions are."],
+  ["rauzy","Rauzy fractals and Pisot substitutions","A fractal tile born from the tribonacci word: links symbolic dynamics, number theory (Pisot units) and quasicrystals, and it tiles the plane."],
+  ["apollonian","Integral Apollonian packings and the local–global surprise","Every curvature an integer; the 2023 disproof of the local-global conjecture is fresh, rigorous, and visual."],
+  ["kleinian","Kleinian limit sets and the Riley slice","Fractals as the boundary behaviour of discrete groups of Möbius maps; the parameter space itself (Riley slice) is a fractal."],
+  ["minkowski","Minkowski's question-mark function","A strictly increasing singular function mapping quadratic irrationals to rationals; the Stern–Brocot tree made into a graph."],
+  ["bernoulli","Bernoulli convolutions","A 90-year problem (Erdős, Garsia, Solomyak, Hochman, Varjú, Breuillard) about when a random series with ratio λ is absolutely continuous."],
+  ["furstenberg","Furstenberg's x2,x3 and the projection theorems","Why base-2 and base-3 fractal structure cannot coexist: Hochman–Shmerkin and the Shmerkin/Wu proofs of Furstenberg's intersection conjecture."],
+  ["kakeya","Kakeya sets: a needle turned in no area","Besicovitch sets have measure zero yet (Wang–Zahl, 2025) full Hausdorff dimension in R^3: the newest major fractal-geometry theorem."],
+  ["complexdims","Fractal strings and complex dimensions","Lapidus–van Frankenhuijsen: the geometry of a fractal is encoded in the poles of a zeta function, with a reformulation of the Riemann hypothesis."]]},
+ {d:2, name:"Dynamics and hyperdimensional iteration", blurb:"Iterated maps whose invariant sets and basin boundaries are fractal, including genuinely 4-dimensional objects seen through slices.",
+  topics:[
+  ["quaternion","Quaternion Julia sets in four dimensions","z -> z^2 + c over the quaternions gives a 4D fractal; the slicing makes the higher dimension concrete and the rotational symmetry reduction is rigorous."],
+  ["mandelbox","The Mandelbox","A 3D escape-time fractal built from folds; included precisely because its mathematics is thin, and the page says what is and is not known."],
+  ["cubic","The cubic connectedness locus in C^2","The real Mandelbrot set of cubics lives in four real dimensions; slices show copies of M and the Milnor picture."],
+  ["henon","The Hénon attractor","A two-line map whose attractor has a Cantor cross-section; Benedicks–Carleson proved strange attractors exist for a positive-measure set of parameters."],
+  ["lorenz96","Lorenz-96 and extensive chaos","Attractor dimension grows linearly with system size: fractal geometry in 40+ dimensions, measured via Lyapunov spectra (Kaplan–Yorke)."],
+  ["arnold","Arnold tongues and the devil's staircase","Mode locking in the circle map: the rotation number is a devil's staircase whose complement has fractal dimension ~0.87 at the critical line."],
+  ["wada","Newton basins and the Wada property","Three basins sharing one boundary: every boundary point touches all three. A topological fractal with an engineering cousin (pendulums, mirrors)."],
+  ["riddled","Riddled and intermingled basins","Basins so entangled that every neighbourhood of a point in one basin contains points of the other: predictability fails at all scales."],
+  ["scattering","Chaotic scattering and fractal exit basins","Hénon–Heiles escapes form a fractal in initial-condition space; the uncertainty exponent measures how much precision buys."],
+  ["feigenbaum","The Feigenbaum attractor and renormalization","At the accumulation of period doubling the attractor is a Cantor set with universal scaling; the renormalization operator proves universality."]]},
+ {d:3, name:"Probability and statistical mechanics", blurb:"Random fractals with exact exponents: Brownian frontiers, critical clusters, random surfaces, growth processes and anomalous diffusion.",
+  topics:[
+  ["frontier","The Brownian frontier has dimension 4/3","Mandelbrot's conjecture proved by Lawler–Schramm–Werner via SLE intersection exponents: a model of conformal invariance at work."],
+  ["dla","Diffusion-limited aggregation","D ~ 1.71 in the plane from simulations, yet almost nothing is proved (Kesten's bound): a vivid gap between numerics and theorems."],
+  ["percolation","Critical percolation clusters","Smirnov's theorem plus SLE6 give the cluster dimension 91/48 and hull 7/4 exactly."],
+  ["lqg","Gaussian free field and Liouville quantum gravity","Random fractal geometry from exponentiating a log-correlated field; the 2019–2021 construction of the LQG metric is a major recent achievement."],
+  ["saw","Self-avoiding walks","The connective constant sqrt(2+sqrt2) on the honeycomb (Duminil-Copin–Smirnov) and the conjectured dimension 4/3 (SLE8/3)."],
+  ["kpz","KPZ interfaces","Growing interfaces with universal exponents 1/2 and 1/3 and Tracy–Widom fluctuations; Hairer's regularity structures made the equation meaningful."],
+  ["sandpile","The abelian sandpile identity","Self-organized criticality produces exact fractal patterns; Levine–Pegden–Smart tied the scaling limit to the Apollonian band packing."],
+  ["ising","Critical Ising clusters","Spin clusters at T_c have dimension 187/96 and FK clusters 15/8; the 2D critical Ising model is now a fully conformal theory."],
+  ["levy","Lévy flights and the foraging controversy","Heavy-tailed walks produce fractal visit sets; the albatross data that launched the 'Lévy foraging' hypothesis were later shown to be flawed."],
+  ["kigami","Analysis on fractals: the Sierpinski Laplacian","Kigami's Laplacian, spectral decimation and anomalous diffusion: calculus on a set with no smooth structure."]]},
+ {d:4, name:"Quantum and condensed matter", blurb:"Spectra, wavefunctions and phases of matter that are fractal: from the Hofstadter butterfly to fracton codes.",
+  topics:[
+  ["hofstadter","The Hofstadter butterfly and the Ten Martini problem","Bloch electrons in a magnetic field have a Cantor spectrum for every irrational flux (Avila–Jitomirskaya); seen in graphene moiré experiments."],
+  ["talbot","Quantum carpets: fractals in time","A particle in a box has a wavefunction whose time-evolution is fractal at irrational times (Berry); the Talbot effect is its optical twin."],
+  ["fibonacci","The Fibonacci Hamiltonian","A quasicrystal in one dimension has a zero-measure Cantor spectrum with computable fractal dimension (Damanik–Gorodetski)."],
+  ["electrons","Electrons confined to a Sierpinski gasket","Kempkes et al. (2019) built a Sierpinski gasket from CO molecules on Cu(111): wavefunctions inherit the dimension 1.58."],
+  ["fracton","Fractal symmetries and fracton codes","The Newman–Moore model has Sierpinski-shaped symmetries; Haah's code is a quantum memory whose excitations cannot move freely."],
+  ["anderson","Multifractal wavefunctions at the Anderson transition","At the mobility edge eigenstates are neither extended nor localized but multifractal, with an f(alpha) spectrum."],
+  ["resonator","Fractal modes of unstable laser resonators","Karman et al. (1999) and Berry: eigenmodes of magnifying cavities are fractal across many decades."],
+  ["cascade","Multifractal turbulence","Kolmogorov 1941 fails at small scales; dissipation is multifractal (She–Leveque) and the random cascade is its minimal model."],
+  ["breakdown","Dielectric breakdown and Lichtenberg figures","The Niemeyer–Pietronero–Wiesmann model: Laplacian growth with a tunable exponent eta interpolating between compact and DLA-like discharges."],
+  ["fingering","Viscous fingering in a Hele-Shaw cell","Saffman–Taylor instability; in the channel and radial geometry fingers become fractal, with Laplacian growth equations that blow up in finite time."]]},
+ {d:5, name:"Chemistry and materials", blurb:"Aggregates, gels, surfaces, molecules and kinetics whose geometry is fractal, and the limits of that claim.",
+  topics:[
+  ["colloids","Colloidal aggregation: DLCA and RLCA","Cluster-cluster aggregation yields universal dimensions 1.8 and 2.1 depending on sticking probability; measured by light scattering."],
+  ["soot","Soot aggregates","Combustion soot has D_f ~ 1.8; the RDG-FA optics of fractal aggregates matters for climate forcing."],
+  ["electrodeposition","Electrodeposition fractals","Zinc leaves grown at a liquid interface (Matsushita 1984) reproduce DLA in a beaker."],
+  ["kinetics","Fractal reaction kinetics","On fractals, A+A->0 and A+B->0 kinetics have anomalous rate laws governed by the spectral dimension (Kopelman)."],
+  ["surfaces","Surface fractal dimension and its critics","Avnir–Farin–Pfeifer measured surface dimensions by adsorption; Avnir et al. (1998) then asked how many decades the claims really span."],
+  ["polymer","Polymers as fractals","An ideal chain has dimension 2, a swollen chain 1/nu = 5/3 (Flory) or 1.70 (precise RG/numerics in 3D, 4/3 exactly in 2D)."],
+  ["molecules","Molecular Sierpinski triangles","Chemists have synthesized and self-assembled exact Sierpinski triangles (Newkome 2006; Shang 2015)."],
+  ["gelation","Gelation as percolation","The sol-gel transition is a percolation transition; gel clusters are fractal and the gel point has universal exponents."],
+  ["snowflake","Snow crystals and the limits of 'fractal'","Dendrites look fractal but are not self-similar; Gravner–Griffeath's local mesoscopic model reproduces real snowflakes."],
+  ["vibration","Vibrational fractons and the Alexander–Orbach conjecture","Vibrations on fractal networks have spectral dimension near 4/3; the conjecture is exactly false yet numerically close."]]},
+ {d:6, name:"Life and medicine", blurb:"Branching networks, scaling laws and physiological time series, with explicit separation of measurement from myth.",
+  topics:[
+  ["metabolic","Metabolic scaling and the 3/4 law","West–Brown–Enquist derived B ~ M^{3/4} from fractal networks; the derivation and the exponent are both contested."],
+  ["lung","The airway tree","A 23-generation dichotomous tree; a self-similar diameter ratio near 2^{-1/3} and its physiological role."],
+  ["heartbeat","Multifractal heartbeat dynamics","Ivanov et al. (1999) reported multifractal HRV lost in heart failure; replications and alternatives are discussed."],
+  ["dnawalk","DNA walks and long-range correlations","Detrended fluctuation analysis was invented for DNA; what the long-range correlations do and do not mean."],
+  ["globule","The fractal globule and chromatin","Hi-C contact probability ~ s^{-1} matched a knot-free fractal globule (2009); loop extrusion has since changed the story."],
+  ["retina","Retinal vascular fractal dimension","A fractal dimension of the retinal vessels is an epidemiological biomarker; its reproducibility is a known issue."],
+  ["romanesco","Romanesco and the gene network of self-similarity","Azpeitia et al. (2021) showed how a mutation in floral identity genes produces the cone-of-cones: development as iteration."],
+  ["cortex","Cortical folding as a universal scaling law","Mota & Herculano-Houzel: T^{1/2} A_t ~ A_e^{5/4} across mammals; a fractal-like exponent derived from minimizing free energy."],
+  ["colonies","Branching bacterial colonies","Bacillus subtilis colonies on hard agar grow DLA-like branched patterns; nutrient diffusion is the mechanism."],
+  ["speciesarea","The species–area law and self-similar habitats","S ~ A^z with z ~ 0.25; Harte showed self-similarity of species distributions implies a power law."]]},
+ {d:7, name:"Earth, sky and cosmos", blurb:"Rivers, faults, clouds, terrain, dust, orbital basins, stars and the universe, each with an honest range of validity.",
+  topics:[
+  ["rivers","River networks and optimal channel networks","Hack's law L ~ A^{0.57} and Horton ratios emerge from minimizing energy dissipation (Rinaldo, Rodriguez-Iturbe)."],
+  ["earthquakes","Earthquakes: Gutenberg–Richter and fractal clustering","Power-law magnitude statistics, Omori aftershocks and the ETAS branching process: seismicity as a self-similar point process."],
+  ["clouds","The area–perimeter law of clouds","Lovejoy (1982): cloud and rain perimeters scale with D ~ 4/3 over 6 decades of area."],
+  ["cosmicweb","The cosmic web and the homogeneity scale","Galaxies cluster fractally at small scales with D_2 -> 3 beyond ~70–100 Mpc/h; the long debate with Pietronero's fractal universe."],
+  ["ism","Fractal interstellar clouds","Larson's laws and the turbulent, fractal structure of molecular clouds set the stage for star formation."],
+  ["dust","Dust aggregates and planet formation","BPCA and BCCA aggregates have dimensions 3 and ~1.9; porous fractal dust sets the first step of planet formation."],
+  ["terrain","Self-affine topography","Planetary surfaces are self-affine with Hurst exponents; spectral synthesis and what the roughness exponent means."],
+  ["threebody","Fractal escape basins in celestial mechanics","In the Sitnikov and restricted three-body problems, escape basins have fractal boundaries; prediction degrades accordingly."],
+  ["sna","Strange nonchaotic attractors in pulsating stars","Lindner et al. (2015) found the signature of a strange nonchaotic attractor in the star KIC 5520878: fractal but not chaotic."],
+  ["inflation","Eternal inflation and a fractal multiverse","Stochastic inflation predicts a fractal distribution of thermalized regions; speculative physics, presented as such."]]},
+ {d:8, name:"Markets, societies and signs", blurb:"Finance, networks, cities, text and music: self-similarity in human systems, with the pseudoscience labelled.",
+  topics:[
+  ["msm","Markov-switching multifractal volatility","Calvet–Fisher's MSM: a parsimonious multifractal model that forecasts volatility competitively with GARCH."],
+  ["roughvol","Rough volatility","Gatheral–Jaisson–Rosenbaum: log-volatility behaves like fBm with H ~ 0.1, reshaping option pricing."],
+  ["fbmarb","Fractional Brownian motion and arbitrage","fBm is not a semimartingale, so naive fBm price models admit arbitrage (Rogers 1997); transaction costs change that."],
+  ["nile","The Nile and the Hurst phenomenon","Hurst's R/S analysis of Nile floods found H ~ 0.7; the Joseph effect and the test statistics that followed."],
+  ["elliott","Elliott waves: a self-similarity claim that fails","Included as a negative example: an untestable 'fractal' theory of markets, and how one would test it."],
+  ["ethernet","Self-similar network traffic","Leland et al. (1994) showed Ethernet traffic is self-similar; heavy-tailed ON/OFF sources explain it, and Poisson models fail."],
+  ["networks","Self-similarity of complex networks","Song–Havlin–Makse box covering: some networks have a finite fractal dimension, and renormalization reveals it."],
+  ["cities","Fractal cities and Zipf's law","Urban footprints have D ~ 1.7–1.9 (Batty–Longley); Zipf's law for cities, and its contested generality."],
+  ["literature","Multifractal sentence structure in literature","Drożdż et al. (2016) found multifractal sentence-length series in stream-of-consciousness novels."],
+  ["music","1/f noise and fractal rhythm in music","Voss–Clarke's 1/f pitch fluctuations and Levitin's 1/f rhythm spectra; what the claim does and does not cover."]]},
+ {d:9, name:"Computation, information and AI", blurb:"Fractals in learning dynamics, data, codes, algorithms and the theory of computation itself.",
+  topics:[
+  ["trainability","The fractal boundary of neural network trainability","Sohl-Dickstein (2024): the boundary between convergent and divergent hyperparameters is fractal, like a Mandelbrot set for training."],
+  ["sgd","Fractal dimension of SGD trajectories","Simsekli et al. (2020) linked heavy-tailed SGD and generalization to the Hausdorff dimension of training trajectories; follow-ups are mixed."],
+  ["scaling","Intrinsic dimension and neural scaling laws","Sharma–Kaplan: scaling exponent alpha ~ 4/d for data manifolds of intrinsic dimension d; fractal data, power-law loss."],
+  ["edgechaos","The order-to-chaos boundary in deep networks","Mean-field signal propagation (Poole, Schoenholz) gives a phase diagram for random nets; trainability lives near its edge."],
+  ["compression","Fractal image compression and the collage theorem","Barnsley's collage theorem bounds the error of approximating an image by an IFS attractor; Jacquin made it practical."],
+  ["lucas","Pascal's triangle modulo prime powers","Lucas' and Kummer's theorems make binomials mod p self-similar; dimension log(p(p+1)/2)/log p."],
+  ["hilbert","Space-filling curves and data locality","Hilbert and Morton orders power spatial indices and cache-oblivious algorithms; their locality constants are provable."],
+  ["effective","Effective dimension and the point-to-set principle","Lutz–Lutz: Hausdorff dimension equals a minimax of Kolmogorov complexity rates, which now proves classical theorems."],
+  ["twindragon","Radix number systems and the twindragon tile","In base -1+i every Gaussian integer has a 0/1 expansion; the fractional parts form the twindragon, a self-affine tile with a boundary of dimension 1.5236: number representation as fractal geometry."],
+  ["llmfractal","Self-similarity of language for next-token prediction","Alabdulmohsin et al. (2024) measured Hurst ~0.7 and self-similarity in text, linking it to LLM performance."]]},
+ {d:10, name:"Made things and hyperdimensions", blurb:"Art, architecture and engineering, plus explicitly higher-dimensional sets: 4D IFS, bicomplex sets, parameter-space fractals and zeta universality.",
+  topics:[
+  ["pollock","Pollock's drip paintings","Taylor et al. (1999) claimed fractal signatures; Jones-Smith & Mathur (2006) disputed the method. Both sides presented."],
+  ["african","African fractals","Eglash documented recursive scaling in settlement layouts and designs; the anthropology and mathematics are separated carefully."],
+  ["cosmati","Cosmati pavements","13th-century Roman marble floors contain Sierpinski triangles to several levels: a pre-modern man-made fractal."],
+  ["antennas","Fractal antennas","Self-similar antennas are multiband and compact (Cohen, Puente); the electromagnetic reason, and the limits of the claim."],
+  ["constructal","Fractal fluid distributors and constructal design","Tree networks that minimize pumping power; Murray's law and engineered fractal manifolds."],
+  ["hypersponge","Four-dimensional Sierpinski and Menger sets","IFS in R^4: the pentatope gasket and the 4D Menger sponge, rotated and projected so a fourth dimension becomes visible."],
+  ["tetrabrot","The bicomplex Mandelbrot set (Tetrabrot)","Rochon's generalization to bicomplex numbers is a genuine 4D set with a commutative algebra, unlike the Mandelbulb."],
+  ["bandt","The Mandelbrot set for a pair of linear maps","For z -> lambda z +- 1 the connectedness locus M_0 is a fractal in the parameter plane with open questions (Bandt, Solomyak)."],
+  ["drums","Fractal drums and localized modes","Sapoval et al. (1991) vibrated a prefractal drum and found localized modes; the Weyl–Berry conjecture and its correction."],
+  ["zeta","Voronin universality: the zeta function contains everything","Riemann zeta approximates every non-vanishing analytic function in the critical strip; Bagchi linked self-approximation to RH."]]},
+ {d:11, wing:"everyday", name:"Kitchen and garden", blurb:"Vegetables, trees, ferns, bread, mould and coffee: which of the things on your table and in your garden are really fractal, over how many levels, and which only look it.",
+  topics:[
+  ["cauliflower","Is cauliflower a fractal?","The most-asked everyday question: measured dimension, the number of self-similar levels you can actually count, and the 2021 gene-network explanation."],
+  ["trees","Trees: branching, Leonardo's rule and wind","Leonardo da Vinci's area-preserving rule for branches, its 2011 explanation by wind loads, and how far a tree is self-similar."],
+  ["ferns","Real ferns and the Barnsley fern","Four affine maps draw a convincing fern; real fronds have 3-4 levels. What the IFS gets right and wrong about a plant."],
+  ["leafveins","Leaf veins: loops within loops","Hierarchical, looping vein networks: why leaves use loops (damage resilience), and the scaling of vein density."],
+  ["lettuce","Ruffled lettuce and kale: wrinkles on wrinkles","Leaf edges that grow faster than the interior buckle into a cascade of ever finer waves (Sharon et al. 2002)."],
+  ["bread","Holes in bread and cake","Crumb images show pore-size power laws over a limited range; how image analysis of bread uses fractal dimension, and its limits."],
+  ["mycelium","Mould and mushroom mycelium","Fungal networks spread like branching walks; box-counting dimension of mycelia and why it changes with nutrients."],
+  ["sunflower","Sunflowers and pineapples: spirals that are not fractal","Golden-angle phyllotaxis gives Fibonacci spirals; it is self-similar under rotation-scaling but has dimension 2. An honest no."],
+  ["coneshell","Cone-shell patterns: a cellular automaton you can hold","Conus textile shells carry Sierpinski-like triangle patterns laid down by a pigment reaction along the growing lip."],
+  ["coffee","Cream stirred into coffee","Turbulent mixing creates a convoluted interface whose fractal dimension (~2.35) was measured in the 1980s."]
+ ]},
+ {d:12, wing:"everyday", name:"Sky, land and water", blurb:"Coastlines, frost, rain, wind, lakes, craters, wildfires, sandpiles, a dripping tap and the dark night sky.",
+  topics:[
+  ["coastline","How long is the coast of Britain?","Richardson's measurements: the measured length grows as the ruler shrinks. The plate that started it all, done with real ruler-walking."],
+  ["frost","Frost ferns on a window","Ice growing on cold glass forms branching dendrites; how much of that is diffusion-limited fractal growth and how much crystal anisotropy."],
+  ["rain","Rain: showers within storms","Rainfall is intermittent over many scales; multifractal cascade models of rain, and why it matters for flood design."],
+  ["wind","Gusts within gusts","Wind speed is intermittent: gust statistics and the turbulence cascade, and what this means for wind turbines and buildings."],
+  ["lakes","Lakes and islands: Korcak's law","Counts of lakes and islands by size follow power laws over orders of magnitude; what that says (and doesn't) about the landscape."],
+  ["craters","Craters on the Moon","Crater sizes follow a power law; the surface is saturated with craters on craters. Self-similar in counts, not a fractal set per se."],
+  ["wildfire","Wildfire sizes and burned perimeters","Fire sizes follow power laws (Malamud et al. 1998); the forest-fire model and what it does and does not explain."],
+  ["sandpile","Rice piles and avalanches","Real granular piles: the Oslo rice-pile experiment showed scale-free avalanches only for elongated grains."],
+  ["drippingtap","The dripping tap: chaos in your sink","A leaky faucet can drip chaotically; its strange attractor has a fractal cross-section (Shaw 1984)."],
+  ["nightsky","Why the night sky is dark: Charlier's fractal universe","Olbers' paradox, the hierarchical (fractal) universe proposed as a fix in 1908, and why the real fix is different."]
+ ]},
+ {d:13, wing:"everyday", name:"Your body", blurb:"Neurons, blood vessels, bones, brain waves, walking, sleeping and reacting: where your body is fractal-like, and where it is not.",
+  topics:[
+  ["neurons","Neurons: trees that fill the brain","Dendritic arbors have fractal dimensions of about 1.3–1.8 in 2D projection; the wiring-cost explanation."],
+  ["vessels","Blood vessels and Murray's cube law","Murray (1926): parent radius cubed equals the sum of daughters' radii cubed; branching trees that minimise pumping work."],
+  ["bone","Spongy bone","Trabecular bone texture has a fractal signature in X-rays; its use as an osteoporosis marker, and the evidence."],
+  ["tumour","Tumour borders","Irregular tumour edges and fractal dimension in pathology; what is promising, what is contested."],
+  ["brainwaves","Brain waves and 1/f","The EEG power spectrum has a 1/f-like background that changes with age and state; scale-free brain activity."],
+  ["gait","Walking: memory in your stride","Stride-interval fluctuations have long-range correlations (Hausdorff 1995) that weaken with age and disease."],
+  ["sleep","Sleep and waking bouts","Wake bouts during the night follow a power law while sleep bouts are exponential (Lo et al. 2002)."],
+  ["reaction","Reaction times and 1/f noise","Repeated human timing and judgement errors show 1/f noise (Gilden et al. 1995)."],
+  ["gut","Gut folds, villi and microvilli: hierarchy, not fractal","Three discrete levels multiply the gut's surface area; why a few levels of hierarchy are not a fractal."],
+  ["fingerprints","Fingerprints: patterns that are not fractal","Ridges form by a Turing-type instability with one wavelength; a clean counterexample."]
+ ]},
+ {d:14, wing:"everyday", name:"Around the house", blurb:"Crumpled paper, torn and burning edges, spills, shattered plates, cracks, foam, sponges, folded strips and a camera looking at its own screen.",
+  topics:[
+  ["crumpled","A crumpled paper ball","Mass grows with size to the power ~2.3–2.5; crumpling as a fractal packing of ridges."],
+  ["torn","The edge of torn paper","Fracture lines are self-affine: roughness grows with scale with a universal-looking exponent."],
+  ["burning","A burning paper front","Slowly burning paper fronts roughen with KPZ exponents (Maunuksela et al. 1997)."],
+  ["spill","A coffee spill on a paper towel","Liquid soaking into paper has a rough front; imbibition and its scaling."],
+  ["shatter","A shattered plate","Fragment sizes follow power laws (Oddershede et al. 1993); fragmentation as a fractal process."],
+  ["cracks","Cracks in drying mud and old paint","Hierarchical crack networks form in sequence; where the hierarchy is fractal and where it stops."],
+  ["foam","Soap foam and coarsening","Foam bubbles coarsen with self-similar size distributions; a scaling state that is not a fractal."],
+  ["sponge","Kitchen sponges and the Menger sponge","Real porous sponges versus Menger's construction: porosity, surface and the meaning of dimension."],
+  ["dragon","Fold a strip of paper: the dragon curve","Fold a strip in half repeatedly and unfold at right angles: the Heighway dragon, a space-filling fractal."],
+  ["feedback","Camera pointed at its own screen","Video feedback produces spirals and fractal-like patterns; the infinity mirror is self-similar but not fractal."]
+ ]},
+ {d:15, wing:"everyday", name:"Made by people", blurb:"Movie landscapes, temples and cathedrals, Gaudí's columns, Hokusai's wave, pink noise, traffic, camouflage, paper sizes, Islamic tiles and concert-hall diffusers.",
+  topics:[
+  ["cgi","Movie and game landscapes","Fractal terrain and noise generate mountains and planets in films and games since 1980: a real, large-scale application."],
+  ["temples","Temples and cathedrals","Hindu temple spires repeat their own shape; Gothic tracery nests arches. Which claims of 'fractal architecture' hold up."],
+  ["gaudi","Gaudí's tree-like columns","The branching columns of the Sagrada Família: structural reasoning, number of levels and what is fractal about them."],
+  ["hokusai","Hokusai's Great Wave","The wave's crest breaks into smaller claws: self-similarity in a print, and what physics of breaking waves says."],
+  ["pinknoise","Pink noise: in music, sleep apps and audio testing","1/f noise in sound engineering and in music; what the evidence says about pink noise and sleep."],
+  ["traffic","Traffic flow and 1/f noise","Highway traffic shows 1/f fluctuations (Musha and Higuchi 1976) and self-organised jams."],
+  ["camouflage","Fractal and digital camouflage","Multi-scale patterns in military camouflage: the vision science behind them and what tests show."],
+  ["paper","A4 paper: self-similar but not fractal","The sqrt2 rectangle is the same shape at every halving; a clean case of self-similarity without fractal dimension."],
+  ["girih","Islamic girih tiles","Medieval Islamic tilings used self-similar subdivision; Lu and Steinhardt (2007) and quasicrystal patterns."],
+  ["diffusers","Concert-hall diffusers","Schroeder's number-theoretic diffusers and fractal diffusers scatter sound across wide frequency ranges."]
+ ]},
+ {d:16, wing:"everyday", name:"Living things", blurb:"Corals, roots, slime moulds, starling flocks, plankton, forest canopies, fossils, lichens, animal coats and shells.",
+  topics:[
+  ["coral","Branching corals","A staghorn coral looks like a tree made of stone. A model in which each growing tip competes for food drifting in from the water produces the same branching. How fractal is a reef, and what is it worth to measure it?"],
+  ["roots","Plant roots underground","A root system branches into laterals, which branch again, three or four times over. Measuring how much space the branching fills gives a number, but does the number mean what it appears to?"],
+  ["slimemould","Slime mould networks","A single-celled slime mould, with no brain, connected oat flakes laid out like the cities around Tokyo with a network about as efficient as the railway. It is a famous result about network design. Is it also a fractal result?"],
+  ["murmuration","Starling murmurations","In a flock of starlings, a bird's change of direction is correlated with birds far across the flock, and the reach of the correlation grows in proportion to the size of the flock. That is a scaling law, but it is a law about behaviour, not about shape."],
+  ["plankton","Plankton patches in the ocean","Phytoplankton form patches inside patches. Satellite and ship records of chlorophyll show power-law spectra over a range of scales, which turbulent stirring of a growing population can produce."],
+  ["canopy","Gaps in a forest canopy","Gaps in rainforest canopies mapped by aircraft lidar have a heavy-tailed, power-law size distribution: many small gaps, a few very large ones."],
+  ["ammonite","Ammonite suture lines","Fossil ammonites show suture lines where internal walls meet the shell. Some are simple waves, others are frilled on frills, and the fractal dimension of the line has been measured for hundreds of species."],
+  ["coats","Leopard spots and zebra stripes: patterns that are not fractal","Animal coat and skin patterns can come from a Turing-type reaction-diffusion instability that selects one spacing. They are intricate, but they are not scale-free."],
+  ["nautilus","The nautilus shell and the golden-ratio myth","A logarithmic spiral is self-similar at every scale yet has dimension 1, and the nautilus is not a golden spiral."],
+  ["lichen","Lichens on rocks and trees","Lichen patches spread as rough-edged colonies on stone and bark. How rough their edges are, and how lichen growth is used to date rock surfaces (lichenometry)."],
+ ]},
+ {d:17, wing:"everyday", name:"Earth, ice and weather", blurb:"Lightning, fog on a mirror, river deltas, meanders, caves, soil, star patterns on lake ice, sea-ice floes, sand dunes and basalt columns.",
+  topics:[
+  ["lightning","Lightning bolts","A lightning channel branches as it steps toward the ground; measured image dimensions and the dielectric-breakdown model behind them."],
+  ["breathfigures","Fog on a bathroom mirror","Droplets condensing on cold glass grow and merge into a self-similar size distribution (breath figures): scaling without a fractal shape."],
+  ["deltas","River deltas","Distributary channels of deltas such as the Wax Lake delta split and rejoin; how far their networks scale."],
+  ["meanders","River meanders","Meandering rivers wiggle on wiggles; sinuosity, oxbows and the evidence for fractal channel paths."],
+  ["caves","Cave systems","Limestone cave passages form branching mazes; cave maps and passage lengths have been analysed as fractals since the 1980s."],
+  ["soil","Soil: pores within crumbs","Soil aggregates and pore spaces are described with fractal models used to estimate how soil holds and passes water."],
+  ["lakestars","Star patterns on lake ice","Snow-covered lake ice shows dark branching stars where water drains through holes; a real-world Laplacian growth pattern (Tsai and Wettlaufer 2007)."],
+  ["seaice","Sea ice: floes of every size","Sea-ice floes are reported to follow a power-law size distribution, a fractal-style scaling that ice-ocean models now try to represent."],
+  ["dunes","Dunes: ripples on ripples","Dunes carry ripples and are carried by larger bedforms, so sand seas are often described as self-similar; the evidence points to preferred sizes instead."],
+  ["basalt","Basalt columns: cracks with one length","The hexagonal columns of the Giant's Causeway are crack networks formed by cooling; their regularity is sometimes loosely called fractal, but they have one dominant length."]
+ ]},
+ {d:18, wing:"everyday", name:"Health and mind", blurb:"Breathing, standing still, ageing, blood sugar, brain avalanches, eye movements, why some pictures calm us, ferning tests, moles and dental plaque.",
+  topics:[
+  ["breathing","Breathing: not a metronome","The time between breaths wanders in a way that is not random and not regular; ventilators have been built to copy that variability."],
+  ["posture","Posture: the sway of standing","The centre of pressure under a standing person wanders like a fractional random walk, with one behaviour on short times and another on long ones."],
+  ["ageing","Ageing: the heartbeat loses its memory","Healthy young hearts show 1/f-like beat-to-beat variability; ageing and heart disease are said to degrade it, and a version of this number is used to predict risk."],
+  ["glucose","Glucose: a signal that corrects itself","Blood glucose fluctuates with long-range correlations that are said to break down in diabetes; the sign of the correlation is the surprise."],
+  ["avalanches","Neuronal avalanches","Cortical tissue under a microelectrode array fires in bursts. Count how many electrodes each burst touches and the sizes follow a power law with exponent about −3/2, the number a critical branching process gives. Whether that means the brain sits at a critical point is still argued."],
+  ["eyes","Where your eyes go","Your eyes do not glide over a scene; they jump, about three times a second, and the jump lengths are mostly short with a few long ones. A small number of studies treat that as a scale-free pattern and ask whether it changes with the image."],
+  ["calm","Do fractal patterns calm us?","Studies by Richard Taylor and colleagues report that people prefer, and may be calmed by, fractal patterns with a dimension between about 1.3 and 1.5, which is the range of many natural skylines and trees. The preference result is repeatable; the stress-reduction part rests on small studies."],
+  ["ferning","Ferning tests: fern patterns in dried fluids","A drop of dried cervical mucus, amniotic fluid or tear fluid can crystallise into a branching, fern-like pattern under the microscope. Doctors have used the pattern as a quick bedside test for decades."],
+  ["moles","Moles and melanoma borders","A ragged, notched border is one of the classic warning signs of melanoma. Researchers have tried to quantify raggedness with a fractal dimension of the border; it has not become a clinical standard."],
+  ["biofilm","Dental plaque and biofilms","Bacteria grown on a plate of agar form colonies whose shape depends on how much food there is: smooth discs when food is rich, branching fingers when it is scarce. The branched ones look like diffusion-limited aggregates."]
+ ]},
+ {d:19, wing:"everyday", name:"Society and money", blurb:"Stock charts, blackouts, epidemics, small worlds, wealth, viral posts, wars, bursts of email, metro maps and word counts: where power laws are fractal and where they are not.",
+  topics:[
+  ["stockchart","Is a stock chart fractal?","Zoom into a price chart and it looks like the same jagged line at every scale. Mandelbrot argued in 1963 that cotton prices show scale-free jumps; later work corrected the exponent. What really scales is the size distribution of price changes and the clustering of volatility, not a geometric shape."],
+  ["blackouts","Power blackouts","In the North American record of blackouts from 1984 to 1998, small outages are common and huge ones rare, with a heavy power-law tail. Models of cascading failure explain a tail of this kind when each failure triggers on average about one more."],
+  ["epidemics","Epidemics and superspreaders","Most infected people pass the disease to no one and a few pass it to many. That uneven spreading, called superspreading, makes outbreaks die out more often than the average reproduction number suggests, and when they do not, makes them explosive."],
+  ["smallworld","Six degrees: small worlds are not fractal","A few random long-range links turn a network where distances are long into one where everyone is a few steps away. That is the small-world property, and it works against self-similarity, because the number of nodes within reach grows exponentially, not as a power of distance."],
+  ["wealth","Pareto's law of wealth: a power law is not a fractal","Vilfredo Pareto noticed in the 1890s that the number of people with wealth above w falls off as a power of w. This is the best-known power law in economics, and it has no geometry in it at all."],
+  ["viral","Viral posts and information cascades","On Twitter, a billion diffusion events show that almost every post goes nowhere: the average cascade has 1.3 adopters, and about one in 4,000 reaches 100. The rare big ones are mostly one huge broadcast, not a long chain of person-to-person sharing."],
+  ["wars","Richardson's law of deadly quarrels","Wars are tiny in number when they are huge: the number of wars with at least x deaths falls off as a power of x. Richardson found this by hand around 1948, and Clauset (2018) fitted it by modern statistics to 95 interstate wars: the data are consistent with a stationary power law, and the 'long peace' is not yet statistically distinguishable from luck."],
+  ["bursts","Bursts of email and messages","People answer emails in bursts: many quick replies and a few that wait for days. Barabási (2005) explained heavy-tailed waiting times with a priority-queue model, while critics showed that daily rhythms and cascades of activity can produce similar tails without any queue."],
+  ["metro","Metro and rail maps","Benguigui measured the stations of the Paris metro and found that the number of stations inside a circle grows more slowly than its area, a dimension near 1.8. He himself attributed this to the finite size of the network and concluded that the true value is 2, so the answer is a warning about reading a power law off a short range."],
+  ["zipf","Zipf's law of word frequencies","In almost any text, the most common word is about twice as frequent as the second, three times the third, and so on. Random typing by a monkey, with no language at all, produces the same law."]
+ ]},
+ {d:20, wing:"everyday", name:"Looking closely", blurb:"Shiny Christmas baubles, facing mirrors, the Droste cocoa tin, ink dropped in water, rust, coffee rings, dust bunnies, fern-like mineral 'fossils', a jam sandwich pulled apart and mountains on the horizon.",
+  topics:[
+  ["baubles","Four shiny Christmas baubles","Four mirror-polished balls pressed together in a pyramid trap light in the middle. A ray that enters through a gap bounces among the spheres and leaves through one of four openings, and which opening it picks depends in a fractal way on where it entered (Sweet, Ott and Yorke, 1999)."],
+  ["infinitymirror","Two mirrors facing each other","Between two parallel mirrors an object is repeated again and again, each copy smaller than the last. It looks like self-similarity, but the copies shrink like a harmonic series, not by a fixed factor."],
+  ["droste","The Droste cocoa tin and Escher's Print Gallery","A picture that contains a smaller copy of itself, again and again. Escher's Print Gallery does it with a twist, and de Smit and Lenstra (2003) showed that the twist is a complex-analytic map."],
+  ["inkdrop","A drop of ink in water","A drop of ink falling into water forms a ring that breaks into droplets, some of which form rings of their own and break again. How many generations does it go through, and is that a fractal?"],
+  ["rust","Rust and corrosion fronts","Corrosion eats into metal along rough, branching fronts. A laboratory study of pitting corrosion in thin aluminium films measured a fractal dimension of about 1.33 for the boundary of the corroded region, the value that percolation theory predicts for the accessible edge of a critical cluster."],
+  ["jam","Pulling apart a jam sandwich","Separate two surfaces stuck together with jam, honey or glue and the liquid between them splits into branching fingers: viscous fingering in a lifted cell, the same physics as adhesive tack tests."],
+  ["coffeering","The coffee ring: a stain that is not fractal","A dried coffee drop leaves a dark rim because liquid flows outward as it evaporates (Deegan et al. 1997). The edge of that ring is sharp, so this is a pattern with a mechanism but not a fractal."],
+  ["dustbunnies","Dust bunnies under the bed","Fluff and dust stick together into loose clusters; aggregates of this kind have fractal dimensions below 2, as in soot and cosmic dust."],
+  ["dendrites","Mineral 'fossil ferns' on stone","Black fern-like manganese oxide dendrites on rock surfaces are often mistaken for plant fossils; they are aggregation patterns."],
+  ["skyline","Mountains on the horizon","A mountain skyline is rough at every viewing distance; measured profile dimensions of real terrain and how fractal landscapes are drawn."],
+ ]}
+];
+
+/* Practical uses for the 100 research plates (domains 1-10), shown as the "Practical uses" section.
+   Rule: only applications that can be checked; where none is known the note says so. "Used as a model" is
+   distinguished from "used in a product or in routine practice". Sources are named inline. */
+window.ATLAS_USES = {
+"1.1": "<p>No established practical use of the Takagi function itself. Within mathematics it appears in the exact formula for the average number of 1s in the binary expansions of 0, 1, …, N−1 (Trollope 1968; Delange 1975), where the error term is a continuous, nowhere-differentiable, Takagi-type function. It is also a standard test function for numerical methods that estimate roughness or dimension of graphs.</p>",
+"1.2": "<p>The Weierstrass function itself has no engineering use. Its generalisation, the Weierstrass–Mandelbrot function, has been used as a model of rough surfaces in contact mechanics and tribology (Majumdar and Bhushan 1990) and of rough scattering surfaces in wave physics (Berry and Lewis 1980). These are modelling uses; whether real surfaces follow it over the needed range is checked case by case.</p>",
+"1.3": "<p>No established practical use outside mathematics. Rauzy fractals are research tools in symbolic dynamics, number theory (β-expansions, the tribonacci numeration system) and the theory of quasicrystals, where they serve as windows for cut-and-project sets.</p>",
+"1.4": "<p>No direct product uses an Apollonian packing. It serves as an idealised model of space-filling, highly polydisperse packings: Herrmann, Mantica and Bessis (1990) built 'space-filling bearings' from Apollonian-type packings as a theoretical model of rotating granular matter, and the packing is a reference case when reasoning about very dense mixtures of particle sizes such as those in high-performance concrete. The integer-curvature number theory on this plate has no application.</p>",
+"1.5": "<p>No practical use known. Kleinian limit sets are pure mathematics (hyperbolic 3-manifolds, Teichmüller theory); their main reach outside research is mathematical visualisation, popularised by Mumford, Series and Wright's book <i>Indra's Pearls</i> (2002).</p>",
+"1.6": "<p>No practical use known. The question-mark function is a tool within number theory and dynamics (continued fractions, the Farey map, the Stern–Brocot tree).</p>",
+"1.7": "<p>No practical use known. Bernoulli convolutions are a test bed for the dimension theory of self-similar measures with overlaps; the methods developed for them (Hochman's entropy-growth theorem) are used across fractal geometry, not in applications.</p>",
+"1.8": "<p>No practical use known. The ×2, ×3 problem and the projection theorems are pure mathematics (ergodic theory and fractal geometry).</p>",
+"1.9": "<p>No engineering use, but a real one inside theoretical computer science: Dvir's 2009 proof of the finite-field Kakeya conjecture was motivated by, and immediately applied to, randomness mergers and extractors (Dvir and Wigderson), which are tools for turning weak random sources into nearly uniform bits. In analysis, Kakeya estimates control Fourier restriction and the behaviour of oscillatory integrals that appear in wave equations.</p>",
+"1.10": "<p>No direct practical use known. The closest physical connection is the acoustics of fractal-boundary drums (plate 10.9), where the Weyl–Berry problem asks how boundary dimension shows up in the eigenvalue counting function; complex dimensions refine that question.</p>",
+"2.1": "<p>No scientific application of quaternion Julia sets. One technique born from rendering them did spread: Hart, Sandin and Kauffman (1989) ray-traced them with a distance bound, which Hart generalised into <i>sphere tracing</i> (1996), now a standard way to render implicit surfaces and signed-distance scenes in computer graphics.</p>",
+"2.2": "<p>No scientific or engineering application. The Mandelbox is used in digital art and the demoscene, rendered with the same distance-estimated sphere tracing as plate 2.1 (programs such as Mandelbulber).</p>",
+"2.3": "<p>No practical use known; this is research in complex dynamics in two variables.</p>",
+"2.4": "<p>No product uses the Hénon map, but it is one of the standard test cases for algorithms that analyse chaotic time series (dimension and Lyapunov-exponent estimators, embedding methods, noise reduction). If a new method fails on the Hénon attractor it is not trusted on data.</p>",
+"2.5": "<p>Real and widespread as a research tool: Lorenz-96 is a standard testbed for data assimilation and ensemble forecasting methods in numerical weather prediction research (for example ensemble Kalman filters and machine-learning surrogates are routinely benchmarked on it). Its fractal attractor dimension sets how many ensemble members a filter needs, which is the practical point of plate's extensive chaos.</p>",
+"2.6": "<p>Phase locking, the mechanism behind Arnold tongues, is used everywhere: phase-locked loops in radios and clocks, and Shapiro steps in Josephson junctions, which underlie the Josephson voltage standard used by national metrology institutes. The fractal devil's staircase itself is not used; in engineering it describes which ratios lock and how wide the locking ranges are, which matters for avoiding unwanted locking in coupled oscillators.</p>",
+"2.7": "<p>The fractal basin boundaries have a concrete consequence for root-finding: a poorly chosen starting point can land anywhere. Hubbard, Schleicher and Sutherland (2001) used the geometry of Newton basins to construct, for every polynomial of degree d, an explicit finite set of starting points (about 1.11 d (log d)<sup>2</sup>) from which Newton's method is guaranteed to find all roots. Large-scale computations of polynomial roots by Newton's method (Schleicher and Stoll 2017) build on this.</p>",
+"2.8": "<p>No established practical use. Riddled basins matter as a warning for systems that rely on synchronising chaotic oscillators (proposed chaos-based communication, coupled lasers): a synchronised state with a riddled basin can be lost after arbitrarily small noise, so its practical reliability cannot be guaranteed by small-perturbation analysis.</p>",
+"2.9": "<p>No product. Chaotic scattering is a working framework in several sciences: the capture and escape of small bodies in celestial mechanics, chemical reaction dynamics (transition states), and electron transport through semiconductor billiards, where fractal conductance fluctuations were reported (Micolich, Taylor and colleagues, around 2001).</p>",
+"2.10": "<p>The Feigenbaum constants are used diagnostically in experiments: the ratio of successive period-doubling intervals identifies the route to chaos in fluid convection, electronic circuits and lasers (Libchaber and Maurer; Linsay 1981). They are not used in products.</p>",
+"3.1": "<p>No practical use known; this is a theorem of probability theory (Lawler, Schramm and Werner 2001).</p>",
+"3.2": "<p>DLA is used as a model, not a technology. It describes electrodeposited metal trees, mineral dendrites, viscous fingers and dielectric breakdown, and it is a reference model in studies of unwanted dendritic growth during battery charging and electroplating, where the practical goal is to suppress such growth.</p>",
+"3.3": "<p>Percolation theory is used in practice. Conductive polymer composites (antistatic and EMI-shielding plastics) are formulated around the percolation threshold of the filler; reservoir engineers use percolation ideas for connectivity of permeable rock; epidemiology uses percolation thresholds for outbreak size on contact networks. The fractal geometry of critical clusters sets how properties scale near the threshold.</p>",
+"3.4": "<p>No practical use known. The Gaussian free field and Liouville quantum gravity are mathematical physics (2D quantum gravity, random surfaces).</p>",
+"3.5": "<p>The self-avoiding walk exponent ν (≈0.588 in 3D) is used routinely in polymer science: it predicts how the size of a flexible polymer in a good solvent grows with molecular weight, which is checked by light and neutron scattering and used in characterising polymers.</p>",
+"3.6": "<p>KPZ scaling is used as an analysis tool in thin-film growth: roughness exponents measured by atomic force microscopy are compared with KPZ and other universality classes to identify growth mechanisms. It is a research and characterisation tool rather than a design rule.</p>",
+"3.7": "<p>No established practical use. The sandpile model launched the idea of self-organised criticality, which was applied as an explanation to earthquakes, forest fires and neural avalanches; none of these led to a predictive technology, and the explanatory value is debated plate by plate.</p>",
+"3.8": "<p>The fractal clusters of the Ising model are used computationally: the Swendsen–Wang (1987) and Wolff (1989) algorithms flip whole Fortuin–Kasteleyn clusters, which removes critical slowing down and is standard practice in Monte Carlo simulation of spin systems. There is no engineering use of the cluster geometry itself.</p>",
+"3.9": "<p>Lévy-flight step distributions are used in metaheuristic optimisation (for example cuckoo search, Yang and Deb 2009) and in search-strategy modelling. Claims that these algorithms are superior are mostly empirical and benchmark-dependent; the ecological foraging claim this plate discusses is contested.</p>",
+"3.10": "<p>No practical use known. Analysis on fractals is mathematical physics: diffusion, heat flow and vibrations in highly disordered media, where it gives exact results for idealised models.</p>",
+"4.1": "<p>No device application. The butterfly was observed in graphene moiré superlattices in 2013 (Dean et al.; Ponomarenko et al.; Hunt et al.), which turned it from a theoretical curiosity into measured physics, but nothing is built on it.</p>",
+"4.2": "<p>The Talbot effect is used in practice, though not its fractal carpets. Talbot (grating) interferometry is used for X-ray phase-contrast imaging (Pfeiffer and colleagues, 2006 onward), and displacement Talbot lithography is a commercial method for printing large-area periodic nanopatterns (Eulitha). The fractal intensity at irrational times is a mathematical feature with no application.</p>",
+"4.3": "<p>No established practical use. Fibonacci multilayers and photonic quasicrystals are studied as optical filters and for their unusual transmission spectra, but this remains research.</p>",
+"4.4": "<p>No practical use. The 2019 experiment (Kempkes et al.) is a quantum simulator demonstration: electrons confined by carbon monoxide molecules on a copper surface.</p>",
+"4.5": "<p>No deployed use. Fracton codes such as Haah's code are candidate self-correcting quantum memories; they are studied for quantum error correction but no hardware implements them.</p>",
+"4.6": "<p>No practical use known; multifractal wavefunctions are a property of disordered quantum systems at the localisation transition, measured in experiments on ultrasound in disordered media and cold atoms.</p>",
+"4.7": "<p>Unstable resonators themselves are a practical technology used in high-power lasers because they fill a large gain volume with a single mode. Their fractal mode structure (Karman and Woerdman 1999) is a side property with no application.</p>",
+"4.8": "<p>Multiplicative cascade models from turbulence are used in hydrology to downscale rainfall from coarse climate-model grids to the fine scales needed for flood and urban-drainage design (Lovejoy, Schertzer and others). In turbulence engineering the multifractal picture informs intermittency corrections in models but is not a design tool.</p>",
+"4.9": "<p>Real: electrical treeing, the branching breakdown channel that grows in high-voltage cable insulation, is a major failure mode, and its fractal dimension is measured in research on insulation ageing. Lichtenberg figures are also sold as decorative art made by discharging electron-beam-charged acrylic blocks.</p>",
+"4.10": "<p>Viscous fingering matters in oil recovery: when water or gas displaces more viscous oil, fingering bypasses oil and lowers recovery, which is why polymer flooding (raising the viscosity of the injected water) is used. Fingering also degrades separations in chromatography columns. The aim in practice is to suppress fingering.</p>",
+"5.1": "<p>Used in industry and environmental engineering: the fractal dimension of aggregates is measured by light scattering to characterise carbon black, fumed silica and other powders, and flocculation in water treatment is modelled with fractal flocs because their settling speed depends on their dimension.</p>",
+"5.2": "<p>Used in atmospheric science: optical models of black carbon (soot) for climate forcing estimates treat particles as fractal aggregates with dimension about 1.8, because a compact-sphere model gets the absorption and scattering wrong. Instruments that size soot are interpreted with the same models.</p>",
+"5.3": "<p>The practical goal is avoidance: dendritic and fractal deposits cause short circuits in rechargeable lithium-metal batteries and rough coatings in electroplating, so charging protocols, additives and current densities are chosen to suppress them.</p>",
+"5.4": "<p>Fractal kinetics is used in some pharmacokinetic models (Macheras and others), where drug elimination in heterogeneous tissue is modelled with time-dependent rate coefficients. These models appear in the research literature; they are not the regulatory standard.</p>",
+"5.5": "<p>Surface fractal dimensions are reported routinely in the characterisation of porous catalysts, adsorbents and soils from gas adsorption and small-angle scattering. As the plate explains, the meaning of many reported values is contested because the fitted range is often less than a decade.</p>",
+"5.6": "<p>Used routinely in polymer science: the fractal (Flory) scaling of chain size with length is used to interpret light, X-ray and neutron scattering from polymer solutions and to estimate molecular weights and solvent quality.</p>",
+"5.7": "<p>No practical use; molecular Sierpinski triangles are a demonstration of self-assembly and synthesis.</p>",
+"5.8": "<p>Percolation theory of gelation is used to understand and control sol–gel processing (aerogels, coatings) and food and polymer gels, for example in predicting the gel point. The fractal structure of the incipient gel sets how its stiffness grows past the gel point.</p>",
+"5.9": "<p>The snow-crystal morphology diagram is used in cloud physics and weather radar interpretation, where crystal habit affects how clouds scatter radiation. Fractal descriptions of snowflakes are not used in practice, consistent with the plate's caution.</p>",
+"5.10": "<p>No direct application. Fracton (anomalous vibrational) theory has been used to interpret the thermal conductivity and vibrational spectra of aerogels and amorphous solids measured by neutron and Raman scattering.</p>",
+"6.1": "<p>Allometric scaling is used in practice for first-in-human drug dosing: the US FDA (2005) guidance converts animal doses to human equivalent doses by body-surface-area scaling, which corresponds to an exponent of about 0.67, not the 3/4 of Kleiber's law. Whether the fractal-network explanation of 3/4 is right does not affect this practice.</p>",
+"6.2": "<p>Used in medicine and radiation protection: branching models of the airway tree descended from Weibel's (1963) symmetric model underlie computational models of where inhaled particles deposit, used in designing inhaled drugs and in the ICRP human respiratory tract model for radiation dose.</p>",
+"6.3": "<p>Heart-rate variability is used clinically, mostly through simple time- and frequency-domain measures. Fractal measures (DFA α1) predicted mortality after myocardial infarction in research cohorts (Huikuri et al. 2000) but are not a clinical standard. In sports science, DFA α1 has been proposed and validated in small studies as a marker of the aerobic threshold (Rogers, Gronwald and colleagues, 2021), and some training apps compute it.</p>",
+"6.4": "<p>No current practical use. DNA-walk analysis was an early bioinformatics method; modern genome analysis does not rely on it.</p>",
+"6.5": "<p>Used as a model in interpreting Hi-C chromosome-conformation data (contact probability decaying as about s<sup>−1</sup>), which is a research tool in genomics, not a clinical one.</p>",
+"6.6": "<p>Research biomarker, not a clinical test: retinal vascular fractal dimension is computed by research software (for example SIVA, VAMPIRE) in cohort studies of hypertension, diabetes and cognitive decline. It is not used for diagnosis because of measurement variability across cameras and software.</p>",
+"6.7": "<p>No practical use; Romanesco is a model system for plant developmental genetics.</p>",
+"6.8": "<p>Research biomarker: cortical fractal dimension computed from MRI is studied in ageing, Alzheimer's disease, schizophrenia and other conditions. It is not used in clinical diagnosis.</p>",
+"6.9": "<p>No practical use known; branching colonies are a research model for pattern formation under nutrient limitation.</p>",
+"6.10": "<p>Used, with caution, in conservation: the species–area relationship is used to estimate extinctions expected from habitat loss and to compare reserve designs. Its use for extinction forecasts is criticised for overestimating losses (He and Hubbell 2011).</p>",
+"7.1": "<p>Used in hydrology: Horton–Strahler ratios of river networks enter the geomorphological instantaneous unit hydrograph (Rodríguez-Iturbe and Valdés 1979), a method for estimating flood response of ungauged basins.</p>",
+"7.2": "<p>Central to practice: the Gutenberg–Richter law is a core input to probabilistic seismic hazard analysis, which sets seismic design levels in building codes and insurance models. The fractal clustering of epicentres is used in research forecasting models (ETAS) rather than codes.</p>",
+"7.3": "<p>No engineering application. The area–perimeter relation is used in research on cloud fields from satellites and in testing how well cloud-resolving models reproduce real cloud geometry.</p>",
+"7.4": "<p>No practical use; this is cosmology.</p>",
+"7.5": "<p>No practical use; this is astrophysics of star formation.</p>",
+"7.6": "<p>No practical use; planet-formation science. The same aggregation physics is used for industrial aerosols (plate 5.1).</p>",
+"7.7": "<p>Used in two ways. Fractal (fBm-type) terrain is the standard way to synthesise landscapes in computer graphics (plate 15.1). Spectral and fractal roughness descriptions of real topography are used in radar and acoustic scattering models and in geomorphology. Whether a given landscape is self-affine over the needed range must be checked.</p>",
+"7.8": "<p>Spacecraft mission design exploits the same sensitive three-body dynamics: low-energy transfers such as the one that rescued Japan's Hiten probe in 1991 (Belbruno and Miller) follow invariant manifolds near unstable orbits. The fractal escape basins themselves mark where trajectories are unpredictable, which mission designers avoid or exploit with frequent correction burns.</p>",
+"7.9": "<p>No practical use; the interpretation of pulsating-star data as a strange nonchaotic attractor is itself tentative.</p>",
+"7.10": "<p>No practical use; speculative cosmology.</p>",
+"8.1": "<p>Used in research and by some practitioners for volatility forecasting; Calvet and Fisher's papers report out-of-sample forecasts competitive with GARCH. It is not an industry standard.</p>",
+"8.2": "<p>Rough volatility models (rough Bergomi, Bayer, Friz and Gatheral 2016) are studied and implemented by quantitative researchers in banks and funds for option pricing and volatility forecasting; how widely they run in production is not publicly documented.</p>",
+"8.3": "<p>The practical lesson is negative: pure fractional Brownian motion price models admit arbitrage, so they are not used for pricing as they stand; mixed or rough-volatility models are used instead.</p>",
+"8.4": "<p>This is where the Hurst exponent came from and it was practical: Hurst's analysis of Nile flows was used to size reservoir storage for the Aswan High Dam, because long-range persistence means droughts and floods cluster and require more storage than independent-year models predict.</p>",
+"8.5": "<p>Elliott waves are widely used by traders, but tests show no reliable predictive power beyond chance; the plate is included as a negative example.</p>",
+"8.6": "<p>Used in network engineering: self-similar traffic models changed how buffers and links are dimensioned, because queues fed by long-range dependent traffic grow far more than Poisson models predict (Leland et al. 1994; Erramilli and others).</p>",
+"8.7": "<p>No established practical use; network renormalisation is a research tool for describing the structure of complex networks.</p>",
+"8.8": "<p>Used in urban research and some planning analysis (Batty and Longley) to describe sprawl and compare cities; not a standard planning tool.</p>",
+"8.9": "<p>No practical use; this is research in quantitative linguistics and stylometry.</p>",
+"8.10": "<p>Pink (1/f) noise is used in audio engineering as a test signal because it has equal energy per octave, matching how we hear. 1/f sequences were used in algorithmic composition following Voss and Clarke (1975). See plate 15.5.</p>",
+"9.1": "<p>No direct use. The finding is a warning: training outcome can depend sensitively on hyperparameters near the trainability boundary, which supports careful hyperparameter search.</p>",
+"9.2": "<p>No practical use yet; fractal dimensions of optimiser trajectories enter research on generalisation bounds.</p>",
+"9.3": "<p>Used in practice: neural scaling laws (Kaplan et al. 2020; Hoffmann et al. 2022) are used by AI developers to choose model size and training data for a compute budget. The intrinsic-dimension explanation of their exponents is a research hypothesis. Intrinsic-dimension estimators are also used in data analysis.</p>",
+"9.4": "<p>Used in practice: mean-field analysis of signal propagation (Poole et al. 2016; Schoenholz et al. 2017) gives initialisation schemes at the edge of chaos; Xiao et al. (2018) trained a 10,000-layer convolutional network using it. Standard initialisations in deep-learning libraries rest on the same variance-preservation reasoning.</p>",
+"9.5": "<p>Used commercially in the 1990s: Iterated Systems sold fractal image compression, reportedly used in Microsoft's Encarta encyclopedia, and fractal-based upscaling was sold as Genuine Fractals (later Perfect Resize). It is now obsolete, overtaken by wavelet and neural codecs.</p>",
+"9.6": "<p>Lucas's theorem is used in algorithms to compute binomial coefficients modulo a prime quickly, a routine tool in combinatorics, coding theory and programming. The fractal picture is a visualisation of the same theorem.</p>",
+"9.7": "<p>Widely used: space-filling curves index multidimensional data. Google's S2 geometry library numbers cells on the sphere along a Hilbert curve; Hilbert R-trees and Z-order (Morton) keys are used in spatial databases and GPU memory layouts to keep nearby points close in memory.</p>",
+"9.8": "<p>No practical use; this is theoretical computer science and geometric measure theory.</p>",
+"9.9": "<p>No current practical use. Base (−1+i) arithmetic was proposed for computers (Penney 1965) and analysed by Knuth, but no hardware adopted it.</p>",
+"9.10": "<p>No established practical use. Long-range self-similarity of text is a research explanation of why next-token prediction learns long-context structure.</p>",
+"10.1": "<p>Proposed for art authentication by Taylor and colleagues; the use is contested (Jones-Smith and Mathur 2006 showed that the criteria could be met by non-Pollock images), and no authentication relies on it alone.</p>",
+"10.2": "<p>Used in education: Eglash's culturally situated design tools use African fractal designs to teach mathematics and computing, and have been studied in classrooms.</p>",
+"10.3": "<p>No practical use; heritage and history of mathematics.</p>",
+"10.4": "<p>Used commercially: fractal antennas (Cohen, Fractal Antenna Systems; Puente and colleagues) give multiband or compact antennas and are used in some devices and test equipment. Many modern phone antennas are multiband designs that are not strictly fractal.</p>",
+"10.5": "<p>Used industrially: fractal fluid distributors and collectors, patented by M. Kearney and marketed by Amalgamated Research (Idaho), spread liquid uniformly across large columns in ion exchange and chromatography. Constructal theory is used as a design heuristic for cooling channels.</p>",
+"10.6": "<p>No practical use; these are mathematical objects.</p>",
+"10.7": "<p>No practical use; a mathematical object.</p>",
+"10.8": "<p>No practical use; research in complex dynamics.</p>",
+"10.9": "<p>Real: Sapoval's work on fractal drums led to a noise-abatement wall with a fractal profile, patented and marketed by the road-construction company Colas as the Fractal acoustic barrier (US patent 7,308,965).</p>",
+"10.10": "<p>No practical use; analytic number theory.</p>"
+};
+</script><script>/* Fractal Atlas runtime: registry, simulation engine, the self-similar navigation, lenses and docs.
+   No external dependencies. Works as one file (index.html) or per topic (topics/d-t-slug.html). */
+(function(){
+'use strict';
+const A = window.ATLAS = window.ATLAS || {};
+A.topics = A.topics || {};
+A.roster = window.ATLAS_ROSTER || [];
+A.USES = window.ATLAS_USES || {};
+A.topic = def => { A.topics[def.id] = def; };
+const RHO = Math.sqrt(5) - 2;           // contraction ratio of the atlas IFS: ring of 10 tangent discs
+A.RHO = RHO;
+A.DIM = Math.log(10) / Math.log(1 / RHO); // = ln10 / (3 ln phi) = 1.5950...
+const hue = d => d > 10 ? `oklch(0.72 0.13 ${(d - 11) * 36 + 55})` : `oklch(0.64 0.15 ${(d - 1) * 36 + 20})`;
+const WING = d => d > 10;
+const NWING = () => A.roster.filter(r => WING(r.d)).length; // number of everyday rooms
+const NEVERY = () => A.roster.filter(r => WING(r.d)).reduce((n, r) => n + r.topics.length, 0);
+const NALL = () => A.roster.reduce((n, r) => n + r.topics.length, 0);
+const roomOf = (k) => { const n = NWING(), rho = Math.sin(Math.PI / n) / (1 + Math.sin(Math.PI / n)), a = -Math.PI / 2 + 2 * Math.PI * k / n; return [(1 - rho) * Math.cos(a), (1 - rho) * Math.sin(a), rho]; };
+A.hue = hue;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = (sel, el = document) => el.querySelector(sel);
+const slugOf = id => { const [d, t] = id.split('.').map(Number); return A.roster[d - 1].topics[t - 1][0]; };
+const titleOf = id => { const [d, t] = id.split('.').map(Number); const r = A.roster[d - 1]; return r ? r.topics[t - 1][1] : id; };
+const fileOf = id => id.replace('.', '-') + '-' + slugOf(id) + '.html';
+A.fileOf = fileOf;
+const STAND = window.ATLAS_STANDALONE || null;
+const link = id => STAND ? fileOf(id) : '#t' + id.replace('.', '-');
+const atlasLink = h => STAND ? '../index.html' + (h ? '#' + h : '') : '#' + (h || '');
+
+/* ---------------- helpers for simulations ---------------- */
+const U = A.U = {
+  rng(seed = 1) { let a = seed >>> 0 || 1; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; },
+  gauss(r) { let u = 0, v = 0; while (u === 0) u = r(); v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); },
+  clamp: (x, a, b) => x < a ? a : x > b ? b : x,
+  lerp: (a, b, t) => a + (b - a) * t,
+  // perceptual-ish colormaps, t in [0,1] -> [r,g,b] 0..255
+  cmap(name, t) {
+    t = t < 0 ? 0 : t > 1 ? 1 : t;
+    const P = U._maps[name] || U._maps.magma; const n = P.length - 1; const i = Math.min(n - 1, Math.floor(t * n)); const f = t * n - i;
+    const a = P[i], b = P[i + 1]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
+  },
+  _maps: {
+    magma: [[0,0,4],[28,16,68],[79,18,123],[129,37,129],[181,54,122],[229,80,100],[251,135,97],[254,194,135],[252,253,191]],
+    viridis: [[68,1,84],[72,40,120],[62,74,137],[49,104,142],[38,130,142],[31,158,137],[53,183,121],[109,205,89],[180,222,44],[253,231,37]],
+    ice: [[4,6,19],[22,32,74],[38,72,140],[48,121,183],[85,167,206],[150,205,224],[230,245,250]],
+    fire: [[0,0,0],[80,10,10],[170,40,0],[230,110,10],[250,190,60],[255,250,200]],
+    div: [[33,102,172],[103,169,207],[209,229,240],[247,247,247],[253,219,199],[239,138,98],[178,24,43]]
+  },
+  css(rgb, a = 1) { return `rgba(${rgb[0] | 0},${rgb[1] | 0},${rgb[2] | 0},${a})`; },
+  // low-resolution pixel buffer drawn scaled to the stage: buf.data is Uint8ClampedArray RGBA
+  buffer(w, h) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+    const img = x.createImageData(w, h);
+    return { canvas: c, ctx: x, img, data: img.data, w, h,
+      put() { x.putImageData(img, 0, 0); },
+      set(i, r, g, b, a = 255) { const k = i * 4; img.data[k] = r; img.data[k + 1] = g; img.data[k + 2] = b; img.data[k + 3] = a; },
+      draw(S, smooth = false) { this.put(); S.ctx.imageSmoothingEnabled = smooth; S.ctx.drawImage(c, 0, 0, S.W, S.H); S.ctx.imageSmoothingEnabled = true; } };
+  },
+  // least-squares slope of y on x
+  slope(xs, ys) { const n = xs.length; let sx = 0, sy = 0, sxx = 0, sxy = 0; for (let i = 0; i < n; i++) { sx += xs[i]; sy += ys[i]; sxx += xs[i] * xs[i]; sxy += xs[i] * ys[i]; } return (n * sxy - sx * sy) / (n * sxx - sx * sx); },
+  // in-place radix-2 FFT on re, im arrays (length power of two)
+  fft(re, im, inv = false) {
+    const n = re.length; for (let i = 1, j = 0; i < n; i++) { let b = n >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; } }
+    for (let len = 2; len <= n; len <<= 1) { const ang = 2 * Math.PI / len * (inv ? 1 : -1), wr = Math.cos(ang), wi = Math.sin(ang);
+      for (let i = 0; i < n; i += len) { let cr = 1, ci = 0; for (let j = 0; j < len / 2; j++) { const ar = re[i + j], ai = im[i + j], br = re[i + j + len / 2] * cr - im[i + j + len / 2] * ci, bi = re[i + j + len / 2] * ci + im[i + j + len / 2] * cr; re[i + j] = ar + br; im[i + j] = ai + bi; re[i + j + len / 2] = ar - br; im[i + j + len / 2] = ai - bi; const t = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = t; } } }
+    if (inv) for (let i = 0; i < n; i++) { re[i] /= n; im[i] /= n; }
+  },
+  // small plotting helper: draws axes box with labels in a sub-rectangle; returns mapper
+  plot(ctx, x, y, w, h, xr, yr, opt = {}) {
+    ctx.save(); ctx.strokeStyle = opt.axis || 'rgba(255,255,255,.35)'; ctx.lineWidth = 1; ctx.strokeRect(x + .5, y + .5, w, h);
+    ctx.fillStyle = opt.text || 'rgba(255,255,255,.75)'; ctx.font = '12px Archivo, Arial, sans-serif';
+    if (opt.xl) { ctx.textAlign = 'center'; ctx.fillText(opt.xl, x + w / 2, y + h + 16); }
+    if (opt.yl) { ctx.save(); ctx.translate(x - 8, y + h / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center'; ctx.fillText(opt.yl, 0, 0); ctx.restore(); }
+    if (opt.title) { ctx.textAlign = 'left'; ctx.fillText(opt.title, x + 6, y + 15); }
+    ctx.restore();
+    return { X: v => x + (v - xr[0]) / (xr[1] - xr[0]) * w, Y: v => y + h - (v - yr[0]) / (yr[1] - yr[0]) * h };
+  },
+  text(ctx, s, x, y, opt = {}) { ctx.save(); ctx.font = (opt.size || 13) + 'px ' + (opt.font || 'Archivo, Arial, sans-serif'); ctx.fillStyle = opt.color || 'rgba(255,255,255,.85)'; ctx.textAlign = opt.align || 'left'; ctx.textBaseline = opt.base || 'alphabetic'; ctx.fillText(s, x, y); ctx.restore(); },
+  // 4D rotation in plane (i,j) applied to vector v (array of 4)
+  rot4(v, i, j, a) { const c = Math.cos(a), s = Math.sin(a), vi = v[i], vj = v[j]; v[i] = c * vi - s * vj; v[j] = s * vi + c * vj; return v; }
+};
+
+/* ---------------- simulation engine ---------------- */
+function mountSim(def, host) {
+  const stage = document.createElement('div'); stage.className = 'stage';
+  const fig = document.createElement('div'); fig.className = 'fig';
+  if (def.aspect) fig.style.aspectRatio = def.aspect;
+  const cv = document.createElement('canvas'); cv.setAttribute('aria-label', 'Simulation: ' + def.title); cv.setAttribute('role', 'img');
+  fig.appendChild(cv); stage.appendChild(fig);
+  const ctrl = document.createElement('div'); ctrl.className = 'ctrl';
+  const cap = document.createElement('p'); cap.className = 'cap'; cap.setAttribute('aria-live', 'polite');
+  host.append(stage, ctrl, cap);
+  const p = {}, els = {};
+  (def.controls || []).forEach(c => { p[c.k] = c.v; });
+  (def.controls || []).forEach(c => {
+    const lab = document.createElement('label');
+    if (c.options) {
+      lab.innerHTML = `${esc(c.label)} <select>${c.options.map(o => { const [ov, ol] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(String(ov))}"${ov == c.v ? ' selected' : ''}>${esc(String(ol))}</option>`; }).join('')}</select>`;
+      els[c.k] = { sel: lab.querySelector('select') };
+      lab.querySelector('select').onchange = e => { p[c.k] = e.target.value; restart(); };
+    } else {
+      lab.innerHTML = `${esc(c.label)} <input type="range" min="${c.min}" max="${c.max}" step="${c.step || 1}" value="${c.v}"><output>${c.v}</output>`;
+      const inp = lab.querySelector('input'), out = lab.querySelector('output'); els[c.k] = { inp, out };
+      inp.oninput = () => { p[c.k] = +inp.value; out.textContent = inp.value; if (c.live && def.sim.live) { try { def.sim.live(S, c.k); } catch (e) { fail(e); } } if (c.live && S.done) { S.done = false; clearHold(); if (!running) { running = true; pb().textContent = 'Pause'; } loop(); } };
+      inp.onchange = () => { if (!c.live) restart(); };
+    }
+    ctrl.appendChild(lab);
+  });
+  const sp = document.createElement('div'); sp.className = 'sp';
+  sp.innerHTML = '<button type="button" data-a="play">Pause</button><button type="button" data-a="step">Step</button><button type="button" data-a="reset">Restart</button><span class="rp" aria-live="polite"></span>';
+  ctrl.appendChild(sp);
+  let running = true, visible = true, raf = 0, last = 0, dead = false, seed = 1, hold = 0, holdLeft = 0;
+  const HOLD = (def.hold || (def.tour ? 5 : 8)), pb = () => sp.querySelector('[data-a=play]'), rp = () => sp.querySelector('.rp');
+  // def.tour = { k, values? }: on each automatic new run, move control k to its next value so a deterministic picture changes
+  function tourStep() {
+    const T = def.tour; if (!T) return; const c = (def.controls || []).find(x => x.k === T.k); if (!c) return;
+    const vals = T.values || (c.options ? c.options.map(o => Array.isArray(o) ? o[0] : o) : (() => { const a = [], n = Math.round((c.max - c.min) / (c.step || 1)), m = Math.min(n, 6); for (let i = 0; i <= m; i++) a.push(+(c.min + Math.round(i * n / m) * (c.step || 1)).toFixed(6)); return a; })());
+    const i = vals.findIndex(v => v == p[c.k]), nv = vals[(i + 1) % vals.length]; p[c.k] = c.options ? nv : +nv;
+    const e = els[c.k]; if (e.sel) e.sel.value = String(nv); else { e.inp.value = nv; e.out.textContent = String(nv); }
+  }
+  function clearHold() { clearInterval(hold); hold = 0; rp().textContent = ''; }
+  function armHold() { clearHold(); holdLeft = HOLD; rp().textContent = (def.tour ? 'tour: next setting in ' : 'run finished · new run in ') + holdLeft + ' s';
+    hold = setInterval(() => { if (!visible || document.hidden) return; holdLeft--; if (holdLeft <= 0) { clearHold(); tourStep(); restart(); } else rp().textContent = (def.tour ? 'tour: next setting in ' : 'run finished · new run in ') + holdLeft + ' s'; }, 1000); }
+  const S = { canvas: cv, ctx: null, gl: null, W: 0, H: 0, PW: 0, PH: 0, dpr: 1, p, t: 0, dt: 0, n: 0, U, data: {},
+    rand: U.rng(1), say(s) { cap.textContent = s; }, done: false };
+  function size() {
+    const r = fig.getBoundingClientRect(); const dpr = Math.min(2, window.devicePixelRatio || 1);
+    S.W = Math.max(1, Math.round(r.width)); S.H = Math.max(1, Math.round(r.height)); S.dpr = dpr;
+    cv.width = S.PW = Math.round(S.W * dpr); cv.height = S.PH = Math.round(S.H * dpr);
+    if (def.sim.gl) { S.gl = S.gl || cv.getContext('webgl', { preserveDrawingBuffer: true, antialias: false }); if (S.gl) S.gl.viewport(0, 0, S.PW, S.PH); }
+    else { S.ctx = cv.getContext('2d'); S.ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  }
+  function fail(e) { dead = true; console.error('[atlas sim ' + def.id + ']', e); cap.textContent = 'Simulation error: ' + (e && e.message || e); }
+  function restart() {
+    clearHold(); thSame = 0; thPrev = -1; if (dead && !def.sim) return; dead = false; S.t = 0; S.n = 0; S.done = false; S.data = {}; S.rand = U.rng(window.ATLAS_FIXSEED || seed++);
+    size();
+    if (S.ctx) { S.ctx.save(); S.ctx.setTransform(1, 0, 0, 1, 0, 0); S.ctx.fillStyle = def.bg || '#0f1016'; S.ctx.fillRect(0, 0, S.PW, S.PH); S.ctx.restore(); }
+    try { def.sim.init(S); } catch (e) { fail(e); }
+    last = performance.now(); loop();
+  }
+  // idle detector: a sim that keeps redrawing an unchanged picture is treated as finished, so the player can say so and start a new run
+  const th = document.createElement('canvas'); th.width = 48; th.height = 30; const thx = th.getContext('2d', { willReadFrequently: true });
+  let thPrev = -1, thSame = 0;
+  function idleCheck() {
+    if (S.n % 15 !== 0 || def.noIdle) return false;
+    try { thx.clearRect(0, 0, 48, 30); thx.drawImage(cv, 0, 0, 48, 30); const d = thx.getImageData(0, 0, 48, 30).data; let h = 0; for (let i = 0; i < d.length; i++) h = (h * 31 + d[i]) >>> 0;
+      if (h === thPrev) thSame++; else { thSame = 0; thPrev = h; } } catch (e) { return false; }
+    return thSame >= 4;
+  }
+  function tick(now) {
+    raf = 0; if (dead) return;
+    S.dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now; S.t += S.dt;
+    try { const r = def.sim.frame(S); S.n++; if (r === false || idleCheck()) { S.done = true; thSame = 0; thPrev = -1; if (running) armHold(); else { pb().textContent = 'Replay'; rp().textContent = 'run finished'; } } } catch (e) { fail(e); return; }
+    loop();
+  }
+  function loop() { if (!raf && running && visible && !S.done && !dead && !document.hidden) raf = requestAnimationFrame(tick); }
+  sp.onclick = e => {
+    const a = e.target.dataset.a; if (!a) return;
+    if (a === 'play') { if (S.done) { if (hold) { clearHold(); running = false; e.target.textContent = 'Replay'; rp().textContent = 'run finished'; return; } running = true; e.target.textContent = 'Pause'; tourStep(); restart(); return; } running = !running; if (!running && raf) { cancelAnimationFrame(raf); raf = 0; } e.target.textContent = running ? 'Pause' : 'Play'; last = performance.now(); loop(); }
+    if (a === 'step') { clearHold(); running = false; sp.querySelector('[data-a=play]').textContent = 'Play'; S.done = false; tick(performance.now()); }
+    if (a === 'reset') { S.done = false; running = true; sp.querySelector('[data-a=play]').textContent = 'Pause'; restart(); }
+  };
+  const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; last = performance.now(); loop(); });
+  io.observe(fig);
+  let lastW = 0;
+  const ro = new ResizeObserver(() => { const w = Math.round(fig.getBoundingClientRect().width); if (w && Math.abs(w - lastW) > 2) { const first = !lastW; lastW = w; if (first) restart(); else { clearTimeout(ro.t); ro.t = setTimeout(restart, 200); } } });
+  ro.observe(fig);
+  document.addEventListener('visibilitychange', () => { last = performance.now(); loop(); });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches && !def.motionOK) { running = false; setTimeout(() => { sp.querySelector('[data-a=play]').textContent = 'Play'; }, 0); }
+  return { stop() { clearHold(); dead = true; io.disconnect(); ro.disconnect(); if (raf) cancelAnimationFrame(raf); }, S };
+}
+A.mountSim = mountSim;
+
+/* ---------------- the necklace: the atlas's own attractor ---------------- */
+// child k (0..9) of disc (x,y,r): centre at angle -pi/2 + 2pi k/10, distance r(1-RHO), radius r*RHO
+const childOf = (x, y, r, k) => { const a = -Math.PI / 2 + 2 * Math.PI * k / 10; return [x + r * (1 - RHO) * Math.cos(a), y + r * (1 - RHO) * Math.sin(a), r * RHO]; };
+A.childOf = childOf;
+function drawNecklace(ctx, W, H, cam, opt = {}) {
+  const R0 = Math.min(W, H) / 2 * 0.95, z = cam.z * R0;
+  const sx = x => W / 2 + (x - cam.x) * z, sy = y => H / 2 + (y - cam.y) * z;
+  const dark = opt.dark;
+  ctx.clearRect(0, 0, W, H);
+  const hl = opt.highlight || [];
+  function rec(x, y, r, depth, path) {
+    const X = sx(x), Y = sy(y), Rr = r * z;
+    if (X + Rr < 0 || X - Rr > W || Y + Rr < 0 || Y - Rr > H) return;
+    if (Rr < 0.9) { if (depth > 0) { ctx.fillStyle = hue(path[0]); ctx.fillRect(X - .5, Y - .5, 1, 1); } return; }
+    const d = path[0];
+    const onPath = hl.length && path.every((v, i) => hl[i] === v) && path.length <= hl.length;
+    if (depth === 0) { ctx.beginPath(); ctx.arc(X, Y, Rr, 0, 7); ctx.strokeStyle = dark ? 'rgba(255,255,255,.25)' : 'rgba(0,0,0,.25)'; ctx.lineWidth = 1; ctx.stroke(); }
+    else {
+      ctx.beginPath(); ctx.arc(X, Y, Rr, 0, 7);
+      const a = depth === 1 ? .16 : depth === 2 ? .12 : .1;
+      ctx.globalAlpha = (opt.focus && path[0] !== opt.focus) ? a * .3 : (onPath ? .55 : a);
+      ctx.fillStyle = hue(d); ctx.fill(); ctx.globalAlpha = (opt.focus && path[0] !== opt.focus) ? .25 : 1;
+      ctx.strokeStyle = hue(d); ctx.lineWidth = onPath ? 2.2 : (depth === 1 ? 1.4 : .8); ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    if (depth < (opt.maxDepth || 6)) for (let k = 0; k < 10; k++) { const c = childOf(x, y, r, k); rec(c[0], c[1], c[2], depth + 1, depth === 0 ? [k + 1] : path.concat(k + 1)); }
+  }
+  rec(0, 0, 1, 0, []);
+  return { sx, sy, z };
+}
+// screen point -> address [d] or [d,t] at given depth
+function hitNecklace(px, py, W, H, cam, depth) {
+  const R0 = Math.min(W, H) / 2 * 0.95, z = cam.z * R0;
+  const wx = (px - W / 2) / z + cam.x, wy = (py - H / 2) / z + cam.y;
+  let x = 0, y = 0, r = 1; const path = [];
+  for (let l = 0; l < depth; l++) {
+    let found = -1;
+    for (let k = 0; k < 10; k++) { const c = childOf(x, y, r, k); if ((wx - c[0]) ** 2 + (wy - c[1]) ** 2 <= c[2] ** 2) { found = k; x = c[0]; y = c[1]; r = c[2]; break; } }
+    if (found < 0) return path.length ? path : null;
+    path.push(found + 1);
+  }
+  return path;
+}
+const camFor = path => { let x = 0, y = 0, r = 1; for (const k of path) [x, y, r] = childOf(x, y, r, k - 1); return { x, y, z: 1 / r }; };
+
+/* ---------------- views ---------------- */
+let cleanup = [];
+const app = () => $('#app');
+const isDark = () => { const t = document.documentElement.dataset.theme; return t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches); };
+let hero = null;   // persistent hero canvas state for zoom transitions
+function heroCanvas(fig, path) {
+  const cv = document.createElement('canvas'); fig.appendChild(cv);
+  const tip = document.createElement('div'); tip.className = 'tip'; document.body.appendChild(tip);
+  const st = { cam: hero ? { ...hero.cam } : { x: 0, y: 0, z: 1 }, target: camFor(path), path, raf: 0, hover: null };
+  hero = st;
+  function draw() {
+    const r = fig.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = r.width * dpr; cv.height = r.height * dpr;
+    const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const W = r.width, H = r.height;
+    const m = drawNecklace(ctx, W, H, st.cam, { dark: isDark(), focus: path[0], highlight: st.hover || [], maxDepth: 7 });
+    // labels
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const ink = isDark() ? '#e9e9ee' : '#15161a';
+    if (path.length === 0) {
+      for (let d = 1; d <= 10; d++) { const c = childOf(0, 0, 1, d - 1); const X = m.sx(c[0]), Y = m.sy(c[1]), R = c[2] * m.z;
+        ctx.fillStyle = ink; ctx.font = `800 ${Math.max(14, R * .42)}px Archivo, Arial, sans-serif`; ctx.fillText(d, X, Y); }
+      ctx.font = `700 ${Math.max(13, m.z * .09)}px Archivo, Arial, sans-serif`; ctx.fillStyle = ink;
+      ctx.fillText('100 research plates', m.sx(0), m.sy(-0.16));
+      ctx.fillStyle = hue(12); ctx.globalAlpha = .18; ctx.beginPath(); ctx.arc(m.sx(0), m.sy(0.2), m.z * 0.2, 0, 7); ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = hue(12); ctx.lineWidth = st.hoverC ? 2.4 : 1.4; ctx.stroke();
+      ctx.fillStyle = ink; ctx.font = `700 ${Math.max(12, m.z * .055)}px Archivo, Arial, sans-serif`; ctx.fillText('Everyday wing', m.sx(0), m.sy(0.17)); ctx.font = `${Math.max(10, m.z * .04)}px Archivo, Arial, sans-serif`; ctx.fillText(NEVERY() + ' plates, start here', m.sx(0), m.sy(0.24));
+      ctx.font = `700 ${Math.max(13, m.z * .09)}px Archivo, Arial, sans-serif`; ctx.font = `${Math.max(11, m.z * .05)}px Newsreader, Georgia, serif`; ctx.fillStyle = isDark() ? '#a2a6b3' : '#5b5f6b';
+      ctx.fillText('dim = ln 10 / ln(2+√5) ≈ ' + A.DIM.toFixed(4), m.sx(0), m.sy(-0.07));
+    } else if (path.length === 1) {
+      const d = path[0];
+      for (let t = 1; t <= 10; t++) { let [x, y, rr] = childOf(0, 0, 1, d - 1); [x, y, rr] = childOf(x, y, rr, t - 1);
+        const X = m.sx(x), Y = m.sy(y), R = rr * m.z; const id = d + '.' + t; const has = !!A.topics[id];
+        ctx.fillStyle = isDark() ? 'rgba(13,14,18,.78)' : 'rgba(255,255,255,.82)'; ctx.beginPath(); ctx.arc(X, Y, R * .62, 0, 7); ctx.fill();
+        ctx.fillStyle = ink; ctx.font = `800 ${Math.max(12, R * .2)}px Archivo, Arial, sans-serif`; ctx.fillText(id, X, Y - R * .22);
+        const words = titleOf(id).split(' '); const lines = []; let cur = '';
+        ctx.font = `600 ${Math.max(9, R * .095)}px Archivo, Arial, sans-serif`;
+        for (const w of words) { const tst = cur ? cur + ' ' + w : w; if (ctx.measureText(tst).width > R * 1.05 && cur) { lines.push(cur); cur = w; } else cur = tst; }
+        lines.push(cur); lines.slice(0, 4).forEach((l, i) => ctx.fillText(l, X, Y + R * .02 + i * R * .12));
+        if (!has) { ctx.fillStyle = isDark() ? '#a2a6b3' : '#5b5f6b'; ctx.fillText('in preparation', X, Y + R * .52); }
+      }
+      const c = childOf(0, 0, 1, d - 1);
+      ctx.fillStyle = ink; ctx.font = `800 ${Math.max(14, c[2] * m.z * .075)}px Archivo, Arial, sans-serif`; ctx.fillText('Domain ' + d, m.sx(c[0]), m.sy(c[1]) - c[2] * m.z * .07);
+      ctx.font = `600 ${Math.max(12, c[2] * m.z * .05)}px Archivo, Arial, sans-serif`; ctx.fillText(A.roster[d - 1].name, m.sx(c[0]), m.sy(c[1]) + c[2] * m.z * .03);
+    }
+  }
+  function anim() {
+    const c = st.cam, t = st.target; const k = 0.14;
+    c.x += (t.x - c.x) * k; c.y += (t.y - c.y) * k; c.z *= Math.pow(t.z / c.z, k);
+    const done = Math.abs(t.x - c.x) < 1e-4 && Math.abs(t.y - c.y) < 1e-4 && Math.abs(Math.log(t.z / c.z)) < 1e-3;
+    if (done) Object.assign(c, t);
+    draw(); if (!done) st.raf = requestAnimationFrame(anim); else st.raf = 0;
+  }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) Object.assign(st.cam, st.target);
+  anim();
+  const depth = path.length + 1;
+  cv.style.cursor = 'pointer';
+  cv.onmousemove = e => { const r = cv.getBoundingClientRect(); const h = hitNecklace(e.clientX - r.left, e.clientY - r.top, r.width, r.height, st.cam, depth);
+    const ok = h && h.length === depth && (path.length === 0 || h[0] === path[0]);
+    const key = ok ? h.join('.') : ''; if (key !== (st.hover || []).join('.')) { st.hover = ok ? h : null; if (!st.raf) draw(); }
+    if (ok) { tip.style.display = 'block'; tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 10) + 'px'; tip.textContent = depth === 1 ? h[0] + '. ' + A.roster[h[0] - 1].name : h.join('.') + '  ' + titleOf(h.join('.')); } else tip.style.display = 'none'; };
+  cv.onmouseleave = () => { tip.style.display = 'none'; st.hover = null; if (!st.raf) draw(); };
+  const inCentre = e => { if (path.length) return false; const r = cv.getBoundingClientRect(), R0 = Math.min(r.width, r.height) / 2 * 0.95 * st.cam.z, wx = (e.clientX - r.left - r.width / 2) / R0 + st.cam.x, wy = (e.clientY - r.top - r.height / 2) / R0 + st.cam.y; return wx * wx + (wy - 0.2) ** 2 < 0.04; };
+  cv.addEventListener('mousemove', e => { const c = inCentre(e); if (c !== !!st.hoverC) { st.hoverC = c; if (!st.raf) draw(); } });
+  cv.onclick = e => { if (inCentre(e)) { location.hash = 'everyday'; return; } const r = cv.getBoundingClientRect(); const h = hitNecklace(e.clientX - r.left, e.clientY - r.top, r.width, r.height, st.cam, depth);
+    if (h && h.length === depth && (path.length === 0 || h[0] === path[0])) location.hash = depth === 1 ? 'd' + h[0] : 't' + h.join('-');
+    else if (path.length && (!h || h[0] !== path[0])) location.hash = ''; };
+  const ro = new ResizeObserver(() => { if (!st.raf) draw(); }); ro.observe(fig);
+  cleanup.push(() => { ro.disconnect(); tip.remove(); if (st.raf) cancelAnimationFrame(st.raf); });
+}
+// the everyday wing: a ring of room discs, each holding the same ring of ten plate discs
+function drawWing(ctx, W, H, opt = {}) {
+  const R0 = Math.min(W, H) / 2 * 0.95, sx = x => W / 2 + x * R0, sy = y => H / 2 + y * R0, hl = opt.highlight || [];
+  ctx.clearRect(0, 0, W, H); ctx.beginPath(); ctx.arc(sx(0), sy(0), R0, 0, 7); ctx.strokeStyle = opt.dark ? 'rgba(255,255,255,.25)' : 'rgba(0,0,0,.25)'; ctx.lineWidth = 1; ctx.stroke();
+  const out = [];
+  for (let k = 0, n = NWING(); k < n; k++) { const d = 11 + k, [x, y, r] = roomOf(k), on = hl[0] === d || opt.hover === d;
+    ctx.beginPath(); ctx.arc(sx(x), sy(y), r * R0, 0, 7); ctx.globalAlpha = on ? .4 : .16; ctx.fillStyle = hue(d); ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = hue(d); ctx.lineWidth = on ? 2.2 : 1.4; ctx.stroke();
+    for (let t = 0; t < 10; t++) { const c = childOf(x, y, r, t), onT = on && hl[1] === t + 1; ctx.beginPath(); ctx.arc(sx(c[0]), sy(c[1]), c[2] * R0, 0, 7); ctx.globalAlpha = onT ? .75 : .2; ctx.fillStyle = hue(d); ctx.fill(); ctx.globalAlpha = 1; ctx.lineWidth = onT ? 2 : .8; ctx.stroke(); }
+    out.push({ d, X: sx(x), Y: sy(y), R: r * R0 }); }
+  return out;
+}
+function miniMap(el, id) {
+  if (WING(+id.split('.')[0])) { const cv = document.createElement('canvas'); el.appendChild(cv); cv.style.width = '100%'; cv.style.height = '100%';
+    const draw = () => { const r = el.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); cv.width = r.width * dpr; cv.height = r.height * dpr; const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); drawWing(ctx, r.width, r.height, { dark: isDark(), highlight: id.split('.').map(Number) }); };
+    draw(); const ro = new ResizeObserver(draw); ro.observe(el); cleanup.push(() => ro.disconnect()); cv.title = 'Plate ' + id + ' in the everyday wing'; cv.style.cursor = 'pointer'; cv.onclick = () => { location.href = atlasLink('d' + id.split('.')[0]); }; return; }
+  const cv = document.createElement('canvas'); el.appendChild(cv); cv.style.width = '100%'; cv.style.height = '100%';
+  const draw = () => { const r = el.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); cv.width = r.width * dpr; cv.height = r.height * dpr;
+    const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); drawNecklace(ctx, r.width, r.height, { x: 0, y: 0, z: 1 }, { dark: isDark(), highlight: id.split('.').map(Number), maxDepth: 3 }); };
+  draw(); const ro = new ResizeObserver(draw); ro.observe(el); cleanup.push(() => ro.disconnect());
+  cv.title = 'Address ' + id + ' in the atlas attractor: domain disc, then topic disc'; cv.style.cursor = 'pointer';
+  cv.onclick = () => { location.href = atlasLink('d' + id.split('.')[0]); };
+}
+const STATUS = { theorem: 'Proved theorem', conjecture: 'Open conjecture', empirical: 'Empirical scaling', contested: 'Contested claim', speculative: 'Speculative', mixed: 'Mixed: proved and open parts' };
+A.STATUS = STATUS;
+const badge = s => `<span class="badge st-${esc(s)}">${esc(STATUS[s] || s)}</span>`;
+const SECTIONS = [['plain', 'In plain words'], ['claim', 'The claim'], ['math', 'Mathematics'], ['sim', 'What the simulation computes'], ['caveats', 'Status, evidence and caveats'], ['uses', 'Practical uses'], ['frontier', 'Frontier'], ['build', 'Solo build']];
+const VERDICT = { yes: 'Yes', partly: 'Partly', no: 'No', model: 'Only as a model' };
+A.SECTIONS = SECTIONS;
+function topicView(id) {
+  const def = A.topics[id]; const [d, t] = id.split('.').map(Number); const dom = A.roster[d - 1];
+  if (def && A.USES[id] && def.sections && !def.sections.uses) def.sections.uses = A.USES[id];
+  const ids = allTopics().map(o => o.id), ix = ids.indexOf(id), prev = ix > 0 ? ids[ix - 1] : null, next = ix < ids.length - 1 ? ids[ix + 1] : null;
+  const crumbDom = WING(d) ? `<a href="${atlasLink('everyday')}">Everyday fractals</a><span>/</span>` : '';
+  document.title = id + ' ' + titleOf(id) + ' | Fractal atlas';
+  if (!def) { app().innerHTML = `<main><div class="plate-head"><div><div class="crumb"><a href="${atlasLink('')}">Atlas</a>/<a href="${atlasLink('d' + d)}">${d}. ${esc(dom.name)}</a></div><h1>${id} ${esc(titleOf(id))}</h1><p class="hook">${esc(dom.topics[t - 1][2])}</p><p class="small">This plate is in preparation.</p></div></div></main>`; return; }
+  const dim = def.dim ? `<span>Dimension: ${def.dim.text ? def.dim.text : (def.dim.value != null ? (def.dim.approx ? '≈ ' : '') + def.dim.value : '')}</span>` : '';
+  const kin = (def.kin || []).filter(k => A.roster[k.split('.')[0] - 1]);
+  app().innerHTML = `<main>
+  <div class="plate-head"><div>
+    <div class="crumb"><a href="${atlasLink('')}">Atlas</a><span>/</span>${crumbDom}<a href="${atlasLink('d' + d)}"><span class="dot" style="background:${hue(d)}"></span>${d}. ${esc(dom.name)}</a><span>/</span><span>${id}</span></div>
+    <h1 style="margin-top:10px">${esc(def.title)}</h1>
+    <p class="hook">${def.hook}</p>
+    ${def.verdict ? `<div class="verdict v-${esc(def.verdict.answer)}"><b>Is it fractal? ${esc(VERDICT[def.verdict.answer] || def.verdict.answer)}.</b> ${def.verdict.text}</div>` : ''}
+    <div class="meta">${badge(def.status)}<span>${def.statusNote || ''}</span>${dim}</div>
+  </div><div class="mini" id="mini"></div></div>
+  <div id="simhost"></div>
+  <nav class="toc" aria-label="Sections">${SECTIONS.filter(s => def.sections && def.sections[s[0]]).map(s => `<a href="#" data-s="${s[0]}">${s[1]}</a>`).join('')}<a href="#" data-s="sources">Sources</a></nav>
+  <div class="body"><article class="col">
+    ${SECTIONS.filter(s => def.sections && def.sections[s[0]]).map(s => `<section id="s-${s[0]}"><h2>${s[1]}</h2>${def.sections[s[0]]}</section>`).join('')}
+    <section id="s-sources"><h2>Sources</h2><ol class="src">${(def.sources || []).map(s => `<li>${esc(s.t)}${s.u ? ` <a href="${esc(s.u)}" rel="noopener">${esc(s.u.replace(/^https?:\/\//, '').slice(0, 60))}</a>` : ''}${s.note ? ` <span class="small">(${esc(s.note)})</span>` : ''}</li>`).join('')}</ol></section>
+  </article>
+  <aside class="aside">
+    <h3>Why this plate</h3><p>${esc(dom.topics[t - 1][2])}</p>
+    ${kin.length ? `<h3>Kin across the atlas</h3>${kin.map(k => `<a href="${link(k)}"><span class="dot" style="background:${hue(+k.split('.')[0])}"></span>${k} ${esc(titleOf(k))}</a>`).join('')}` : ''}
+    <h3>${WING(d) ? 'Same room' : 'Same domain'}</h3>${dom.topics.map((x, i) => `<a href="${link(d + '.' + (i + 1))}"${i + 1 === t ? ' style="color:var(--ink);font-weight:700"' : ''}>${d}.${i + 1} ${esc(x[1])}</a>`).join('')}
+  </aside></div>
+  <div class="nav2">${prev ? `<a href="${link(prev)}">← ${prev} ${esc(titleOf(prev))}</a>` : '<span></span>'}${next ? `<a href="${link(next)}">${next} ${esc(titleOf(next))} →</a>` : ''}</div>
+  ${STAND ? `<p class="foot">Standalone plate ${id} of the Fractal atlas. This file runs on its own; the whole atlas is <a href="../index.html#t${id.replace('.', '-')}">index.html</a>.</p>` : ''}
+  </main>`;
+  app().querySelector('.toc').onclick = e => { const s = e.target.dataset.s; if (s) { e.preventDefault(); document.getElementById('s-' + s).scrollIntoView({ behavior: 'smooth' }); } };
+  miniMap($('#mini'), id);
+  const sim = mountSim(def, $('#simhost')); cleanup.push(() => sim.stop());
+  window.scrollTo(0, 0);
+}
+function homeView() {
+  document.title = 'Fractal atlas';
+  app().innerHTML = `<main>
+  <section class="hero"><div class="fig" id="hero"></div><div>
+    <h1>An atlas of ${NALL()} fractals that is itself a fractal</h1>
+    <p class="lede"><a class="btn on" href="#everyday">New to fractals? Start with the everyday wing</a> ${NEVERY()} things you can see or touch, from cauliflower and coastlines to crumpled paper and your own heartbeat, each with a plain answer to the question "is it really fractal?" and an honest note on practical uses.</p>
+    <p class="lede">One hundred lesser-known fractal phenomena from pure mathematics to cosmology, finance and machine learning, each a self-contained plate: the claim, rigorous mathematics, a live simulation, the status of the evidence, the frontier and a project to build.</p>
+    <p>The map on this page is the navigation. It is the attractor of ten similitudes, each shrinking the disc by √5−2 into a ring of tangent discs. Domain <i>d</i> is disc <i>f<sub>d</sub></i>(D); topic <i>t</i> of that domain is <i>f<sub>d</sub></i>(<i>f<sub>t</sub></i>(D)); a topic's address is its IFS address. The open set condition holds, so the atlas has Hausdorff dimension ln 10 / ln(2+√5) = ln 10 / (3 ln φ) ≈ ${A.DIM.toFixed(4)}. Click a disc to zoom in.</p>
+    <div class="lenses"><a class="btn" href="#everyday">Everyday wing</a><a class="btn" href="#index">All ${NALL()} plates</a><a class="btn" href="#ladder">Dimension ladder</a><a class="btn" href="#plan">Plan</a><a class="btn" href="#topics">Justifications</a><a class="btn" href="#journey">Development journey</a></div>
+  </div></section>
+  <h2 style="margin:24px 0 8px">The research atlas: ten domains</h2>
+  <div class="dgrid">${A.roster.filter(r => !WING(r.d)).map(r => `<a class="dcell" href="#d${r.d}"><b><span class="dot" style="background:${hue(r.d)}"></span>${r.d}. ${esc(r.name)}</b><span>${esc(r.blurb)}</span></a>`).join('')}</div>
+  <h2 style="margin:24px 0 8px">The everyday wing: ${NWING()} rooms</h2>
+  <div class="dgrid">${A.roster.filter(r => WING(r.d)).map(r => `<a class="dcell" href="#d${r.d}"><b><span class="dot" style="background:${hue(r.d)}"></span>${esc(r.name)}</b><span>${esc(r.blurb)}</span></a>`).join('')}</div>
+  ${statusStrip()}
+  <p class="foot">Every plate also exists as a standalone file in <code>topics/</code>. Status colours: ${Object.keys(STATUS).map(badge).join(' ')}</p>
+  </main>`;
+  heroCanvas($('#hero'), []);
+}
+function statusStrip() {
+  const c = {}; let n = 0; Object.values(A.topics).forEach(t => { c[t.status] = (c[t.status] || 0) + 1; n++; });
+  return `<p class="small">${n} of ${allTopics().length} plates present. ${Object.entries(c).map(([k, v]) => `${v} ${esc((STATUS[k] || k).toLowerCase())}`).join(', ')}.</p>`;
+}
+function wingCanvas(fig, path) {
+  const cv = document.createElement('canvas'); fig.appendChild(cv); cv.style.width = '100%'; cv.style.height = '100%'; cv.style.cursor = 'pointer'; let hov = null, rooms = [];
+  const draw = () => { const r = fig.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); cv.width = r.width * dpr; cv.height = r.height * dpr; const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    rooms = drawWing(ctx, r.width, r.height, { dark: isDark(), highlight: path, hover: hov }); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = isDark() ? '#e9e9ee' : '#15161a';
+    rooms.forEach(o => { ctx.font = `700 ${Math.max(11, o.R * .14)}px Archivo, Arial, sans-serif`; const w = A.roster[o.d - 1].name.split(' '); const l1 = w.slice(0, Math.ceil(w.length / 2)).join(' '), l2 = w.slice(Math.ceil(w.length / 2)).join(' '); ctx.fillText(l1, o.X, o.Y - o.R * .08); ctx.fillText(l2, o.X, o.Y + o.R * .1); });
+    ctx.font = `700 ${Math.max(12, Math.min(r.width, r.height) * .04)}px Archivo, Arial, sans-serif`; ctx.fillText('Everyday wing', r.width / 2, r.height / 2); };
+  const at = e => { const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; const o = rooms.find(o => (x - o.X) ** 2 + (y - o.Y) ** 2 < o.R * o.R); return o ? o.d : null; };
+  cv.onmousemove = e => { const h = at(e); if (h !== hov) { hov = h; draw(); } };
+  cv.onclick = e => { const h = at(e); if (h) location.hash = 'd' + h; };
+  draw(); const ro = new ResizeObserver(draw); ro.observe(fig); cleanup.push(() => ro.disconnect());
+}
+function everydayView() {
+  document.title = 'Everyday fractals | Fractal atlas';
+  const rooms = A.roster.filter(r => WING(r.d));
+  app().innerHTML = `<main>
+  <section class="hero"><div class="fig" id="hero"></div><div>
+    <div class="crumb"><a href="#">Atlas</a><span>/</span><span>Everyday fractals</span></div>
+    <h1 style="margin-top:10px">Everyday fractals</h1>
+    <p class="lede">${NEVERY()} things you can see, touch or hear. Each plate opens with a plain answer to one question, <i>is it really fractal?</i>, then gives the evidence, a live simulation, the mathematics for those who want it, and an honest note on practical uses.</p>
+    <p>A fractal here means something whose irregular detail repeats over many scales, so that a ruler, a box count or a power spectrum gives a non-integer exponent across at least a decade or two of sizes. Real objects only do this between a smallest and a largest scale. Several plates answer <b>no</b>: things that are self-similar or spiral-shaped but not fractal are as instructive as the ones that are.</p>
+    <p class="small">The wing sits in the empty centre of the research atlas's ring. It is a ring of ${NWING()} rooms, each holding the same ring of ten plates${NWING() === 10 ? ': the same shape as the research atlas around it, so the atlas repeats itself in its own centre' : ''}.</p>
+  </div></section>
+  ${rooms.map(r => `<h2 style="margin:26px 0 6px"><span class="dot" style="background:${hue(r.d)}"></span> <a href="#d${r.d}">${esc(r.name)}</a></h2><p class="small">${esc(r.blurb)}</p>
+  <div class="dgrid">${r.topics.map((x, i) => { const id = r.d + '.' + (i + 1), T = A.topics[id]; return `<a class="dcell" href="#t${r.d}-${i + 1}"><b>${esc(x[1])}</b><span>${T && T.verdict ? `<span class="vchip v-${esc(T.verdict.answer)}">${esc(VERDICT[T.verdict.answer] || '')}</span> ` : ''}${esc(x[2])}</span></a>`; }).join('')}</div>`).join('')}
+  </main>`;
+  wingCanvas($('#hero'), []);
+  window.scrollTo(0, 0);
+}
+function roomView(d) {
+  const r = A.roster[d - 1]; document.title = r.name + ' | Everyday fractals';
+  const wing = A.roster.filter(x => WING(x.d)), i = wing.indexOf(r);
+  app().innerHTML = `<main>
+  <section class="hero"><div class="fig" id="hero"></div><div>
+    <div class="crumb"><a href="#">Atlas</a><span>/</span><a href="#everyday">Everyday fractals</a><span>/</span><span>${esc(r.name)}</span></div>
+    <h1 style="margin-top:10px"><span class="dot" style="background:${hue(d)};width:18px;height:18px"></span>${esc(r.name)}</h1>
+    <p class="lede">${esc(r.blurb)}</p>
+  </div></section>
+  <div class="dgrid">${r.topics.map((x, k) => { const id = d + '.' + (k + 1), T = A.topics[id]; return `<a class="dcell" href="#t${d}-${k + 1}"><b>${esc(x[1])}</b><span>${T && T.verdict ? `<span class="vchip v-${esc(T.verdict.answer)}">Is it fractal? ${esc(VERDICT[T.verdict.answer] || '')}</span> ` : ''}${esc(x[2])}</span></a>`; }).join('')}</div>
+  <div class="nav2">${i > 0 ? `<a href="#d${wing[i - 1].d}">← ${esc(wing[i - 1].name)}</a>` : '<a href="#everyday">← Everyday wing</a>'}${i < wing.length - 1 ? `<a href="#d${wing[i + 1].d}">${esc(wing[i + 1].name)} →</a>` : ''}</div></main>`;
+  wingCanvas($('#hero'), [d]);
+  window.scrollTo(0, 0);
+}
+function domainView(d) {
+  if (WING(d)) return roomView(d);
+  const r = A.roster[d - 1]; document.title = d + '. ' + r.name + ' | Fractal atlas';
+  app().innerHTML = `<main>
+  <section class="hero"><div class="fig" id="hero"></div><div>
+    <div class="crumb"><a href="#">Atlas</a><span>/</span><span>${d}</span></div>
+    <h1 style="margin-top:10px"><span class="dot" style="background:${hue(d)};width:18px;height:18px"></span>${esc(r.name)}</h1>
+    <p class="lede">${esc(r.blurb)}</p>
+    <p class="small">You are inside disc f<sub>${d}</sub>(D). It contains the same ring of ten discs as the whole atlas: each is a plate. Click outside the domain to zoom back out.</p>
+  </div></section>
+  <div class="dgrid">${r.topics.map((x, i) => { const id = d + '.' + (i + 1), T = A.topics[id]; return `<a class="dcell" href="#t${d}-${i + 1}"><b>${id} ${esc(x[1])}</b><span>${T ? badge(T.status) + ' ' : ''}${esc(x[2])}</span></a>`; }).join('')}</div>
+  <div class="nav2">${d > 1 ? `<a href="#d${d - 1}">← ${d - 1}. ${esc(A.roster[d - 2].name)}</a>` : '<span></span>'}${d < 10 ? `<a href="#d${d + 1}">${d + 1}. ${esc(A.roster[d].name)} →</a>` : ''}</div></main>`;
+  heroCanvas($('#hero'), [d]);
+  window.scrollTo(0, 0);
+}
+function allTopics() { const out = []; A.roster.forEach(r => r.topics.forEach((x, i) => { const id = r.d + '.' + (i + 1); out.push({ id, d: r.d, title: x[1], why: x[2], T: A.topics[id] }); })); return out; }
+function indexView() {
+  document.title = 'All plates | Fractal atlas';
+  app().innerHTML = `<main class="doc" style="max-width:1240px"><h1 style="margin:28px 0 8px">All ${allTopics().length} plates</h1>
+  <p class="small">Filter by words, domain or the status of the claim. Status separates proved theorems from conjectures, empirical scaling laws, contested claims and speculation.</p>
+  <div class="filters"><input id="q" type="search" placeholder="Filter: e.g. SLE, turbulence, 4D" aria-label="Filter plates">${['all', ...Object.keys(STATUS)].map(s => `<button class="btn${s === 'all' ? ' on' : ''}" data-st="${s}">${s === 'all' ? 'All' : esc(STATUS[s])}</button>`).join('')}</div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Plate</th><th>Title</th><th>Status</th><th>Dimension</th><th>Why it is here</th></tr></thead><tbody id="rows"></tbody></table></div></main>`;
+  let st = 'all';
+  const render = () => { const q = $('#q').value.toLowerCase();
+    $('#rows').innerHTML = allTopics().filter(o => (st === 'all' || (o.T && o.T.status === st)) && (!q || (o.id + ' ' + o.title + ' ' + o.why + ' ' + A.roster[o.d - 1].name + ' ' + (o.T ? (o.T.tags || []).join(' ') : '')).toLowerCase().includes(q)))
+      .map(o => `<tr><td class="n"><span class="dot" style="background:${hue(o.d)}"></span>${o.id}</td><td><a href="#t${o.id.replace('.', '-')}">${esc(o.title)}</a></td><td>${o.T ? badge(o.T.status) : ''}</td><td>${o.T && o.T.dim ? (o.T.dim.text || o.T.dim.value) : ''}</td><td>${esc(o.why)}</td></tr>`).join(''); };
+  $('#q').oninput = render;
+  app().querySelector('.filters').onclick = e => { const s = e.target.dataset.st; if (!s) return; st = s; app().querySelectorAll('[data-st]').forEach(b => b.classList.toggle('on', b.dataset.st === s)); render(); };
+  render();
+}
+function ladderView() {
+  document.title = 'Dimension ladder | Fractal atlas';
+  const items = allTopics().filter(o => o.T && o.T.dim && typeof o.T.dim.value === 'number').sort((a, b) => a.T.dim.value - b.T.dim.value);
+  const max = Math.max(4, ...items.map(o => o.T.dim.hi || o.T.dim.value));
+  const pct = v => (v / max * 100).toFixed(2) + '%';
+  app().innerHTML = `<main class="doc" style="max-width:1240px"><h1 style="margin:28px 0 8px">The dimension ladder</h1>
+  <p class="lede">Every plate with a single representative dimension, on one axis. Dot colour is the domain; a bar marks a range when the dimension depends on a parameter or is only bracketed. The atlas itself sits at ${A.DIM.toFixed(4)}.</p>
+  <p class="small">Different plates use different dimensions (Hausdorff, box, correlation, spectral, Kaplan–Yorke, mass). The plate says which; comparing across kinds is suggestive, not exact.</p>
+  <div class="axis"><span></span><div>${Array.from({ length: max + 1 }, (_, i) => `<span>${i}</span>`).join('')}</div><span></span></div>
+  <div class="lad">${items.map(o => `<div class="lrow"><a href="#t${o.id.replace('.', '-')}">${o.id} ${esc(o.title)}</a><div class="track">${o.T.dim.lo != null ? `<b style="left:${pct(o.T.dim.lo)};width:calc(${pct(o.T.dim.hi)} - ${pct(o.T.dim.lo)});background:${hue(o.d)}"></b>` : ''}<i style="left:${pct(o.T.dim.value)};background:${hue(o.d)}"></i></div><span style="text-align:right;font-variant-numeric:tabular-nums">${o.T.dim.value.toFixed(3)}</span></div>`).join('')}
+  <div class="lrow"><b>The atlas itself</b><div class="track"><i style="left:${pct(A.DIM)};background:var(--acc)"></i></div><span style="text-align:right">${A.DIM.toFixed(3)}</span></div></div></main>`;
+}
+/* tiny markdown for the documentation pages */
+function md(src) {
+  const lines = src.replace(/\r/g, '').split('\n'); let out = '', i = 0;
+  const inl = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*\s][^*]*)\*/g, '<i>$1</i>')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => `<a href="${u.startsWith('#') || u.startsWith('http') ? u : '#'}">${t}</a>`);
+  while (i < lines.length) {
+    const l = lines[i];
+    if (/^```/.test(l)) { let b = ''; i++; while (i < lines.length && !/^```/.test(lines[i])) b += lines[i++] + '\n'; i++; out += `<pre><code>${esc(b)}</code></pre>`; continue; }
+    const h = l.match(/^(#{1,3})\s+(.*)/); if (h) { const n = h[1].length; out += `<h${n}${n === 1 ? ' style="margin:28px 0 12px"' : ''}>${inl(h[2])}</h${n}>`; i++; continue; }
+    if (/^\s*[-*]\s+/.test(l)) { out += '<ul>'; while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) out += `<li>${inl(lines[i++].replace(/^\s*[-*]\s+/, ''))}</li>`; out += '</ul>'; continue; }
+    if (/^\s*\d+\.\s+/.test(l)) { out += '<ol>'; while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) out += `<li>${inl(lines[i++].replace(/^\s*\d+\.\s+/, ''))}</li>`; out += '</ol>'; continue; }
+    if (/^\|/.test(l)) { const rows = []; while (i < lines.length && /^\|/.test(lines[i])) rows.push(lines[i++]); const cells = r => r.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+      out += '<div class="scroll"><table class="stack"><thead><tr>' + cells(rows[0]).map(c => `<th>${inl(c)}</th>`).join('') + '</tr></thead><tbody>' + rows.slice(2).map(r => '<tr>' + cells(r).map(c => `<td>${inl(c)}</td>`).join('') + '</tr>').join('') + '</tbody></table></div>'; continue; }
+    if (!l.trim()) { i++; continue; }
+    let p = l; i++; while (i < lines.length && lines[i].trim() && !/^(#|```|\s*[-*]\s|\s*\d+\.\s|\|)/.test(lines[i])) p += ' ' + lines[i++];
+    out += `<p>${inl(p)}</p>`;
+  }
+  return out;
+}
+function docView(key, title) {
+  document.title = title + ' | Fractal atlas';
+  const src = (window.ATLAS_DOCS || {})[key] || 'Not bundled in this build.';
+  app().innerHTML = `<main><div class="doc">${md(src)}</div></main>`; window.scrollTo(0, 0);
+}
+function route() {
+  cleanup.forEach(f => f()); cleanup = [];
+  if (STAND) { topicView(STAND); return; }
+  const h = location.hash.slice(1);
+  let m;
+  if (!h) homeView();
+  else if ((m = h.match(/^d(\d+)$/))) domainView(+m[1]);
+  else if ((m = h.match(/^t(\d+)-(\d+)$/))) topicView(m[1] + '.' + m[2]);
+  else if (h === 'index') indexView();
+  else if (h === 'everyday') everydayView();
+  else if (h === 'ladder') ladderView();
+  else if (h === 'plan') docView('plan', 'Plan');
+  else if (h === 'topics') docView('topics', 'Justifications');
+  else if (h === 'journey') docView('journey', 'Development journey');
+  else homeView();
+}
+A.start = () => {
+  const top = document.createElement('header'); top.className = 'top';
+  top.innerHTML = STAND ? `<a class="brand" href="../index.html">Fractal atlas</a><a href="../index.html#everyday">Everyday</a><a href="../index.html#index">All plates</a>`
+    : `<a class="brand" href="#">Fractal atlas</a><a href="#everyday">Everyday</a><a href="#index">All plates</a><a href="#ladder">Dimension ladder</a><a href="#plan">Plan</a><a href="#topics">Justifications</a><a href="#journey">Journey</a>`;
+  document.body.prepend(top);
+  window.addEventListener('hashchange', route); route();
+};
+})();
+</script><script>ATLAS.topic({
+id: "20.9",
+title: "Mineral 'fossil ferns' on stone",
+hook: "Black fern-like manganese oxide dendrites on rock surfaces are often mistaken for plant fossils; they are aggregation patterns.",
+verdict: { answer: "yes", text: "The dendrites are mineral deposits, not fossils, and their branching shapes have box-counting dimensions between about 1.57 and 1.88 depending on morphology, in the range of diffusion-limited aggregation models (about 1.71 for the isotropic case). The measurements I could verify are second-hand, quoted in a review from Ng and Teh (2009)." },
+status: "empirical",
+statusNote: "Measured box dimensions of manganese dendrites of 1.57 to 1.88 (needle-like to seaweed-like) are quoted in a review from Ng and Teh (2009); the diffusion-limited-aggregation explanation is the standard one, and I did not verify the growth chemistry from primary sources.",
+dim: { value: 1.75, lo: 1.57, hi: 1.88, approx: true, text: "Box-counting dimension of manganese oxide dendrite images, 1.57 to 1.71 for needle-like, 1.76 to 1.83 for tree-like and 1.85 to 1.88 for seaweed-like patterns (Ng and Teh 2009, as quoted by Liu et al.); about 1.72 for Solnhofen limestone dendrites in the same review." },
+tags: ["dendrites", "manganese oxide", "DLA", "pseudofossils", "geology"],
+kin: ["20.5", "20.8", "18.10", "11.7"],
+sections: {
+plain: `<p>Split a slab of limestone along a bedding plane and you may find black, feathery, fern-like shapes on the surface. For centuries these were taken for plants that had been fossilised. They are not. They are dendrites of manganese or iron oxide, deposited from a thin film of water that seeped between the layers of the rock.</p>
+<p>The shapes come from the way the deposit grows. Dissolved metal ions wander through the thin film at random and stick to the dendrite when they meet it. The tips of branches catch more ions than the fjords between them, so the tips grow faster, and the pattern branches. This is the same random-walk growth as diffusion-limited aggregation (DLA), the model of Witten and Sander (1981), for which the box dimension in the plane is about 1.71.</p>
+<p>People have measured the box-counting dimension of photographs of such dendrites. A review of such studies quotes values from about 1.57 for needle-like ones to about 1.88 for seaweed-like ones, so the dimension depends on the morphology and is not a single number. The animation grows a dendrite from a crack line on pale rock with sticking probability and anisotropy as controls, and measures the dimension of what it grows.</p>`,
+claim: `<p>A review by Liu, Calo, Regenauer-Lieb and Hu (I retrieved a PDF from the HKU repository; I did not retrieve its title) quotes Ng and Teh (Bulletin of the Geological Society of Malaysia 55, 73–79, 2009) for manganese dendrites: 1.57 ± 0.05 and 1.71 ± 0.04 for needle-like, 1.76 ± 0.04 and 1.83 ± 0.02 for tree-like, and 1.85 ± 0.01 and 1.88 ± 0.02 for seaweed-like patterns; the same review gives 1.72 for Solnhofen limestone dendrites. I did not read Ng and Teh directly. Witten and Sander (Phys. Rev. Lett. 47, 1400, 1981) give the DLA model. Cartwright and co-authors (arXiv:2601.00323, "Self-assembled versus biological pattern formation in geology") discuss why self-assembled geological patterns are mistaken for biological ones; I confirmed its existence and title only.</p>`,
+math: `<h3>DLA from a line</h3>
+<p>Walkers are released above a seed line (a crack) and move on a square lattice. A walker that touches the aggregate sticks with probability <span class="m">s</span>; a contact from the side is accepted with the further factor <span class="m">1 − a</span>, where <span class="m">a</span> is the anisotropy, which favours growth away from the crack. The aggregate grows into trees that compete for walkers; the longest ones shield the others (screening).</p>
+<h3>Dimension</h3>
+<p>For off-lattice DLA seeded at a point, <span class="m">N ∼ R<sup>D</sup></span> with <span class="m">D ≈ 1.71</span>. The box-counting dimension of the animation is the slope of <span class="m">ln N(ε)</span> against <span class="m">ln(1/ε)</span> with boxes of 2, 4, 8, 16 and 32 sites. Lower sticking probabilities make the branches thicker and the measured dimension larger; stronger anisotropy gives straighter, more needle-like branches.</p>
+<p>The finite size (200 sites wide) limits the range to a little more than one decade.</p>`,
+sim: `<p>A 200 by 130 lattice with the crack along the bottom edge. Random walkers are released above the pattern. <b>Sticking probability s</b> sets how readily a touching walker sticks; <b>Anisotropy a</b> reduces side contacts. The aggregate is drawn dark on pale rock; the plot shows the box count with the fitted slope and the reported ranges for needle, tree and seaweed dendrites. A run ends when the pattern has reached the top or 7000 sites; after a pause a new one starts. This is a lattice model, with no chemistry of manganese transport.</p>`,
+caveats: `<p>The measured values come second-hand from one review of Ng and Teh (2009), and box-counting results on photographs depend on image resolution, threshold and the range of scales. The lattice model reproduces the right family of shapes; it is not fitted to any rock. The claim that these are not fossils is standard geology, and I confirm it only through the Cartwright et al. title.</p>`,
+frontier: `<p>The distinction between self-assembled and biological patterns in rocks is a current topic (Cartwright et al., arXiv:2601.00323). I did not verify its content beyond the title.</p>`,
+build: `<p>Photograph a dendrite on a rock surface, threshold the image to black and white, and box-count it at several scales. Compare with the three morphology bands and the 1.71 of isotropic DLA.</p>`,
+uses: `<p>No established practical use of the fractal dimension of mineral dendrites that I could verify. In geology the dimension is used to describe and classify the morphology of dendrites, and, as in the cited review, to compare with growth models.</p>`
+},
+sources: [
+ { t: "T. A. Witten and L. M. Sander, Diffusion-limited aggregation, a kinetic critical phenomenon, Phys. Rev. Lett. 47 (1981) 1400–1403.", u: "https://doi.org/10.1103/PhysRevLett.47.1400" },
+ { t: "Liu, Calo, Regenauer-Lieb and Hu, review quoting Ng and Teh, Bull. Geol. Soc. Malaysia 55 (2009) 73–79 (PDF from the HKU repository; title not retrieved).", u: "https://repository.hku.hk/bitstream/10722/338591/1/content.pdf" },
+ { t: "Cartwright et al., Self-assembled versus biological pattern formation in geology, arXiv:2601.00323.", u: "https://arxiv.org/abs/2601.00323" }
+],
+controls: [
+ { k: "st", label: "Sticking probability s", min: 0.1, max: 1, step: 0.3, v: 1 },
+ { k: "an", label: "Anisotropy a", min: 0, max: 0.9, step: 0.3, v: 0.3 }
+],
+sim: {
+ init(S) {
+  const d = S.data, w = 200, h = 130; d.w = w; d.h = h; d.g = new Uint8Array(w * h); d.xs = []; d.ys = []; d.top = h - 2; d.minx = w; d.maxx = 0; d.D = NaN; d.walker = false; d.bx = []; d.by = [];
+  d.buf = S.U.buffer(w, h);
+  for (let x = 0; x < w; x++) d.g[(h - 1) * w + x] = 1; d.minx = 0; d.maxx = w - 1; d.hold = 0; d.sub = 0;
+ },
+ frame(S) {
+  const { ctx, W, H, p, U } = S, d = S.data, w = d.w, h = d.h, g = d.g, r = S.rand;
+  const done = d.top < 6 || d.xs.length > 7000; let budget = done ? 0 : 150000; const ph = 1 - p.an;
+  while (budget > 0) {
+   if (!d.walker) { const lo = Math.max(1, d.minx - 12), hi = Math.min(w - 2, d.maxx + 12); d.wx = lo + Math.floor(r() * (hi - lo + 1)); d.wy = d.top - 8; d.walker = true; }
+   let x = d.wx, y = d.wy;
+   while (budget > 0) {
+    budget--; const k = (r() * 4) | 0; let nx = x + (k === 0 ? 1 : k === 1 ? -1 : 0), ny = y + (k === 2 ? 1 : k === 3 ? -1 : 0);
+    if (nx < 1) nx = w - 2; if (nx > w - 2) nx = 1; if (ny >= h - 1 || ny < 1) { d.walker = false; break; }
+    if (g[ny * w + nx]) continue; x = nx; y = ny;
+    if (y < d.top - 40 || x < d.minx - 40 || x > d.maxx + 40) { d.walker = false; break; }
+    const v = g[(y + 1) * w + x] || g[(y - 1) * w + x], hz = g[y * w + x + 1] || g[y * w + x - 1];
+    if (r() < S.p.st && ((v) || (hz && r() < ph))) { g[y * w + x] = 1; d.xs.push(x); d.ys.push(y); if (y < d.top) d.top = y; if (x < d.minx) d.minx = x; if (x > d.maxx) d.maxx = x; d.walker = false; break; }
+   }
+   if (d.walker) { d.wx = x; d.wy = y; }
+  }
+  const N = d.xs.length, data = d.buf.data;
+  for (let i = 0; i < w * h; i++) { data[i * 4] = 226; data[i * 4 + 1] = 220; data[i * 4 + 2] = 205; data[i * 4 + 3] = 255; }
+  for (let i = 0; i < N; i++) { const k = (d.ys[i] * w + d.xs[i]) * 4, t = Math.min(1, i / 5000); data[k] = 40 + 50 * t; data[k + 1] = 30 + 30 * t; data[k + 2] = 45 + 20 * t; }
+  ctx.fillStyle = '#0f1016'; ctx.fillRect(0, 0, W, H);
+  const pw = Math.min(W * 0.6, H * 0.9 * w / h), ph2 = pw * h / w; ctx.save(); ctx.imageSmoothingEnabled = false; d.buf.put(); ctx.drawImage(d.buf.canvas, 16, 30, pw, ph2); ctx.restore();
+  U.text(ctx, 'rock surface: dark dendrite grown from a crack by random walkers (' + N + ' sites)' + (done ? ', run finished' : ''), 16, 20, { size: 12 });
+  if (S.n % 12 === 0 && N > 150) {
+   const xs = [], ys = []; for (let e = 1; e <= 5; e++) { const s = Math.pow(2, e), set = new Set(); for (let i = 0; i < N; i++) set.add(Math.floor(d.xs[i] / s) * 1024 + Math.floor(d.ys[i] / s)); xs.push(Math.log10(1 / s)); ys.push(Math.log10(set.size)); }
+   d.bx = xs; d.by = ys; d.D = U.slope(xs, ys);
+  }
+  const px = 16 + pw + 50, qw = W - px - 20, qh = H * 0.45, Pl = U.plot(ctx, px, 40, qw, qh, [-1.7, -0.2], [0.4, 3.6], { xl: 'log10 (1 / box size)', yl: 'log10 (boxes touched)', title: 'box count of the crystal' });
+  ctx.fillStyle = '#8fd3ff'; for (let i = 0; i < d.bx.length; i++) { ctx.beginPath(); ctx.arc(Pl.X(d.bx[i]), Pl.Y(d.by[i]), 3.5, 0, 7); ctx.fill(); }
+  U.text(ctx, 'measured dimension ' + (isNaN(d.D) ? '...' : d.D.toFixed(2)) + '   isotropic DLA 1.71', px, 40 + qh + 34, { color: '#fff' });
+  U.text(ctx, 'reported: needle 1.57-1.71, tree 1.76-1.83', px, 40 + qh + 56, { size: 11 });
+  U.text(ctx, 'seaweed 1.85-1.88.  this run is: ' + (isNaN(d.D) ? '...' : d.D < 1.5 ? 'below the reported bands' : d.D < 1.74 ? 'needle-like' : d.D < 1.84 ? 'tree-like' : d.D < 1.9 ? 'seaweed-like' : 'above the reported bands'), px, 40 + qh + 76, { size: 11 });
+  S.say('Dendrite model, sticking probability ' + p.st.toFixed(2) + ', anisotropy ' + p.an.toFixed(2) + ': box-count dimension ' + (isNaN(d.D) ? '...' : d.D.toFixed(2)) + '. Reported for manganese dendrites (Ng and Teh 2009, quoted by Liu et al.): needle-like 1.57 to 1.71, tree-like 1.76 to 1.83, seaweed-like 1.85 to 1.88. Isotropic DLA gives about 1.71 (Witten and Sander 1981). A finite-size model estimate, not a measurement of any rock.');
+  if (done) { d.hold += S.dt; if (d.hold > 1.5) { this.init(S); return; } }
+ }
+}
+});
+</script><script>ATLAS.start()</script></body></html>

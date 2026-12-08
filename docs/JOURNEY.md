@@ -88,6 +88,27 @@ That distribution is itself the main finding for a general reader: most everyday
 - Verdict texts that repeated the answer word were cleaned.
 - The runtime now clamps a negative first frame interval, which a helper traced as the cause of a NaN and a crash.
 
+## 8. Phase 3 (8 December 2026): 50 more everyday plates
+
+**Choosing.** I drafted 50 candidates in five new rooms. While I was doing so the owner added a rule: only patterns found in nature or met in daily life. Seven candidates were dropped before writing, because they were mathematical objects or models rather than things people encounter: the Koch snowflake, Mandelbrot zoom videos, fractal flames, the Tower of Hanoi, chip H-trees, the logistic map and central-place theory. They were replaced by ink drops in water, rust, coffee rings, dust bunnies, mineral dendrites, lichens and viral reshare cascades.
+
+**Writing and the evidence.** The helpers were told that a verdict follows the evidence, not the topic list. Their reports flagged where my one-line hooks overstated the literature. I rewrote those hooks from the plates, and the evidence changed several answers:
+- the Paris metro's dimension of 1.8 was attributed by its own author to finite size;
+- starling flocks have scale-free correlations but no fractal shape;
+- lake-ice stars have a fixed handful of arms.
+
+Two topics had no published measurement at all (tree-bark cracks and Chinese landscape painting). A plate built only on a toy model would break the owner's rule, so I replaced both: with a jam sandwich pulled apart, and with mountain skylines.
+
+**Review findings, all fixed before publishing.**
+- One plate (the nautilus) drew no spiral for its first seconds.
+- Two live measurements were far from their own targets: the root model at about 1.0 against the published 1.5, and the delta tree at 1.0 against its ideal 1.27.
+- 21 sliders changed the picture too little to see at a fixed seed (`qa_ctrl.cjs`).
+- The breathing trace was a plain sine wave.
+- The ferning crystal did not look like a fern.
+- Several plate texts referred to "the roster", the internal topic list, which readers never see. Those sentences were removed.
+
+**Tally.** The 50 new plates: 1 yes, 29 partly, 19 no, 1 only as a model. More "no" verdicts than in the first wing. This is mostly room 19, which exists to show that a power law in sizes or times is not a fractal shape.
+
 ## 6. What I would do next
 
 - Audio for the music plate (8.10) and for a sonification lens across plates.

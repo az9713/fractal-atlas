@@ -81,3 +81,15 @@ The owner's second brief: the 100 research plates are highly mathematical and mo
 **The player.** The owner found that Play did nothing on many pages. Cause: 59 simulations compute a result and stop, and about 20 more kept redrawing a finished picture. Fixes in the runtime, applied to every plate: a finished run shows its result for 8 seconds with a countdown and then starts a new run with a fresh random seed; a picture that stops changing is detected and treated as finished; Pause cancels the pending frame and the countdown; Replay and Restart always resume; deterministic plates declare a `tour` so each new run moves one control to its next value. A headless motion audit (`qa_motion.cjs`) now checks, for every plate, the longest still stretch over 22 seconds, that Pause freezes the canvas, and that Play makes it move again.
 
 **Division of labour.** Two helper agents (Sonnet) wrote 25 everyday plates each from `CONTRIBUTING-EVERYDAY.md`; I wrote the runtime changes, the practical-uses notes, the Newton-basin dive and the documents, and reviewed every helper plate.
+
+## Phase 3 (8 December 2026): a second everyday wing of 50, and 200 plates
+
+The owner asked for another 50 everyday fractal patterns, with one rule added while the list was being drawn up: "Don't make up patterns. Must be found in nature or in human daily encounters." Candidates that were purely mathematical (the Koch snowflake, Mandelbrot zoom videos, fractal-flame art, the Tower of Hanoi, chip H-trees, the logistic map, central-place theory) were dropped before any writing. After the first drafts, two plates whose topic had no published measurement at all (tree-bark cracks, Chinese landscape painting) were replaced by a jam sandwich pulled apart (lifted Hele-Shaw fingering) and mountain skylines.
+
+**Structure.** The wing grows from five rooms to ten: Living things; Earth, ice and weather; Health and mind; Society and money; Looking closely (domains 16 to 20). Ten rooms on a ring use the same ratio √5 − 2 as the research atlas, so the everyday wing is now an exact scaled copy of the atlas's own ring, sitting in its centre. The runtime derives the number of rooms, plates and the room geometry from the roster, so nothing else is hard-coded to 150.
+
+**Power laws are not fractals.** Room 19 was chosen to teach one distinction that most popular accounts blur: a scale-free distribution of sizes or waiting times (wars, wealth, blackouts, email bursts, word frequencies, viral cascades) is not a geometric object and has no fractal dimension. Each of those plates says which object is scale-free and whether any shape is fractal.
+
+**Verdicts.** 1 yes (manganese "fossil fern" dendrites), 29 partly, 19 no, 1 only as a model (dust bunnies). Across the 100 everyday plates: 4 yes, 64 partly, 29 no, 3 model.
+
+**Division of labour.** Two helper agents (Sonnet) wrote 24 and 26 plates from `CONTRIBUTING-EVERYDAY.md` and a per-topic brief listing the literature to verify. I chose the topics, changed the runtime, reviewed every verdict and practical-use note, ran the control and motion audits and sent back the defects found.

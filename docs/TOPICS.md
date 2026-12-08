@@ -1,6 +1,6 @@
 # Topic justifications
 
-Why each of the 150 plates is in the atlas (100 research plates in domains 1–10, 50 everyday plates in rooms 11–15), what kind of claim it makes, and the dimension it is about. The status column follows the badge on each plate: theorem, conjecture, empirical, contested, speculative or mixed (parts of different kinds). Click a plate number to open it.
+Why each of the 200 plates is in the atlas (100 research plates in domains 1–10, 100 everyday plates in rooms 11–20), what kind of claim it makes, and the dimension it is about. The status column follows the badge on each plate: theorem, conjecture, empirical, contested, speculative or mixed (parts of different kinds). Click a plate number to open it.
 
 ## 1. Analysis and geometry
 
@@ -257,11 +257,96 @@ Movie landscapes, temples and cathedrals, Gaudí's columns, Hokusai's wave, pink
 | [15.9](https://az9713.github.io/fractal-atlas/#t15-9) | Islamic girih tiles and the Penrose tiling | no | mixed | 2 | Medieval Islamic tilings used self-similar subdivision; Lu and Steinhardt (2007) and quasicrystal patterns. |
 | [15.10](https://az9713.github.io/fractal-atlas/#t15-10) | Concert-hall diffusers: number theory on the wall | partly | empirical | none | Schroeder's number-theoretic diffusers and fractal diffusers scatter sound across wide frequency ranges. |
 
+## 16. Everyday wing: Living things
+
+Corals, roots, slime moulds, starling flocks, plankton, forest canopies, fossils, lichens, animal coats and shells.
+
+| Plate | Title | Is it fractal? | Status | Dimension | Why it is here |
+|---|---|---|---|---|---|
+| [16.1](https://az9713.github.io/fractal-atlas/#t16-1) | Branching corals | partly | empirical | ~2.4 | A staghorn coral looks like a tree made of stone. A model in which each growing tip competes for food drifting in from the water produces the same branching. How fractal is a reef, and what is it worth to measure it? |
+| [16.2](https://az9713.github.io/fractal-atlas/#t16-2) | Plant roots underground | partly | contested | 1.53 | A root system branches into laterals, which branch again, three or four times over. Measuring how much space the branching fills gives a number, but does the number mean what it appears to? |
+| [16.3](https://az9713.github.io/fractal-atlas/#t16-3) | Slime mould networks | no | empirical | none | A single-celled slime mould, with no brain, connected oat flakes laid out like the cities around Tokyo with a network about as efficient as the railway. It is a famous result about network design. Is it also a fractal result? |
+| [16.4](https://az9713.github.io/fractal-atlas/#t16-4) | Starling murmurations | no | empirical | none | In a flock of starlings, a bird's change of direction is correlated with birds far across the flock, and the reach of the correlation grows in proportion to the size of the flock. That is a scaling law, but it is a law about behaviour, not about shape. |
+| [16.5](https://az9713.github.io/fractal-atlas/#t16-5) | Plankton patches in the ocean | partly | empirical | none | Phytoplankton form patches inside patches. Satellite and ship records of chlorophyll show power-law spectra over a range of scales, which turbulent stirring of a growing population can produce. |
+| [16.6](https://az9713.github.io/fractal-atlas/#t16-6) | Gaps in a forest canopy | partly | empirical | none | Gaps in rainforest canopies mapped by aircraft lidar have a heavy-tailed, power-law size distribution: many small gaps, a few very large ones. |
+| [16.7](https://az9713.github.io/fractal-atlas/#t16-7) | Ammonite suture lines | partly | empirical | ~1.4 | Fossil ammonites show suture lines where internal walls meet the shell. Some are simple waves, others are frilled on frills, and the fractal dimension of the line has been measured for hundreds of species. |
+| [16.8](https://az9713.github.io/fractal-atlas/#t16-8) | Leopard spots and zebra stripes: patterns that are not fractal | no | empirical | none | Animal coat and skin patterns can come from a Turing-type reaction-diffusion instability that selects one spacing. They are intricate, but they are not scale-free. |
+| [16.9](https://az9713.github.io/fractal-atlas/#t16-9) | The nautilus shell and the golden-ratio myth | no | mixed | 1 | A logarithmic spiral is self-similar at every scale yet has dimension 1, and the nautilus is not a golden spiral. |
+| [16.10](https://az9713.github.io/fractal-atlas/#t16-10) | Lichens on rocks and trees | partly | contested | none | Lichen patches spread as rough-edged colonies on stone and bark. How rough their edges are, and how lichen growth is used to date rock surfaces (lichenometry). |
+
+## 17. Everyday wing: Earth, ice and weather
+
+Lightning, fog on a mirror, river deltas, meanders, caves, soil, star patterns on lake ice, sea-ice floes, sand dunes and basalt columns.
+
+| Plate | Title | Is it fractal? | Status | Dimension | Why it is here |
+|---|---|---|---|---|---|
+| [17.1](https://az9713.github.io/fractal-atlas/#t17-1) | Lightning bolts | partly | empirical | ~1.3 | A lightning channel branches as it steps toward the ground; measured image dimensions and the dielectric-breakdown model behind them. |
+| [17.2](https://az9713.github.io/fractal-atlas/#t17-2) | Fog on a bathroom mirror | no | empirical | none | Droplets condensing on cold glass grow and merge into a self-similar size distribution (breath figures): scaling without a fractal shape. |
+| [17.3](https://az9713.github.io/fractal-atlas/#t17-3) | River deltas | partly | empirical | 1.27 | Distributary channels of deltas such as the Wax Lake delta split and rejoin; how far their networks scale. |
+| [17.4](https://az9713.github.io/fractal-atlas/#t17-4) | River meanders | partly | empirical | none | Meandering rivers wiggle on wiggles; sinuosity, oxbows and the evidence for fractal channel paths. |
+| [17.5](https://az9713.github.io/fractal-atlas/#t17-5) | Cave systems | partly | empirical | ~1.5 | Limestone cave passages form branching mazes; cave maps and passage lengths have been analysed as fractals since the 1980s. |
+| [17.6](https://az9713.github.io/fractal-atlas/#t17-6) | Soil: pores within crumbs | partly | contested | none | Soil aggregates and pore spaces are described with fractal models used to estimate how soil holds and passes water. |
+| [17.7](https://az9713.github.io/fractal-atlas/#t17-7) | Star patterns on lake ice | no | empirical | none | Snow-covered lake ice shows dark branching stars where water drains through holes; a real-world Laplacian growth pattern (Tsai and Wettlaufer 2007). |
+| [17.8](https://az9713.github.io/fractal-atlas/#t17-8) | Sea ice: floes of every size | partly | empirical | none | Sea-ice floes are reported to follow a power-law size distribution, a fractal-style scaling that ice-ocean models now try to represent. |
+| [17.9](https://az9713.github.io/fractal-atlas/#t17-9) | Dunes: ripples on ripples | no | empirical | none | Dunes carry ripples and are carried by larger bedforms, so sand seas are often described as self-similar; the evidence points to preferred sizes instead. |
+| [17.10](https://az9713.github.io/fractal-atlas/#t17-10) | Basalt columns: cracks with one length | no | empirical | none | The hexagonal columns of the Giant's Causeway are crack networks formed by cooling; their regularity is sometimes loosely called fractal, but they have one dominant length. |
+
+## 18. Everyday wing: Health and mind
+
+Breathing, standing still, ageing, blood sugar, brain avalanches, eye movements, why some pictures calm us, ferning tests, moles and dental plaque.
+
+| Plate | Title | Is it fractal? | Status | Dimension | Why it is here |
+|---|---|---|---|---|---|
+| [18.1](https://az9713.github.io/fractal-atlas/#t18-1) | Breathing: not a metronome | partly | empirical | none | The time between breaths wanders in a way that is not random and not regular; ventilators have been built to copy that variability. |
+| [18.2](https://az9713.github.io/fractal-atlas/#t18-2) | Posture: the sway of standing | partly | contested | none | The centre of pressure under a standing person wanders like a fractional random walk, with one behaviour on short times and another on long ones. |
+| [18.3](https://az9713.github.io/fractal-atlas/#t18-3) | Ageing: the heartbeat loses its memory | partly | mixed | none | Healthy young hearts show 1/f-like beat-to-beat variability; ageing and heart disease are said to degrade it, and a version of this number is used to predict risk. |
+| [18.4](https://az9713.github.io/fractal-atlas/#t18-4) | Glucose: a signal that corrects itself | partly | empirical | none | Blood glucose fluctuates with long-range correlations that are said to break down in diabetes; the sign of the correlation is the surprise. |
+| [18.5](https://az9713.github.io/fractal-atlas/#t18-5) | Neuronal avalanches | partly | contested | none | Cortical tissue under a microelectrode array fires in bursts. Count how many electrodes each burst touches and the sizes follow a power law with exponent about −3/2, the number a critical branching process gives. Whether that means the brain sits at a critical point is still argued. |
+| [18.6](https://az9713.github.io/fractal-atlas/#t18-6) | Where your eyes go | partly | empirical | ~1.5 | Your eyes do not glide over a scene; they jump, about three times a second, and the jump lengths are mostly short with a few long ones. A small number of studies treat that as a scale-free pattern and ask whether it changes with the image. |
+| [18.7](https://az9713.github.io/fractal-atlas/#t18-7) | Do fractal patterns calm us? | partly | contested | 1.4 | Studies by Richard Taylor and colleagues report that people prefer, and may be calmed by, fractal patterns with a dimension between about 1.3 and 1.5, which is the range of many natural skylines and trees. The preference result is repeatable; the stress-reduction part rests on small studies. |
+| [18.8](https://az9713.github.io/fractal-atlas/#t18-8) | Ferning tests: fern patterns in dried fluids | partly | empirical | none | A drop of dried cervical mucus, amniotic fluid or tear fluid can crystallise into a branching, fern-like pattern under the microscope. Doctors have used the pattern as a quick bedside test for decades. |
+| [18.9](https://az9713.github.io/fractal-atlas/#t18-9) | Moles and melanoma borders | partly | empirical | none | A ragged, notched border is one of the classic warning signs of melanoma. Researchers have tried to quantify raggedness with a fractal dimension of the border; it has not become a clinical standard. |
+| [18.10](https://az9713.github.io/fractal-atlas/#t18-10) | Dental plaque and biofilms | partly | empirical | ~1.71 | Bacteria grown on a plate of agar form colonies whose shape depends on how much food there is: smooth discs when food is rich, branching fingers when it is scarce. The branched ones look like diffusion-limited aggregates. |
+
+## 19. Everyday wing: Society and money
+
+Stock charts, blackouts, epidemics, small worlds, wealth, viral posts, wars, bursts of email, metro maps and word counts: where power laws are fractal and where they are not.
+
+| Plate | Title | Is it fractal? | Status | Dimension | Why it is here |
+|---|---|---|---|---|---|
+| [19.1](https://az9713.github.io/fractal-atlas/#t19-1) | Is a stock chart fractal? | partly | mixed | none | Zoom into a price chart and it looks like the same jagged line at every scale. Mandelbrot argued in 1963 that cotton prices show scale-free jumps; later work corrected the exponent. What really scales is the size distribution of price changes and the clustering of volatility, not a geometric shape. |
+| [19.2](https://az9713.github.io/fractal-atlas/#t19-2) | Power blackouts | partly | contested | none | In the North American record of blackouts from 1984 to 1998, small outages are common and huge ones rare, with a heavy power-law tail. Models of cascading failure explain a tail of this kind when each failure triggers on average about one more. |
+| [19.3](https://az9713.github.io/fractal-atlas/#t19-3) | Epidemics and superspreaders | no | mixed | none | Most infected people pass the disease to no one and a few pass it to many. That uneven spreading, called superspreading, makes outbreaks die out more often than the average reproduction number suggests, and when they do not, makes them explosive. |
+| [19.4](https://az9713.github.io/fractal-atlas/#t19-4) | Six degrees: small worlds are not fractal | partly | mixed | none | A few random long-range links turn a network where distances are long into one where everyone is a few steps away. That is the small-world property, and it works against self-similarity, because the number of nodes within reach grows exponentially, not as a power of distance. |
+| [19.5](https://az9713.github.io/fractal-atlas/#t19-5) | Pareto's law of wealth: a power law is not a fractal | no | empirical | none | Vilfredo Pareto noticed in the 1890s that the number of people with wealth above w falls off as a power of w. This is the best-known power law in economics, and it has no geometry in it at all. |
+| [19.6](https://az9713.github.io/fractal-atlas/#t19-6) | Viral posts and information cascades | no | empirical | none | On Twitter, a billion diffusion events show that almost every post goes nowhere: the average cascade has 1.3 adopters, and about one in 4,000 reaches 100. The rare big ones are mostly one huge broadcast, not a long chain of person-to-person sharing. |
+| [19.7](https://az9713.github.io/fractal-atlas/#t19-7) | Richardson's law of deadly quarrels | no | empirical | none | Wars are tiny in number when they are huge: the number of wars with at least x deaths falls off as a power of x. Richardson found this by hand around 1948, and Clauset (2018) fitted it by modern statistics to 95 interstate wars: the data are consistent with a stationary power law, and the 'long peace' is not yet statistically distinguishable from luck. |
+| [19.8](https://az9713.github.io/fractal-atlas/#t19-8) | Bursts of email and messages | no | contested | none | People answer emails in bursts: many quick replies and a few that wait for days. Barabási (2005) explained heavy-tailed waiting times with a priority-queue model, while critics showed that daily rhythms and cascades of activity can produce similar tails without any queue. |
+| [19.9](https://az9713.github.io/fractal-atlas/#t19-9) | Metro and rail maps | no | contested | none | Benguigui measured the stations of the Paris metro and found that the number of stations inside a circle grows more slowly than its area, a dimension near 1.8. He himself attributed this to the finite size of the network and concluded that the true value is 2, so the answer is a warning about reading a power law off a short range. |
+| [19.10](https://az9713.github.io/fractal-atlas/#t19-10) | Zipf's law of word frequencies | no | empirical | none | In almost any text, the most common word is about twice as frequent as the second, three times the third, and so on. Random typing by a monkey, with no language at all, produces the same law. |
+
+## 20. Everyday wing: Looking closely
+
+Shiny Christmas baubles, facing mirrors, the Droste cocoa tin, ink dropped in water, rust, coffee rings, dust bunnies, fern-like mineral 'fossils', a jam sandwich pulled apart and mountains on the horizon.
+
+| Plate | Title | Is it fractal? | Status | Dimension | Why it is here |
+|---|---|---|---|---|---|
+| [20.1](https://az9713.github.io/fractal-atlas/#t20-1) | Four shiny Christmas baubles | partly | empirical | none | Four mirror-polished balls pressed together in a pyramid trap light in the middle. A ray that enters through a gap bounces among the spheres and leaves through one of four openings, and which opening it picks depends in a fractal way on where it entered (Sweet, Ott and Yorke, 1999). |
+| [20.2](https://az9713.github.io/fractal-atlas/#t20-2) | Two mirrors facing each other | no | mixed | none | Between two parallel mirrors an object is repeated again and again, each copy smaller than the last. It looks like self-similarity, but the copies shrink like a harmonic series, not by a fixed factor. |
+| [20.3](https://az9713.github.io/fractal-atlas/#t20-3) | The Droste cocoa tin and Escher's Print Gallery | partly | mixed | none | A picture that contains a smaller copy of itself, again and again. Escher's Print Gallery does it with a twist, and de Smit and Lenstra (2003) showed that the twist is a complex-analytic map. |
+| [20.4](https://az9713.github.io/fractal-atlas/#t20-4) | A drop of ink in water | no | empirical | none | A drop of ink falling into water forms a ring that breaks into droplets, some of which form rings of their own and break again. How many generations does it go through, and is that a fractal? |
+| [20.5](https://az9713.github.io/fractal-atlas/#t20-5) | Rust and corrosion fronts | partly | empirical | ~1.33 | Corrosion eats into metal along rough, branching fronts. A laboratory study of pitting corrosion in thin aluminium films measured a fractal dimension of about 1.33 for the boundary of the corroded region, the value that percolation theory predicts for the accessible edge of a critical cluster. |
+| [20.6](https://az9713.github.io/fractal-atlas/#t20-6) | Pulling apart a jam sandwich | no | empirical | none | Separate two surfaces stuck together with jam, honey or glue and the liquid between them splits into branching fingers: viscous fingering in a lifted cell, the same physics as adhesive tack tests. |
+| [20.7](https://az9713.github.io/fractal-atlas/#t20-7) | The coffee ring: a stain that is not fractal | no | empirical | none | A dried coffee drop leaves a dark rim because liquid flows outward as it evaporates (Deegan et al. 1997). The edge of that ring is sharp, so this is a pattern with a mechanism but not a fractal. |
+| [20.8](https://az9713.github.io/fractal-atlas/#t20-8) | Dust bunnies under the bed | model | empirical | ~1.4 | Fluff and dust stick together into loose clusters; aggregates of this kind have fractal dimensions below 2, as in soot and cosmic dust. |
+| [20.9](https://az9713.github.io/fractal-atlas/#t20-9) | Mineral 'fossil ferns' on stone | yes | empirical | ~1.75 | Black fern-like manganese oxide dendrites on rock surfaces are often mistaken for plant fossils; they are aggregation patterns. |
+| [20.10](https://az9713.github.io/fractal-atlas/#t20-10) | Mountains on the horizon | partly | contested | none | A mountain skyline is rough at every viewing distance; measured profile dimensions of real terrain and how fractal landscapes are drawn. |
+
 ## Status census
 
-- mixed: 56
-- empirical: 50
+- empirical: 83
+- mixed: 63
 - theorem: 27
-- contested: 14
+- contested: 24
 - speculative: 2
 - conjecture: 1

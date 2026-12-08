@@ -1,10 +1,10 @@
-# Writing a plate for the everyday wing (domains 11–15)
+# Writing a plate for the everyday wing (domains 11–20)
 
 Read `CONTRIBUTING.md` first: every rule there still applies (file naming, fields, simulation rules, citation honesty, QA). This file lists what is different for the everyday wing.
 
 ## Who reads it
 
-A curious adult with no mathematics beyond school, AND a mathematically trained reader who wants the rigour still present. So: the first screen must be understandable by anyone; the `math` section keeps full rigour for those who scroll. No fluff, no emojis, no hype, no "mind-blowing".
+A curious adult with no mathematics beyond school, AND a mathematically trained owner who wants the rigour still present. So: the first screen must be understandable by anyone; the `math` section keeps full rigour for those who scroll. No fluff, no emojis, no hype, no "mind-blowing".
 
 The owner's explicit goal: demystify fractals, make them more than a pure-math object, and **never invent an application or a fractal claim**. If something is only self-similar, or only fractal over a factor of 3 in scale, say so plainly. A plate whose honest answer is "no" is a success, not a failure.
 

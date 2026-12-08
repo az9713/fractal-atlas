@@ -1,7 +1,7 @@
 // node qa_ctrl.cjs <ids...> | <from> <to> : does every control visibly change the picture?
 // For each control: two baseline runs (default values, fixed seed) give the noise level; then the control is moved and the run repeated.
 const { chromium } = require('playwright');
-(async()=>{const args=process.argv.slice(2);const all=[];for(let d=1;d<=15;d++)for(let t=1;t<=10;t++)all.push(d+'.'+t);
+(async()=>{const args=process.argv.slice(2);const all=[];for(let d=1;d<=20;d++)for(let t=1;t<=10;t++)all.push(d+'.'+t);
 const ids=args[0]&&args[0].includes('.')?args:all.slice(+args[0],+args[1]);
 const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:900}});
 await p.addInitScript(()=>{window.ATLAS_FIXSEED=7;});

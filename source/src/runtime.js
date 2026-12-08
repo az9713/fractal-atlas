@@ -10,10 +10,12 @@ A.topic = def => { A.topics[def.id] = def; };
 const RHO = Math.sqrt(5) - 2;           // contraction ratio of the atlas IFS: ring of 10 tangent discs
 A.RHO = RHO;
 A.DIM = Math.log(10) / Math.log(1 / RHO); // = ln10 / (3 ln phi) = 1.5950...
-const hue = d => d > 10 ? `oklch(0.72 0.13 ${(d - 11) * 72 + 55})` : `oklch(0.64 0.15 ${(d - 1) * 36 + 20})`;
+const hue = d => d > 10 ? `oklch(0.72 0.13 ${(d - 11) * 36 + 55})` : `oklch(0.64 0.15 ${(d - 1) * 36 + 20})`;
 const WING = d => d > 10;
-const RHO5 = Math.sin(Math.PI / 5) / (1 + Math.sin(Math.PI / 5)); // ring of 5 tangent discs (everyday wing rooms)
-const roomOf = (k) => { const a = -Math.PI / 2 + 2 * Math.PI * k / 5; return [(1 - RHO5) * Math.cos(a), (1 - RHO5) * Math.sin(a), RHO5]; };
+const NWING = () => A.roster.filter(r => WING(r.d)).length; // number of everyday rooms
+const NEVERY = () => A.roster.filter(r => WING(r.d)).reduce((n, r) => n + r.topics.length, 0);
+const NALL = () => A.roster.reduce((n, r) => n + r.topics.length, 0);
+const roomOf = (k) => { const n = NWING(), rho = Math.sin(Math.PI / n) / (1 + Math.sin(Math.PI / n)), a = -Math.PI / 2 + 2 * Math.PI * k / n; return [(1 - rho) * Math.cos(a), (1 - rho) * Math.sin(a), rho]; };
 A.hue = hue;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -238,7 +240,7 @@ function heroCanvas(fig, path) {
       ctx.font = `700 ${Math.max(13, m.z * .09)}px Archivo, Arial, sans-serif`; ctx.fillStyle = ink;
       ctx.fillText('100 research plates', m.sx(0), m.sy(-0.16));
       ctx.fillStyle = hue(12); ctx.globalAlpha = .18; ctx.beginPath(); ctx.arc(m.sx(0), m.sy(0.2), m.z * 0.2, 0, 7); ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = hue(12); ctx.lineWidth = st.hoverC ? 2.4 : 1.4; ctx.stroke();
-      ctx.fillStyle = ink; ctx.font = `700 ${Math.max(12, m.z * .055)}px Archivo, Arial, sans-serif`; ctx.fillText('Everyday wing', m.sx(0), m.sy(0.17)); ctx.font = `${Math.max(10, m.z * .04)}px Archivo, Arial, sans-serif`; ctx.fillText('50 plates, start here', m.sx(0), m.sy(0.24));
+      ctx.fillStyle = ink; ctx.font = `700 ${Math.max(12, m.z * .055)}px Archivo, Arial, sans-serif`; ctx.fillText('Everyday wing', m.sx(0), m.sy(0.17)); ctx.font = `${Math.max(10, m.z * .04)}px Archivo, Arial, sans-serif`; ctx.fillText(NEVERY() + ' plates, start here', m.sx(0), m.sy(0.24));
       ctx.font = `700 ${Math.max(13, m.z * .09)}px Archivo, Arial, sans-serif`; ctx.font = `${Math.max(11, m.z * .05)}px Newsreader, Georgia, serif`; ctx.fillStyle = isDark() ? '#a2a6b3' : '#5b5f6b';
       ctx.fillText('dim = ln 10 / ln(2+√5) ≈ ' + A.DIM.toFixed(4), m.sx(0), m.sy(-0.07));
     } else if (path.length === 1) {
@@ -282,12 +284,12 @@ function heroCanvas(fig, path) {
   const ro = new ResizeObserver(() => { if (!st.raf) draw(); }); ro.observe(fig);
   cleanup.push(() => { ro.disconnect(); tip.remove(); if (st.raf) cancelAnimationFrame(st.raf); });
 }
-// the everyday wing: a ring of five room discs, each holding the same ring of ten plate discs
+// the everyday wing: a ring of room discs, each holding the same ring of ten plate discs
 function drawWing(ctx, W, H, opt = {}) {
   const R0 = Math.min(W, H) / 2 * 0.95, sx = x => W / 2 + x * R0, sy = y => H / 2 + y * R0, hl = opt.highlight || [];
   ctx.clearRect(0, 0, W, H); ctx.beginPath(); ctx.arc(sx(0), sy(0), R0, 0, 7); ctx.strokeStyle = opt.dark ? 'rgba(255,255,255,.25)' : 'rgba(0,0,0,.25)'; ctx.lineWidth = 1; ctx.stroke();
   const out = [];
-  for (let k = 0; k < 5; k++) { const d = 11 + k, [x, y, r] = roomOf(k), on = hl[0] === d || opt.hover === d;
+  for (let k = 0, n = NWING(); k < n; k++) { const d = 11 + k, [x, y, r] = roomOf(k), on = hl[0] === d || opt.hover === d;
     ctx.beginPath(); ctx.arc(sx(x), sy(y), r * R0, 0, 7); ctx.globalAlpha = on ? .4 : .16; ctx.fillStyle = hue(d); ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = hue(d); ctx.lineWidth = on ? 2.2 : 1.4; ctx.stroke();
     for (let t = 0; t < 10; t++) { const c = childOf(x, y, r, t), onT = on && hl[1] === t + 1; ctx.beginPath(); ctx.arc(sx(c[0]), sy(c[1]), c[2] * R0, 0, 7); ctx.globalAlpha = onT ? .75 : .2; ctx.fillStyle = hue(d); ctx.fill(); ctx.globalAlpha = 1; ctx.lineWidth = onT ? 2 : .8; ctx.stroke(); }
     out.push({ d, X: sx(x), Y: sy(y), R: r * R0 }); }
@@ -350,15 +352,15 @@ function homeView() {
   document.title = 'Fractal atlas';
   app().innerHTML = `<main>
   <section class="hero"><div class="fig" id="hero"></div><div>
-    <h1>An atlas of 150 fractals that is itself a fractal</h1>
-    <p class="lede"><a class="btn on" href="#everyday">New to fractals? Start with the everyday wing</a> 50 things you can see or touch, from cauliflower and coastlines to crumpled paper and your own heartbeat, each with a plain answer to the question "is it really fractal?" and an honest note on practical uses.</p>
+    <h1>An atlas of ${NALL()} fractals that is itself a fractal</h1>
+    <p class="lede"><a class="btn on" href="#everyday">New to fractals? Start with the everyday wing</a> ${NEVERY()} things you can see or touch, from cauliflower and coastlines to crumpled paper and your own heartbeat, each with a plain answer to the question "is it really fractal?" and an honest note on practical uses.</p>
     <p class="lede">One hundred lesser-known fractal phenomena from pure mathematics to cosmology, finance and machine learning, each a self-contained plate: the claim, rigorous mathematics, a live simulation, the status of the evidence, the frontier and a project to build.</p>
     <p>The map on this page is the navigation. It is the attractor of ten similitudes, each shrinking the disc by √5−2 into a ring of tangent discs. Domain <i>d</i> is disc <i>f<sub>d</sub></i>(D); topic <i>t</i> of that domain is <i>f<sub>d</sub></i>(<i>f<sub>t</sub></i>(D)); a topic's address is its IFS address. The open set condition holds, so the atlas has Hausdorff dimension ln 10 / ln(2+√5) = ln 10 / (3 ln φ) ≈ ${A.DIM.toFixed(4)}. Click a disc to zoom in.</p>
-    <div class="lenses"><a class="btn" href="#everyday">Everyday wing</a><a class="btn" href="#index">All 150 plates</a><a class="btn" href="#ladder">Dimension ladder</a><a class="btn" href="#plan">Plan</a><a class="btn" href="#topics">Justifications</a><a class="btn" href="#journey">Development journey</a></div>
+    <div class="lenses"><a class="btn" href="#everyday">Everyday wing</a><a class="btn" href="#index">All ${NALL()} plates</a><a class="btn" href="#ladder">Dimension ladder</a><a class="btn" href="#plan">Plan</a><a class="btn" href="#topics">Justifications</a><a class="btn" href="#journey">Development journey</a></div>
   </div></section>
   <h2 style="margin:24px 0 8px">The research atlas: ten domains</h2>
   <div class="dgrid">${A.roster.filter(r => !WING(r.d)).map(r => `<a class="dcell" href="#d${r.d}"><b><span class="dot" style="background:${hue(r.d)}"></span>${r.d}. ${esc(r.name)}</b><span>${esc(r.blurb)}</span></a>`).join('')}</div>
-  <h2 style="margin:24px 0 8px">The everyday wing: five rooms</h2>
+  <h2 style="margin:24px 0 8px">The everyday wing: ${NWING()} rooms</h2>
   <div class="dgrid">${A.roster.filter(r => WING(r.d)).map(r => `<a class="dcell" href="#d${r.d}"><b><span class="dot" style="background:${hue(r.d)}"></span>${esc(r.name)}</b><span>${esc(r.blurb)}</span></a>`).join('')}</div>
   ${statusStrip()}
   <p class="foot">Every plate also exists as a standalone file in <code>topics/</code>. Status colours: ${Object.keys(STATUS).map(badge).join(' ')}</p>
@@ -387,9 +389,9 @@ function everydayView() {
   <section class="hero"><div class="fig" id="hero"></div><div>
     <div class="crumb"><a href="#">Atlas</a><span>/</span><span>Everyday fractals</span></div>
     <h1 style="margin-top:10px">Everyday fractals</h1>
-    <p class="lede">Fifty things you can see, touch or hear. Each plate opens with a plain answer to one question, <i>is it really fractal?</i>, then gives the evidence, a live simulation, the mathematics for those who want it, and an honest note on practical uses.</p>
+    <p class="lede">${NEVERY()} things you can see, touch or hear. Each plate opens with a plain answer to one question, <i>is it really fractal?</i>, then gives the evidence, a live simulation, the mathematics for those who want it, and an honest note on practical uses.</p>
     <p>A fractal here means something whose irregular detail repeats over many scales, so that a ruler, a box count or a power spectrum gives a non-integer exponent across at least a decade or two of sizes. Real objects only do this between a smallest and a largest scale. Several plates answer <b>no</b>: things that are self-similar or spiral-shaped but not fractal are as instructive as the ones that are.</p>
-    <p class="small">The wing sits in the empty centre of the research atlas's ring. It is a ring of five rooms, each holding the same ring of ten plates.</p>
+    <p class="small">The wing sits in the empty centre of the research atlas's ring. It is a ring of ${NWING()} rooms, each holding the same ring of ten plates${NWING() === 10 ? ': the same shape as the research atlas around it, so the atlas repeats itself in its own centre' : ''}.</p>
   </div></section>
   ${rooms.map(r => `<h2 style="margin:26px 0 6px"><span class="dot" style="background:${hue(r.d)}"></span> <a href="#d${r.d}">${esc(r.name)}</a></h2><p class="small">${esc(r.blurb)}</p>
   <div class="dgrid">${r.topics.map((x, i) => { const id = r.d + '.' + (i + 1), T = A.topics[id]; return `<a class="dcell" href="#t${r.d}-${i + 1}"><b>${esc(x[1])}</b><span>${T && T.verdict ? `<span class="vchip v-${esc(T.verdict.answer)}">${esc(VERDICT[T.verdict.answer] || '')}</span> ` : ''}${esc(x[2])}</span></a>`; }).join('')}</div>`).join('')}

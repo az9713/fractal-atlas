@@ -8,7 +8,7 @@ const plates = (process.argv[3] || '').split(',').filter(Boolean);
   await p.addInitScript(() => { window.ATLAS_FIXSEED = 7; });
   const base = 'file://' + __dirname + '/dist/index.html';
   const view = async (hash, name, wait = 1500) => { await p.goto(base + hash); await p.waitForTimeout(wait); await p.screenshot({ path: `${out}/${name}.jpg`, type: 'jpeg', quality: 82 }); };
-  await view('', 'home'); await view('#everyday', 'everyday'); await view('#d12', 'room-sky'); await view('#ladder', 'ladder');
+  await view('', 'home'); await view('#everyday', 'everyday'); await view('#d18', 'room-health'); await view('#ladder', 'ladder');
   for (const spec of plates) {
     const [id, ms] = spec.split(':');
     await p.goto(base + '#t' + id.replace('.', '-')); await p.waitForTimeout(+ms || 6000);

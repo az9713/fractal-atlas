@@ -12,11 +12,11 @@ const { chromium } = require('playwright'); const fs = require('fs');
   const R0 = Math.min(box.width, box.height) / 2 * 0.95;
   await p.mouse.click(box.x + box.width / 2, box.y + box.height / 2 + 0.2 * R0); await p.waitForTimeout(800);
   ok(p.url().endsWith('#everyday'), 'home: clicking the centre disc opens the everyday wing');
-  ok((await p.$$('.dcell')).length === 50, 'everyday page lists 50 plates (found ' + (await p.$$('.dcell')).length + ')');
-  ok((await p.$$('.vchip')).length === 50, 'every everyday card carries a verdict chip');
+  ok((await p.$$('.dcell')).length === 100, 'everyday page lists 100 plates (found ' + (await p.$$('.dcell')).length + ')');
+  ok((await p.$$('.vchip')).length === 100, 'every everyday card carries a verdict chip');
   await p.screenshot({ path: 'qa/shots/visit-everyday.png' });
   // click a room disc (room 2 at angle -pi/2 + 2pi/5)
-  const wb = await p.locator('#hero canvas').boundingBox(); const W0 = Math.min(wb.width, wb.height) / 2 * 0.95, rho5 = Math.sin(Math.PI / 5) / (1 + Math.sin(Math.PI / 5)), a = -Math.PI / 2 + 2 * Math.PI / 5;
+  const wb = await p.locator('#hero canvas').boundingBox(); const W0 = Math.min(wb.width, wb.height) / 2 * 0.95, rho5 = Math.sin(Math.PI / 10) / (1 + Math.sin(Math.PI / 10)), a = -Math.PI / 2 + 2 * Math.PI / 10;
   await p.mouse.click(wb.x + wb.width / 2 + (1 - rho5) * Math.cos(a) * W0, wb.y + wb.height / 2 + (1 - rho5) * Math.sin(a) * W0); await p.waitForTimeout(800);
   ok(p.url().endsWith('#d12'), 'wing ring: clicking room 2 opens Sky, land and water (' + p.url().split('#')[1] + ')');
   await p.click('.dcell >> nth=0'); await p.waitForTimeout(1500);
@@ -38,9 +38,9 @@ const { chromium } = require('playwright'); const fs = require('fs');
   for (let d = 1; d <= 10; d++) for (let t = 1; t <= 10; t++) { await p.goto(base + '#t' + d + '-' + t); await p.waitForTimeout(120); if (!(await p.$('#s-uses'))) missing.push(d + '.' + t); }
   ok(missing.length === 0, 'all 100 research plates show Practical uses' + (missing.length ? ' (missing ' + missing.join(' ') + ')' : ''));
   let miss2 = [];
-  for (let d = 11; d <= 15; d++) for (let t = 1; t <= 10; t++) { await p.goto(base + '#t' + d + '-' + t); await p.waitForTimeout(120); if (!(await p.$('#s-uses')) || !(await p.$('#s-plain')) || !(await p.$('.verdict'))) miss2.push(d + '.' + t); }
-  ok(miss2.length === 0, 'all 50 everyday plates show verdict, plain words and uses' + (miss2.length ? ' (missing ' + miss2.join(' ') + ')' : ''));
-  await p.goto(base + '#index'); await p.waitForTimeout(600); ok((await p.$$('#rows tr')).length === 150, 'index lists 150 plates');
+  for (let d = 11; d <= 20; d++) for (let t = 1; t <= 10; t++) { await p.goto(base + '#t' + d + '-' + t); await p.waitForTimeout(120); if (!(await p.$('#s-uses')) || !(await p.$('#s-plain')) || !(await p.$('.verdict'))) miss2.push(d + '.' + t); }
+  ok(miss2.length === 0, 'all 100 everyday plates show verdict, plain words and uses' + (miss2.length ? ' (missing ' + miss2.join(' ') + ')' : ''));
+  await p.goto(base + '#index'); await p.waitForTimeout(600); ok((await p.$$('#rows tr')).length === 200, 'index lists 200 plates');
   await p.fill('#q', 'cauliflower'); await p.waitForTimeout(300); ok((await p.$$('#rows tr')).length >= 1, 'index search finds cauliflower');
   for (const h of ['ladder', 'plan', 'topics', 'journey', 'd3', 'd15']) { await p.goto(base + '#' + h); await p.waitForTimeout(500); ok((await p.textContent('main')).length > 200, 'page #' + h + ' renders'); }
   const jt = await (await p.goto(base + '#journey'), p.textContent('main')); ok(jt.includes('Phase 2'), 'journey includes phase 2');
