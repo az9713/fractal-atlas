@@ -108,6 +108,10 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .vchip{display:inline-block;font:600 11px/1.6 Archivo,Arial,sans-serif;padding:0 7px;border-radius:9px;margin-right:4px;color:#111}
 .vchip.v-yes{background:oklch(0.8 0.12 150)}.vchip.v-partly{background:oklch(0.85 0.12 85)}.vchip.v-no{background:oklch(0.78 0.12 25)}.vchip.v-model{background:oklch(0.8 0.08 260)}
 #s-uses{border-left:3px solid var(--acc);padding-left:14px}
+/* contrast fixes: chip and badge text must not inherit the muted cell colour */
+.dcell span.vchip,.vchip{color:#111;font-size:12px;display:inline-block}
+.dcell span.badge,.badge{color:#fff;display:inline-block}
+.btn.on,button.btn.on{color:light-dark(#fff,#0b0c14)}
 </style></head><body><div id="app"></div><script>window.ATLAS_STANDALONE="10.9";</script><script>/* The roster: 10 domains x 10 topics. Address d.t is literally an IFS address:
    topic t of domain d lives in disc f_d(f_t(D)) of the atlas's own attractor.
    "why" = the one-line justification for including the topic (see TOPICS.md). */
