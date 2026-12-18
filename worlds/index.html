@@ -102,7 +102,7 @@ function enter(id, saved) {
     E.open(w, saved && saved.P); if (saved && saved.m) { E.me.set(...saved.m); E.look.yaw = saved.l[0]; E.look.pitch = saved.l[1]; }
     $('ct').textContent = w.title; $('cp').textContent = w.text; $('ca').textContent = `Plate ${w.plate[0]}: ${w.plate[2]}`; $('ca').href = 'https://az9713.github.io/fractal-atlas/#' + w.plate[1]; controls(w);
     $('fly').hidden = !!w.flyOnly; fly(saved ? saved.f : E.flying); $('card').hidden = innerWidth < 700; $('info').setAttribute('aria-pressed', !$('card').hidden); $('wait').hidden = true; cv.focus();
-    tip(E.coarse ? 'Move: drag on the left half. Look: drag on the right half.' + (w.flyOnly ? '' : ' Tap Fly to leave the ground.') : 'Move: W A S D. Look: mouse. Fast: Shift. Speed: mouse wheel. ' + (w.flyOnly ? 'Up: Space. Down: Q. ' : 'Jump: Space. Fly: F. ') + 'Free the mouse: Esc.');
+    tip(E.coarse ? 'Move: drag on the left half. Look: drag on the right half.' + (w.flyOnly ? '' : ' Tap Fly to leave the ground.') : 'Move: W A S D. Look: mouse. Fast: Shift. Speed: mouse wheel. ' + (w.flyOnly ? 'Up: Space. Down: Q. ' : 'Jump: Space. Fly: F. ') + 'Menu: M. Free the mouse: Esc.');
   }, 60);
 }
 function leave() { opening++; if (document.pointerLockElement) document.exitPointerLock(); if (E) E.close(); $('stage').hidden = true; $('hall').hidden = false; document.body.classList.remove('in'); document.title = NAME; }
@@ -113,10 +113,12 @@ for (const p of document.querySelectorAll('.panel')) p.addEventListener('click',
 $('back').onclick = () => { location.hash = 'gallery'; };
 $('home').onclick = () => { E.home(); fly(E.flying); cv.focus(); };
 $('fly').onclick = () => { fly(!E.flying); cv.focus(); };
-$('info').onclick = () => { const v = $('card').hidden; $('card').hidden = !v; $('info').setAttribute('aria-pressed', v); };
+function card(v) { $('card').hidden = !v; $('info').setAttribute('aria-pressed', v); }
+$('info').onclick = () => card($('card').hidden);
+function menu() { const v = $('card').hidden || document.pointerLockElement === cv; card(v); if (v) document.exitPointerLock(); else { cv.focus(); lock(); } }   // M: free the mouse and show the card, or hide it and take the mouse
 addEventListener('keydown', e => {
   if (!E || !E.world || e.ctrlKey || e.metaKey || e.altKey) return; if (/^(BUTTON|INPUT|A)$/.test(e.target.tagName) && /^(Space|Enter|Arrow|Tab)/.test(e.code)) return;
-  E.key[e.code] = true; if (e.code === 'KeyF' && !e.repeat) fly(!E.flying); if (/^(Space|Arrow)/.test(e.code)) e.preventDefault();
+  E.key[e.code] = true; if (e.code === 'KeyF' && !e.repeat) fly(!E.flying); if (e.code === 'KeyM' && !e.repeat) menu(); if (/^(Space|Arrow)/.test(e.code)) e.preventDefault();
 });
 addEventListener('keyup', e => { if (E) E.key[e.code] = false; }); addEventListener('blur', () => { if (E) for (const k in E.key) E.key[k] = false; });
 const turn = (x, y, k) => { E.look.yaw -= x * k; E.look.pitch = clamp(E.look.pitch - y * k, -1.5, 1.5); }, pt = {};
