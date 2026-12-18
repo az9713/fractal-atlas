@@ -34,7 +34,7 @@ WORLD({
   text: 'A real soot grain is a few hundred to a few thousand balls, each about 30 nanometres wide. The model here joins equal clusters in pairs, from random directions. Fresh soot has a dimension of 1.7 to 1.9, and this one number helps to predict how soot absorbs light.',
   P: { seed: 5 }, controls: [{ b: 'New soot grain', ...NEW }],
   live(P) { return `1,024 balls. Radius of gyration: ${this.rg.toFixed(1)} ball widths.`; }, flyOnly: true, view: { yaw: 40, up: 10, far: 1.1 },
-  look: { shine: .55, mirror: .10, grain: .25, size: 1.2 }, sky: { ...SKY.warm, a: [.98, .52, .22], b: [.55, .26, .16], c: [.14, .08, .10], light: [2.3, 1.6, .9], amb: [.46, .34, .32], fog: .0016, clouds: .3 },
+  look: { shine: .55, mirror: .10, grain: .25, size: 1.2 }, sky: { ...SKY.warm, a: [.98, .52, .22], b: [.55, .26, .16], c: [.14, .08, .10], light: [2.3, 1.6, .9], amb: [.46, .34, .32], fog: .0003, clouds: .3 },
   make(K, P) { const C = Grow.bcca(10, P.seed); this.rg = gyr(C); const r = RNG(1); for (const p of C) { const v = .085 + .05 * r(); K.ball(p, .53, [v * 1.1, v, v * .95]); } K.fit(230, 'centre'); },
   tour: [['start', 'This is one speck of soot from a flame. Real specks are less than a thousandth of a millimetre wide.'], ['near', 'It is made of nearly equal balls. Each ball grew in the flame, and then the balls met and stuck.'], ['side', 'The arms are thin, so light reaches almost every ball.'], ['top', 'The number of balls grows with about the power 1.8 of the width. This is why the shape matters when people estimate how soot warms the climate.']]
 });
