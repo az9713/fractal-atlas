@@ -49,3 +49,16 @@ for (const H of [.3, .7]) {
   console.log('island H', H, '| row spectrum slope, k 4..64:', ((n * xy - sx * sy) / (n * xx - sx * sx)).toFixed(3), 'theory', (-(2 * H + 1)).toFixed(3));
 }
 { box.out.synth({ H: .7, seed: 11 }, { x: .66, y: .42, z: .42 }); let a = 1e9, b = -1e9; for (const h of box.out.hgt) { a = Math.min(a, h); b = Math.max(b, h); } console.log('island default heights, m:', a.toFixed(1), 'to', b.toFixed(1)); }
+
+/* 5. Mandelbox: axis symmetry, and the share of the surface that faces the weakest direction in small patches */
+{ const de = (x, y, z) => W.mandelbox.de(x, y, z, { s: '2.8' }); let m = 0;
+  for (let i = 0; i < 30000; i++) { const [x, y, z] = [R(4.2), R(4.2), R(4.2)], d = de(x, y, z); for (const e of [de(y, z, x), de(z, y, x), de(-x, y, z), de(x, y, -z)]) m = Math.max(m, Math.abs(e - d) / Math.max(d, 1e-9)); }
+  console.log('mandelbox: largest relative change when axes are swapped or flipped', m.toExponential(1)); assert(m < 1e-6);
+  const unit = () => { for (;;) { const u = [R(1), R(1), R(1)], l = Math.hypot(...u); if (l <= 1 && l > .01) return u.map(v => v / l); } };
+  const trace = (p, far, tol) => { const u = unit(); let t = 0; for (let i = 0; i < 300; i++) { const q = p.map((v, k) => v + u[k] * t), d = de(...q); if (d < tol) return t && q; t += d; if (t > far) return 0; } return 0; };
+  const least = A => { for (let k = 0; k < 30; k++) for (const [p, q] of [[0, 1], [0, 2], [1, 2]]) { const t = .5 * Math.atan2(2 * A[p][q], A[q][q] - A[p][p]), c = Math.cos(t), s = Math.sin(t); for (const r of A) [r[p], r[q]] = [c * r[p] - s * r[q], s * r[p] + c * r[q]]; for (let i = 0; i < 3; i++) [A[p][i], A[q][i]] = [c * A[p][i] - s * A[q][i], s * A[p][i] + c * A[q][i]]; } return Math.min(A[0][0], A[1][1], A[2][2]); };   // smallest eigenvalue, Jacobi
+  for (const L of [.2, .02, .002]) { const out = [];
+    while (out.length < 120) { const h = trace([R(4.2), R(4.2), R(4.2)], 4, L * .002), A = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]; let n = 0; if (!h || Math.max(...h.map(Math.abs)) > 4.23) continue;
+      for (let k = 0; k < 200; k++) { const q = trace(h.map(v => v + R(L)), L, L * .004), e = L * .002; if (!q) continue; const g = [0, 1, 2].map(j => { const a = q.slice(), b = q.slice(); a[j] += e; b[j] -= e; return de(...a) - de(...b); }), l = Math.hypot(...g); if (!l) continue; n++; for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) A[a][b] += g[a] * g[b] / l / l; }
+      if (n > 30) out.push(least(A) / n); }
+    out.sort((a, b) => a - b); console.log('   patch half-size', (L * 70 / 4.23).toFixed(3), 'm: smallest share, median', out[60].toFixed(3), 'lowest', out[0].toFixed(3)); assert(out[60] > .1); } }

@@ -246,6 +246,30 @@ $$\boxed{f(p)=0.85\,\frac{|z_n|}{\rho_n}}\tag{8.4}$$
 </table></div>
 <p>For the positive scales, these values agree with Lowe's quoted radius $2(s+1)/(s-1)$ to within 0.02. That formula gives 6, 4.22 and 3.6. At $s=2$ and $s=-1.5$ there is no straight way in from the front. This is why the default is 2.8.</p>
 
+<h3>Is it a fractal in all three directions?</h3>
+<p>From some positions, the long side walls look smooth in the direction that goes into the screen. But the shape has the same detail in depth as it has sideways and upward.</p>
+<p>The formula cannot prefer a direction. Steps (8.1) to (8.3) do the same thing to $x$, $y$ and $z$. Let $g$ be any swap or flip of the axes. The box fold works on each coordinate alone and is odd, so $B(gv)=g\,B(v)$. The ball fold depends only on the length, so $\mu(gv)=\mu(v)$. Thus, if the start point becomes $gp$, each $z_n$ becomes $gz_n$ and $\rho_n$ does not change:</p>
+$$f(gp)=f(p)\quad\text{for all 48 symmetries } g \text{ of the cube.}\tag{8.5}$$
+<p>This rule applies to the full shape. A small area could still be smooth along one direction, like a groove. To test this, take a small cube around a point on the surface. Sample the surface directions $n$ in it, and compute the mean</p>
+$$A=\operatorname{mean}\bigl(n\,n^{\mathsf T}\bigr).\tag{8.6}$$
+<p>The three eigenvalues of $A$ are positive or zero, and their sum is 1. They give the share of the surface that faces each of three directions at right angles. If the patch were smooth along one direction, the smallest share would be 0. If all directions were equal, it would be $1/3$. I measured about 400 random patches of each size, at $s=2.8$:</p>
+<div class="tbl"><table>
+<tr><th>Half-size of the patch</th><th>Share facing $x$, $y$, $z$</th><th>Smallest share, median</th><th>Patches with a share below 0.05</th></tr>
+<tr><td>3.3 m</td><td>0.332, 0.329, 0.339</td><td>0.240</td><td>0</td></tr>
+<tr><td>33 cm</td><td>0.340, 0.331, 0.330</td><td>0.227</td><td>0</td></tr>
+<tr><td>3.3 cm</td><td>0.330, 0.338, 0.332</td><td>0.219</td><td>0</td></tr>
+</table></div>
+<p>No patch was smooth along one direction. The points are random, so a new run gives slightly different numbers.</p>
+<p>These are the likely reasons for the smooth look. They come from the drawing method, and I did not test them one by one:</p>
+<ul>
+<li>You see a side wall almost edge-on. Its depth fills only a few pixels, so the detail becomes thin lines.</li>
+<li>The blocks in front hide the gaps and steps behind them.</li>
+<li>The limit (2.3) removes detail smaller than about half a pixel. On a steep wall, the detail in depth goes first.</li>
+<li>The shape has many blocks, and some faces look flat until you move closer.</li>
+</ul>
+<p>To see the detail, fly to a side wall and turn to face it.</p>
+<p>The <a href="#island">fractal island</a> is different. It has one height above each point of the ground, so it has no caves and no overhangs.</p>
+
 <h2 id="island">9. Fractal island</h2>
 <figure><div class="pair"><img src="../assets/screens/plate-15-1.jpg" alt="Plate 15.1: blocky green and brown hills beside a graph"><img src="../worlds/posters/fractal-island.jpg" alt="The island world: a green shore with mountains behind"></div>
 <figcaption>Left: <a href="https://az9713.github.io/fractal-atlas/#t15-1">plate 15.1</a> draws vertical strips. Right: <a href="../worlds/#fractal-island">the world</a> draws a solid surface with water and shadows.</figcaption></figure>
@@ -302,11 +326,11 @@ $$X=\text{sky}+(I_c-\text{sky})\,e^{-(\gamma t)^{1.35}},\qquad \mathcal T(X)=\Bi
 <p>The body is a ball with a radius of $0.42$ m, tested at two heights. If $D(P)\lt0.42$, the ball touches a wall. The program moves the visitor straight out:</p>
 $$P\leftarrow P+\bigl(0.42-D(P)\bigr)\frac{\nabla D(P)}{|\nabla D(P)|}.\tag{11.1}$$
 <p>The gradient comes from differences over ±0.03 m. If the upward part of the direction is more than 0.5, the surface is a floor, and you can stand on it. A fast move is divided into parts of at most 0.3 m, so you cannot go through a wall in one frame.</p>
-<p>On foot, you move at 6 m/s, or 13 m/s with Shift. A jump starts at 6.5 m/s, and gravity is 18 m/s². So a jump is about $6.5^2/(2\cdot18)\approx1.17$ m high. Your eyes are 1.7 m above the floor. If you are more than 0.12 local units outside the box of the shape, the wall test uses the distance to the box.</p>
+<p>On foot, you move at $6m$ m/s, or $13m$ m/s with Shift. The number $m$ is the Speed control. It goes from 0.5 to 6, and the start value is 2. A jump starts at 6.5 m/s, and gravity is 18 m/s². So a jump is about $6.5^2/(2\cdot18)\approx1.17$ m high. Your eyes are 1.7 m above the floor. If you are more than 0.12 local units outside the box of the shape, the wall test uses the distance to the box.</p>
 <h3>Speed that follows the free space</h3>
 <p>A fixed speed is too fast near a small detail and too slow in open space. When you fly, the speed limit is</p>
-$$v=\min\bigl(30,\;\max(1.1\,D,\;0.004)\bigr)\ \text{m/s},\tag{11.2}$$
-<p>or, with Shift, $\min(70,\max(2D,0.004))$. Near a solid ground, the height above the ground also limits the speed. If you fly straight at a wall, $D$ falls at the rate $1.1D$. So $D(t)=D_0e^{-1.1t}$, and the distance halves every $\ln2/1.1\approx0.63$ s. The wall looks larger by the same factor in each second, so new detail appears at a steady pace. You stop 4 mm from the surface. Each frame also moves you by no more than half of the free distance.</p>
+$$v=m\,\min\bigl(30,\;\max(1.1\,D,\;0.004)\bigr)\ \text{m/s},\tag{11.2}$$
+<p>or, with Shift, $m\min(70,\max(2D,0.004))$. Near a solid ground, the height above the ground also limits the speed. If you fly straight at a wall, $D$ falls at the rate $1.1mD$. So $D(t)=D_0e^{-1.1mt}$, and the distance halves every $\ln2/(1.1m)$ seconds. At the start value $m=2$, this is about 0.32 s. The wall looks larger by the same factor in each second, so new detail appears at a steady pace. You stop 4 mm from the surface. Each frame also moves you by no more than half of the free distance. An estimate can be too long, so the program also cancels a move that ends inside the shape.</p>
 <h3>Picture speed</h3>
 <p>The number of pixels changes with the computer. If a frame takes more than 25 ms on average, the program multiplies the resolution by 0.84. If it takes less than 18 ms, the program multiplies it by 1.06. The resolution scale stays between 0.25 and 1.</p>
 

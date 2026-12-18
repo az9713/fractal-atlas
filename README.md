@@ -14,7 +14,7 @@ The home page map is part of the idea. It is a fractal: ten discs in a ring, eac
 
 [**Open the 3D gallery →**](https://az9713.github.io/fractal-atlas/worlds/) &nbsp;·&nbsp; [**How the 3D worlds were made, with all the mathematics →**](https://az9713.github.io/fractal-atlas/docs/fractal-worlds.html)
 
-Click a picture to enter that world in your browser. You need WebGL 2; there is nothing to install. Move with W A S D, look with the mouse, hold Shift to go faster, and press F to fly. On a touch screen, drag on the left half to move and on the right half to look.
+Click a picture to enter that world in your browser. You need WebGL 2; there is nothing to install. Move with W A S D, look with the mouse, hold Shift to go faster, and press F to fly. Turn the mouse wheel, or use the Speed slider, to change the speed of all movement. On a touch screen, drag on the left half to move and on the right half to look.
 
 <table>
 <tr>

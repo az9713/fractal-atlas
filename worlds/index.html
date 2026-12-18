@@ -61,7 +61,7 @@ button:hover{border-color:var(--b)}button[aria-pressed=true]{background:var(--b)
   <canvas id="c" tabindex="0" aria-label="3D fractal world"></canvas>
   <div id="dot"></div>
   <div id="nav"><button id="back">All worlds</button><i></i><button id="home">Go to start</button><button id="fly" aria-pressed="false">Fly</button><button id="info" aria-pressed="true">Info</button></div>
-  <section id="card"><h1 id="ct"></h1><p id="live"></p><div id="ctls"></div><p id="cp"></p><a id="ca" target="_blank" rel="noopener"></a></section>
+  <section id="card"><h1 id="ct"></h1><p id="live"></p><div id="ctls"></div><div class="ctl"><label for="speed">Speed</label><input id="speed" type="range" min="0.5" max="6" step="0.5" value="2"><output id="speedv" for="speed">2×</output></div><p id="cp"></p><a id="ca" target="_blank" rel="noopener"></a></section>
   <div id="stick" hidden><b></b></div>
   <div id="lift" hidden><button id="up">Up</button><button id="down">Down</button></div>
   <div id="tip" role="status" hidden></div>
@@ -78,6 +78,8 @@ const $ = i => document.getElementById(i), cv = $('c'), NAME = document.title; l
 function tip(s) { $('tip').textContent = s; $('tip').hidden = false; clearTimeout(tipT); tipT = setTimeout(() => $('tip').hidden = true, 6000); }
 function fly(v) { v = E.setFly(v); $('fly').setAttribute('aria-pressed', v); $('lift').hidden = !(v && E.coarse); }
 function lock() { if (E && E.coarse) return; try { const p = cv.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+function pace(v) { E.speed = v; $('speed').value = E.speed; $('speedv').textContent = E.speed + '×'; }
+$('speed').oninput = e => pace(+e.target.value);
 function controls(w) {
   $('ctls').replaceChildren(...(w.controls || []).map(c => {
     const d = document.createElement('div'); d.className = 'ctl'; const el = (t, x) => { const e = document.createElement(t); if (x !== undefined) e.textContent = x; d.append(e); return e; };
@@ -100,7 +102,7 @@ function enter(id, saved) {
     E.open(w, saved && saved.P); if (saved && saved.m) { E.me.set(...saved.m); E.look.yaw = saved.l[0]; E.look.pitch = saved.l[1]; }
     $('ct').textContent = w.title; $('cp').textContent = w.text; $('ca').textContent = `Plate ${w.plate[0]}: ${w.plate[2]}`; $('ca').href = 'https://az9713.github.io/fractal-atlas/#' + w.plate[1]; controls(w);
     $('fly').hidden = !!w.flyOnly; fly(saved ? saved.f : E.flying); $('card').hidden = innerWidth < 700; $('info').setAttribute('aria-pressed', !$('card').hidden); $('wait').hidden = true; cv.focus();
-    tip(E.coarse ? 'Move: drag on the left half. Look: drag on the right half.' + (w.flyOnly ? '' : ' Tap Fly to leave the ground.') : 'Move: W A S D. Look: mouse. Fast: Shift. ' + (w.flyOnly ? 'Up: Space. Down: Q. ' : 'Jump: Space. Fly: F. ') + 'Free the mouse: Esc.');
+    tip(E.coarse ? 'Move: drag on the left half. Look: drag on the right half.' + (w.flyOnly ? '' : ' Tap Fly to leave the ground.') : 'Move: W A S D. Look: mouse. Fast: Shift. Speed: mouse wheel. ' + (w.flyOnly ? 'Up: Space. Down: Q. ' : 'Jump: Space. Fly: F. ') + 'Free the mouse: Esc.');
   }, 60);
 }
 function leave() { opening++; if (document.pointerLockElement) document.exitPointerLock(); if (E) E.close(); $('stage').hidden = true; $('hall').hidden = false; document.body.classList.remove('in'); document.title = NAME; }
@@ -119,6 +121,7 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => { if (E) E.key[e.code] = false; }); addEventListener('blur', () => { if (E) for (const k in E.key) E.key[k] = false; });
 const turn = (x, y, k) => { E.look.yaw -= x * k; E.look.pitch = clamp(E.look.pitch - y * k, -1.5, 1.5); }, pt = {};
 addEventListener('mousemove', e => { if (E && document.pointerLockElement === cv) turn(clamp(e.movementX, -200, 200), clamp(e.movementY, -200, 200), .0022); });
+cv.addEventListener('wheel', e => { e.preventDefault(); if (E && E.world && !e.ctrlKey && e.deltaY) { pace(E.speed - Math.sign(e.deltaY) * .5); tip(`Speed ${E.speed}×`); } }, { passive: false });
 cv.addEventListener('pointerdown', e => {
   if (!E) return; if (e.pointerType === 'mouse' && document.pointerLockElement !== cv) lock(); const left = e.pointerType !== 'mouse' && e.clientX < innerWidth / 2 && !Object.values(pt).some(p => p.left);
   pt[e.pointerId] = { x: e.clientX, y: e.clientY, left }; try { cv.setPointerCapture(e.pointerId); } catch (_) {} if (left) { $('stick').hidden = false; $('stick').style.left = e.clientX + 'px'; $('stick').style.top = e.clientY + 'px'; }

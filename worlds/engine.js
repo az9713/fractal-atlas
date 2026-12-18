@@ -82,7 +82,7 @@ function Engine(canvas) {
   for (const k of ['skyA', 'skyB', 'skyC', 'light', 'amb']) U[k] = { value: new T.Vector3() };
   const me = new T.Vector3(), vel = new T.Vector3(), tmp = new T.Vector3(), nrm = new T.Vector3(), dirF = new T.Vector3(), dirR = new T.Vector3();
   const look = { yaw: 0, pitch: 0 }, key = {}, input = { x: 0, y: 0, up: 0 }, EYE = 1.7, RAD = .42;
-  let w = null, P = null, scene = null, marchU = null, flying = false, onFloor = false, frames = 0, ema = 16, cool = 0, last = 0, hook = () => {};
+  let w = null, P = null, scene = null, marchU = null, flying = false, onFloor = false, frames = 0, ema = 16, cool = 0, last = 0, speed = 2, hook = () => {};
   const coarse = matchMedia('(pointer:coarse)').matches, still = matchMedia('(prefers-reduced-motion:reduce)').matches; let scale = coarse ? .5 : .8;
 
   /* distance to the fractal, in metres, from a point in metres */
@@ -107,13 +107,14 @@ function Engine(canvas) {
     const run = down('ShiftLeft', 'ShiftRight') || Math.hypot(input.x, input.y) > .95, cp = flying ? Math.cos(look.pitch) : 1;
     dirR.set(Math.cos(look.yaw), 0, -Math.sin(look.yaw)); dirF.set(-Math.sin(look.yaw) * cp, flying ? Math.sin(look.pitch) : 0, -Math.cos(look.yaw) * cp);
     if (flying) {
-      const open = Math.min(dist(me), Math.max(me.y - base(), 1.2)), v = Math.min(run ? 70 : 30, Math.max(open * (run ? 2 : 1.1), .004));   // speed follows the free distance
+      const open = Math.min(dist(me), Math.max(me.y - base(), 1.2)), v = speed * Math.min(run ? 70 : 30, Math.max(open * (run ? 2 : 1.1), .004));   // speed follows the free distance
       const want = dirF.multiplyScalar(f).addScaledVector(dirR, r); want.y += down('Space', 'KeyE') - down('KeyQ', 'KeyC') + input.up;
       vel.lerp(want.multiplyScalar(v), 1 - Math.exp(-dt * 7)); const lim = open * .5, l = vel.length() * dt; if (l > lim) vel.multiplyScalar(lim / l);
-      me.addScaledVector(vel, dt); const d = dist(me); if (d < .004) me.addScaledVector(grad(me, 5e-4), .004 - d);
+      tmp.copy(me).addScaledVector(vel, dt); if (open > 0 && dist(tmp) === 0) vel.set(0, 0, 0); else me.copy(tmp);   // an estimate can be too long: never enter the solid
+      const d = dist(me); if (d < .004) me.addScaledVector(grad(me, 5e-4), .004 - d);
       me.y = Math.max(me.y, base() + .6);
     } else {
-      const sp = run ? 13 : 6, k = 1 - Math.exp(-dt * 12); vel.x = mix(vel.x, (dirF.x * f + dirR.x * r) * sp, k); vel.z = mix(vel.z, (dirF.z * f + dirR.z * r) * sp, k);
+      const sp = speed * (run ? 13 : 6), k = 1 - Math.exp(-dt * 12); vel.x = mix(vel.x, (dirF.x * f + dirR.x * r) * sp, k); vel.z = mix(vel.z, (dirF.z * f + dirR.z * r) * sp, k);
       if (onFloor && key.Space) vel.y = 6.5; vel.y = Math.max(vel.y - 18 * dt, -50);
       const n = Math.ceil(vel.length() * dt / .3) || 1, g0 = w.ground ? w.ground.y * w.unit : 0; let floor = false;
       for (let i = 0; i < n; i++) {
@@ -148,6 +149,7 @@ function Engine(canvas) {
 
   const api = {
     me, look, key, input, U, EYE, coarse, dist: () => dist(me), get flying() { return flying; }, get world() { return w; }, get P() { return P; }, get ema() { return ema; }, get scale() { return scale; }, get frames() { return frames; },
+    get speed() { return speed; }, set speed(v) { speed = clamp(v, .5, 6); },
     set hook(f) { hook = f; }, setFly(v) { flying = v || !!w.flyOnly; vel.set(0, 0, 0); return flying; },
     mat: (fs, o = {}) => new T.ShaderMaterial({ uniforms: { ...U, ...(o.u || {}) }, vertexShader: o.vs || 'varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }', fragmentShader: COMMON + fs, side: o.side ?? T.FrontSide, depthWrite: o.dw ?? true, depthTest: o.dt ?? true }),
     open(def, saved) {
