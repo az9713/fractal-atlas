@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Fractal worlds</title>
-<meta name="claude:search" content="A gallery of 3D fractal worlds, one picture panel for each world. Click a panel to walk or fly in first person through a Menger sponge, a Mandelbox, a quaternion Julia set, a Tetrabrot tower, a slice of a 4D sponge, or a fractal island. Dark page with large pictures; also called a 3D fractal explorer or walkable fractal museum.">
+<meta name="claude:search" content="A gallery of 73 3D fractal worlds, one picture panel for each world, with a search box and groups. Click a panel to walk or fly in first person through a Menger sponge, a coral reef, a cave, a lightning storm, a lettuce leaf, the cosmic web and more. Each world has sliders and a guided tour with captions. Dark page with large pictures; also called a 3D fractal explorer or walkable fractal museum.">
 <style>
 :root{--bg:#0f172a;--card:#1e293b;--ink:#e2e8f0;--ink2:#cbd5e1;--mut:#94a3b8;--a:#fb923c;--b:#2dd4bf;--line:#334155}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -23,7 +23,15 @@ a{color:var(--b)}
 .panel span{position:absolute;inset:auto 0 0;padding:64px 16px 14px;background:linear-gradient(to top,#0b1222f2 25%,#0b122299 65%,transparent)}
 .panel b{display:block;font-size:22px;line-height:1.2}
 .panel small{display:block;font-size:15px;color:#e2e8f0;margin-top:3px}
-@media(prefers-reduced-motion:reduce){.panel img{transition:none}}
+#find{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 10px}
+#q{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px 12px;width:min(100%,260px)}#q::placeholder{color:var(--mut)}
+#groups{display:flex;flex-wrap:wrap;gap:8px}#groups button{font-size:15px}
+#count{margin:0 0 14px;color:var(--mut);font-size:15px}
+#cap{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(640px,calc(100vw - 24px));background:#0f172aee;border-radius:12px;padding:14px 18px;font-size:18px;line-height:1.45;z-index:1}
+#cap p{margin:0 0 8px}#cap div{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}#cap i{flex:1;font-style:normal}#cap button{font-size:14px}
+#stage.tour #card,#stage.tour #tip,#stage.tour #dot,#stage.tour #lift{display:none}
+#shut{position:fixed;inset:0;background:#05080f;opacity:0;pointer-events:none;transition:opacity .4s}#shut.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.panel img,#shut{transition:none}}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 button{font:inherit;color:var(--ink);background:#0f172ae0;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px 14px;cursor:pointer}
 button:hover{border-color:var(--b)}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#06231f;font-weight:600}
@@ -50,34 +58,51 @@ button:hover{border-color:var(--b)}button:disabled{opacity:.45;cursor:default}bu
 <body>
 <main id="hall">
   <h1>Fractal worlds</h1>
-  <p>Each panel opens one fractal as a 3D world. Walk or fly through it, and change it while you are inside. The mathematics of each shape is in the <a href="https://az9713.github.io/fractal-atlas/" target="_blank" rel="noopener">fractal atlas</a>.</p>
-  <div id="panels">
-    <a class="panel" href="#menger-sponge"><img src="posters/menger-sponge.jpg" alt=""><span><b>Menger sponge</b><small>Walk through a cube full of square tunnels, 243 metres wide.</small></span></a>
-    <a class="panel" href="#mandelbox"><img src="posters/mandelbox.jpg" alt=""><span><b>Mandelbox</b><small>Fly into a shape that shows new detail each time you get closer.</small></span></a>
-    <a class="panel" href="#fractal-island"><img src="posters/fractal-island.jpg" alt=""><span><b>Fractal island</b><small>Walk from a green shore to mountains made of random waves.</small></span></a>
-    <a class="panel" href="#quaternion-julia"><img src="posters/quaternion-julia.jpg" alt=""><span><b>Quaternion Julia set</b><small>Circle a floating shape cut out of four-dimensional space.</small></span></a>
-    <a class="panel" href="#tetrabrot"><img src="posters/tetrabrot.jpg" alt=""><span><b>Tetrabrot</b><small>Walk to a desert tower made from two Mandelbrot sets.</small></span></a>
-    <a class="panel" href="#hypersponge"><img src="posters/hypersponge.jpg" alt=""><span><b>Sponge from four dimensions</b><small>Move a slider along the fourth dimension, and the building changes around you.</small></span></a>
-  </div>
+  <p>Each panel opens one world made from one plate of the atlas. Walk or fly through it, change it, or press T for a guided tour. Some shapes are fractals, some only look like it, and each world says which. The mathematics is in the <a href="https://az9713.github.io/fractal-atlas/" target="_blank" rel="noopener">fractal atlas</a>.</p>
+  <div id="find"><label for="q">Search</label><input id="q" type="search" placeholder="coral, sponge, 13.1" autocomplete="off"><div id="groups" role="group" aria-label="Kinds of world"></div></div>
+  <p id="count" role="status"></p>
+  <div id="panels"></div>
 </main>
 <div id="stage" hidden>
   <canvas id="c" tabindex="0" aria-label="3D fractal world"></canvas>
-  <div id="dot"></div>
-  <div id="nav"><button id="back">All worlds</button><i></i><button id="less" hidden>Smaller</button><button id="more" hidden>Larger</button><button id="home">Go to start</button><button id="fly" aria-pressed="false">Fly</button><button id="info" aria-pressed="true">Info</button></div>
+  <div id="shut"></div><div id="dot"></div>
+  <div id="nav"><button id="back">All worlds</button><i></i><button id="less" hidden>Smaller</button><button id="more" hidden>Larger</button><button id="tour" aria-pressed="false">Tour</button><button id="home">Go to start</button><button id="fly" aria-pressed="false">Fly</button><button id="info" aria-pressed="true">Info</button></div>
   <section id="card"><h1 id="ct"></h1><p id="live"></p><div id="ctls"></div><div class="ctl"><label for="speed">Speed</label><input id="speed" type="range" min="0.5" max="6" step="0.5" value="2"><output id="speedv" for="speed">2×</output></div><dl id="keys" aria-label="Controls"></dl><p id="cp"></p><a id="ca" target="_blank" rel="noopener"></a></section>
   <div id="stick" hidden><b></b></div>
   <div id="lift" hidden><button id="up">Up</button><button id="down">Down</button></div>
   <div id="tip" role="status" hidden></div>
+  <div id="cap" hidden><p id="capt" role="status"></p><div><i id="capn"></i><button id="next">Next</button><button id="stop">End tour</button></div></div>
   <div id="wait" hidden>Building the world…</div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous"></script>
+<script src="kit.js"></script>
 <script src="engine.js"></script>
 <script src="worlds/island.js"></script>
 <script src="worlds/sponges.js"></script>
 <script src="worlds/formulas.js"></script>
+<script src="worlds/clusters.js"></script>
+<script src="worlds/points.js"></script>
+<script src="worlds/branches.js"></script>
+<script src="worlds/living.js"></script>
 <script>
 {
 const $ = i => document.getElementById(i), cv = $('c'), NAME = document.title; let E = null, tipT = 0, shown = 0, opening = 0;
+const L = Object.values(WORLDS), GROUPS = [...new Set(L.map(w => w.group))]; let pick = '';
+$('panels').replaceChildren(...L.map(w => {
+  const a = document.createElement('a'), im = document.createElement('img'), s = document.createElement('span'), b = document.createElement('b'), m = document.createElement('small'); a.className = 'panel'; a.href = '#' + w.id; im.src = `posters/${w.id}.jpg`; im.alt = ''; im.loading = 'lazy';
+  b.textContent = w.title; m.textContent = w.line; s.append(b, m); a.append(im, s); w.panel = a; w.words = [w.title, w.line, w.text, w.group, ...w.plate].join(' ').toLowerCase(); return a;
+}));
+$('groups').replaceChildren(...['', ...GROUPS].map(g => { const b = document.createElement('button'); b.textContent = g || 'All'; b.value = g; b.onclick = () => { pick = g; filter(); }; return b; }));
+function filter() {
+  const q = $('q').value.toLowerCase().split(/\s+/).filter(Boolean); let n = 0; for (const w of L) { const v = (!pick || w.group === pick) && q.every(t => /^\d+\.\d*$/.test(t) ? w.plate[0].startsWith(t) : w.words.includes(t)); w.panel.hidden = !v; n += v; }
+  for (const b of $('groups').children) b.setAttribute('aria-pressed', b.value === pick); $('count').textContent = n === L.length ? `${n} worlds` : n ? `${n} of ${L.length} worlds` : 'No world matches. Try a shorter word, or choose All.';
+}
+$('q').oninput = filter; filter();
+function say(i, text, cut) {
+  const on = i >= 0; $('stage').classList.toggle('tour', on); $('cap').hidden = !on; $('tour').setAttribute('aria-pressed', on); if (!on) { $('shut').classList.remove('on'); fly(E.flying); return; }
+  if (cut) { $('shut').classList.add('on'); setTimeout(() => $('shut').classList.remove('on'), 480); } $('capt').textContent = text; $('capn').textContent = `Stop ${i + 1} of ${E.world.tour.length}`; $('next').textContent = i + 1 < E.world.tour.length ? 'Next' : 'Finish';
+}
+function tour() { if (E.trip) E.tour(null); else if (E.tour(say)) { $('fly').setAttribute('aria-pressed', true); } cv.focus(); }
 function tip(s) { $('tip').textContent = s; $('tip').hidden = false; clearTimeout(tipT); tipT = setTimeout(() => $('tip').hidden = true, 6000); }
 function fly(v) { v = E.setFly(v); $('fly').setAttribute('aria-pressed', v); $('lift').hidden = !(v && E.coarse); }
 function shrink(d) {
@@ -95,7 +120,7 @@ function controls(w) {
     if (c.opts) for (const o of c.opts) { const b = el('button', o.replace('-', '−')); b.setAttribute('aria-pressed', E.P[c.k] === o); b.onclick = () => { E.P[c.k] = o; E.changed(c.k); for (const x of d.querySelectorAll('button')) x.setAttribute('aria-pressed', x === b); }; }
     else {
       const i = el('input'), o = el('output', E.P[c.k]); i.type = 'range'; i.min = c.min; i.max = c.max; i.step = c.st; i.value = E.P[c.k]; i.id = 'ctl-' + c.k; l.htmlFor = i.id;
-      const set = () => { E.P[c.k] = +i.value; E.changed(c.k); }; i.oninput = () => { o.textContent = i.value; if (!c.slow) set(); }; if (c.slow) i.onchange = set;
+      const set = () => { E.P[c.k] = +i.value; slow(() => E.changed(c.k)); }, slow = f => { if (!E.world.make || c.k === 'grow' || !c.slow) return f(); $('wait').textContent = 'Building the world…'; $('wait').hidden = false; setTimeout(() => { f(); $('wait').hidden = true; }, 40); }; i.oninput = () => { o.textContent = i.value; if (!c.slow) set(); }; if (c.slow) i.onchange = set;
     }
     return d;
   }));
@@ -109,8 +134,8 @@ function enter(id, saved) {
     E.open(w, saved && saved.P); if (saved && saved.m) { E.me.set(...saved.m); E.look.yaw = saved.l[0]; E.look.pitch = saved.l[1]; }
     $('ct').textContent = w.title; $('cp').textContent = w.text; $('ca').textContent = `Plate ${w.plate[0]}: ${w.plate[2]}`; $('ca').href = 'https://az9713.github.io/fractal-atlas/#' + w.plate[1]; controls(w);
     $('fly').hidden = !!w.flyOnly; $('less').hidden = $('more').hidden = !w.shrink; fly(saved ? saved.f : E.flying); $('card').hidden = innerWidth < 700; $('info').setAttribute('aria-pressed', !$('card').hidden); $('wait').hidden = true; cv.focus();
-    const keys = E.coarse ? [['Move', 'drag on the left half'], ['Look', 'drag on the right half'], ...(w.flyOnly ? [] : [['Leave the ground', 'tap Fly']])]
-      : [['Move', 'W A S D'], ['Look', 'mouse'], ['Fast', 'Shift'], ['Speed', 'mouse wheel'], ...(w.flyOnly ? [['Up', 'Space'], ['Down', 'Q']] : [['Jump', 'Space'], ['Fly', 'F']]), ...(w.shrink ? [['Smaller', 'Z'], ['Larger', 'X']] : []), ['Menu', 'M'], ['Free the mouse', 'Esc']];
+    const keys = E.coarse ? [['Move', 'drag on the left half'], ['Look', 'drag on the right half'], ...(w.flyOnly ? [] : [['Leave the ground', 'tap Fly']]), ['Guided tour', 'tap Tour']]
+      : [['Move', 'W A S D'], ['Look', 'mouse'], ['Fast', 'Shift'], ['Speed', 'mouse wheel'], ...(w.flyOnly ? [['Up', 'Space'], ['Down', 'Q']] : [['Jump', 'Space'], ['Fly', 'F']]), ...(w.shrink ? [['Smaller', 'Z'], ['Larger', 'X']] : []), ['Tour', 'T'], ['Menu', 'M'], ['Free the mouse', 'Esc']];
     tip(keys.map(k => k.join(': ') + '.').join(' ')); $('keys').replaceChildren(...keys.map(k => { const d = document.createElement('div'); d.append(...k.map((t, i) => Object.assign(document.createElement(i ? 'dd' : 'dt'), { textContent: t }))); return d; }));
   }, 60);
 }
@@ -122,20 +147,21 @@ for (const p of document.querySelectorAll('.panel')) p.addEventListener('click',
 $('back').onclick = () => { location.hash = 'gallery'; };
 $('less').onclick = () => { shrink(1); cv.focus(); }; $('more').onclick = () => { shrink(-1); cv.focus(); };
 $('home').onclick = () => { E.home(); fly(E.flying); cv.focus(); };
+$('tour').onclick = tour; $('next').onclick = () => { E.next(); cv.focus(); }; $('stop').onclick = () => { E.tour(null); cv.focus(); };
 $('fly').onclick = () => { fly(!E.flying); cv.focus(); };
 function card(v) { $('card').hidden = !v; $('info').setAttribute('aria-pressed', v); }
 $('info').onclick = () => card($('card').hidden);
 function menu() { const v = $('card').hidden || document.pointerLockElement === cv; card(v); if (v) document.exitPointerLock(); else { cv.focus(); lock(); } }   // M: free the mouse and show the card, or hide it and take the mouse
 addEventListener('keydown', e => {
   if (!E || !E.world || e.ctrlKey || e.metaKey || e.altKey) return; if (/^(BUTTON|INPUT|A)$/.test(e.target.tagName) && /^(Space|Enter|Arrow|Tab)/.test(e.code)) return;
-  E.key[e.code] = true; if (e.code === 'KeyF' && !e.repeat) fly(!E.flying); if (e.code === 'KeyM' && !e.repeat) menu(); if (e.code === 'KeyZ' && !e.repeat) shrink(1); if (e.code === 'KeyX' && !e.repeat) shrink(-1); if (/^(Space|Arrow)/.test(e.code)) e.preventDefault();
+  E.key[e.code] = true; if (E.trip && /^(Key[WASDQECFZX]|Arrow|Space)/.test(e.code)) E.tour(null); if (e.code === 'KeyT' && !e.repeat) tour(); if (e.code === 'KeyF' && !e.repeat) fly(!E.flying); if (e.code === 'KeyM' && !e.repeat) menu(); if (e.code === 'KeyZ' && !e.repeat) shrink(1); if (e.code === 'KeyX' && !e.repeat) shrink(-1); if (/^(Space|Arrow)/.test(e.code)) e.preventDefault();
 });
 addEventListener('keyup', e => { if (E) E.key[e.code] = false; }); addEventListener('blur', () => { if (E) for (const k in E.key) E.key[k] = false; });
 const turn = (x, y, k) => { E.look.yaw -= x * k; E.look.pitch = clamp(E.look.pitch - y * k, -1.5, 1.5); }, pt = {};
-addEventListener('mousemove', e => { if (E && document.pointerLockElement === cv) turn(clamp(e.movementX, -200, 200), clamp(e.movementY, -200, 200), .0022); });
+addEventListener('mousemove', e => { if (E && !E.trip && document.pointerLockElement === cv) turn(clamp(e.movementX, -200, 200), clamp(e.movementY, -200, 200), .0022); });
 cv.addEventListener('wheel', e => { e.preventDefault(); if (E && E.world && !e.ctrlKey && e.deltaY) { pace(E.speed - Math.sign(e.deltaY) * .5); tip(`Speed ${E.speed}×`); } }, { passive: false });
 cv.addEventListener('pointerdown', e => {
-  if (!E) return; if (e.pointerType === 'mouse' && document.pointerLockElement !== cv) lock(); const left = e.pointerType !== 'mouse' && e.clientX < innerWidth / 2 && !Object.values(pt).some(p => p.left);
+  if (!E) return; if (E.trip) E.tour(null); if (e.pointerType === 'mouse' && document.pointerLockElement !== cv) lock(); const left = e.pointerType !== 'mouse' && e.clientX < innerWidth / 2 && !Object.values(pt).some(p => p.left);
   pt[e.pointerId] = { x: e.clientX, y: e.clientY, left }; try { cv.setPointerCapture(e.pointerId); } catch (_) {} if (left) { $('stick').hidden = false; $('stick').style.left = e.clientX + 'px'; $('stick').style.top = e.clientY + 'px'; }
 });
 cv.addEventListener('pointermove', e => {
@@ -147,8 +173,8 @@ cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end)
 for (const [i, v] of [['up', 1], ['down', -1]]) { $(i).onpointerdown = () => { E.input.up = v; }; $(i).onpointerup = $(i).onpointerleave = $(i).onpointercancel = () => { E.input.up = 0; }; }
 Object.defineProperty(window, 'engine', { get: () => E });             // for tests
 const hot = window.claude && window.claude.hot;
-if (hot && hot.snapshot) hot.snapshot(() => E && E.world ? { id: cur, P: { ...E.P }, m: E.me.toArray(), l: [E.look.yaw, E.look.pitch], f: E.flying } : {});
-const boot = d => route(d && d.id && d.id === location.hash.slice(1) ? d : undefined);
+if (hot && hot.snapshot) hot.snapshot(() => E && E.world ? { id: cur, P: { ...E.P }, m: E.me.toArray(), l: [E.look.yaw, E.look.pitch], f: E.flying } : { q: $('q').value, pick });
+const boot = d => { if (d && d.q !== undefined) { $('q').value = d.q; pick = d.pick || ''; filter(); } route(d && d.id && d.id === location.hash.slice(1) ? d : undefined); };
 if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
 }
 </script>

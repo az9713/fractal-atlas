@@ -9,7 +9,7 @@ const lenText = d => d >= 1 ? d.toFixed(1) + ' m' : d >= .01 ? (d * 100).toFixed
 /* ---------- GLSL that every world can use ---------- */
 const COMMON = `
 precision highp float;
-uniform vec3 sun, skyA, skyB, skyC, light, amb; uniform float time, px, fog, clouds;
+uniform vec3 sun, skyA, skyB, skyC, light, amb; uniform float time, px, fog, clouds, disc, stars;
 float hash(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
 float noise(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
 float fbm(vec2 p){ float f=0.,a=.5; for(int i=0;i<6;i++){ f+=a*noise(p); p=mat2(1.6,1.2,-1.2,1.6)*p; a*=.5; } return f; }
@@ -19,7 +19,8 @@ vec3 sky(vec3 d){
   return c+light*(pow(s,6.)*.14+pow(s,60.)*.2);
 }
 vec3 skyFull(vec3 d){
-  vec3 c=sky(d)+light*smoothstep(.9994,.9998,dot(d,sun))*3.5;
+  vec3 c=sky(d)+disc*light*smoothstep(.9994,.9998,dot(d,sun))*3.5;
+  if(stars>0.&&d.y>-.1){ vec3 a=abs(d); vec2 u=(a.y>a.x&&a.y>a.z?d.xz/a.y:a.x>a.z?d.yz/a.x+7.:d.xy/a.z+19.)*70.; vec2 i=floor(u); float h=hash(i); vec2 o=vec2(hash(i+31.),hash(i+57.))*.6+.2; c+=stars*step(.82,h)*smoothstep(.10,.0,length(fract(u)-o))*pow(hash(i+91.),4.)*1.6*smoothstep(-.02,.25,d.y); }
   if(d.y>.01&&clouds>0.){ float f=fbm(d.xz/(d.y+.12)*1.5+time*.004); c=mix(c,mix(skyA*1.25+.05,skyB*.8+skyA*.25,smoothstep(.45,.75,f)),smoothstep(.5,.8,f)*smoothstep(.01,.2,d.y)*clouds); }
   return c;
 }
@@ -61,7 +62,7 @@ vec3 plain(vec3 p,vec3 d,float t,float unit){                       // the groun
   return c;
 }
 float glass(vec2 p,float a,float u){ vec2 m=p*u, g=abs(fract(m/3.)-.5); float w=px*a/3.+.008; return smoothstep(.5-w*1.5,.5-w*.5,max(g.x,g.y))*(1.-smoothstep(10.,120.,a)); }
-void main(){
+${w.main || `void main(){
   vec3 d=normalize(vD), o=eye, c; float u=unit, zk=fract(zoom), ua=u/pow(3.,zk), tg=1e9, tGlass=1e9, st; vec4 tr; bool cloud=gFoot<-.5;
   if(gY>-1e5&&d.y<-1e-5){ tg=(gY-o.y)/d.y; if(tg<0.) tg=1e9; else { vec2 f=abs((o+d*tg).xz); if(max(f.x,f.y)<gFoot){ tGlass=tg; tg=1e9; } } }
   float t=march(o,d,tg,.42*px,160,tr,st);
@@ -72,18 +73,18 @@ void main(){
   else if(d.y<0.&&gFoot>0.) c=fin(skyC*.06,20.,d); else c=fin(skyFull(d),0.,d);
   if(tGlass<1e8&&(t<0.||tGlass<t)){ vec2 m=(o+d*tGlass).xz; float a=tGlass*u, l=mix(glass(m,a,ua),glass(m,a,ua*3.),zk), f=pow(1.+d.y,4.); c=mix(c,vec3(.72,.95,.92),.05+.28*l+.2*f); }
   gl_FragColor=vec4(c,1.);
-}`;
+}`}`;
 
 /* ---------- engine ---------- */
 function Engine(canvas) {
-  const R = new T.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+  const R = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   if (!R.capabilities.isWebGL2) throw new Error('no WebGL 2');
   const cam = new T.PerspectiveCamera(68, 1, .1, 5000); cam.rotation.order = 'YXZ';
-  const U = { sun: { value: new T.Vector3() }, time: { value: 0 }, px: { value: .001 }, fog: { value: .0008 }, clouds: { value: .8 } };
+  const U = { sun: { value: new T.Vector3() }, time: { value: 0 }, px: { value: .001 }, fog: { value: .0008 }, clouds: { value: .8 }, disc: { value: 1 }, stars: { value: 0 } };
   for (const k of ['skyA', 'skyB', 'skyC', 'light', 'amb']) U[k] = { value: new T.Vector3() };
   const me = new T.Vector3(), vel = new T.Vector3(), tmp = new T.Vector3(), nrm = new T.Vector3(), dirF = new T.Vector3(), dirR = new T.Vector3();
   const look = { yaw: 0, pitch: 0 }, key = {}, input = { x: 0, y: 0, up: 0 }, EYE = 1.7, RAD = .42;
-  let w = null, P = null, scene = null, marchU = null, flying = false, onFloor = false, frames = 0, ema = 16, cool = 0, last = 0, speed = 2, anim = null, hook = () => {};
+  let w = null, P = null, K = null, trip = null, scene = null, marchU = null, flying = false, onFloor = false, frames = 0, ema = 16, cool = 0, last = 0, speed = 2, anim = null, hook = () => {};
   const coarse = matchMedia('(pointer:coarse)').matches, still = matchMedia('(prefers-reduced-motion:reduce)').matches; let scale = coarse ? .5 : .8;
 
   /* distance to the fractal, in metres, from a point in metres */
@@ -111,18 +112,18 @@ function Engine(canvas) {
       const open = Math.min(dist(me), Math.max(me.y - base(), 1.2)), v = speed * Math.min(run ? 70 : 30, Math.max(open * (run ? 2 : 1.1), .004));   // speed follows the free distance
       const want = dirF.multiplyScalar(f).addScaledVector(dirR, r); want.y += down('Space', 'KeyE') - down('KeyQ', 'KeyC') + input.up;
       vel.lerp(want.multiplyScalar(v), 1 - Math.exp(-dt * 7)); const lim = open * .5, l = vel.length() * dt; if (l > lim) vel.multiplyScalar(lim / l);
-      tmp.copy(me).addScaledVector(vel, dt); if (open > 0 && dist(tmp) === 0) vel.set(0, 0, 0); else me.copy(tmp);   // an estimate can be too long: never enter the solid
+      tmp.copy(me).addScaledVector(vel, dt); if (open > 0 && dist(tmp) <= 0) vel.set(0, 0, 0); else me.copy(tmp);   // an estimate can be too long: never enter the solid
       const d = dist(me), c = Math.max(.004, 8e-6 * w.unit); if (d < c) me.addScaledVector(grad(me, 5e-4), c - d);   // stay outside the hit tolerance of march()
       me.y = Math.max(me.y, base() + .6);
     } else {
       const sp = speed * (run ? 13 : 6), k = 1 - Math.exp(-dt * 12); vel.x = mix(vel.x, (dirF.x * f + dirR.x * r) * sp, k); vel.z = mix(vel.z, (dirF.z * f + dirR.z * r) * sp, k);
       if (onFloor && key.Space) vel.y = 6.5; vel.y = Math.max(vel.y - 18 * dt, -50);
-      const n = Math.ceil(vel.length() * dt / .3) || 1, g0 = w.ground ? w.ground.y * w.unit : 0; let floor = false;
+      const n = Math.ceil(vel.length() * dt / .3) || 1, g0 = w.ground ? w.ground.y * w.unit : 0, x0 = me.x, y0 = me.y, z0 = me.z; let floor = false;
       for (let i = 0; i < n; i++) {
         const above = me.y - EYE >= g0 - .5; me.addScaledVector(vel, dt / n); onFloor = false; if (w.de) { push(RAD - EYE); push(-.35); }
         const g = above && foot() ? g0 : base(), gap = me.y - EYE - g; if (gap < 0 || (gap < .35 && vel.y <= 0 && vel.y > -3)) { me.y = g + EYE; vel.y = Math.max(vel.y, 0); onFloor = true; } floor = floor || onFloor;
       }
-      onFloor = floor;
+      onFloor = floor; if (w.de && dist(me) < .05 && dist(tmp.set(x0, y0, z0)) >= .05) { me.set(x0, y0, z0); vel.set(0, 0, 0); }   // a narrow place: stay where the visitor was
     }
     const rr = Math.hypot(me.x, me.z), lim = flying ? w.range * 1.6 : w.range; if (rr > lim) { me.x *= lim / rr; me.z *= lim / rr; } me.y = clamp(me.y, -w.range, w.range);
   }
@@ -144,25 +145,64 @@ function Engine(canvas) {
   function frame(ms) {
     requestAnimationFrame(frame); const raw = ms - last; last = ms; if (!w) return; frames++; const dt = Math.min(raw / 1000, .05); if (!still) U.time.value += dt;
     if (raw < 400) { ema = mix(ema, raw, .08); cool -= raw; if (cool < 0) { if (ema > 25 && scale > .25) { scale = Math.max(scale * .84, .25); size(); cool = 900; } else if (ema < 18 && scale < 1) { scale = Math.min(scale * 1.06, 1); size(); cool = 2200; } } }
-    if (anim) rescale(dt); else step(dt); cam.position.copy(me); cam.rotation.set(look.pitch, look.yaw, 0); cam.updateMatrixWorld();
+    if (anim) rescale(dt); else if (trip) travel(dt); else step(dt); cam.position.copy(me); cam.rotation.set(look.pitch, look.yaw, 0); cam.updateMatrixWorld();
     if (marchU) {
       const k = Math.tan(cam.fov * Math.PI / 360), e = cam.matrixWorld.elements; marchU.eye.value.set(me.x / w.unit, me.y / w.unit, me.z / w.unit);
       marchU.cx.value.set(e[0], e[1], e[2]).multiplyScalar(k * cam.aspect); marchU.cy.value.set(e[4], e[5], e[6]).multiplyScalar(k); marchU.cz.value.set(-e[8], -e[9], -e[10]);
       marchU.lamp.value = (w.lamp ?? .6) * (1 - smooth(1, 25, dist(me)));
     }
-    if (w.tick) w.tick(me, P); R.render(scene, cam); hook(ms);
+    if (K) K.tick(me, dt); if (w.tick) w.tick(me, P); R.render(scene, cam); hook(ms);
   }
   requestAnimationFrame(t => { last = t; frame(t); });
 
-  function place() { const s = w.start(P); me.set(...s.p); if (w.height && !s.f) me.y = w.height(me.x, me.z) + EYE; look.yaw = s.l[0]; look.pitch = s.l[1]; vel.set(0, 0, 0); flying = !!(s.f || w.flyOnly); }
+  /* The start point of a world made of parts: w.view = { yaw, up, far, walk } in degrees and in widths of the shape. */
+  function viewStart() {
+    const v = w.view || {}, a = (v.yaw ?? 25) * Math.PI / 180, e = (v.up ?? 14) * Math.PI / 180, B = box(), R0 = B.R * (v.far ?? 1.25), p = [B.c[0] + Math.sin(a) * Math.cos(e) * R0, B.c[1] + Math.sin(e) * R0, B.c[2] + Math.cos(a) * Math.cos(e) * R0];
+    if (v.walk) { p[1] = (w.ground ? w.ground.y : 0) + EYE; } const t = [B.c[0], mix(B.c[1], p[1], v.walk ? .35 : 0), B.c[2]]; return { p, l: aim(p, t), f: !v.walk };
+  }
+  const box = () => { const u = w.unit || 1; let l = w.lo || [-w.range, 0, -w.range], h = w.hi || [w.range, w.range * .4, w.range]; if (K && K.core) [l, h] = K.core; const c = l.map((v, k) => (v + h[k]) / 2 * u), e = l.map((v, k) => (h[k] - v) / 2 * u); return { c, e, R: Math.max(Math.hypot(e[0], e[2]), e[1] * 1.5) + 4 }; };
+  const aim = (p, t) => [Math.atan2(p[0] - t[0], p[2] - t[2]), Math.atan2(t[1] - p[1], Math.hypot(t[0] - p[0], t[2] - p[2]))];
+  const at = (x, y, z) => dist(tmp.set(x, y, z)), low = p => { if (w.height) p[1] = Math.max(p[1], w.height(p[0], p[2]) + 3); else if (w.ground && !w.ground.cloud && !foot()) p[1] = Math.max(p[1], w.ground.y * (w.unit || 1) + EYE); return p; };
+
+  /* ---------- guided tour ---------- A world gives tour: [[place, caption], ...]. A place is a name below, or [x, y, z, look x, y, z] in metres, or a function that gives one. */
+  function stop(kind) {
+    if (typeof kind === 'function') kind = kind(P, K); if (Array.isArray(kind)) return { p: kind.slice(0, 3), l: aim(kind, kind.slice(3)) };
+    const s = w.start ? w.start(P) : viewStart(), B = box(), yaw = Math.atan2(s.p[0] - B.c[0], s.p[2] - B.c[2]); if (kind === 'start') { const p = s.p.slice(); if (w.height && !s.f) p[1] = w.height(p[0], p[2]) + EYE; return { p, l: s.l }; }
+    const from = (a, e, k) => low([B.c[0] + Math.sin(yaw + a) * Math.cos(e) * B.R * k, B.c[1] + Math.sin(e) * B.R * k, B.c[2] + Math.cos(yaw + a) * Math.cos(e) * B.R * k]);
+    if (kind === 'side') { const p = from(1.9, .25, 1.2); return { p, l: aim(p, B.c) }; }
+    if (kind === 'top') { const p = from(.5, 1.12, 1.15); return { p, l: aim(p, B.c) }; }
+    if (kind === 'in') {                                          // the widest free place near the middle, with the longest view
+      let b = null, bs = -1; const r = RNG(5); for (let i = 0; i < 900; i++) { const p = low([0, 1, 2].map(k => B.c[k] + (2 * r() - 1) * B.e[k] * .62)), d = at(...p); if (d < .8) continue; const s = Math.min(d, B.R * .1) - .03 * Math.hypot(p[0] - B.c[0], p[1] - B.c[1], p[2] - B.c[2]); if (s > bs || !b) { bs = s; b = p; } }
+      if (b) { let bl = -1, l = [0, 0]; for (let i = 0; i < 24; i++) { const a = i * Math.PI / 6, e = i < 12 ? 0 : .3, d = [-Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)], h = ray(b, d, B.R); if (h.t < B.R * .95 && h.t > bl) { bl = h.t; l = [a, e]; } } return { p: b, l }; } kind = 'near';
+    }
+    const gap = clamp(B.R * .05, 1.6, 9), base = kind === 'near2' ? from(2.6, .35, 1.1) : s.p.slice(), r = RNG(kind === 'near2' ? 9 : 3); let best = null;     // near, near2: go toward the shape until it is close
+    for (let i = 0; i < 60; i++) { const t = [0, 1, 2].map(k => B.c[k] + (2 * r() - 1) * B.e[k] * .55), d = [t[0] - base[0], t[1] - base[1], t[2] - base[2]], l = Math.hypot(...d), u = d.map(v => v / l), h = ray(base, u, l * 1.3, gap); if (h.hit && (!best || h.t < best.t)) best = { t: h.t, p: h.p, u }; }
+    return best ? { p: low(best.p), l: [Math.atan2(-best.u[0], -best.u[2]), Math.asin(best.u[1])] } : { p: base, l: aim(base, B.c) };
+  }
+  function ray(p, d, far, gap = .5) { let t = 0; for (let i = 0; i < 200 && t < far; i++) { const q = [p[0] + d[0] * t, p[1] + d[1] * t, p[2] + d[2] * t], e = at(...q); if (e < gap + .02) return { t, p: q, hit: true }; t += Math.max(e - gap, .03); } return { t: far }; }
+  const clear = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.ceil(l / 2) + 1; for (let i = 1; i < n; i++) { const t = i / n, p = [0, 1, 2].map(k => mix(a[k], b[k], t)); if (at(...p) < .7 || (w.height && p[1] < w.height(p[0], p[2]) + 1)) return false; } return true; };
+  function go(i) {                                                // glide if the straight way is free, else jump behind a dark screen
+    const s = trip.stops[i]; trip.i = i; trip.t = 0; trip.a = { p: me.toArray(), l: [look.yaw, look.pitch] }; trip.b = s; const d = s.l[0] - look.yaw; s.l[0] = look.yaw + Math.atan2(Math.sin(d), Math.cos(d)); trip.cut = still || !clear(trip.a.p, s.p);
+    trip.go = trip.cut ? .9 : clamp(Math.hypot(...s.p.map((v, k) => v - trip.a.p[k])) / 45, 1.5, 5); trip.hold = 3 + trip.text[i].split(' ').length * .34; if (trip.say) trip.say(i, trip.text[i], trip.cut);
+  }
+  function travel(dt) {
+    const q = trip; q.t += dt; const k = q.cut ? (q.t > .45 ? 1 : 0) : smooth(0, 1, q.t / q.go); me.set(mix(q.a.p[0], q.b.p[0], k), mix(q.a.p[1], q.b.p[1], k), mix(q.a.p[2], q.b.p[2], k)); look.yaw = mix(q.a.l[0], q.b.l[0], k); look.pitch = mix(q.a.l[1], q.b.l[1], k);
+    if (!still && q.t > q.go) look.yaw += Math.sin((q.t - q.go) * .25) * .12; if (q.t > q.go + q.hold) { if (q.i + 1 < q.stops.length) go(q.i + 1); else api.tour(null); }
+  }
+  function place() { const s = w.start ? w.start(P) : viewStart(); if (K && w.de && s.f !== false) for (let i = 0; i < 60 && at(...s.p) < 1.2; i++) { s.p[0] += Math.sin(s.l[0]) * 2; s.p[2] += Math.cos(s.l[0]) * 2; } me.set(...s.p); if (w.height && !s.f) me.y = w.height(me.x, me.z) + EYE; look.yaw = s.l[0]; look.pitch = s.l[1]; vel.set(0, 0, 0); flying = !!(s.f || w.flyOnly); }
+  function make() { if (K) K.dispose(); K = Kit(scene, api, w, P); w.make(K, P); K.build(); if (P.grow !== undefined && P.grow < 100) K.grow(P.grow / 100); if (!w.ownRange) w.range = w.flyOnly || w.view && !w.view.walk ? box().R * 1.9 : box().R * 1.7; }
   const api = {
-    me, look, key, input, U, EYE, coarse, dist: () => dist(me), get flying() { return flying; }, get world() { return w; }, get P() { return P; }, get ema() { return ema; }, get scale() { return scale; }, get frames() { return frames; },
+    R, get K() { return K; }, get trip() { return trip; }, stop,
+    /* say(i, text, cut) shows a caption; say(-1) ends the tour. */
+    tour(say) { if (!say || trip) { const t = trip; trip = null; if (t) { flying = true; vel.set(0, 0, 0); if (t.say) t.say(-1); } return false; } if (!w.tour) return false; anim = null; if (P.n) api.home(); trip = { text: w.tour.map(t => t[1]), stops: w.tour.map(t => stop(t[0])), say }; go(0); return true; },
+    next() { if (trip) trip.i + 1 < trip.stops.length ? go(trip.i + 1) : api.tour(null); },
+    me, look, key, input, U, EYE, coarse, dist: () => dist(me), get flying() { return flying; }, get world() { return w; }, get P() { return P; }, get ema() { return ema; }, get scale() { return scale; }, get frames() { return frames; }, quality(v) { scale = v; cool = 1e9; size(); }, auto() { cool = 0; },
     get speed() { return speed; }, set speed(v) { speed = clamp(v, .5, 6); },
     set hook(f) { hook = f; }, setFly(v) { flying = v || !!w.flyOnly; vel.set(0, 0, 0); return flying; },
     mat: (fs, o = {}) => new T.ShaderMaterial({ uniforms: { ...U, ...(o.u || {}) }, vertexShader: o.vs || 'varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }', fragmentShader: COMMON + fs, side: o.side ?? T.FrontSide, depthWrite: o.dw ?? true, depthTest: o.dt ?? true }),
     open(def, saved) {
       api.close(); anim = null; w = def; P = { ...(def.P || {}), ...(saved || {}) }; scene = new T.Scene(); const s = def.sky;
-      U.sun.value.set(...s.sun).normalize(); U.skyA.value.set(...s.a); U.skyB.value.set(...s.b); U.skyC.value.set(...s.c); U.light.value.set(...s.light); U.amb.value.set(...s.amb); U.fog.value = s.fog; U.clouds.value = s.clouds ?? .8;
+      U.sun.value.set(...s.sun).normalize(); U.skyA.value.set(...s.a); U.skyB.value.set(...s.b); U.skyC.value.set(...s.c); U.light.value.set(...s.light); U.amb.value.set(...s.amb); U.fog.value = s.fog; U.clouds.value = s.clouds ?? .8; U.disc.value = s.disc ?? 1; U.stars.value = s.stars || 0; w.unit = w.unit || 1;
       if (def.fit) def.fit(P);
       if (def.glsl) {
         const g = def.ground || {}, v = x => ({ value: x }), V = (a = [0, 0, 0]) => v(new T.Vector3(...a));
@@ -171,10 +211,10 @@ function Engine(canvas) {
         const m = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ uniforms: marchU, vertexShader: 'varying vec3 vD; uniform vec3 cx,cy,cz; void main(){ vD=cz+cx*position.x+cy*position.y; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: MARCH(def), depthTest: false, depthWrite: false }));
         m.frustumCulled = false; scene.add(m); sync();
       }
-      if (def.build) def.build(scene, api, P);
+      if (def.build) def.build(scene, api, P); if (def.make) make();
       place();
     },
-    home() { anim = null; if (P.n) { P.n = 0; w.fit(P); sync(); } place(); },
+    home() { api.tour(null); anim = null; if (w.shrink && P.n) { P.n = 0; w.fit(P); sync(); } place(); },
     /* d = 1: smaller, d = -1: larger. Gives the new number of shrinks, or null at a limit. */
     shrink(d) {
       if (!w.shrink || anim) return null; const b = Math.round(P.n) + d; if (b < 0 || b > w.shrink) return null;
@@ -182,8 +222,8 @@ function Engine(canvas) {
       vel.set(0, 0, 0); anim = { a: P.n, b, t: 0 }; return b;
     },
     /* A control changed: update the picture, and move the player out if the new shape closed around the player. */
-    changed(k) { if (w.fit) w.fit(P); sync(); if (w.change) w.change(k, P, api); if (w.jump && w.jump.includes(k)) api.home(); else if (w.de) { for (let i = 0; i < 40 && dist(me) < .3; i++) me.addScaledVector(grad(me, .2), .5); if (dist(me) < .02) api.home(); } },
-    close() { if (scene) scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); if (w && w.close) w.close(); scene = marchU = w = null; for (const k in key) key[k] = false; input.x = input.y = input.up = 0; }
+    changed(k) { if (w.make) { if (k === 'grow') K.grow(P.grow / 100); else if (!(w.soft && w.soft.includes(k))) make(); } if (w.fit) w.fit(P); sync(); if (w.change) w.change(k, P, api); if (w.jump && w.jump.includes(k)) api.home(); else if (w.de) { for (let i = 0; i < 40 && dist(me) < .3; i++) me.addScaledVector(grad(me, .2), .5); if (dist(me) < .02) api.home(); } },
+    close() { if (trip) api.tour(null); if (K) { K.dispose(); K = null; } if (scene) scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); if (w && w.close) w.close(); scene = marchU = w = null; for (const k in key) key[k] = false; input.x = input.y = input.up = 0; }
   };
   return api;
 }

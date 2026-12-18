@@ -5,7 +5,8 @@ const HALF = { '2': 6.01, '-1.5': 2.01, '2.8': 4.23, '-2.5': 2.01, '3.5': 3.61 }
 const DOOR = { '2': [41, 0], '-1.5': [54, 57], '2.8': [43, 54], '-2.5': [41, 46], '3.5': [21, 21] };   // measured: the deepest straight way in from the front, in metres
 
 WORLD({
-  id: 'mandelbox', title: 'Mandelbox', plate: ['2.2', 't2-2', 'The Mandelbox'],
+  id: 'mandelbox', group: 'Formulas',
+  tour: [['start', 'One rule makes all of this: fold space like a box, fold it like a ball, make it larger, and repeat.'], ['near', 'Come closer and new parts appear. Nobody drew them. They come from the same rule, repeated 15 times.'], ['side', 'The colours show how close each point came to the centre on its way.'], ['top', 'The atlas gives no dimension for this shape, because none is proved for this kind of fold.']], title: 'Mandelbox', plate: ['2.2', 't2-2', 'The Mandelbox'],
   line: 'Fly into a shape that shows new detail each time you get closer.',
   text: 'Fold space like a box, fold it like a ball, scale it, and repeat 15 times. Your speed follows the free distance, so you can keep moving closer. The distance formula is an estimate, and the atlas claims no dimension here.',
   P: { s: '2.8' }, controls: [{ n: 'Scale s', k: 's', opts: ['2', '-1.5', '2.8', '-2.5', '3.5'] }], jump: ['s'], flyOnly: true,
@@ -29,7 +30,8 @@ vec3 tint(vec4 t,vec3 n,vec3 q){ float a=clamp(sqrt(t.w)*.8,0.,1.), b=clamp((t.x
 
 const JC = { 'A': [-.2, .8, 0, 0], 'B': [-.125, -.256, .847, .0895], 'C': [.18, .88, .24, .16], 'D': [-.45, .2, .4, -.4] };
 WORLD({
-  id: 'quaternion-julia', title: 'Quaternion Julia set', plate: ['2.1', 't2-1', 'Quaternion Julia sets in four dimensions'],
+  id: 'quaternion-julia', group: 'Formulas',
+  tour: [['start', 'Take a number with four parts, square it, add a constant, and repeat. Points that never run away form this shape.'], ['near', 'The shape has four dimensions. You see a slice of three.'], ['side', 'The layers look like turned wood because a quaternion square keeps a symmetry: the Julia set turns around one axis.'], ['top', 'Choose another constant c after the tour. Some values give one solid body, others fall into pieces.']], title: 'Quaternion Julia set', plate: ['2.1', 't2-1', 'Quaternion Julia sets in four dimensions'],
   line: 'Circle a floating shape cut out of four-dimensional space.',
   text: 'Take a 4D number q, square it, add c, and repeat. The points that never escape form a 4D shape. This world shows one 3D slice of it. The slider moves the slice. The distance formula is an estimate, as the atlas plate explains.',
   P: { c: 'B', w: 0 }, controls: [{ n: 'Shape c', k: 'c', opts: Object.keys(JC) }, { n: 'Slice w', k: 'w', min: -.8, max: .8, st: .005 }], jump: ['c'], flyOnly: true,
@@ -52,7 +54,8 @@ vec3 tint(vec4 t,vec3 n,vec3 q){ return mix(mix(vec3(.90,.74,.50),vec3(.82,.34,.
 /* Tetrabrot: (a, b, c) is in the set exactly when a + (b - c)i and a + (b + c)i are both in the Mandelbrot set. Here a points down, so the needle is a tower. */
 const dM = (cx, cy) => { let x = 0, y = 0, dx = 0, dy = 0, m = 0; for (let i = 0; i < 48; i++) { const u = 2 * (x * dx - y * dy) + 1; dy = 2 * (x * dy + y * dx); dx = u; const t = x * x - y * y + cx; y = 2 * x * y + cy; x = t; m = x * x + y * y; if (m > 1e4) break; } return m > 1e4 ? Math.sqrt(m / (dx * dx + dy * dy)) * Math.log(m) : 0; };
 WORLD({
-  id: 'tetrabrot', title: 'Tetrabrot', plate: ['10.7', 't10-7', 'The bicomplex Mandelbrot set (Tetrabrot)'],
+  id: 'tetrabrot', group: 'Formulas',
+  tour: [['start', 'This tower is made from two copies of the Mandelbrot set. A point is solid only when two matching points are both in the set.'], ['near', 'Each small knob is a small copy of the whole shape, changed a little.'], ['side', 'Cut the tower straight through the centre and you get the exact outline of the Mandelbrot set.'], ['top', 'The thin needle at the top is the real axis of the Mandelbrot set. It carries endless small copies.']], title: 'Tetrabrot', plate: ['10.7', 't10-7', 'The bicomplex Mandelbrot set (Tetrabrot)'],
   line: 'Walk to a desert tower made from two Mandelbrot sets.',
   text: 'A point is part of this shape only if two matching points are both in the flat Mandelbrot set. Two upright cuts through the centre, at a right angle to each other, show the exact Mandelbrot outline. The needle points up here. Press Fly to see the small copies on the tower.',
   live: (P, d) => `The tower is 157 m high. Nearest surface: ${lenText(d)}.`,
