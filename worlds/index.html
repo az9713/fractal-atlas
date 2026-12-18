@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Fractal worlds</title>
+<meta name="claude:search" content="A gallery of 3D fractal worlds, one picture panel for each world. Click a panel to walk or fly in first person through a Menger sponge, a Mandelbox, a quaternion Julia set, a Tetrabrot tower, a slice of a 4D sponge, or a fractal island. Dark page with large pictures; also called a 3D fractal explorer or walkable fractal museum.">
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--ink:#e2e8f0;--ink2:#cbd5e1;--mut:#94a3b8;--a:#fb923c;--b:#2dd4bf;--line:#334155}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+body.in{overflow:hidden}
+a{color:var(--b)}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+#hall{max-width:1400px;margin:0 auto;padding:clamp(20px,4vw,44px) clamp(12px,3vw,32px)}
+#hall h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+#hall>p{margin:0 0 24px;color:var(--ink2);max-width:62ch}
+#panels{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.panel{position:relative;display:block;aspect-ratio:16/11;border-radius:12px;overflow:hidden;color:#fff;text-decoration:none;background:var(--card)}
+.panel img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.panel:hover img{transform:scale(1.04)}
+.panel span{position:absolute;inset:auto 0 0;padding:64px 16px 14px;background:linear-gradient(to top,#0b1222f2 25%,#0b122299 65%,transparent)}
+.panel b{display:block;font-size:22px;line-height:1.2}
+.panel small{display:block;font-size:15px;color:#e2e8f0;margin-top:3px}
+@media(prefers-reduced-motion:reduce){.panel img{transition:none}}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+button{font:inherit;color:var(--ink);background:#0f172ae0;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:hover{border-color:var(--b)}button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#06231f;font-weight:600}
+#nav{position:fixed;top:12px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}#nav>button{pointer-events:auto}#nav i{flex:1}
+#card{position:fixed;left:12px;bottom:12px;width:min(370px,calc(100vw - 24px));background:#0f172ae6;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--ink2)}
+#card h1{font-size:19px;line-height:1.2;margin:0 0 6px;color:var(--ink)}#card p{margin:0 0 8px}
+#live{color:var(--ink);font-variant-numeric:tabular-nums}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 8px}
+.ctl input{flex:1;min-width:90px;min-height:32px;accent-color:var(--a)}.ctl output{min-width:3em;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.ctl button{padding:4px 10px;font-size:14px}
+#tip{position:fixed;left:50%;top:20%;transform:translateX(-50%);background:#0f172ae6;border-radius:8px;padding:8px 16px;text-align:center;width:max-content;max-width:min(90vw,560px);pointer-events:none}
+#dot{position:fixed;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:#fff;opacity:.7;pointer-events:none}
+#wait{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);font-size:18px}
+#stick{position:fixed;width:110px;height:110px;margin:-55px;border:2px solid #ffffff66;border-radius:50%;pointer-events:none}
+#stick b{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#ffffff77}
+#lift{position:fixed;right:12px;bottom:12px;display:flex;flex-direction:column;gap:8px}
+@media(max-width:700px){#tip{top:62%}}
+@media(pointer:coarse){#card{bottom:auto;top:66px;font-size:13px;padding:10px 12px}}
+</style>
+</head>
+<body>
+<main id="hall">
+  <h1>Fractal worlds</h1>
+  <p>Each panel opens one fractal as a 3D world. Walk or fly through it, and change it while you are inside. The mathematics of each shape is in the <a href="https://az9713.github.io/fractal-atlas/" target="_blank" rel="noopener">fractal atlas</a>.</p>
+  <div id="panels">
+    <a class="panel" href="#menger-sponge"><img src="posters/menger-sponge.jpg" alt=""><span><b>Menger sponge</b><small>Walk through a cube full of square tunnels, 243 metres wide.</small></span></a>
+    <a class="panel" href="#mandelbox"><img src="posters/mandelbox.jpg" alt=""><span><b>Mandelbox</b><small>Fly into a shape that shows new detail each time you get closer.</small></span></a>
+    <a class="panel" href="#fractal-island"><img src="posters/fractal-island.jpg" alt=""><span><b>Fractal island</b><small>Walk from a green shore to mountains made of random waves.</small></span></a>
+    <a class="panel" href="#quaternion-julia"><img src="posters/quaternion-julia.jpg" alt=""><span><b>Quaternion Julia set</b><small>Circle a floating shape cut out of four-dimensional space.</small></span></a>
+    <a class="panel" href="#tetrabrot"><img src="posters/tetrabrot.jpg" alt=""><span><b>Tetrabrot</b><small>Walk to a desert tower made from two Mandelbrot sets.</small></span></a>
+    <a class="panel" href="#hypersponge"><img src="posters/hypersponge.jpg" alt=""><span><b>Sponge from four dimensions</b><small>Move a slider along the fourth dimension, and the building changes around you.</small></span></a>
+  </div>
+</main>
+<div id="stage" hidden>
+  <canvas id="c" tabindex="0" aria-label="3D fractal world"></canvas>
+  <div id="dot"></div>
+  <div id="nav"><button id="back">All worlds</button><i></i><button id="home">Go to start</button><button id="fly" aria-pressed="false">Fly</button><button id="info" aria-pressed="true">Info</button></div>
+  <section id="card"><h1 id="ct"></h1><p id="live"></p><div id="ctls"></div><p id="cp"></p><a id="ca" target="_blank" rel="noopener"></a></section>
+  <div id="stick" hidden><b></b></div>
+  <div id="lift" hidden><button id="up">Up</button><button id="down">Down</button></div>
+  <div id="tip" role="status" hidden></div>
+  <div id="wait" hidden>Building the world…</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous"></script>
+<script src="engine.js"></script>
+<script src="worlds/island.js"></script>
+<script src="worlds/sponges.js"></script>
+<script src="worlds/formulas.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), cv = $('c'), NAME = document.title; let E = null, tipT = 0, shown = 0, opening = 0;
+function tip(s) { $('tip').textContent = s; $('tip').hidden = false; clearTimeout(tipT); tipT = setTimeout(() => $('tip').hidden = true, 6000); }
+function fly(v) { v = E.setFly(v); $('fly').setAttribute('aria-pressed', v); $('lift').hidden = !(v && E.coarse); }
+function lock() { if (E && E.coarse) return; try { const p = cv.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+function controls(w) {
+  $('ctls').replaceChildren(...(w.controls || []).map(c => {
+    const d = document.createElement('div'); d.className = 'ctl'; const el = (t, x) => { const e = document.createElement(t); if (x !== undefined) e.textContent = x; d.append(e); return e; };
+    if (c.b) { el('button', c.b).onclick = () => { E.P[c.k] = c.set(); E.changed(c.k); }; return d; }
+    const l = el('label', c.n);
+    if (c.opts) for (const o of c.opts) { const b = el('button', o.replace('-', '−')); b.setAttribute('aria-pressed', E.P[c.k] === o); b.onclick = () => { E.P[c.k] = o; E.changed(c.k); for (const x of d.querySelectorAll('button')) x.setAttribute('aria-pressed', x === b); }; }
+    else {
+      const i = el('input'), o = el('output', E.P[c.k]); i.type = 'range'; i.min = c.min; i.max = c.max; i.step = c.st; i.value = E.P[c.k]; i.id = 'ctl-' + c.k; l.htmlFor = i.id;
+      const set = () => { E.P[c.k] = +i.value; E.changed(c.k); }; i.oninput = () => { o.textContent = i.value; if (!c.slow) set(); }; if (c.slow) i.onchange = set;
+    }
+    return d;
+  }));
+}
+function enter(id, saved) {
+  const w = WORLDS[id], n = ++opening; document.body.classList.add('in'); $('stage').hidden = false; $('hall').hidden = true; $('wait').textContent = 'Building the world…'; $('wait').hidden = false; $('tip').hidden = true; document.title = w.title;
+  setTimeout(() => {                                                  // let the browser draw the waiting message first
+    if (n !== opening) return;
+    try { if (!window.THREE) throw 0; E = E || Engine(cv); } catch (e) { $('wait').textContent = window.THREE ? 'This browser does not give the page WebGL 2, which the worlds need.' : 'The 3D library did not load. Check the connection, then reload the page.'; $('nav').style.zIndex = 2; return; }
+    E.hook = ms => { if (ms - shown > 150) { shown = ms; const s = E.world.live(E.P, E.dist()); if ($('live').textContent !== s) $('live').textContent = s; } };
+    E.open(w, saved && saved.P); if (saved && saved.m) { E.me.set(...saved.m); E.look.yaw = saved.l[0]; E.look.pitch = saved.l[1]; }
+    $('ct').textContent = w.title; $('cp').textContent = w.text; $('ca').textContent = `Plate ${w.plate[0]}: ${w.plate[2]}`; $('ca').href = 'https://az9713.github.io/fractal-atlas/#' + w.plate[1]; controls(w);
+    $('fly').hidden = !!w.flyOnly; fly(saved ? saved.f : E.flying); $('card').hidden = innerWidth < 700; $('info').setAttribute('aria-pressed', !$('card').hidden); $('wait').hidden = true; cv.focus();
+    tip(E.coarse ? 'Move: drag on the left half. Look: drag on the right half.' + (w.flyOnly ? '' : ' Tap Fly to leave the ground.') : 'Move: W A S D. Look: mouse. Fast: Shift. ' + (w.flyOnly ? 'Up: Space. Down: Q. ' : 'Jump: Space. Fly: F. ') + 'Free the mouse: Esc.');
+  }, 60);
+}
+function leave() { opening++; if (document.pointerLockElement) document.exitPointerLock(); if (E) E.close(); $('stage').hidden = true; $('hall').hidden = false; document.body.classList.remove('in'); document.title = NAME; }
+let cur = '';
+function route(saved) { const id = location.hash.slice(1); if (WORLDS[id]) { if (id !== cur || saved) { cur = id; enter(id, saved); } } else if (cur) { const p = document.querySelector(`.panel[href="#${cur}"]`); cur = ''; leave(); if (p) p.focus(); } }
+addEventListener('hashchange', () => route());
+for (const p of document.querySelectorAll('.panel')) p.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); $('stage').hidden = false; if (!matchMedia('(pointer:coarse)').matches) lock(); location.hash = p.getAttribute('href'); });
+$('back').onclick = () => { location.hash = 'gallery'; };
+$('home').onclick = () => { E.home(); fly(E.flying); cv.focus(); };
+$('fly').onclick = () => { fly(!E.flying); cv.focus(); };
+$('info').onclick = () => { const v = $('card').hidden; $('card').hidden = !v; $('info').setAttribute('aria-pressed', v); };
+addEventListener('keydown', e => {
+  if (!E || !E.world || e.ctrlKey || e.metaKey || e.altKey) return; if (/^(BUTTON|INPUT|A)$/.test(e.target.tagName) && /^(Space|Enter|Arrow|Tab)/.test(e.code)) return;
+  E.key[e.code] = true; if (e.code === 'KeyF' && !e.repeat) fly(!E.flying); if (/^(Space|Arrow)/.test(e.code)) e.preventDefault();
+});
+addEventListener('keyup', e => { if (E) E.key[e.code] = false; }); addEventListener('blur', () => { if (E) for (const k in E.key) E.key[k] = false; });
+const turn = (x, y, k) => { E.look.yaw -= x * k; E.look.pitch = clamp(E.look.pitch - y * k, -1.5, 1.5); }, pt = {};
+addEventListener('mousemove', e => { if (E && document.pointerLockElement === cv) turn(clamp(e.movementX, -200, 200), clamp(e.movementY, -200, 200), .0022); });
+cv.addEventListener('pointerdown', e => {
+  if (!E) return; if (e.pointerType === 'mouse' && document.pointerLockElement !== cv) lock(); const left = e.pointerType !== 'mouse' && e.clientX < innerWidth / 2 && !Object.values(pt).some(p => p.left);
+  pt[e.pointerId] = { x: e.clientX, y: e.clientY, left }; try { cv.setPointerCapture(e.pointerId); } catch (_) {} if (left) { $('stick').hidden = false; $('stick').style.left = e.clientX + 'px'; $('stick').style.top = e.clientY + 'px'; }
+});
+cv.addEventListener('pointermove', e => {
+  const p = pt[e.pointerId]; if (!p || document.pointerLockElement === cv) return; const dx = e.clientX - p.x, dy = e.clientY - p.y;
+  if (p.left) { const l = Math.max(Math.hypot(dx, dy) / 50, 1), I = E.input; I.x = dx / 50 / l; I.y = dy / 50 / l; $('stick').firstChild.style.transform = `translate(${I.x * 40}px,${I.y * 40}px)`; } else { turn(dx, dy, .005); p.x = e.clientX; p.y = e.clientY; }
+});
+const end = e => { const p = pt[e.pointerId]; if (p && p.left) { E.input.x = E.input.y = 0; $('stick').hidden = true; $('stick').firstChild.style.transform = ''; } delete pt[e.pointerId]; };
+cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+for (const [i, v] of [['up', 1], ['down', -1]]) { $(i).onpointerdown = () => { E.input.up = v; }; $(i).onpointerup = $(i).onpointerleave = $(i).onpointercancel = () => { E.input.up = 0; }; }
+Object.defineProperty(window, 'engine', { get: () => E });             // for tests
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => E && E.world ? { id: cur, P: { ...E.P }, m: E.me.toArray(), l: [E.look.yaw, E.look.pitch], f: E.flying } : {});
+const boot = d => route(d && d.id && d.id === location.hash.slice(1) ? d : undefined);
+if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
+}
+</script>
+</body>
+</html>
