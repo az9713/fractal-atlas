@@ -13,7 +13,7 @@ const R = a => (2 * rnd() - 1) * a;
 const mid = (v, n) => Math.floor((v + 1) / 2 * 3 ** n) % 3 === 1;      // base-3 digit n of a coordinate in [-1, 1]
 
 /* 1. sponges: the sign of the distance formula against the base-3 digit test, and the Lipschitz constant */
-for (const [id, P, lv] of [['menger-sponge', { level: 5 }, 5], ['hypersponge', { w: .58 }, 5], ['hypersponge', { w: 0 }, 5], ['hypersponge', { w: .5 }, 5]]) {
+for (const [id, P, lv] of [['menger-sponge', { level: 5, n: 0 }, 5], ['menger-sponge', { level: 5, n: 4 }, 9], ['hypersponge', { w: .58 }, 5], ['hypersponge', { w: 0 }, 5], ['hypersponge', { w: .5 }, 5]]) {
   const de = W[id].de; let bad = 0, inside = 0, lip = 0; const N = 300000;
   for (let i = 0; i < N; i++) {
     const p = [R(1), R(1), R(1)], d = de(...p, P); let keep = true;

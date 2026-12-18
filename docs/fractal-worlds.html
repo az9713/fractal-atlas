@@ -75,7 +75,7 @@ mjx-container:not([display="true"]){display:inline-block;max-width:100%;overflow
 <p>The fractals were not invented again. Each of the six plates already computes a shape in three or four dimensions, then flattens it into slices, dots or a small picture. The work was to change the <em>question</em> asked of the same mathematics. A plate mostly asks "is this point in the set?". A world asks "how far is this point from the set?".</p>
 <div class="tbl"><table>
 <tr><th>World</th><th>What the flat plate draws</th><th>What the world computes</th></tr>
-<tr><td><a href="#menger">Menger sponge</a></td><td>Flat slices of an 81 × 81 × 81 grid of small cubes</td><td>A distance formula, up to 6 levels</td></tr>
+<tr><td><a href="#menger">Menger sponge</a></td><td>Flat slices of an 81 × 81 × 81 grid of small cubes</td><td>A distance formula, up to 6 levels, and up to 10 for a small visitor</td></tr>
 <tr><td><a href="#hyper">4D sponge</a></td><td>A rotating cloud of points near one value of <i>w</i></td><td>A distance formula for the exact slice, 5 levels</td></tr>
 <tr><td><a href="#julia">Quaternion Julia set</a></td><td>A 150 × 94 picture from a camera outside</td><td>The same type of distance estimate, for each screen pixel</td></tr>
 <tr><td><a href="#tetra">Tetrabrot</a></td><td>A lookup in a 600 × 560 yes/no map of the Mandelbrot set</td><td>Two Mandelbrot distance estimates, combined</td></tr>
@@ -87,7 +87,7 @@ mjx-container:not([display="true"]){display:inline-block;max-width:100%;overflow
 <h3>Units</h3>
 <p>Each formula works in its own small units. I call these <em>local units</em>. One number $u$, the metres in one local unit, sets the size of the world. If $f$ is the distance in local units, the distance in metres at the position $P$ is</p>
 $$D(P)=u\,f(P/u).\tag{1.1}$$
-<p>The values are $u=121.5$ for the Menger sponge, $90$ for the 4D sponge, $45$ for the Julia set and $75$ for the Tetrabrot. The Mandelbox uses $u=70/h_s$, where $h_s$ is its measured half-width. The island is already in metres, so $u=1$.</p>
+<p>The values are $u=121.5$ for the Menger sponge at the first size of the visitor, $90$ for the 4D sponge, $45$ for the Julia set and $75$ for the Tetrabrot. The Mandelbox uses $u=70/h_s$, where $h_s$ is its measured half-width. The island is already in metres, so $u=1$.</p>
 
 <h2 id="march">2. Draw a shape from its distance</h2>
 <p>For each pixel, the program sends a ray from the eye and finds the first point where the ray meets the shape. The method is <em>sphere tracing</em> (Hart, 1996). It needs only a function $f(p)$ that gives a safe distance from the point $p$ to the shape.</p>
@@ -153,7 +153,15 @@ $$\boxed{f_L(p)=\max\Bigl(f_0(p),\;\max_{1\le n\le L}\frac{\operatorname{med}\bi
 <h3>The size of the result</h3>
 <p>Each level keeps $20/27$ of the volume, so $L$ levels keep $(20/27)^L$. The smallest holes are $243/3^L$ metres wide, which is 1 m at the default 5 levels. The limit set is made of 20 copies of itself at scale $1/3$. Its dimension $D$ solves $20\,(1/3)^D=1$, so</p>
 $$D=\frac{\ln 20}{\ln 3}\approx2.727.\tag{3.5}$$
-<p>The picture can show 6 levels. The wall test for the visitor uses a maximum of 5. At level 6 the holes are 0.33 m wide, and the visitor's body is 0.84 m wide.</p>
+<p>At the first size of the visitor, the picture can show 6 levels. The wall test uses a maximum of 5. At level 6 the holes are 0.33 m wide, and the visitor's body is 0.84 m wide.</p>
+<h3>Shrink the visitor</h3>
+<p>The key Z makes the visitor 3 times smaller, up to 4 times. The key X reverses it. This uses the exact self-similarity of the sponge. Let $S_L$ be the level-$L$ sponge, and let $K$ be one of the $20^n$ cubes that stay after $n$ levels, with centre $c$.</p>
+<div class="prop"><b>Corollary 4.1.</b> The part of $S_{L+n}$ in $K$ is a copy of $S_L$ at scale $3^{-n}$: $\;S_{L+n}\cap K=c+3^{-n}S_L$, apart from points on the cuts.</div>
+<div class="proof">All points of $K$ have the same first $n$ base-3 digits, and these digits obey the rule because $K$ stays. So a point of $K$ is in $S_{L+n}$ exactly when its digits $n+1$ to $n+L$ obey the rule. The map $p\mapsto 3^n(p-c)$ sends $K$ to the full cube and removes the first $n$ digits. ∎</div>
+<p>The program keeps the visitor's body at 1.7 m and makes the world larger. After $n$ shrinks it uses</p>
+$$u=121.5\cdot3^{\,n},\qquad L\to L+n,\qquad P\to 3P\ \text{ at each shrink}.\tag{3.6}$$
+<p>The wall test uses a maximum of $5+n$ levels. The colours also move by $n$ levels. So a tunnel 27 m wide looks the same to a visitor at $n=1$ as the 81 m tunnel at $n=0$. Three things differ. Behind the far end of a small tunnel you see more of the sponge. The glass floor is only in the large tunnel. The fog is $3^{n/2}$ times thinner, or the far parts of the sponge would not be visible.</p>
+<p>At $n=4$ the eye is $1.7/81$ m, or 2.1 cm, above the feet. The program stops there because the shader uses 32-bit numbers. Near the outer wall, two neighbouring 32-bit numbers differ by about $6\times10^{-8}$ local units, which is 0.6 mm at $u=9841.5$ m. The hit limit $4\times10^{-6}$ in (2.3) becomes 3.9 cm. So a flying visitor stays at least $8\times10^{-6}u$ from a wall, which is 7.9 cm. These lengths are measured by the small visitor.</p>
 
 <h2 id="hyper">4. Sponge from four dimensions</h2>
 <figure><div class="pair"><img src="../assets/screens/plate-10-6.jpg" alt="Plate 10.6: separate blue squares that show points of a 4D sponge"><img src="../worlds/posters/hypersponge.jpg" alt="The 4D sponge world: a pale building with square openings"></div>
@@ -348,7 +356,7 @@ $$v=m\,\min\bigl(30,\;\max(1.1\,D,\;0.004)\bigr)\ \text{m/s},\tag{11.2}$$
 <p>The same script compared the sponge formulas with the digit rule at 300,000 random points for each of four settings. It found no difference. It also compared the two upright cuts of the Tetrabrot with the Mandelbrot set at 100,000 heights and offsets, and found no difference. You can run it with <code>node docs/check-fractal-worlds.cjs</code>.</p>
 <h3>Other limits</h3>
 <ul>
-<li>Each world is a finite stage of its fractal: 6 levels, 10 to 48 steps, or waves no shorter than 5.5 m. No computer draws the limit set.</li>
+<li>Each world is a finite stage of its fractal: at most 10 levels, 10 to 48 steps, or waves no shorter than 5.5 m. No computer draws the limit set.</li>
 <li>This page gives all the formulas for the shapes, and the main formulas for light and movement. It does not give these decoration formulas: the smooth noise, the sky and clouds, the ground texture and its reflections, the glass floor, the material colours, and the water. They are in <code>engine.js</code> and the three files in <code>worlds/worlds/</code>.</li>
 <li>The colours, sky, desert and sea are design choices. They are not part of the mathematics.</li>
 <li>The atlas claims no dimension for the Mandelbox or for the quaternion Julia set, and neither does this page.</li>
