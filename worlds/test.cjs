@@ -9,7 +9,7 @@ const { chromium } = require(path.join(execFileSync('cmd', ['/c', 'npm root -g']
   const css = () => p.addStyleTag({ content: 'body.shot #nav,body.shot #card,body.shot #tip,body.shot #dot,body.shot #wait{visibility:hidden!important}' });
   await p.goto('file:///' + path.join(__dirname, 'index.html').replace(/\\/g, '/')); await css(); const all = await p.$$eval('.panel', a => a.map(x => x.hash.slice(1))), ids = want.length ? want : all;
   const frames = k => p.evaluate(k => new Promise(r => { const a = engine.frames, f = () => engine.frames >= a + k ? r() : requestAnimationFrame(f); f(); }), k);
-  const go = k => p.evaluate(k => { const s = engine.stop(k); engine.setFly(true); engine.me.set(...s.p); engine.look.yaw = s.l[0]; engine.look.pitch = s.l[1]; return engine.dist(); }, k), snap = () => p.screenshot({ type: 'jpeg', quality: 84 });
+  const go = k => p.evaluate(k => { const s = engine.stop(typeof k === 'number' ? engine.world.tour[k][0] : k); engine.setFly(true); engine.me.set(...s.p); engine.look.yaw = s.l[0]; engine.look.pitch = s.l[1]; return engine.dist(); }, k), snap = () => p.screenshot({ type: 'jpeg', quality: 84 });
   const sheet = async (shots, file) => { const q = await b.newPage({ viewport: { width: 480 * Math.min(shots.length, 3), height: 300 * Math.ceil(shots.length / 3) } }); await q.setContent('<body style="margin:0;display:flex;flex-wrap:wrap;background:#000">' + shots.map(s => `<img width=480 height=300 src="data:image/jpeg;base64,${s.toString('base64')}">`).join('')); await q.screenshot({ path: file, type: 'jpeg', quality: 80 }); await q.close(); };
   for (const id of ids) {
     er = []; const t0 = Date.now(), fail = []; await p.evaluate(i => { location.hash = i; }, id);

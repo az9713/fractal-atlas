@@ -98,7 +98,7 @@ WORLD({
   line: 'Walk through a colony of bacteria that looks for food.',
   text: 'Where food is rich, a colony is a thick round disc. Where food is poor, only the cells at the outside get any, and the colony becomes thin fingers. The fingers look like the cluster of plate 3.2, with a dimension of about 1.71 on a plane. That number belongs to the model. It is not a measurement of plaque.',
   P: { food: .05, seeds: 3, grow: 100 }, controls: [GROWN, { n: 'Food', k: 'food', min: .05, max: .95, st: .1, slow: true }, { n: 'Founder cells', k: 'seeds', min: 1, max: 6, st: 1, slow: true }],
-  live(P) { return `${this.n.toLocaleString('en')} cells drawn. A real cell is about 2 micrometres long.`; }, view: { yaw: 30, far: .42, walk: true },
+  live(P) { return `${this.n.toLocaleString('en')} cells drawn. A real cell is about 2 micrometres long.`; }, view: { yaw: 30, far: .42, walk: true }, poster: 'top',
   look: { shine: .8, mirror: .15, grain: .05 }, ground: { y: 0, col: [.40, .20, .11], wet: .5 }, sky: { ...SKY.warm, a: [.90, .74, .52], b: [.60, .44, .36], c: [.30, .24, .28], fog: .0010, clouds: 0, disc: 0 },
   make(K, P) {                                                        // plate 18.10: walkers on a square grid, chance to stick 1.05 - food; then each place gets a heap of cells
     const n = 240, g = new Int32Array(n * n), L = [], r = RNG(40 + P.seeds), st = 1.05 - P.food; let R = 2; const put = (x, y) => { g[x + n * y] = L.push([x, y]); R = Math.max(R, Math.hypot(x - 120, y - 120)); };

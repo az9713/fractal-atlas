@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="How six flat plates of the fractal atlas became 3D worlds that you can walk through, with every formula that the code uses.">
+<meta name="description" content="How 73 flat plates of the fractal atlas became 3D worlds that you can walk or fly through, with the main formulas that the code uses.">
 <title>From flat plates to 3D fractal worlds: the mathematics</title>
 <script>
 window.MathJax = {
@@ -52,7 +52,7 @@ mjx-container:not([display="true"]){display:inline-block;max-width:100%;overflow
 <body>
 <main>
 <h1>From flat plates to 3D fractal worlds</h1>
-<p class="lead">Six plates of the fractal atlas are now places that you can walk or fly through. This page gives the method and the formulas that turn each plate into a world.</p>
+<p class="lead">Seventy-three plates of the fractal atlas are now places that you can walk or fly through. Sections 1 to 12 explain the first six worlds in full. <a href="#kit">Section 13</a> explains the method of the other worlds, and <a href="#all">section 14</a> lists all 67 of them.</p>
 <p><a class="go" href="../worlds/">Open the 3D gallery</a> <a href="https://az9713.github.io/fractal-atlas/">Fractal atlas</a> &nbsp; <a href="https://github.com/az9713/fractal-atlas/tree/main/worlds">Source code</a></p>
 
 <ol class="toc">
@@ -68,11 +68,13 @@ mjx-container:not([display="true"]){display:inline-block;max-width:100%;overflow
 <li><a href="#light">Light, haze and ground</a></li>
 <li><a href="#body">Give the visitor a body</a></li>
 <li><a href="#trust">What is proved and what is not</a></li>
+<li><a href="#kit">Worlds made of parts</a></li>
+<li><a href="#all">The 67 new worlds</a></li>
 </ol>
 
 <h2 id="idea">1. What changes between plate and world</h2>
 <p>A plate draws a fractal on a flat canvas. You look at the picture from outside. A world must answer two more questions at every moment: what does each pixel see from here, and how far is the nearest wall?</p>
-<p>The fractals were not invented again. Each of the six plates already computes a shape in three or four dimensions, then flattens it into slices, dots or a small picture. The work was to change the <em>question</em> asked of the same mathematics. A plate mostly asks "is this point in the set?". A world asks "how far is this point from the set?".</p>
+<p>The fractals were not invented again. Each of the first six plates already computes a shape in three or four dimensions, then flattens it into slices, dots or a small picture. The work was to change the <em>question</em> asked of the same mathematics. A plate mostly asks "is this point in the set?". A world asks "how far is this point from the set?".</p>
 <div class="tbl"><table>
 <tr><th>World</th><th>What the flat plate draws</th><th>What the world computes</th></tr>
 <tr><td><a href="#menger">Menger sponge</a></td><td>Flat slices of an 81 × 81 × 81 grid of small cubes</td><td>A distance formula, up to 6 levels, and up to 10 for a small visitor</td></tr>
@@ -82,7 +84,7 @@ mjx-container:not([display="true"]){display:inline-block;max-width:100%;overflow
 <tr><td><a href="#box">Mandelbox</a></td><td>A 128 × 80 picture from a camera outside, 12 repeats</td><td>The same estimate, 15 repeats, for each screen pixel</td></tr>
 <tr><td><a href="#island">Fractal island</a></td><td>A 256 × 256 height map, drawn as vertical strips</td><td>A 512 × 512 height map, drawn as a solid surface</td></tr>
 </table></div>
-<p>Five worlds use the distance method of <a href="#march">section 2</a>. The island uses a mesh, because a landscape has one height above each point of the map.</p>
+<p>Five of these six worlds use the distance method of <a href="#march">section 2</a>. The island uses a mesh, because a landscape has one height above each point of the map.</p>
 
 <h3>Units</h3>
 <p>Each formula works in its own small units. I call these <em>local units</em>. One number $u$, the metres in one local unit, sets the size of the world. If $f$ is the distance in local units, the distance in metres at the position $P$ is</p>
@@ -308,7 +310,7 @@ $$\min_{1\le k\lt130}\;\min\Bigl(1,\max\Bigl(0,\;14\,\frac{h+0.4+\sigma k-h_k}{k
 <p>Small bumps on the ground are only a lighting effect. They are 6 layers of smooth noise. Each layer has a frequency 2 times higher and a strength $2^{-H}$ times that of the layer before it.</p>
 
 <h2 id="light">10. Light, haze and ground</h2>
-<p>These formulas apply to the five worlds that use sphere tracing. They make the shape readable. They do not change the fractal.</p>
+<p>These formulas apply to the worlds that use sphere tracing: five of the first six, and "Two critical points". They make the shape readable. They do not change the fractal.</p>
 <h3>Surface direction</h3>
 <p>The light needs the direction $n$ that points straight out of the surface. This is the direction in which $f$ grows fastest. Use four points at the corners of a tetrahedron:</p>
 $$n\parallel\sum_{i=1}^4 k_i\,f(p+gk_i),\quad k_i\in\{(1,-1,-1),(-1,-1,1),(-1,1,-1),(1,1,1)\}.\tag{10.1}$$
@@ -347,20 +349,153 @@ $$v=m\,\min\bigl(30,\;\max(1.1\,D,\;0.004)\bigr)\ \text{m/s},\tag{11.2}$$
 <tr><th>World</th><th>Type of distance</th><th>Balls that contained a point of the set</th></tr>
 <tr><td>Menger sponge</td><td>Safe distance, proved (Proposition 4)</td><td>Not needed</td></tr>
 <tr><td>4D sponge</td><td>Safe distance, proved (section 4)</td><td>Not needed</td></tr>
-<tr><td>Quaternion Julia set</td><td>Estimate</td><td>26 of 20,000 (0.13%)</td></tr>
+<tr><td>Quaternion Julia set</td><td>Estimate</td><td>17 of 20,000 (0.09%)</td></tr>
 <tr><td>Tetrabrot</td><td>Estimate with a chosen factor</td><td>2 of 20,000 (0.01%)</td></tr>
 <tr><td>Mandelbox, <i>s</i> = 2.8</td><td>Estimate</td><td>0 of 20,000</td></tr>
 <tr><td>Fractal island</td><td>Not used; the height is exact on the grid</td><td>Not needed</td></tr>
 </table></div>
 <p>The last column is a test of the estimates. For a random point $p$ outside the set, the ball with radius $f(p)$ should contain no point of the set. The test checked 60 random points in each ball. For the Julia set and the Tetrabrot, "the set" here means the drawn shape, after 10 and 48 steps. For the Mandelbox, it means the points that stay bounded for 100 steps. The test can miss thin parts, so these counts are lower limits for the number of failures. When an estimate is too long, a ray can jump over a thin part of the shape.</p>
-<p>The same script compared the sponge formulas with the digit rule at 300,000 random points for each of four settings. It found no difference. It also compared the two upright cuts of the Tetrabrot with the Mandelbrot set at 100,000 heights and offsets, and found no difference. You can run it with <code>node docs/check-fractal-worlds.cjs</code>.</p>
+<p>The same script compared the sponge formulas with the digit rule at 300,000 random points for each of five settings. It found no difference. It also compared the two upright cuts of the Tetrabrot with the Mandelbrot set at 100,000 heights and offsets, and found no difference. You can run it with <code>node docs/check-fractal-worlds.cjs</code>.</p>
 <h3>Other limits</h3>
 <ul>
 <li>Each world is a finite stage of its fractal: at most 10 levels, 10 to 48 steps, or waves no shorter than 5.5 m. No computer draws the limit set.</li>
-<li>This page gives all the formulas for the shapes, and the main formulas for light and movement. It does not give these decoration formulas: the smooth noise, the sky and clouds, the ground texture and its reflections, the glass floor, the material colours, and the water. They are in <code>engine.js</code> and the three files in <code>worlds/worlds/</code>.</li>
+<li>Sections 1 to 12 give all the formulas for the first six shapes, and the main formulas for light and movement. It does not give these decoration formulas: the smooth noise, the sky and clouds, the ground texture and its reflections, the glass floor, the material colours, and the water. They are in <code>engine.js</code> and the files in <code>worlds/worlds/</code>.</li>
 <li>The colours, sky, desert and sea are design choices. They are not part of the mathematics.</li>
 <li>The atlas claims no dimension for the Mandelbox or for the quaternion Julia set, and neither does this page.</li>
 </ul>
+
+<h2 id="kit">13. Worlds made of parts</h2>
+<p>The six worlds above have a formula for the whole shape. Most other plates have no such formula. A cluster of 9,000 walkers is a list of 9,000 balls. So the next 64 worlds use a second method: a <em>kit</em> of simple parts, drawn as a mesh. The kit has balls, rods, boxes, triangle surfaces, fields, fog and stars. Each world is a short recipe that puts parts in place. The same list of parts gives the picture and the walls.</p>
+<h3>Distance to one part</h3>
+<p>A <em>rod</em> goes from $a$ to $b$ with the radii $r_a$ and $r_b$. A ball is a rod with $a=b$. Let $t$ be the position along the rod that is nearest to the point $p$:</p>
+$$\begin{aligned}t&=\operatorname{clamp}\Bigl(\frac{(p-a)\cdot(b-a)}{|b-a|^2},0,1\Bigr),\\ d_{\text{rod}}(p)&=\bigl|p-a-t(b-a)\bigr|-r_a-t\,(r_b-r_a).\end{aligned}\tag{13.1}$$
+<p>For a rod with equal radii this is the exact distance. For a rod that becomes thinner, it is a little too long. If the radius changes by $\sigma$ for each unit of length, the error is at most $1-\sqrt{1-\sigma^2}$ times the distance to the centre line. That is 0.5% for $\sigma=0.1$. A box uses formula (3.3). A triangle uses its nearest point, minus a skin of 0.12 m, so that a sheet of paper is not infinitely thin for the visitor.</p>
+<h3>Distance to thousands of parts</h3>
+<p>The distance to all parts is the smallest $d_i(p)$. To test 10,000 parts for each step is too slow. The program divides the box of the world into cubes with side $c$, and gives each cube a list of near parts. A part is in the list of each cube that has a point less than $m=0.6c$ from the part. For an empty cube, the program stores its <em>hop number</em> $k$: the number of king's moves to the nearest cube with a list. The distance function is</p>
+$$D(p)=\begin{cases}\min\bigl(m,\ \min_{i\in\text{list}}d_i(p)\bigr)&\text{cube with a list},\\ m+(k-1)c&\text{empty cube}.\end{cases}\tag{13.2}$$
+<div class="prop"><b>Proposition 5.</b> If each $d_i$ is the exact distance to part $i$, then (13.2) is a safe distance for the union of all parts.</div>
+<div class="proof">Take a point $p$ and the nearest point $s$ of any part $i$. If the cube of $p$ has a list that contains $i$, then $D(p)\le d_i(p)$. If it has a list without $i$, then $p$ is at least $m$ away from part $i$, and $D(p)\le m$. If the cube is empty with hop number $k$, let $q$ be a point of the segment from $p$ to $s$ at the distance $m$ from $s$ (if $p$ were nearer than $m$ to $s$, its cube would have a list). All points of the segment between $q$ and $s$ are in cubes with lists. A cube with a list is at least $k$ moves away, so along some axis at least $k-1$ full cubes lie between it and $p$. So $|p-q|\ge(k-1)c$, and $|p-s|=|p-q|+m\ge m+(k-1)c$. ∎</div>
+<p>The check script compares (13.2) with a test of all parts at 3,000 random points in each of eight worlds, with 1,024 to 12,287 parts. The grid distance was never longer than the direct one, apart from a rounding error below $10^{-14}$ m.</p>
+<p>The speed rule (11.2) uses this $D$. The wall rule (11.1) uses it too, so in these worlds you cannot walk through a part. Fog and stars have no walls. The flock has none, because the birds move.</p>
+<h3>Fields</h3>
+<p>Some shapes are "all points where a function $F$ is negative": a bone, a brain, a cave, a bread. The program computes $F$ on a grid with about 100 points for each axis. The surface crosses each cell where $F$ changes its sign. The method <em>surface nets</em> puts one corner into each such cell, at the mean of the crossing points on its edges, and joins the corners of neighbour cells. For the walls, the program first computes the exact distance $e$, in cells, from each grid point to the nearest solid grid point. Near the surface it uses the field divided by its slope:</p>
+$$D(p)=\begin{cases}(e-1.9)\,h&e\gt3.5,\\ \operatorname{clamp}\bigl(F/|\nabla F|,\,-1.5,\,1.6\bigr)\,h&\text{otherwise,}\end{cases}\tag{13.3}$$
+<p>where $h$ is the width of a cell and $\nabla F$ is measured for each cell width. The second line is an estimate, not a proof.</p>
+<h3>Random waves in space</h3>
+<p>Several fields use random waves. For each whole-number wave vector $\mathbf k$ with length $k$ below half the grid size, take two random numbers $g_1,g_2$ with normal distribution, and add</p>
+$$w(x)=\frac1Z\operatorname{Re}\sum_{\mathbf k}A(k)\,(g_1+ig_2)\,e^{2\pi i\,\mathbf k\cdot x/n}.\tag{13.4}$$
+<p>$Z$ makes the standard deviation equal to 1. The choice $A(k)=k^{-(H+3/2)}$ gives waves on all scales with roughness $H$, which is the 3D form of the island recipe in <a href="#island">section 9</a>. A narrow peak $A(k)=e^{-(k-k_0)^2/w^2}$ gives one main wavelength: that is the right choice for a bone or a brain, and it is the reason why they are not clear fractals.</p>
+<h3>Sparks</h3>
+<p>Plates 4.9 and 17.1 grow a branching spark. Each place on a grid that touches the spark can be next. The program gives place $i$ the number $\phi_i=\sum_j\bigl(1-\tfrac{1}{2|x_i-x_j|}\bigr)$, the sum over all places $x_j$ of the spark, scales all $\phi_i$ to the range from 0 to 1, and chooses</p>
+$$P(i)=\frac{\phi_i^{\,\eta}}{\sum_l\phi_l^{\,\eta}}.\tag{13.5}$$
+<p>This is the fast method of Kim, Sewall, Sud and Lin (2007) for the model of Niemeyer, Pietronero and Wiesmann (1984). Tips are far from most of the spark, so $\phi$ is large there and the tips grow.</p>
+<h3>Two parameters in one formula</h3>
+<p>The world "Two critical points" needs the distance in a space with two complex numbers $a$ and $b$. Follow $z$ together with its derivatives $z_a$ and $z_b$ with respect to $a$ and $b$. When $|z|$ is larger than 100, the estimate is</p>
+$$d\approx\frac{|z|\ln|z|}{2\sqrt{|z_a|^2+|z_b|^2}}.\tag{13.6}$$
+<p>It has the same form as the estimate in <a href="#estimate">section 5</a>, with the length of the full gradient. A point is in the solid if neither orbit escapes, so the larger of the two estimates counts.</p>
+<h3>Light for parts</h3>
+<p>The sun takes one picture of the parts, 4,096 × 4,096 pixels, that stores depth. A point is in shadow if the picture shows something nearer to the sun; eight samples make the edge soft. For dark corners, the program stores how full space is on a 48 × 48 × 48 grid, and how much lies above each cell. These two steps replace (10.2) and (10.3). The rest of the light is close to (10.4).</p>
+
+<h2 id="all">14. The 67 new worlds</h2>
+<p>One row gives one world: what the program computes, and which number the atlas supports. Read the last column with care. It says if a number is proved, measured or only numerical, and if it belongs to the plane or to space. Some of these worlds are <strong>not fractals</strong>. The atlas gives that verdict on purpose, and the worlds keep it. Each world uses one plate; no world mixes two.</p>
+<h3 id="all-grown">Grown by chance or by contact</h3>
+<p>These worlds start with one part and add parts by a rule. The rule is short. The shape is not in the rule: it appears. <em>Aggregation</em> means that grains stick where they touch. The random walk of one grain is drawn with steps of random direction, long steps far from the cluster and short steps near it.</p>
+<div class="tbl"><table>
+<tr><th>World</th><th>What the program computes</th><th>Dimension and status</th></tr>
+<tr><td><a href="../worlds/#colloids">Colloid clusters</a><br><a href="https://az9713.github.io/fractal-atlas/#t5-1">plate 5.1</a></td><td>1,500 grains move on a periodic box. Clusters drift and join on contact with probability 1 or 0.01.</td><td>About 1.8 (each contact sticks) and 2.1 (most contacts fail): simulations and light scattering. No derivation exists.</td></tr>
+<tr><td><a href="../worlds/#soot">Soot</a><br><a href="https://az9713.github.io/fractal-atlas/#t5-2">plate 5.2</a></td><td>Equal clusters join in pairs, ten times: $2^{10}=1{,}024$ balls. Each pair has random directions and a random offset. The second cluster moves along a straight line until two balls are one diameter apart.</td><td>1.7 to 1.9 for fresh soot.</td></tr>
+<tr><td><a href="../worlds/#space-dust">Dust that makes planets</a><br><a href="https://az9713.github.io/fractal-atlas/#t7-6">plate 7.6</a></td><td>The same pairing with $2^{11}=2{,}048$ grains, or single grains that hit one cluster along straight lines.</td><td>About 1.9 for cluster and cluster, about 3 for grain and cluster.</td></tr>
+<tr><td><a href="../worlds/#dla">Grown by random walkers</a><br><a href="https://az9713.github.io/fractal-atlas/#t3-2">plate 3.2</a></td><td>9,000 walkers, one after the other. Each stops at the first contact.</td><td>1.71 is for the plane. The world measures its own cluster: the slope of $\ln N(R)$ against $\ln R$, for 6% to 60% of the walkers.</td></tr>
+<tr><td><a href="../worlds/#metal-trees">Forest of metal</a><br><a href="https://az9713.github.io/fractal-atlas/#t5-3">plate 5.3</a></td><td>9,000 walkers above a flat plate, with a small pull down at each step.</td><td>1.6 to 1.75 was measured for thin zinc deposits. It is not a value for this 3D model.</td></tr>
+<tr><td><a href="../worlds/#dust-bunny">Under the bed</a><br><a href="https://az9713.github.io/fractal-atlas/#t20-8">plate 20.8</a></td><td>Three clusters of 256 fibres each, joined in pairs like soot. One fibre is a short curved chain.</td><td>1.4 on a plane and 1.8 in space belong to the model. No measurement of real fluff was found.</td></tr>
+<tr><td><a href="../worlds/#biofilm">City of bacteria</a><br><a href="https://az9713.github.io/fractal-atlas/#t18-10">plate 18.10</a></td><td>Walkers on a square grid of 240 × 240 places. They stick with probability $1.05-\text{food}$. Each place then gets a heap of cells.</td><td>1.71 belongs to the flat model, not to a measured biofilm.</td></tr>
+<tr><td><a href="../worlds/#coral">Coral garden</a><br><a href="https://az9713.github.io/fractal-atlas/#t16-1">plate 16.1</a></td><td>8,500 walkers that stick only to nine founders on the ground and to their branches.</td><td>2.3 to 2.6 was measured for the surface of reefs in Florida. The model was not fitted.</td></tr>
+<tr><td><a href="../worlds/#lichtenberg">Spark frozen in plastic</a><br><a href="https://az9713.github.io/fractal-atlas/#t4-9">plate 4.9</a></td><td>A branch grows to a neighbour place $i$ with probability proportional to $\phi_i^{\,\eta}$, formula (13.5).</td><td>About 1.7 for $\eta=1$ on a plane. This world is in space.</td></tr>
+<tr><td><a href="../worlds/#lightning">Lightning</a><br><a href="https://az9713.github.io/fractal-atlas/#t17-1">plate 17.1</a></td><td>The same rule with a pull to the ground. The growth stops at the first contact with the ground.</td><td>1.2 to 1.4 was measured on photographs, which are flat.</td></tr>
+<tr><td><a href="../worlds/#mycelium">The web under a mushroom</a><br><a href="https://az9713.github.io/fractal-atlas/#t11-7">plate 11.7</a></td><td>Thread tips move one step, turn a little, split with a chosen probability, and stop where the local density is too high.</td><td>1.7 comes from a growth model and from bacteria, not from this fungus.</td></tr>
+<tr><td><a href="../worlds/#percolation">The moment it connects</a><br><a href="https://az9713.github.io/fractal-atlas/#t3-3">plate 3.3</a></td><td>Each place of a 32³ grid is full with probability $p$. Full neighbours belong to one piece.</td><td>$91/48$ is proved for one flat grid (the triangular one). In space, $p_c\approx0.3116$ and about 2.5 are numerical.</td></tr>
+<tr><td><a href="../worlds/#gel">The moment of a gel</a><br><a href="https://az9713.github.io/fractal-atlas/#t5-8">plate 5.8</a></td><td>Each bond of a 24³ grid exists with probability $p$.</td><td>$p_c\approx24.9\%$ and about 2.52 are numerical.</td></tr>
+<tr><td><a href="../worlds/#walk-stairs">The walk that never returns</a><br><a href="https://az9713.github.io/fractal-atlas/#t3-5">plate 3.5</a></td><td>A self-avoiding walk of 400 steps on a flat grid, from 8,000 pivot moves. Each step also goes up, so that you can walk on it.</td><td>$4/3$ for the flat walk is not proved.</td></tr>
+<tr><td><a href="../worlds/#polymer">One long molecule</a><br><a href="https://az9713.github.io/fractal-atlas/#t5-6">plate 5.6</a></td><td>1,200 links on a cubic grid, with 9,000 pivot moves: turn one end of the chain and keep the result if it does not cross itself. Or a simple random walk.</td><td>2 for the chain that may cross itself. About 1.702 for the other one, numerical.</td></tr>
+<tr><td><a href="../worlds/#levy">Flight with rare long jumps</a><br><a href="https://az9713.github.io/fractal-atlas/#t3-9">plate 3.9</a></td><td>3,000 jumps with lengths from the density $\propto\ell^{-\mu}$, cut at 90 units.</td><td>$\mu-1$ for $1\lt\mu\lt3$, for an endless flight without the cut.</td></tr>
+</table></div>
+<h3 id="all-trees">Branches and pipes</h3>
+<p>Each of these worlds calls one small function again and again. It draws one branch, then calls itself for the next branches. The important number is the ratio of widths. If a parent with width $w$ splits into two equal branches, and $w^a=2\,w_1^a$, then $w_1/w=2^{-1/a}$.</p>
+<div class="tbl"><table>
+<tr><th>World</th><th>What the program computes</th><th>Dimension and status</th></tr>
+<tr><td><a href="../worlds/#lung">Tree of air</a><br><a href="https://az9713.github.io/fractal-atlas/#t6-2">plate 6.2</a></td><td>Two branches at each split, in planes at right angles, 12 times.</td><td>Least work gives $a=3$: $2^{-1/3}\approx0.794$. A real airway tree splits about 23 times and is less regular.</td></tr>
+<tr><td><a href="../worlds/#vessels">Inside an artery</a><br><a href="https://az9713.github.io/fractal-atlas/#t13-2">plate 13.2</a></td><td>Five splits, then a field: the space inside all tubes is hollow. You fly in the hollow part.</td><td>The cube law of Murray (1926), $a=3$. Many arteries are near it, not all.</td></tr>
+<tr><td><a href="../worlds/#distributor">Pipes that reach everywhere</a><br><a href="https://az9713.github.io/fractal-atlas/#t10-5">plate 10.5</a></td><td>A pipe splits in two along the axes $y,x,z,y,\dots$; each length is $2^{-1/3}$ of the one before.</td><td>All $2^{12}=4{,}096$ ways are equally long. The cheapest width ratio is $2^{-1/3}$ if the cost is pumping plus volume.</td></tr>
+<tr><td><a href="../worlds/#gaudi">Stone trees that hold a roof</a><br><a href="https://az9713.github.io/fractal-atlas/#t15-3">plate 15.3</a></td><td>$n$ branches at each split, four times, with radius ratio $\rho$.</td><td>The stress in the branches is equal at each level if $n\rho^2=1$.</td></tr>
+<tr><td><a href="../worlds/#trees">Leonardo's wood</a><br><a href="https://az9713.github.io/fractal-atlas/#t11-2">plate 11.2</a></td><td>Eight splits with unequal shares $f$ and $1-f$: widths $w f^{1/a}$ and $w(1-f)^{1/a}$.</td><td>The rule of Leonardo is $a=2$. These are model trees.</td></tr>
+<tr><td><a href="../worlds/#fern">Under a fern</a><br><a href="https://az9713.github.io/fractal-atlas/#t11-3">plate 11.3</a></td><td>A leaf stem carries side leaves, and these carry smaller ones, up to 3 levels.</td><td>A real fern stops after 2 to 4 levels.</td></tr>
+<tr><td><a href="../worlds/#roots">Below a plant</a><br><a href="https://az9713.github.io/fractal-atlas/#t16-2">plate 16.2</a></td><td>A main root makes side roots in four orders. Each step turns by a small random angle.</td><td>1.48 to 1.58 on flat pictures, only between 0.28 and 21 mm.</td></tr>
+<tr><td><a href="../worlds/#neurons">Three nerve cells</a><br><a href="https://az9713.github.io/fractal-atlas/#t13-1">plate 13.1</a></td><td>For each new point $j$, take the cheapest connection: the smallest $|x_j-x_i|+b\,L_i$, where $L_i$ is the way from $i$ to the cell body.</td><td>1.3 to 1.8 on flat pictures, over a few scales.</td></tr>
+<tr><td><a href="../worlds/#ink">A drop of ink</a><br><a href="https://az9713.github.io/fractal-atlas/#t20-4">plate 20.4</a></td><td>Each ring makes $m$ smaller rings at scale $\rho$, up to 4 generations.</td><td>$\ln m/\ln(1/\rho)$ for an endless model without overlap.</td></tr>
+</table></div>
+<h3 id="all-living">Skins, shells and other living things</h3>
+<p>Most of these worlds are <em>parametric surfaces</em>: a function gives a point in space for each pair $(u,v)$, and the program joins a grid of such points with triangles.</p>
+<div class="tbl"><table>
+<tr><th>World</th><th>What the program computes</th><th>Dimension and status</th></tr>
+<tr><td><a href="../worlds/#cauliflower">Cauliflower mountain</a><br><a href="https://az9713.github.io/fractal-atlas/#t11-1">plate 11.1</a></td><td>21 buds on each bud at scale 0.34, three times, with directions from the golden angle.</td><td>The endless model has $\min(3,\ln m/\ln(1/r))$. Real cuts: 1.88 for white cauliflower, 1.78 for broccoli.</td></tr>
+<tr><td><a href="../worlds/#romanesco">Spiral of spirals</a><br><a href="https://az9713.github.io/fractal-atlas/#t6-7">plate 6.7</a></td><td>Cones on cones. Bud $i$ sits at the angle $137.5^\circ\,i$, and its distance from the tip grows as a power of $e$.</td><td>Three generations, as in a real one. The growth explanation is from 2021.</td></tr>
+<tr><td><a href="../worlds/#lettuce">Waves on waves</a><br><a href="https://az9713.github.io/fractal-atlas/#t11-5">plate 11.5</a></td><td>A leaf plus waves: wave $g$ has $1/3^g$ of the first wavelength, and starts nearer to the edge.</td><td>The world shows the measured length of the edge with waves divided by the length without them.</td></tr>
+<tr><td><a href="../worlds/#sunflower">Order that is not a fractal</a><br><a href="https://az9713.github.io/fractal-atlas/#t11-8">plate 11.8</a></td><td>Seed $i$ has the angle $137.5^\circ\,i$ and the radius $c\sqrt i$.</td><td>2: the seeds fill the disc evenly. It is <strong>not a fractal</strong>.</td></tr>
+<tr><td><a href="../worlds/#coneshell">Shell that computes</a><br><a href="https://az9713.github.io/fractal-atlas/#t11-9">plate 11.9</a></td><td>A line of 251 cells. The next line follows from a rule for three neighbours (30, 90 or 110).</td><td>1.585 for rule 90 from one cell. No measurement on a shell was found.</td></tr>
+<tr><td><a href="../worlds/#ammonite">Frills of an ammonite</a><br><a href="https://az9713.github.io/fractal-atlas/#t16-7">plate 16.7</a></td><td>A seam line: each straight part gets a fold in its middle, five orders at most.</td><td>1.16 to 1.66 was measured on fossils. The world measures its own seam with a ruler.</td></tr>
+<tr><td><a href="../worlds/#nautilus">Rooms of a nautilus</a><br><a href="https://az9713.github.io/fractal-atlas/#t16-9">plate 16.9</a></td><td>A spiral $r=r_0W^{\theta/2\pi}$ with walls between the rooms.</td><td>1: a smooth line. Self-similar, but <strong>not a fractal</strong>. A real shell has $W\approx3$, not 6.85.</td></tr>
+<tr><td><a href="../worlds/#brain">Folds of a brain</a><br><a href="https://az9713.github.io/fractal-atlas/#t6-8">plate 6.8</a></td><td>A field: the outer shape minus folds along the zero lines of a random wave pattern.</td><td>The law for real brains has the exponent 1.25 for area and thickness. This shape is not a scan.</td></tr>
+<tr><td><a href="../worlds/#bone">Inside a bone</a><br><a href="https://az9713.github.io/fractal-atlas/#t13-3">plate 13.3</a></td><td>A field: solid where a mix of two random wave patterns is small.</td><td>The bone has one main beam size, so it is not a clear fractal.</td></tr>
+<tr><td><a href="../worlds/#tumour">Smooth or ragged</a><br><a href="https://az9713.github.io/fractal-atlas/#t13-4">plate 13.4</a></td><td>A ball with a rough radius $R=60\,e^{0.32\,a\,w}$, where $w$ is a random wave pattern.</td><td>The ruler dimension depends on the rulers. This is not a medical test.</td></tr>
+<tr><td><a href="../worlds/#gut">Canyon with fingers</a><br><a href="https://az9713.github.io/fractal-atlas/#t13-9">plate 13.9</a></td><td>Folds, then small fingers on the folds.</td><td>Three steps with large gaps between the sizes: <strong>not a fractal</strong>.</td></tr>
+<tr><td><a href="../worlds/#globule">How DNA could fold</a><br><a href="https://az9713.github.io/fractal-atlas/#t6-5">plate 6.5</a></td><td>4,096 points on a Hilbert curve, or the same chain after 90,000 random changes that keep it a chain.</td><td>3 for both: each fills the cube. If DNA does this is disputed.</td></tr>
+<tr><td><a href="../worlds/#murmuration">Inside a flock</a><br><a href="https://az9713.github.io/fractal-atlas/#t16-4">plate 16.4</a></td><td>600 birds. Every second picture, each bird turns toward the mean direction of its $k$ nearest birds.</td><td>A scaling law of behaviour: the correlation grows with the flock. <strong>No fractal shape</strong>.</td></tr>
+<tr><td><a href="../worlds/#canopy">Gaps in the forest</a><br><a href="https://az9713.github.io/fractal-atlas/#t16-6">plate 16.6</a></td><td>38 × 38 trees. Two trees fall in each step, each standing neighbour falls with the domino probability, and gaps grow closed again.</td><td>Power laws for gap sizes were measured with laser light from aircraft. The model is not fitted.</td></tr>
+</table></div>
+<h3 id="all-fields">Random waves, clouds and points</h3>
+<p>The island uses random waves on a plane. The kit has the same recipe in space: choose the strength of each wave number, choose random phases, and add all waves with a 3D Fourier transform.</p>
+<div class="tbl"><table>
+<tr><th>World</th><th>What the program computes</th><th>Dimension and status</th></tr>
+<tr><td><a href="../worlds/#cloud">Fly through a cloud</a><br><a href="https://az9713.github.io/fractal-atlas/#t7-3">plate 7.3</a></td><td>Random waves with amplitude $k^{-(H+3/2)}$ added to a group of soft balls, then drawn as fog.</td><td>$(3-H)/2$ for the edge of a flat cut of the waves. Lovejoy (1982) measured about 1.35 on real clouds.</td></tr>
+<tr><td><a href="../worlds/#nebula">Where stars begin</a><br><a href="https://az9713.github.io/fractal-atlas/#t7-5">plate 7.5</a></td><td>The density is $\exp$ of random waves with power $k^{-\beta}$.</td><td>About 2.3 for the mass, 1.3 to 1.4 for edges. Studies disagree.</td></tr>
+<tr><td><a href="../worlds/#cosmic-web">Map of the galaxies</a><br><a href="https://az9713.github.io/fractal-atlas/#t7-4">plate 7.4</a></td><td>Each point makes 4 points at distance $\ell$, then $\ell/\lambda$, and so on, with $\lambda=4^{1/D}$. 144 such groups of 256 points.</td><td>About 1.2 below 10 Mpc/h, and 3 above 70 to 100 Mpc/h.</td></tr>
+<tr><td><a href="../worlds/#night-sky">Why the night is dark</a><br><a href="https://az9713.github.io/fractal-atlas/#t12-10">plate 12.10</a></td><td>The same rule with 7 steps: $4^7=16{,}384$ stars. You stand on one of them.</td><td>$D\lt2$ would leave dark gaps. The real reason for the dark night is the finite age of the universe and its expansion.</td></tr>
+<tr><td><a href="../worlds/#earthquakes">Under an earthquake zone</a><br><a href="https://az9713.github.io/fractal-atlas/#t7-2">plate 7.2</a></td><td>900 first quakes on two planes. Each quake of magnitude $M$ starts on average $K\,10^{0.8(M-2)}$ others near it.</td><td>About 2.2 for shallow quakes. The magnitudes follow $10^{-M}$.</td></tr>
+<tr><td><a href="../worlds/#cascade">Storm of energy</a><br><a href="https://az9713.github.io/fractal-atlas/#t4-8">plate 4.8</a></td><td>Cut a box in half 15 times. One random half gets the share $p$ of the energy.</td><td>$p=0.7$ fits measurements along a line.</td></tr>
+<tr><td><a href="../worlds/#anderson">An electron that cannot decide</a><br><a href="https://az9713.github.io/fractal-atlas/#t4-6">plate 4.6</a></td><td>The state of an electron in a block of 18³ atoms with random energies. A Chebyshev filter with 5,000 steps keeps only energies near zero.</td><td>The critical disorder is about 16.5, numerical. The plate uses a chain.</td></tr>
+<tr><td><a href="../worlds/#ising">Magnet at its critical point</a><br><a href="https://az9713.github.io/fractal-atlas/#t3-8">plate 3.8</a></td><td>A 48³ block of arrows. Each arrow points up with probability $1/(1+e^{-2\beta h})$, where $h$ is the sum of its six neighbours. 120 to 260 rounds.</td><td>$187/96$ belongs to the plane. In space, no exact values are known.</td></tr>
+<tr><td><a href="../worlds/#bread">Inside a loaf</a><br><a href="https://az9713.github.io/fractal-atlas/#t11-6">plate 11.6</a></td><td>A slice minus balls. The radii come from a power law with exponent $\tau$.</td><td>The power law is our input. <strong>No study was found</strong> that proves one for bread.</td></tr>
+<tr><td><a href="../worlds/#cave">Cave with a lamp</a><br><a href="https://az9713.github.io/fractal-atlas/#t17-5">plate 17.5</a></td><td>Rooms on a cluster from random walkers, joined by tunnels. The rock is a field, and you are in its hollow part.</td><td>1.23 to 1.67 for maps of real caves. This is not a real map.</td></tr>
+<tr><td><a href="../worlds/#foam">Soap foam</a><br><a href="https://az9713.github.io/fractal-atlas/#t14-7">plate 14.7</a></td><td>The space is divided by planes halfway between centres (Voronoi cells), smoothed three times. Only the edges are drawn.</td><td>A law about time. At one moment all bubbles have nearly one size: <strong>not a fractal</strong>.</td></tr>
+<tr><td><a href="../worlds/#basalt">Columns by the sea</a><br><a href="https://az9713.github.io/fractal-atlas/#t17-10">plate 17.10</a></td><td>The same division on a plane. Columns with different heights.</td><td>One main width: <strong>not a fractal</strong>.</td></tr>
+</table></div>
+<h3 id="all-exact">Grids, rules and numbers</h3>
+<p>These worlds follow exact rules with whole numbers or with a fixed list of steps.</p>
+<div class="tbl"><table>
+<tr><th>World</th><th>What the program computes</th><th>Dimension and status</th></tr>
+<tr><td><a href="../worlds/#hilbert">One road through every room</a><br><a href="https://az9713.github.io/fractal-atlas/#t9-7">plate 9.7</a></td><td>The curve visits all $8^n$ cells of a cube, $n\le4$.</td><td>3 for the endless curve. Used to order data.</td></tr>
+<tr><td><a href="../worlds/#sphere-packing">Balls in every gap</a><br><a href="https://az9713.github.io/fractal-atlas/#t1-4">plate 1.4</a></td><td>Five balls that touch have curvatures $b_i=1/r_i$ with $(\sum b_i)^2=3\sum b_i^2$. So a new ball has $b'=b_1+b_2+b_3+b_4-b_5$. The same rule moves $b_i$ times the centre.</td><td>1.30568 is for circles in the plate. All curvatures here are whole numbers.</td></tr>
+<tr><td><a href="../worlds/#kleinian">Balls on a plane of symmetry</a><br><a href="https://az9713.github.io/fractal-atlas/#t1-5">plate 1.5</a></td><td>The rules $z\mapsto z+1$ and $z\mapsto z/(\mu z+1)$ turn a flat sheet at height $h$ into balls. A rule with lower row $(c,d)$ gives a ball of diameter $1/(|c|^2h)$ on the point $a/c$.</td><td>The touch points belong to the limit set of the plate.</td></tr>
+<tr><td><a href="../worlds/#identity">City of the sandpile</a><br><a href="https://az9713.github.io/fractal-atlas/#t3-7">plate 3.7</a></td><td>Let $s$ be the pile with 6 grains at each place after it falls. The identity is the pile $6-s$ after it falls.</td><td>The world checks at each start that the pile added to itself gives itself.</td></tr>
+<tr><td><a href="../worlds/#sandpile">Sand that falls by itself</a><br><a href="https://az9713.github.io/fractal-atlas/#t12-8">plate 12.8</a></td><td>A 56 × 56 grid. A place with 4 grains gives one to each neighbour.</td><td>Avalanche sizes follow a power law in the model. Real sand mostly does not; long rice grains do.</td></tr>
+<tr><td><a href="../worlds/#kigami">Heat on a fractal</a><br><a href="https://az9713.github.io/fractal-atlas/#t3-10">plate 3.10</a></td><td>A tetrahedron split into four, five times. The heat at a new corner is $\frac{2a+2b+c+d}{6}$. 500 walkers.</td><td>A walker moves as $\langle r^2\rangle\propto t^{\,2\ln2/\ln6}$, power 0.774. The flat triangle has 0.861.</td></tr>
+<tr><td><a href="../worlds/#fracton">Error with four corners</a><br><a href="https://az9713.github.io/fractal-atlas/#t4-5">plate 4.5</a></td><td>$4^k$ flipped cells from $(1+xy+yz+zx)^{2^k-1}$ or $(1+x+y+z)^{2^k-1}$, counted modulo 2.</td><td>$(1+a+b+c)^{2^k}=1+a^{2^k}+b^{2^k}+c^{2^k}$ modulo 2, so only four places notice the error. The flipped cells have dimension 2.</td></tr>
+<tr><td><a href="../worlds/#soil">Water in soil</a><br><a href="https://az9713.github.io/fractal-atlas/#t17-6">plate 17.6</a></td><td>Each cube loses $m$ of its 27 parts, three times.</td><td>$\ln(27-m)/\ln3$ for the endless model. For real soil this is disputed.</td></tr>
+<tr><td><a href="../worlds/#diffusers">Wall that scatters sound</a><br><a href="https://az9713.github.io/fractal-atlas/#t15-10">plate 15.10</a></td><td>Slot $n$ has the depth $n^2\bmod p$, with $p$ prime.</td><td>The nested version adds one smaller copy. It is <strong>not a full fractal</strong>.</td></tr>
+<tr><td><a href="../worlds/#temple">Tower of towers</a><br><a href="https://az9713.github.io/fractal-atlas/#t15-2">plate 15.2</a></td><td>A tower with 12 smaller towers on it, at most 4 levels.</td><td>A finite idea from builders, not a limit set.</td></tr>
+<tr><td><a href="../worlds/#snowflake">Snow crystal</a><br><a href="https://az9713.github.io/fractal-atlas/#t5-9">plate 5.9</a></td><td>A six-sided grid. Ice cells and their neighbours keep their vapour and get $\gamma$ more; vapour diffuses between the other cells.</td><td>The model of Reiter (2005). The arm width has one size: <strong>not a fractal</strong>.</td></tr>
+<tr><td><a href="../worlds/#crumpled">Crumpled paper</a><br><a href="https://az9713.github.io/fractal-atlas/#t14-1">plate 14.1</a></td><td>2,500 points on springs in a ball that becomes smaller. Points that are not neighbours push each other away.</td><td>2.3 to 2.5 was measured on paper. The world measures its own ball of paper.</td></tr>
+<tr><td><a href="../worlds/#shatter">One second after the crash</a><br><a href="https://az9713.github.io/fractal-atlas/#t14-5">plate 14.5</a></td><td>Cut a plate in two with a random plane, and cut each part again with probability $p$.</td><td>Reported powers for sizes are between about 1 and 3. Here the power follows from $p$.</td></tr>
+</table></div>
+<h3 id="all-rays">Worlds with their own ray tracer</h3>
+<p>Three worlds do not use parts. One uses sphere tracing as in section 2, and two follow light from mirror to mirror with exact formulas.</p>
+<div class="tbl"><table>
+<tr><th>World</th><th>What the program computes</th><th>Dimension and status</th></tr>
+<tr><td><a href="../worlds/#cubic">Two critical points</a><br><a href="https://az9713.github.io/fractal-atlas/#t2-3">plate 2.3</a></td><td>Both critical orbits of $z\mapsto z^3-3a^2z+b$, which start at $a$ and $-a$. The distance estimate is (13.6) for each orbit, and the larger one counts. The factor is 0.55 and the limit is 22 steps.</td><td>A 3D slice $(\operatorname{Re}a,\operatorname{Re}b,\operatorname{Im}a)$ of a set in four dimensions. The atlas gives no dimension. The distance is an estimate, not proved.</td></tr>
+<tr><td><a href="../worlds/#baubles">Four mirror balls</a><br><a href="https://az9713.github.io/fractal-atlas/#t20-1">plate 20.1</a></td><td>Four balls with radius 1 and centres 2 apart. The ray reflects up to 24 times: $d'=d-2(d\cdot n)n$. The colour shows the opening through which the light leaves.</td><td>The borders between the colours are a fractal (Sweet, Ott, Yorke, 1999).</td></tr>
+<tr><td><a href="../worlds/#mirror-room">Between two mirrors</a><br><a href="https://az9713.github.io/fractal-atlas/#t20-2">plate 20.2</a></td><td>Two flat mirrors at distance $g$. The ray reflects up to 60 times, and each time keeps the share $\rho$ of the light.</td><td>Image $n$ is seen at a distance that grows in equal steps, so sizes go as $1,\frac12,\frac13,\dots$ and not as $q^n$: <strong>not a fractal</strong>.</td></tr>
+</table></div>
+
 
 <h2 id="sources">Sources</h2>
 <ul>
@@ -371,7 +506,10 @@ $$v=m\,\min\bigl(30,\;\max(1.1\,D,\;0.004)\bigr)\ \text{m/s},\tag{11.2}$$
 <li>T. Lowe, Mandelbox, fractalforums.com discussion (2010).</li>
 <li>A. Fournier, D. Fussell, L. Carpenter, <a href="https://doi.org/10.1145/358523.358553">Computer rendering of stochastic models</a>, Communications of the ACM 25 (1982) 371–384.</li>
 <li>J. E. Hutchinson, <a href="https://doi.org/10.1512/iumj.1981.30.30055">Fractals and self-similarity</a>, Indiana University Mathematics Journal 30 (1981) 713–747.</li>
-<li>The formulas in the code: <a href="https://github.com/az9713/fractal-atlas/blob/main/worlds/engine.js">engine.js</a>, <a href="https://github.com/az9713/fractal-atlas/blob/main/worlds/worlds/sponges.js">sponges.js</a>, <a href="https://github.com/az9713/fractal-atlas/blob/main/worlds/worlds/formulas.js">formulas.js</a> and <a href="https://github.com/az9713/fractal-atlas/blob/main/worlds/worlds/island.js">island.js</a>.</li>
+<li>T. Kim, J. Sewall, A. Sud, M. C. Lin, Fast simulation of Laplacian growth, IEEE Computer Graphics and Applications 27 (2007) 68–76.</li>
+<li>L. Niemeyer, L. Pietronero, H. J. Wiesmann, Fractal dimension of dielectric breakdown, Physical Review Letters 52 (1984) 1033–1036.</li>
+<li>The sources for each number in section 14 are on the atlas plate of that world.</li>
+<li>The formulas in the code: <a href="https://github.com/az9713/fractal-atlas/blob/main/worlds/engine.js">engine.js</a>, <a href="https://github.com/az9713/fractal-atlas/blob/main/worlds/kit.js">kit.js</a>, <a href="https://github.com/az9713/fractal-atlas/blob/main/worlds/worlds/sponges.js">sponges.js</a>, <a href="https://github.com/az9713/fractal-atlas/blob/main/worlds/worlds/formulas.js">formulas.js</a> and <a href="https://github.com/az9713/fractal-atlas/blob/main/worlds/worlds/island.js">island.js</a>.</li>
 </ul>
 </main>
 </body>
