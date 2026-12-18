@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="How six flat plates of the fractal atlas became 3D worlds that you can walk through, with every formula that the code uses.">
+<title>From flat plates to 3D fractal worlds: the mathematics</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']], tags: 'ams' },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js" integrity="sha384-msWocAZtTDh+149KSxjbRTGVfGbDjiff/j0JX1iu/A/GxxTWSu6ozNemlfkag/8d" crossorigin="anonymous" async></script>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--ink:#e2e8f0;--ink2:#cbd5e1;--mut:#94a3b8;--a:#fb923c;--b:#2dd4bf;--line:#334155}
+*{box-sizing:border-box}
+body{max-width:54rem;margin:0 auto;padding:2.5rem 1.25rem 5rem;background:var(--bg);color:var(--ink2);font:17px/1.65 system-ui,"Segoe UI",sans-serif;counter-reset:fig}
+h1,h2,h3{color:var(--ink);line-height:1.2}
+h1{font-size:clamp(2rem,5vw,2.8rem);letter-spacing:-.02em;margin:0 0 .6rem}
+h2{font-size:1.6rem;margin:3.2rem 0 .8rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+h3{font-size:1.15rem;margin:1.8rem 0 .4rem}
+a{color:var(--b)}:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.lead{font-size:1.15rem;color:var(--ink)}
+.go{display:inline-block;margin:.4rem .8rem .4rem 0;padding:.6rem 1.1rem;border-radius:8px;background:var(--b);color:#06231f;font-weight:600;text-decoration:none}
+.toc{columns:2;column-gap:2rem;padding:1rem 1.2rem 1rem 2.4rem;background:var(--card);border-radius:12px;margin:1.5rem 0}
+@media(max-width:600px){.toc{columns:1}}
+code{font:.88em ui-monospace,Consolas,monospace;background:var(--card);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
+.prop,.def,.thm{background:var(--card);border-radius:10px;padding:.9rem 1.1rem;margin:1.2rem 0}
+.prop>b:first-child,.def>b:first-child,.thm>b:first-child{color:var(--a)}
+.proof{margin:.8rem 0 1.4rem;padding-left:1.1rem}
+.proof::before{content:"Proof. ";font-style:italic;color:var(--ink)}
+.tbl{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .7rem;border-bottom:1px solid var(--line)}
+th{color:var(--ink)}
+figure{margin:1.6rem 0;counter-increment:fig}
+figcaption{color:var(--mut);font-size:.92rem;margin-top:.5rem}
+figcaption::before{content:"Fig. " counter(fig) ". ";color:var(--a);font-weight:600}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair img:first-child{object-fit:contain!important}
+.pair img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;display:block;background:#0b1222}
+@media(max-width:600px){.pair{grid-template-columns:1fr}}
+svg.d{width:100%;height:auto;background:var(--card);border-radius:10px;display:block}
+svg.d text{font:13px system-ui,"Segoe UI",sans-serif;fill:var(--ink)}
+mjx-container{color:var(--ink)}
+mjx-container[display="true"]{max-width:100%;min-width:0!important;overflow-x:auto;overflow-y:hidden;padding:.2rem 0}
+mjx-container:not([display="true"]){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;vertical-align:middle}
+</style>
+</head>
+<body>
+<main>
+<h1>From flat plates to 3D fractal worlds</h1>
+<p class="lead">Six plates of the fractal atlas are now places that you can walk or fly through. This page gives the method and every formula that turns the plate into the world.</p>
+<p><a class="go" href="../worlds/">Open the 3D gallery</a> <a href="https://az9713.github.io/fractal-atlas/">Fractal atlas</a> &nbsp; <a href="https://github.com/az9713/fractal-atlas/tree/main/worlds">Source code</a></p>
+
+<ol class="toc">
+<li><a href="#idea">What changes between plate and world</a></li>
+<li><a href="#march">Draw a shape from its distance</a></li>
+<li><a href="#menger">Menger sponge</a></li>
+<li><a href="#hyper">Sponge from four dimensions</a></li>
+<li><a href="#estimate">Distance from an escaping orbit</a></li>
+<li><a href="#julia">Quaternion Julia set</a></li>
+<li><a href="#tetra">Tetrabrot</a></li>
+<li><a href="#box">Mandelbox</a></li>
+<li><a href="#island">Fractal island</a></li>
+<li><a href="#light">Light, haze and ground</a></li>
+<li><a href="#body">Give the visitor a body</a></li>
+<li><a href="#trust">What is proved and what is not</a></li>
+</ol>
+
+<h2 id="idea">1. What changes between plate and world</h2>
+<p>A plate draws a fractal on a flat canvas. You look at the picture from outside. A world must answer two more questions at every moment: what does each pixel see from here, and how far is the nearest wall?</p>
+<p>The fractals were not invented again. Each of the six plates already computes a shape in three or four dimensions, then flattens it into slices, dots or a small picture. The work was to change the <em>question</em> asked of the same mathematics. A plate mostly asks "is this point in the set?". A world asks "how far is this point from the set?".</p>
+<div class="tbl"><table>
+<tr><th>World</th><th>What the flat plate draws</th><th>What the world computes</th></tr>
+<tr><td><a href="#menger">Menger sponge</a></td><td>Flat slices of an 81 × 81 × 81 grid of small cubes</td><td>A distance formula, up to 6 levels</td></tr>
+<tr><td><a href="#hyper">4D sponge</a></td><td>A rotating cloud of points near one value of <i>w</i></td><td>A distance formula for the exact slice, 5 levels</td></tr>
+<tr><td><a href="#julia">Quaternion Julia set</a></td><td>A 150 × 94 picture from a camera outside</td><td>The same type of distance estimate, for each screen pixel</td></tr>
+<tr><td><a href="#tetra">Tetrabrot</a></td><td>A lookup in a 600 × 560 yes/no map of the Mandelbrot set</td><td>Two Mandelbrot distance estimates, combined</td></tr>
+<tr><td><a href="#box">Mandelbox</a></td><td>A 128 × 80 picture from a camera outside, 12 repeats</td><td>The same estimate, 15 repeats, for each screen pixel</td></tr>
+<tr><td><a href="#island">Fractal island</a></td><td>A 256 × 256 height map, drawn as vertical strips</td><td>A 512 × 512 height map, drawn as a solid surface</td></tr>
+</table></div>
+<p>Five worlds use the distance method of <a href="#march">section 2</a>. The island uses a mesh, because a landscape has one height above each point of the map.</p>
+
+<h3>Units</h3>
+<p>Each formula works in its own small units. I call these <em>local units</em>. One number $u$, the metres in one local unit, sets the size of the world. If $f$ is the distance in local units, the distance in metres at the position $P$ is</p>
+$$D(P)=u\,f(P/u).\tag{1.1}$$
+<p>The values are $u=121.5$ for the Menger sponge, $90$ for the 4D sponge, $45$ for the Julia set and $75$ for the Tetrabrot. The Mandelbox uses $u=70/h_s$, where $h_s$ is its measured half-width. The island is already in metres, so $u=1$.</p>
+
+<h2 id="march">2. Draw a shape from its distance</h2>
+<p>For each pixel, the program sends a ray from the eye and finds the first point where the ray meets the shape. The method is <em>sphere tracing</em> (Hart, 1996). It needs only a function $f(p)$ that gives a safe distance from the point $p$ to the shape.</p>
+<figure>
+<svg class="d" viewBox="-140 -35 650 370" role="img" aria-label="A ray moves in steps. Each step is the radius of a circle that touches the nearest shape.">
+<g fill="#334155" stroke="#94a3b8"><circle cx="250" cy="62" r="52"/><circle cx="430" cy="235" r="60"/></g>
+<g fill="none" stroke="#2dd4bf" stroke-opacity=".75"><circle cx="40" cy="150" r="175.7"/><circle cx="213.2" cy="179.7" r="71.4"/><circle cx="283.5" cy="191.8" r="82"/><circle cx="364.3" cy="205.7" r="11.9"/></g>
+<line x1="40" y1="150" x2="376" y2="207.7" stroke="#fb923c" stroke-width="2"/>
+<g fill="#fb923c"><circle cx="40" cy="150" r="4"/><circle cx="213.2" cy="179.7" r="4"/><circle cx="283.5" cy="191.8" r="4"/><circle cx="364.3" cy="205.7" r="4"/></g>
+<text x="18" y="138">eye</text><text x="226" y="66">shape</text><text x="412" y="240">shape</text>
+</svg>
+<figcaption>Sphere tracing. At each orange point, the nearest shape is one circle radius away, so the ray can move by that radius. Four steps bring this ray to within 0.4 drawing units of the surface. The circles are computed, not sketched.</figcaption>
+</figure>
+
+<div class="def"><b>Definition 1 (safe distance).</b> Let $S$ be a closed set of points in space. A function $f$ is a safe distance for $S$ if $f(p)\le \operatorname{dist}(p,S)$ for each point $p$ outside $S$.</div>
+<div class="prop"><b>Proposition 1.</b> If $f$ is continuous, safe and positive outside $S$, the steps $t_{i+1}=t_i+f(o+t_i d)$ along a ray with origin $o$ and unit direction $d$ never go past the first contact with $S$. If the ray meets $S$, the steps converge to a point where $f=0$ or to the first contact.</div>
+<div class="proof">The open ball with centre $o+t_i d$ and radius $f(o+t_i d)$ contains no point of $S$. The part of the ray between $t_i$ and $t_{i+1}$ is in that ball, so it contains no contact. Thus $t_i$ increases and stays at or below the first contact $t^*$, so it has a limit $\bar t\le t^*$. The step sizes are the differences $t_{i+1}-t_i$, which go to zero. If $\bar t\lt t^*$, continuity gives $f=0$ at a point outside $S$, which contradicts the assumption. So $\bar t=t^*$. ∎</div>
+<p>There is a simple way to get a safe distance. A function is <em>1-Lipschitz</em> if $|f(p)-f(q)|\le|p-q|$ for all $p$ and $q$. Its value never changes faster than the distance that you move.</p>
+<div class="prop"><b>Proposition 2.</b> If $f$ is 1-Lipschitz and $S=\{p: f(p)\le 0\}$, then $f$ is a safe distance for $S$. The maximum of 1-Lipschitz functions is also 1-Lipschitz.</div>
+<div class="proof">Let $p$ be outside $S$ and let $q$ be its nearest point in $S$. Then $f(p)\le f(q)+|p-q|\le 0+\operatorname{dist}(p,S)$. For the second claim, if $f_j(p)\le f_j(q)+|p-q|$ for each $j$, take the maximum over $j$ on both sides. ∎</div>
+
+<h3>The ray for one pixel</h3>
+<p>Let $a,b\in[-1,1]$ be the horizontal and vertical position on the screen. Let $R$, $V$ and $F$ be the unit vectors to the right, up and forward. With vertical view angle $\varphi$ (68°, or 80° on an upright phone) and width-to-height ratio $A$,</p>
+$$d=\frac{F+a\,A\tan\frac{\varphi}{2}\,R+b\tan\frac{\varphi}{2}\,V}{\left|F+a\,A\tan\frac{\varphi}{2}\,R+b\tan\frac{\varphi}{2}\,V\right|},\qquad \epsilon=\frac{2\tan(\varphi/2)}{\text{picture height in pixels}}.\tag{2.1}$$
+<p>At distance $t$, one pixel covers a width of about $\epsilon t$. This number sets each detail limit below.</p>
+<h3>Start, stop and detail limits</h3>
+<p>Each shape is inside a box with corners $\ell$ and $h$. The ray first jumps to this box. For each axis $k$, the ray is between the two box faces when $t$ is between $(\ell_k-o_k)/d_k$ and $(h_k-o_k)/d_k$. Thus</p>
+$$t_{\text{in}}=\max\Bigl(0,\max_k\min\bigl(\tfrac{\ell_k-o_k}{d_k},\tfrac{h_k-o_k}{d_k}\bigr)\Bigr),\qquad t_{\text{out}}=\min_k\max\bigl(\tfrac{\ell_k-o_k}{d_k},\tfrac{h_k-o_k}{d_k}\bigr).\tag{2.2}$$
+<p>The ray misses the box if $t_{\text{in}}\ge t_{\text{out}}$. Otherwise the program does at most 160 steps. It records a hit when the remaining distance is less than half a pixel:</p>
+$$f(o+td)\lt\max(0.42\,\epsilon t,\;4\times10^{-6}).\tag{2.3}$$
+<p>This rule lets you fly close. When $t$ becomes 1,000 times smaller, the tolerance also becomes 1,000 times smaller, until the limit $4\times10^{-6}$ local units. The two sponges also stop their levels early when a hole becomes smaller than a pixel. They skip level $n$ when $0.5/3^{\,n-1}\lt 0.8\,\epsilon t$.</p>
+
+<h2 id="menger">3. Menger sponge</h2>
+<figure><div class="pair"><img src="../assets/screens/plate-14-8.jpg" alt="Plate 14.8: a flat slice of the Menger sponge beside a random sponge and a graph"><img src="../worlds/posters/menger-sponge.jpg" alt="The Menger sponge world: a large cube with square tunnels"></div>
+<figcaption>Left: <a href="https://az9713.github.io/fractal-atlas/#t14-8">plate 14.8</a> shows one flat slice at a time. Right: <a href="../worlds/#menger-sponge">the world</a> shows the solid cube, 243 m wide.</figcaption></figure>
+<h3>The rule on the plate: digits</h3>
+<p>Cut a cube into 27 small cubes. Remove the centre cube and the 6 cubes at the face centres, so 20 remain. Repeat in each remaining cube. Put the cube at $[-1,1]^3$ and write each coordinate as $v=2c-1$ with $c\in[0,1]$. Write $c$ in base 3. The plate keeps a small cube if, at each level $n$, <strong>at most one</strong> of the three coordinates has the digit 1 in place $n$.</p>
+<p>This is a yes/no rule. It gives no distance, so a ray cannot use it.</p>
+<h3>The rule in the world: folds</h3>
+<p>The world replaces the digit by a continuous function. For level $n$ let $s=3^{\,n-1}$ and</p>
+$$q_n(v)=\Bigl|\,1-3\,\bigl|\,(vs \bmod 2)-1\,\bigr|\,\Bigr|.\tag{3.1}$$
+<figure>
+<svg class="d" viewBox="0 0 520 250" role="img" aria-label="Graph of the fold q for level 1. It is above 1 exactly in the middle third.">
+<rect x="193.3" y="30" width="133.4" height="160" fill="#fb923c" fill-opacity=".18"/>
+<g stroke="#94a3b8"><line x1="60" y1="190" x2="470" y2="190"/><line x1="60" y1="30" x2="60" y2="190"/><line x1="60" y1="120" x2="470" y2="120" stroke-dasharray="4 4"/></g>
+<polyline points="60,120 126.7,190 260,50 393.3,190 460,120" fill="none" stroke="#2dd4bf" stroke-width="3"/>
+<text x="42" y="194">0</text><text x="42" y="124">1</text><text x="42" y="54">2</text>
+<text x="52" y="210">−1</text><text x="180" y="210">−1/3</text><text x="256" y="210">0</text><text x="316" y="210">1/3</text><text x="456" y="210">1</text>
+<text x="222" y="236">middle third</text><text x="476" y="194">v</text><text x="68" y="42">q(v)</text>
+</svg>
+<figcaption>The fold (3.1) at level 1. The function is greater than 1 exactly when <i>v</i> is in the middle third. At level <i>n</i> the same zigzag repeats 3<sup>n−1</sup> times.</figcaption>
+</figure>
+<div class="prop"><b>Proposition 3.</b> For a coordinate that is not on a cut, $q_n(v)\gt 1$ exactly when the base-3 digit $n$ of $c=(v+1)/2$ is 1. Also, $q_n(v)/3^n$ is 1-Lipschitz.</div>
+<div class="proof">We have $vs=2cs-s$, and $s$ is odd. So $|(vs\bmod 2)-1|=2\delta$, where $\delta$ is the distance from $cs$ to the nearest integer. Then $q_n=|1-6\delta|$ with $0\le\delta\le\frac12$, so $q_n\gt1$ means $\delta\gt\frac13$. That is the same as: the fractional part of $3^{n-1}c$ is between $\frac13$ and $\frac23$. This is the condition for digit $n$ to be 1. For the second claim, $\delta$ changes at the rate $s/2$ in $v$, so $q_n$ changes at the rate $3s=3^n$. ∎</div>
+<p>A point is in a hole of level $n$ if at least two of its three values $q_n$ are greater than 1. "At least two are greater than 1" is the same as "the median is greater than 1". The code computes the median as</p>
+$$\operatorname{med}(q_x,q_y,q_z)=\min\bigl(\max(q_x,q_y),\max(q_y,q_z),\max(q_z,q_x)\bigr).\tag{3.2}$$
+<p>The distance to the solid cube, with $a=(|x|-1,|y|-1,|z|-1)$, is</p>
+$$f_0(p)=\bigl|\max(a,0)\bigr|+\min\bigl(\max(a_x,a_y,a_z),0\bigr).\tag{3.3}$$
+<p>The distance to the sponge with $L$ levels is the cube with each set of holes cut away:</p>
+$$\boxed{f_L(p)=\max\Bigl(f_0(p),\;\max_{1\le n\le L}\frac{\operatorname{med}\bigl(q_n(x),q_n(y),q_n(z)\bigr)-1}{3^n}\Bigr)}\tag{3.4}$$
+<div class="prop"><b>Proposition 4.</b> The set where $f_L\le0$ is the level-$L$ Menger sponge, and $f_L$ is a safe distance for it.</div>
+<div class="proof">By Proposition 3, the term for level $n$ is positive exactly in the holes of level $n$, apart from the cuts, where it is zero. So $f_L\le 0$ means: in the cube, and in no hole. A median changes by no more than the largest change of its three inputs, so each term is 1-Lipschitz. The cube distance is also 1-Lipschitz. Proposition 2 completes the proof. ∎</div>
+<h3>The size of the result</h3>
+<p>Each level keeps $20/27$ of the volume, so $L$ levels keep $(20/27)^L$. The smallest holes are $243/3^L$ metres wide, which is 1 m at the default 5 levels. The limit set is made of 20 copies of itself at scale $1/3$. Its dimension $D$ solves $20\,(1/3)^D=1$, so</p>
+$$D=\frac{\ln 20}{\ln 3}\approx2.727.\tag{3.5}$$
+<p>The picture can show 6 levels. The wall test for the visitor uses a maximum of 5. At level 6 the holes are 0.33 m wide, and the visitor's body is 0.84 m wide.</p>
+
+<h2 id="hyper">4. Sponge from four dimensions</h2>
+<figure><div class="pair"><img src="../assets/screens/plate-10-6.jpg" alt="Plate 10.6: separate blue squares that show points of a 4D sponge"><img src="../worlds/posters/hypersponge.jpg" alt="The 4D sponge world: a pale building with square openings"></div>
+<figcaption>Left: <a href="https://az9713.github.io/fractal-atlas/#t10-6">plate 10.6</a> draws points within 0.05 of the cut. Right: <a href="../worlds/#hypersponge">the world</a> draws the exact cut as a solid, 180 m wide.</figcaption></figure>
+<p>A 4D cube has four coordinates $(x,y,z,w)$. Cut it into $3^4=81$ parts and keep each part with at most one middle coordinate. There are $2^4=16$ parts with no middle coordinate and $4\cdot2^3=32$ with one. So 48 parts stay, and the dimension is $\ln48/\ln3\approx3.524$.</p>
+<p>You cannot see a 4D object. The world fixes $w=w_0$ and shows the 3D set that remains. The slider moves $w_0$. At each level, the fixed digit of $w_0$ gives one of two rules:</p>
+<ul>
+<li>If $q_n(w_0)\gt1$, then $w$ already uses the one permitted middle coordinate. A point is in a hole if <strong>any</strong> of $x,y,z$ is in a middle third. The test uses the maximum.</li>
+<li>Otherwise, a point is in a hole if <strong>two</strong> of $x,y,z$ are in a middle third. This is the Menger rule. The test uses the median.</li>
+</ul>
+$$\boxed{f(p)=\max\Bigl(f_0(p),\max_{1\le n\le5}\frac{m_n(p)-1}{3^n}\Bigr),\quad m_n=\begin{cases}\max(q_n(x),q_n(y),q_n(z)) & q_n(w_0)\gt1\\ \operatorname{med}(q_n(x),q_n(y),q_n(z)) & \text{otherwise}\end{cases}}\tag{4.1}$$
+<p>For a fixed $w_0$, each level uses the same rule at all points. So each term is 1-Lipschitz, and the proof of Proposition 4 also applies here. Formula (4.1) is a safe distance.</p>
+<h3>Why the building changes so much</h3>
+<p>A "maximum" level keeps the 8 corner cubes of 27. A "median" level keeps 20. If $j$ of the first $k$ digits of $(w_0+1)/2$ are 1, then</p>
+$$\text{cubes that stay}=8^{\,j}\,20^{\,k-j},\qquad \text{volume that stays}=\Bigl(\tfrac{8}{27}\Bigr)^{j}\Bigl(\tfrac{20}{27}\Bigr)^{k-j}.\tag{4.2}$$
+<div class="tbl"><table>
+<tr><th>Slider</th><th>Base-3 digits of $(w_0+1)/2$</th><th>Result at 5 levels</th></tr>
+<tr><td>$w_0=0$</td><td>0.11111…</td><td>A dust of separate cubes; 0.23% of the volume stays</td></tr>
+<tr><td>$w_0=0.5$</td><td>0.20202…</td><td>An ordinary Menger sponge; 22.3% stays</td></tr>
+<tr><td>$w_0=0.58$ (start)</td><td>0.21002…</td><td>One "maximum" level, at level 2; 8.9% stays</td></tr>
+</table></div>
+<p>If the digit 1 has the long-run frequency $\theta$, formula (4.2) gives the box dimension of the slice as $(\theta\ln8+(1-\theta)\ln20)/\ln3$. For almost every $w_0$, $\theta=1/3$, and the dimension is approximately 2.449.</p>
+
+<h2 id="estimate">5. Distance from an escaping orbit</h2>
+<p>The other three shapes have no list of holes. You repeat a formula and ask if the result stays bounded. The <em>orbit</em> of a point is the sequence of results. The question is how to get a distance from an orbit.</p>
+<p>The answer uses two numbers: how large the orbit is, and how fast it changes when the start point moves. Suppose $G$ is a smooth function that is zero on the set and positive outside it. Near the set, $G$ falls to zero over a length of about</p>
+$$\operatorname{dist}(p,S)\approx\frac{G(p)}{|\nabla G(p)|}.\tag{5.1}$$
+<p>This is one step of Newton's method. It is an estimate, not a bound.</p>
+<h3>When the formula squares the number</h3>
+<p>For $z\mapsto z^2+c$, a large value has its logarithm doubled at each step. So the limit $G=\lim 2^{-n}\ln|z_n|$ exists outside the set. Differentiate it: $|\nabla G|\approx2^{-n}|z_n'|/|z_n|$. The factor $2^{-n}$ cancels in (5.1):</p>
+$$\frac{G}{|\nabla G|}\approx\frac{|z_n|\ln|z_n|}{|z_n'|}.\tag{5.2}$$
+<p>For the flat Mandelbrot set, and for flat Julia sets that are connected, the Koebe quarter theorem gives true limits for the distance $\delta$:</p>
+$$\frac{\sinh G}{2\,e^{G}\,|\nabla G|}\;\lt\;\delta\;\lt\;\frac{2\sinh G}{|\nabla G|}.\tag{5.3}$$
+<p>When $G$ is small, the left side is close to $\frac12\,G/|\nabla G|$. This is the source of the factor ½ in <a href="#julia">section 6</a>.</p>
+<h3>When the formula scales the number</h3>
+<p>The Mandelbox multiplies by a constant $s$ at each step. Far from the origin, $|z_n|$ grows like $|s|^n$. So use $G=\lim|s|^{-n}|z_n|$. The factor cancels again, and there is no logarithm: $G/|\nabla G|\approx|z_n|/|z_n'|$.</p>
+
+<h2 id="julia">6. Quaternion Julia set</h2>
+<figure><div class="pair"><img src="../assets/screens/plate-2-1.jpg" alt="Plate 2.1: a small red ring shape on a dark canvas"><img src="../worlds/posters/quaternion-julia.jpg" alt="The quaternion Julia world: a smooth folded shape above clouds"></div>
+<figcaption>Left: <a href="https://az9713.github.io/fractal-atlas/#t2-1">plate 2.1</a>. Right: <a href="../worlds/#quaternion-julia">the world</a>. The two pictures use different values of <i>c</i> and <i>w</i>.</figcaption></figure>
+<p>A quaternion is a number with four parts, $q=a+bi+cj+dk$. Write it as a real part $a$ and a vector $\mathbf v=(b,c,d)$. The rules $i^2=j^2=k^2=ijk=-1$ give the square</p>
+$$q^2=\bigl(a^2-|\mathbf v|^2\bigr)+2a\,\mathbf v.\tag{6.1}$$
+<p>Start from the position $(x,y,z)$ of the visitor, with the fourth part fixed by the slider:</p>
+$$q_0=x+yi+zj+w_0k,\qquad q_{n+1}=q_n^2+\kappa.\tag{6.2}$$
+<p>The constant $\kappa$ selects the shape. The default is $\kappa=-0.125-0.256i+0.847j+0.0895k$. The set is all points with a bounded orbit. The world is one 3D slice of this 4D set, as in <a href="#hyper">section 4</a>.</p>
+<p>The program also follows a number $\rho_n$ for the rate of change:</p>
+$$\rho_0=1,\qquad\rho_{n+1}=2\,|q_n|\,\rho_n.\tag{6.3}$$
+<div class="prop"><b>Proposition 5.</b> Move the start point by a small vector $\eta$. To first order, $q_n$ moves by at most $\rho_n|\eta|$.</div>
+<div class="proof">If $q$ changes by $\eta$, then $q^2$ changes by $q\eta+\eta q$ to first order. The size of a quaternion product is the product of the sizes, so $|q\eta+\eta q|\le2|q||\eta|$. Apply this at each step. ∎</div>
+<p>The loop stops when $|q_n|\gt16$, or after 10 steps. With $r=|q_n|$ at the stop, the distance is</p>
+$$\boxed{f(p)=0.8\,\min\Bigl(\frac{r\ln r}{2\rho_n},\,0.5\Bigr)\ \text{ if } r\ge2,\qquad f(p)=0\ \text{ if } r\lt2}\tag{6.4}$$
+<p>The factor 0.8 and the maximum of 0.5 are safety limits. They are chosen values, with no derivation. Limits (5.3) do not apply to quaternions, so (6.4) is only an estimate. With only 10 steps, the drawn shape is also slightly larger than the true set.</p>
+
+<h2 id="tetra">7. Tetrabrot</h2>
+<figure><div class="pair"><img src="../assets/screens/plate-10-7.jpg" alt="Plate 10.7: a small blue solid with a block-like surface"><img src="../worlds/posters/tetrabrot.jpg" alt="The Tetrabrot world: a tall striped tower in a desert"></div>
+<figcaption>Left: <a href="https://az9713.github.io/fractal-atlas/#t10-7">plate 10.7</a>. Right: <a href="../worlds/#tetrabrot">the world</a>. The thin needle of the Mandelbrot set now points up, as a tower 157 m high.</figcaption></figure>
+<p>The Tetrabrot uses <em>bicomplex</em> numbers: $c=x_1+x_2i+x_3j+x_4ij$, with $i^2=j^2=-1$ and $ij=ji$. Unlike quaternions, the order of multiplication does not matter. The set contains each $c$ for which the orbit of $0$ under $\omega\mapsto\omega^2+c$ is bounded. The 3D object is the slice $x_4=0$.</p>
+<div class="thm"><b>Theorem 6 (Rochon, 2000).</b> Let $M$ be the Mandelbrot set. The point $(x_1,x_2,x_3)$ is in the Tetrabrot exactly when both of these numbers are in $M$:
+$$c_-=x_1+(x_2-x_3)\,i,\qquad c_+=x_1+(x_2+x_3)\,i.\tag{7.1}$$</div>
+<div class="proof">Let $e_1=(1+ij)/2$ and $e_2=(1-ij)/2$. Since $(ij)^2=1$, we get $e_1^2=e_1$, $e_2^2=e_2$, $e_1e_2=0$ and $e_1+e_2=1$. Also $j=-i\,(ij)=-i(e_1-e_2)$. So $x_1+x_2i+x_3j=c_-e_1+c_+e_2$. Products work separately on the two parts: $(ae_1+be_2)^2=a^2e_1+b^2e_2$. The bicomplex orbit is thus two separate ordinary orbits, with the constants $c_-$ and $c_+$. The bicomplex orbit is bounded exactly when both ordinary orbits are bounded. ∎</div>
+<h3>Turn the shape upright</h3>
+<p>In the plate, the real axis is horizontal. The world sets $x_1=-y$, $x_2=x$ and $x_3=z$, with $y$ up. The needle of $M$, at the real values from $-2$ to about $-1.4$, becomes the top of the tower.</p>
+<p>On the upright cut $z=0$, the two numbers are equal, so the cut is exactly $M$. On the upright cut $x=0$, they are mirror images across the real axis. Since $M$ is symmetric, this cut is also exactly $M$.</p>
+<h3>The distance</h3>
+<p>For one complex number $c$, repeat the Mandelbrot formula and its derivative up to 48 times, from $z_0=z_0'=0$:</p>
+$$z_{n+1}'=2z_nz_n'+1,\qquad z_{n+1}=z_n^2+c,\qquad E(c)=\frac{2\,|z_n|\ln|z_n|}{|z_n'|}\ \text{ when }|z_n|\gt100.\tag{7.2}$$
+<p>If the orbit does not get past 100, $E(c)=0$. Both conditions of Theorem 6 must hold, so take the larger distance:</p>
+$$\boxed{f(x,y,z)=0.26\,\max\bigl(E(-y+(x-z)i),\;E(-y+(x+z)i)\bigr)}\tag{7.3}$$
+<p>The factor 0.26 is a chosen value, with no derivation. A cautious factor can be derived. By (5.3), the distance to $M$ is at least about $\frac14E$ near the set. The change from $(x,y,z)$ to $c_\pm$ can stretch a length by at most $\sqrt2$, because $y^2+(x\mp z)^2\le2(x^2+y^2+z^2)$. So the cautious factor is $1/(4\sqrt2)\approx0.177$. The world uses a factor about 1.47 times larger. This gives fewer steps, and it gives up the guarantee.</p>
+
+<h2 id="box">8. Mandelbox</h2>
+<figure><div class="pair"><img src="../assets/screens/plate-2-2.jpg" alt="Plate 2.2: a low-resolution red cube"><img src="../worlds/posters/mandelbox.jpg" alt="The Mandelbox world: a carved cube with rooms and towers"></div>
+<figcaption>Left: <a href="https://az9713.github.io/fractal-atlas/#t2-2">plate 2.2</a> at scale <i>s</i> = 2. Right: <a href="../worlds/#mandelbox">the world</a> at its default scale <i>s</i> = 2.8, 140 m wide.</figcaption></figure>
+<p>Tom Lowe introduced this shape in 2010. Each step has two folds, one scale and one shift. The box fold reflects each coordinate that is outside $[-1,1]$:</p>
+$$B(v)=2\min(1,\max(-1,v))-v.\tag{8.1}$$
+<p>For $v\gt1$ this gives $2-v$. For $v\lt-1$ it gives $-2-v$. Between these values it does nothing. The ball fold multiplies the vector by</p>
+$$\mu(v)=\begin{cases}4 & |v|^2\lt\tfrac14\\ 1/|v|^2 & \tfrac14\le|v|^2\lt1\\ 1 & |v|^2\ge1\end{cases}\tag{8.2}$$
+<p>With $z_0=p$ and $\rho_0=1$, the full step is</p>
+$$b=B(z_n),\qquad z_{n+1}=s\,\mu(b)\,b+p,\qquad \rho_{n+1}=|s|\,\mu(b)\,\rho_n+1.\tag{8.3}$$
+<p>The loop stops after 15 steps, or when $|z_n|^2\gt10^6$. The distance is</p>
+$$\boxed{f(p)=0.85\,\frac{|z_n|}{\rho_n}}\tag{8.4}$$
+<div class="prop"><b>Proposition 7.</b> At each point where the folds are smooth, $\rho_n$ is an upper bound for the rate at which $z_n$ changes when $p$ moves.</div>
+<div class="proof">The box fold is a reflection, so it changes no length. Where $\mu$ is constant, the ball fold multiplies lengths by $\mu$. Where $\mu=1/|v|^2$, the fold is the inversion $v/|v|^2$. Its derivative is $|v|^{-2}(I-2\hat v\hat v^{\mathsf T})$, where $\hat v=v/|v|$. This is a reflection multiplied by $\mu$. So one step multiplies the rate by at most $|s|\mu$, and the shift by $p$ adds at most 1. ∎</div>
+<p>Proposition 7 applies at one point only. It gives no guarantee over a full step, so (8.4) is an estimate. The factor 0.85 makes the steps shorter. It is the same factor as in the plate.</p>
+<h3>Measured values</h3>
+<p>The world must know how wide the shape is, and where a visitor can fly in. These values were measured by a program. They are not derived.</p>
+<div class="tbl"><table>
+<tr><th>Scale $s$</th><th>2</th><th>−1.5</th><th>2.8</th><th>−2.5</th><th>3.5</th></tr>
+<tr><td>Half-width $h_s$ (local units)</td><td>6.01</td><td>2.01</td><td>4.23</td><td>2.01</td><td>3.61</td></tr>
+</table></div>
+<p>For the positive scales, these values agree with Lowe's quoted radius $2(s+1)/(s-1)$ to within 0.02. That formula gives 6, 4.22 and 3.6. At $s=2$ and $s=-1.5$ there is no straight way in from the front. This is why the default is 2.8.</p>
+
+<h2 id="island">9. Fractal island</h2>
+<figure><div class="pair"><img src="../assets/screens/plate-15-1.jpg" alt="Plate 15.1: blocky green and brown hills beside a graph"><img src="../worlds/posters/fractal-island.jpg" alt="The island world: a green shore with mountains behind"></div>
+<figcaption>Left: <a href="https://az9713.github.io/fractal-atlas/#t15-1">plate 15.1</a> draws vertical strips. Right: <a href="../worlds/#fractal-island">the world</a> draws a solid surface with water and shadows.</figcaption></figure>
+<h3>Add random waves</h3>
+<p>The map is a grid of $N\times N$ points, with $N=512$, over 1,400 m × 1,400 m. The points are $\Delta=2.73$ m apart. Each wave has a whole-number pair $\mathbf k=(k_x,k_y)$, the number of cycles across the map, and $k=|\mathbf k|$. Each wave gets a random phase $\phi_{\mathbf k}$ between $0$ and $2\pi$:</p>
+$$g(\mathbf x)=\operatorname{Re}\sum_{0\lt k\le N/2}k^{-(H+1)}\,e^{i\phi_{\mathbf k}}\,e^{2\pi i\,\mathbf k\cdot\mathbf x/N},\qquad F=\frac{g}{\sqrt{\operatorname{mean}(g^2)}}.\tag{9.1}$$
+<p>Here $\mathbf x$ is the grid index. A fast Fourier transform computes the sum. The slider $H$ sets the roughness. The division gives $F$ a typical size of 1 for each $H$.</p>
+<h3>Why this is a fractal recipe</h3>
+<p>For an ideal surface with no smallest wave, replace the sum by an integral with power $P(k)\propto k^{-(2H+2)}$. The mean square height difference over a distance $r$ is</p>
+$$\mathbb E\,|g(\mathbf x+\mathbf r)-g(\mathbf x)|^2=2\int P(k)\bigl(1-\cos\mathbf k\cdot\mathbf r\bigr)\,d^2k\;\propto\;r^{2H}.\tag{9.2}$$
+<p>To get the power of $r$, put $\mathbf k=\mathbf m/r$. Then $P$ gives $r^{2H+2}$ and $d^2k$ gives $r^{-2}$. The integral that remains is finite for $0\lt H\lt1$. So a distance that is 2 times longer has height differences $2^H$ times larger. An ideal surface of this type has fractal dimension $3-H$. Along a straight line, the power is</p>
+$$\int(k_x^2+k_y^2)^{-(H+1)}\,dk_y\;\propto\;k_x^{-(2H+1)}.\tag{9.3}$$
+<p>I tested (9.3) on the world's recipe before the coast is added. For $H=0.7$, the measured slope was $-2.405$ and the predicted slope is $-2.4$. For $H=0.3$, it was $-1.624$ against $-1.6$.</p>
+<h3>Shape the waves into a place</h3>
+<p>The wave surface alone has no shore and no safe start point. Three blends add them. Two helper functions do this work:</p>
+$$\operatorname{S}(a,b,x)=\tau^2(3-2\tau),\quad\tau=\min\Bigl(1,\max\bigl(0,\tfrac{x-a}{b-a}\bigr)\Bigr);\qquad \operatorname{mix}(a,b,\tau)=a+(b-a)\tau.\tag{9.4}$$
+<p>All lengths are in metres. Let $\varrho=\sqrt{x^2+z^2}/700$. The factor $C$ is 1 on land and 0 at sea, and the waves move its edge. The factor $K$ is 1 at the far side, where the mountains are:</p>
+$$C=1-\operatorname{S}\bigl(0.5,\,0.98,\,\varrho-0.07F\,[\varrho\gt0.4]\bigr),\qquad K=1-\operatorname{S}(-330,\,130,\,z).\tag{9.5}$$
+$$\boxed{h_1=\operatorname{mix}\bigl(-34,\;13+\operatorname{mix}(9,52,K)\,F+74K,\;C\bigr)}\tag{9.6}$$
+<p>The bracket $[\varrho\gt0.4]$ is 1 if the condition is true, and 0 if not. The last blend makes level ground at the start point $(40,250)$:</p>
+$$h=\operatorname{mix}\Bigl(13,\;h_1,\;\operatorname{S}\bigl(12,90,\sqrt{(x-40)^2+(z-250)^2}\bigr)\Bigr).\tag{9.7}$$
+<p>The default island goes from $-34$ m at the sea floor to 191 m at the highest point. Because of these blends, the value $3-H$ is a property of the ideal surface and not of the finished island.</p>
+<h3>Ground and shadow</h3>
+<p>Between grid points, the visitor's height is the weighted mean of the four nearest heights $h_{ij}$. With $\alpha,\beta\in[0,1)$ as the position inside the grid cell,</p>
+$$h=(1-\beta)\bigl[(1-\alpha)h_{00}+\alpha h_{10}\bigr]+\beta\bigl[(1-\alpha)h_{01}+\alpha h_{11}\bigr].\tag{9.8}$$
+<p>The visitor never goes below $-0.7$ m, so the sea is shallow to walk in. For shadows, the program steps from each point toward the sun, one cell at a time. Let $\sigma$ be the rise of the sunlight in one cell, and $h_k$ the ground height $k$ cells away. The light that arrives is</p>
+$$\min_{1\le k\lt130}\;\min\Bigl(1,\max\Bigl(0,\;14\,\frac{h+0.4+\sigma k-h_k}{k\Delta}+\frac12\Bigr)\Bigr).\tag{9.9}$$
+<p>Small bumps on the ground are only a lighting effect. They are 6 layers of smooth noise. Each layer has a frequency 2 times higher and a strength $2^{-H}$ times that of the layer before it.</p>
+
+<h2 id="light">10. Light, haze and ground</h2>
+<p>These formulas apply to the five worlds that use sphere tracing. They make the shape readable. They do not change the fractal.</p>
+<h3>Surface direction</h3>
+<p>The light needs the direction $n$ that points straight out of the surface. This is the direction in which $f$ grows fastest. Use four points at the corners of a tetrahedron:</p>
+$$n\parallel\sum_{i=1}^4 k_i\,f(p+gk_i),\quad k_i\in\{(1,-1,-1),(-1,-1,1),(-1,1,-1),(1,1,1)\}.\tag{10.1}$$
+<p>The offset is $g=\max(0.7\,\epsilon t,\,6\times10^{-6})$. This works because $\sum k_i=0$ and $\sum k_ik_i^{\mathsf T}=4I$. The first-order sum is therefore $4g\nabla f(p)$. Four samples do the work of the usual six.</p>
+<h3>Shadow and dark corners</h3>
+<p>A second ray goes toward the sun direction $\hat s$. If the ray hits the shape, the point is in shadow. If the ray passes close to the shape, the point is partly in shadow:</p>
+$$S=\min\Bigl(1,\;\min_t\frac{11\,f(p+t\hat s)}{t}\Bigr).\tag{10.2}$$
+<p>Narrow corners get less light from the sky. Go out along $n$ to five distances, and compare each distance with $f$. In open space $f$ is about equal to the distance. In a corner $f$ is smaller. With $r_i=i^2\max(\alpha_1t,\alpha_2)$, where $\alpha_1$ and $\alpha_2$ are set for each world, and with $j$ as the number of steps of the first ray,</p>
+$$\begin{aligned}O={}&\operatorname{clamp}\Bigl(1-0.36\sum_{i=1}^{5}0.68^{\,i-1}\,\frac{r_i-f(p+r_in)}{r_i},\,0.04,\,1\Bigr)\\&\cdot\operatorname{clamp}\Bigl(1.2-\frac{j}{170},\,0.25,\,1\Bigr).\end{aligned}\tag{10.3}$$
+<p>Here $\operatorname{clamp}(x,a,b)$ limits $x$ to the range from $a$ to $b$.</p>
+<h3>Total light</h3>
+<p>Let $L$, $A$ and $Q$ be the colours of the sun, the sky and the ground. A lamp moves with the visitor. Its strength $\lambda$ goes to zero when the nearest wall is 25 m away or more. The light on the surface is</p>
+$$\begin{aligned}I={}&L\max(n\cdot\hat s,0)\,S+\bigl[A(0.62+0.38\,n_y)+0.35\,Q\max(-n_y,0)\bigr]O\\&+(0.5L+0.15)\,\lambda\max(-n\cdot d,0)\,(0.25+0.75\,O).\end{aligned}\tag{10.4}$$
+<p>The program multiplies $I$ by the colour of the material. In the sponges, the material colour shows the level that made the wall. In the other three shapes, the colour comes from values of the orbit, such as its smallest size or its number of steps.</p>
+<h3>Haze and screen colour</h3>
+<p>Haze gives the eye a sense of distance. At $t$ metres, with density $\gamma$, the colour $I_c$ mixes with the sky colour. A curve $\mathcal T$ then fits bright values into the range of a screen:</p>
+$$X=\text{sky}+(I_c-\text{sky})\,e^{-(\gamma t)^{1.35}},\qquad \mathcal T(X)=\Bigl(\frac{X(2.51X+0.03)}{X(2.43X+0.59)+0.14}\Bigr)^{0.4545}.\tag{10.5}$$
+<p>The flat ground or cloud layer needs no steps. A ray meets the height $y_g$ at $t=(y_g-o_y)/d_y$.</p>
+
+<h2 id="body">11. Give the visitor a body</h2>
+<p>The same distance formula also stops you at the walls. The graphics processor runs $f$ for the picture. The main processor runs a copy of $f$ in JavaScript for the visitor.</p>
+<h3>Walls</h3>
+<p>The body is a ball with a radius of $0.42$ m, tested at two heights. If $D(P)\lt0.42$, the ball touches a wall. The program moves the visitor straight out:</p>
+$$P\leftarrow P+\bigl(0.42-D(P)\bigr)\frac{\nabla D(P)}{|\nabla D(P)|}.\tag{11.1}$$
+<p>The gradient comes from differences over ±0.03 m. If the upward part of the direction is more than 0.5, the surface is a floor, and you can stand on it. A fast move is divided into parts of at most 0.3 m, so you cannot go through a wall in one frame.</p>
+<h3>Speed that follows the free space</h3>
+<p>A fixed speed is too fast near a small detail and too slow in open space. When you fly, the speed limit is</p>
+$$v=\min\bigl(30,\;\max(1.1\,D,\;0.004)\bigr)\ \text{m/s},\tag{11.2}$$
+<p>or, with Shift, $\min(70,\max(2D,0.004))$. Near a solid ground, the height above the ground also limits the speed. If you fly straight at a wall, $D$ falls at the rate $1.1D$. So $D(t)=D_0e^{-1.1t}$, and the distance halves every $\ln2/1.1\approx0.63$ s. The wall looks larger by the same factor in each second, so new detail appears at a steady pace. You stop 4 mm from the surface. Each frame also moves you by no more than half of the free distance.</p>
+<h3>Picture speed</h3>
+<p>The number of pixels changes with the computer. If a frame takes more than 25 ms on average, the program multiplies the resolution by 0.84. If it takes less than 18 ms, the program multiplies it by 1.06. The resolution scale stays between 0.25 and 1.</p>
+
+<h2 id="trust">12. What is proved and what is not</h2>
+<div class="tbl"><table>
+<tr><th>World</th><th>Type of distance</th><th>Balls that contained a point of the set</th></tr>
+<tr><td>Menger sponge</td><td>Safe distance, proved (Proposition 4)</td><td>Not needed</td></tr>
+<tr><td>4D sponge</td><td>Safe distance, proved (section 4)</td><td>Not needed</td></tr>
+<tr><td>Quaternion Julia set</td><td>Estimate</td><td>26 of 20,000 (0.13%)</td></tr>
+<tr><td>Tetrabrot</td><td>Estimate with a chosen factor</td><td>2 of 20,000 (0.01%)</td></tr>
+<tr><td>Mandelbox, <i>s</i> = 2.8</td><td>Estimate</td><td>0 of 20,000</td></tr>
+<tr><td>Fractal island</td><td>Not used; the height is exact on the grid</td><td>Not needed</td></tr>
+</table></div>
+<p>The last column is a test of the estimates. For a random point $p$ outside the set, the ball with radius $f(p)$ should contain no point of the set. The test checked 60 random points in each ball. It can miss thin parts, so these counts are lower limits for the number of failures. When an estimate is too long, a ray can jump over a thin part of the shape.</p>
+<p>The same script compared the sponge formulas with the digit rule at 300,000 random points for each of four settings. It found no difference. It also compared the two upright cuts of the Tetrabrot with the Mandelbrot set at 100,000 heights and offsets, and found no difference. You can run it with <code>node docs/check-fractal-worlds.cjs</code>.</p>
+<h3>Other limits</h3>
+<ul>
+<li>Each world is a finite stage of its fractal: 6 levels, 10 to 48 steps, or waves no shorter than 5.5 m. No computer draws the limit set.</li>
+<li>The colours, sky, desert and sea are design choices. They are not part of the mathematics.</li>
+<li>The atlas claims no dimension for the Mandelbox or for the quaternion Julia set, and neither does this page.</li>
+</ul>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li>J. C. Hart, <a href="https://doi.org/10.1007/s003710050084">Sphere tracing</a>, The Visual Computer 12 (1996) 527–545.</li>
+<li>J. C. Hart, L. H. Kauffman, D. J. Sandin, Ray tracing deterministic 3-D fractals, Computer Graphics 23 (1989) 289–296.</li>
+<li>D. Rochon, <a href="https://doi.org/10.1142/S0218348X0000041X">A generalized Mandelbrot set for bicomplex numbers</a>, Fractals 8 (2000) 355–368.</li>
+<li>T. Lowe, Mandelbox, fractalforums.com discussion (2010).</li>
+<li>A. Fournier, D. Fussell, L. Carpenter, <a href="https://doi.org/10.1145/358523.358553">Computer rendering of stochastic models</a>, Communications of the ACM 25 (1982) 371–384.</li>
+<li>J. E. Hutchinson, <a href="https://doi.org/10.1512/iumj.1981.30.30055">Fractals and self-similarity</a>, Indiana University Mathematics Journal 30 (1981) 713–747.</li>
+<li>The formulas in the code: <a href="https://github.com/az9713/fractal-atlas/blob/main/worlds/engine.js">engine.js</a>, <a href="https://github.com/az9713/fractal-atlas/blob/main/worlds/worlds/sponges.js">sponges.js</a>, <a href="https://github.com/az9713/fractal-atlas/blob/main/worlds/worlds/formulas.js">formulas.js</a> and <a href="https://github.com/az9713/fractal-atlas/blob/main/worlds/worlds/island.js">island.js</a>.</li>
+</ul>
+</main>
+</body>
+</html>

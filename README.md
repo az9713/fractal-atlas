@@ -2,13 +2,32 @@
 
 **200 fractals you can play with: 100 research topics and 100 everyday ones, each with a live simulation, the real mathematics, an honest verdict, and what (if anything) it is used for.**
 
-[**Open the atlas →**](https://az9713.github.io/fractal-atlas/) &nbsp;·&nbsp; [Everyday wing](https://az9713.github.io/fractal-atlas/#everyday) &nbsp;·&nbsp; [All 200 plates](https://az9713.github.io/fractal-atlas/#index) &nbsp;·&nbsp; [Dimension ladder](https://az9713.github.io/fractal-atlas/#ladder)
+[**Open the atlas →**](https://az9713.github.io/fractal-atlas/) &nbsp;·&nbsp; [Everyday wing](https://az9713.github.io/fractal-atlas/#everyday) &nbsp;·&nbsp; [All 200 plates](https://az9713.github.io/fractal-atlas/#index) &nbsp;·&nbsp; [Dimension ladder](https://az9713.github.io/fractal-atlas/#ladder) &nbsp;·&nbsp; [**3D fractal worlds**](https://az9713.github.io/fractal-atlas/worlds/)
 
 [![The home page: the navigation map is itself a fractal](assets/screens/home.jpg)](https://az9713.github.io/fractal-atlas/)
 
 Is cauliflower a fractal? Is a coastline? Your heartbeat, a crumpled paper ball, a coffee spill, a stock chart, lightning, a drop of ink in water? The atlas answers each question with a measurement you can run in your browser, and says plainly when the answer is "only partly" or "no".
 
 The home page map is part of the idea. It is a fractal: ten discs in a ring, each holding ten smaller discs, each smaller disc a plate. Mathematically it is the attractor of ten similitudes of ratio √5 − 2, with Hausdorff dimension ln 10 / ln(2 + √5) ≈ 1.5950. Click a disc to zoom in. The everyday wing in the centre is a ring of ten rooms with the same ratio, so the atlas repeats itself in its own middle.
+
+## Fractal worlds: walk inside six plates in 3D
+
+[**Open the 3D gallery →**](https://az9713.github.io/fractal-atlas/worlds/) &nbsp;·&nbsp; [**How the 3D worlds were made, with all the mathematics →**](https://az9713.github.io/fractal-atlas/docs/fractal-worlds.html)
+
+Click a picture to enter that world in your browser. You need WebGL 2; there is nothing to install. Move with W A S D, look with the mouse, hold Shift to go faster, and press F to fly. On a touch screen, drag on the left half to move and on the right half to look.
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/worlds/#menger-sponge"><img src="worlds/posters/menger-sponge.jpg" alt="Menger sponge: walk through a cube full of square tunnels, 243 m wide"></a><br><sub><b>Menger sponge</b>: walk through a cube full of square tunnels, 243 m wide (<a href="https://az9713.github.io/fractal-atlas/#t14-8">plate 14.8</a>)</sub></td>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/worlds/#mandelbox"><img src="worlds/posters/mandelbox.jpg" alt="Mandelbox: fly into a shape that shows new detail each time you get closer"></a><br><sub><b>Mandelbox</b>: fly into a shape that shows new detail each time you get closer (<a href="https://az9713.github.io/fractal-atlas/#t2-2">plate 2.2</a>)</sub></td>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/worlds/#fractal-island"><img src="worlds/posters/fractal-island.jpg" alt="Fractal island: walk from a green shore to mountains made of random waves"></a><br><sub><b>Fractal island</b>: walk from a green shore to mountains made of random waves (<a href="https://az9713.github.io/fractal-atlas/#t15-1">plate 15.1</a>)</sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/worlds/#quaternion-julia"><img src="worlds/posters/quaternion-julia.jpg" alt="Quaternion Julia set: circle a floating shape cut out of four-dimensional space"></a><br><sub><b>Quaternion Julia set</b>: circle a floating shape cut out of four-dimensional space (<a href="https://az9713.github.io/fractal-atlas/#t2-1">plate 2.1</a>)</sub></td>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/worlds/#tetrabrot"><img src="worlds/posters/tetrabrot.jpg" alt="Tetrabrot: walk to a desert tower made from two Mandelbrot sets"></a><br><sub><b>Tetrabrot</b>: walk to a desert tower made from two Mandelbrot sets (<a href="https://az9713.github.io/fractal-atlas/#t10-7">plate 10.7</a>)</sub></td>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/worlds/#hypersponge"><img src="worlds/posters/hypersponge.jpg" alt="Sponge from four dimensions: move a slider along the fourth dimension, and the building changes around you"></a><br><sub><b>Sponge from four dimensions</b>: move a slider along the fourth dimension, and the building changes around you (<a href="https://az9713.github.io/fractal-atlas/#t10-6">plate 10.6</a>)</sub></td>
+</tr>
+</table>
 
 ## What is inside
 
