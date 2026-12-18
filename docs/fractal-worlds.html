@@ -52,7 +52,7 @@ mjx-container:not([display="true"]){display:inline-block;max-width:100%;overflow
 <body>
 <main>
 <h1>From flat plates to 3D fractal worlds</h1>
-<p class="lead">Six plates of the fractal atlas are now places that you can walk or fly through. This page gives the method and every formula that turns the plate into the world.</p>
+<p class="lead">Six plates of the fractal atlas are now places that you can walk or fly through. This page gives the method and the formulas that turn each plate into a world.</p>
 <p><a class="go" href="../worlds/">Open the 3D gallery</a> <a href="https://az9713.github.io/fractal-atlas/">Fractal atlas</a> &nbsp; <a href="https://github.com/az9713/fractal-atlas/tree/main/worlds">Source code</a></p>
 
 <ol class="toc">
@@ -185,7 +185,7 @@ $$\operatorname{dist}(p,S)\approx\frac{G(p)}{|\nabla G(p)|}.\tag{5.1}$$
 <h3>When the formula squares the number</h3>
 <p>For $z\mapsto z^2+c$, a large value has its logarithm doubled at each step. So the limit $G=\lim 2^{-n}\ln|z_n|$ exists outside the set. Differentiate it: $|\nabla G|\approx2^{-n}|z_n'|/|z_n|$. The factor $2^{-n}$ cancels in (5.1):</p>
 $$\frac{G}{|\nabla G|}\approx\frac{|z_n|\ln|z_n|}{|z_n'|}.\tag{5.2}$$
-<p>For the flat Mandelbrot set, and for flat Julia sets that are connected, the Koebe quarter theorem gives true limits for the distance $\delta$:</p>
+<p>For the flat Mandelbrot set, and for flat Julia sets that are connected, the Koebe quarter theorem gives true limits for the distance $\delta$ (<a href="https://arxiv.org/abs/1811.09697">proof</a>):</p>
 $$\frac{\sinh G}{2\,e^{G}\,|\nabla G|}\;\lt\;\delta\;\lt\;\frac{2\sinh G}{|\nabla G|}.\tag{5.3}$$
 <p>When $G$ is small, the left side is close to $\frac12\,G/|\nabla G|$. This is the source of the factor ½ in <a href="#julia">section 6</a>.</p>
 <h3>When the formula scales the number</h3>
@@ -302,6 +302,7 @@ $$X=\text{sky}+(I_c-\text{sky})\,e^{-(\gamma t)^{1.35}},\qquad \mathcal T(X)=\Bi
 <p>The body is a ball with a radius of $0.42$ m, tested at two heights. If $D(P)\lt0.42$, the ball touches a wall. The program moves the visitor straight out:</p>
 $$P\leftarrow P+\bigl(0.42-D(P)\bigr)\frac{\nabla D(P)}{|\nabla D(P)|}.\tag{11.1}$$
 <p>The gradient comes from differences over ±0.03 m. If the upward part of the direction is more than 0.5, the surface is a floor, and you can stand on it. A fast move is divided into parts of at most 0.3 m, so you cannot go through a wall in one frame.</p>
+<p>On foot, you move at 6 m/s, or 13 m/s with Shift. A jump starts at 6.5 m/s, and gravity is 18 m/s². So a jump is about $6.5^2/(2\cdot18)\approx1.17$ m high. Your eyes are 1.7 m above the floor. If you are more than 0.12 local units outside the box of the shape, the wall test uses the distance to the box.</p>
 <h3>Speed that follows the free space</h3>
 <p>A fixed speed is too fast near a small detail and too slow in open space. When you fly, the speed limit is</p>
 $$v=\min\bigl(30,\;\max(1.1\,D,\;0.004)\bigr)\ \text{m/s},\tag{11.2}$$
@@ -319,11 +320,12 @@ $$v=\min\bigl(30,\;\max(1.1\,D,\;0.004)\bigr)\ \text{m/s},\tag{11.2}$$
 <tr><td>Mandelbox, <i>s</i> = 2.8</td><td>Estimate</td><td>0 of 20,000</td></tr>
 <tr><td>Fractal island</td><td>Not used; the height is exact on the grid</td><td>Not needed</td></tr>
 </table></div>
-<p>The last column is a test of the estimates. For a random point $p$ outside the set, the ball with radius $f(p)$ should contain no point of the set. The test checked 60 random points in each ball. It can miss thin parts, so these counts are lower limits for the number of failures. When an estimate is too long, a ray can jump over a thin part of the shape.</p>
+<p>The last column is a test of the estimates. For a random point $p$ outside the set, the ball with radius $f(p)$ should contain no point of the set. The test checked 60 random points in each ball. For the Julia set and the Tetrabrot, "the set" here means the drawn shape, after 10 and 48 steps. For the Mandelbox, it means the points that stay bounded for 100 steps. The test can miss thin parts, so these counts are lower limits for the number of failures. When an estimate is too long, a ray can jump over a thin part of the shape.</p>
 <p>The same script compared the sponge formulas with the digit rule at 300,000 random points for each of four settings. It found no difference. It also compared the two upright cuts of the Tetrabrot with the Mandelbrot set at 100,000 heights and offsets, and found no difference. You can run it with <code>node docs/check-fractal-worlds.cjs</code>.</p>
 <h3>Other limits</h3>
 <ul>
 <li>Each world is a finite stage of its fractal: 6 levels, 10 to 48 steps, or waves no shorter than 5.5 m. No computer draws the limit set.</li>
+<li>This page gives all the formulas for the shapes, and the main formulas for light and movement. It does not give these decoration formulas: the smooth noise, the sky and clouds, the ground texture and its reflections, the glass floor, the material colours, and the water. They are in <code>engine.js</code> and the three files in <code>worlds/worlds/</code>.</li>
 <li>The colours, sky, desert and sea are design choices. They are not part of the mathematics.</li>
 <li>The atlas claims no dimension for the Mandelbox or for the quaternion Julia set, and neither does this page.</li>
 </ul>
@@ -332,6 +334,7 @@ $$v=\min\bigl(30,\;\max(1.1\,D,\;0.004)\bigr)\ \text{m/s},\tag{11.2}$$
 <ul>
 <li>J. C. Hart, <a href="https://doi.org/10.1007/s003710050084">Sphere tracing</a>, The Visual Computer 12 (1996) 527–545.</li>
 <li>J. C. Hart, L. H. Kauffman, D. J. Sandin, Ray tracing deterministic 3-D fractals, Computer Graphics 23 (1989) 289–296.</li>
+<li>The limits (5.3): <a href="https://arxiv.org/abs/1811.09697">Tricomplex distance estimation for filled-in Julia sets and Multibrot sets</a>, arXiv:1811.09697. See also J. Milnor, <a href="https://arxiv.org/abs/math/9201272">Dynamics in one complex variable</a>, arXiv:math/9201272.</li>
 <li>D. Rochon, <a href="https://doi.org/10.1142/S0218348X0000041X">A generalized Mandelbrot set for bicomplex numbers</a>, Fractals 8 (2000) 355–368.</li>
 <li>T. Lowe, Mandelbox, fractalforums.com discussion (2010).</li>
 <li>A. Fournier, D. Fussell, L. Carpenter, <a href="https://doi.org/10.1145/358523.358553">Computer rendering of stochastic models</a>, Communications of the ACM 25 (1982) 371–384.</li>
