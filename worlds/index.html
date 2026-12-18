@@ -30,6 +30,8 @@ button:hover{border-color:var(--b)}button:disabled{opacity:.45;cursor:default}bu
 #nav{position:fixed;top:12px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}#nav>button{pointer-events:auto}#nav i{flex:1}
 #card{position:fixed;left:12px;bottom:12px;width:min(370px,calc(100vw - 24px));background:#0f172ae6;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--ink2)}
 #card h1{font-size:19px;line-height:1.2;margin:0 0 6px;color:var(--ink)}#card p{margin:0 0 8px}
+#card{max-height:calc(100dvh - 90px);overflow-y:auto}
+#keys{display:flex;flex-wrap:wrap;gap:2px 14px;margin:0 0 8px}#keys div{display:flex;gap:6px}#keys dt::after{content:':'}#keys dd{margin:0;color:var(--ink)}
 #live{color:var(--ink);font-variant-numeric:tabular-nums}
 .ctl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 8px}
 .ctl input{flex:1;min-width:90px;min-height:32px;accent-color:var(--a)}.ctl output{min-width:3em;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -42,7 +44,7 @@ button:hover{border-color:var(--b)}button:disabled{opacity:.45;cursor:default}bu
 #lift{position:fixed;right:12px;bottom:12px;display:flex;flex-direction:column;gap:8px}
 @media(max-width:700px){#tip{top:62%}}
 @media(pointer:coarse){#card{bottom:auto;top:66px;font-size:13px;padding:10px 12px}}
-@media(pointer:coarse) and (max-width:560px){#nav:has(#less:not([hidden]))~#card{top:118px}}
+@media(pointer:coarse) and (max-width:560px){#nav:has(#less:not([hidden]))~#card{top:118px;max-height:calc(100dvh - 130px)}}
 </style>
 </head>
 <body>
@@ -62,7 +64,7 @@ button:hover{border-color:var(--b)}button:disabled{opacity:.45;cursor:default}bu
   <canvas id="c" tabindex="0" aria-label="3D fractal world"></canvas>
   <div id="dot"></div>
   <div id="nav"><button id="back">All worlds</button><i></i><button id="less" hidden>Smaller</button><button id="more" hidden>Larger</button><button id="home">Go to start</button><button id="fly" aria-pressed="false">Fly</button><button id="info" aria-pressed="true">Info</button></div>
-  <section id="card"><h1 id="ct"></h1><p id="live"></p><div id="ctls"></div><div class="ctl"><label for="speed">Speed</label><input id="speed" type="range" min="0.5" max="6" step="0.5" value="2"><output id="speedv" for="speed">2×</output></div><p id="cp"></p><a id="ca" target="_blank" rel="noopener"></a></section>
+  <section id="card"><h1 id="ct"></h1><p id="live"></p><div id="ctls"></div><div class="ctl"><label for="speed">Speed</label><input id="speed" type="range" min="0.5" max="6" step="0.5" value="2"><output id="speedv" for="speed">2×</output></div><dl id="keys" aria-label="Controls"></dl><p id="cp"></p><a id="ca" target="_blank" rel="noopener"></a></section>
   <div id="stick" hidden><b></b></div>
   <div id="lift" hidden><button id="up">Up</button><button id="down">Down</button></div>
   <div id="tip" role="status" hidden></div>
@@ -107,7 +109,9 @@ function enter(id, saved) {
     E.open(w, saved && saved.P); if (saved && saved.m) { E.me.set(...saved.m); E.look.yaw = saved.l[0]; E.look.pitch = saved.l[1]; }
     $('ct').textContent = w.title; $('cp').textContent = w.text; $('ca').textContent = `Plate ${w.plate[0]}: ${w.plate[2]}`; $('ca').href = 'https://az9713.github.io/fractal-atlas/#' + w.plate[1]; controls(w);
     $('fly').hidden = !!w.flyOnly; $('less').hidden = $('more').hidden = !w.shrink; fly(saved ? saved.f : E.flying); $('card').hidden = innerWidth < 700; $('info').setAttribute('aria-pressed', !$('card').hidden); $('wait').hidden = true; cv.focus();
-    tip(E.coarse ? 'Move: drag on the left half. Look: drag on the right half.' + (w.flyOnly ? '' : ' Tap Fly to leave the ground.') : 'Move: W A S D. Look: mouse. Fast: Shift. Speed: mouse wheel. ' + (w.flyOnly ? 'Up: Space. Down: Q. ' : 'Jump: Space. Fly: F. ') + (w.shrink ? 'Smaller: Z. Larger: X. ' : '') + 'Menu: M. Free the mouse: Esc.');
+    const keys = E.coarse ? [['Move', 'drag on the left half'], ['Look', 'drag on the right half'], ...(w.flyOnly ? [] : [['Leave the ground', 'tap Fly']])]
+      : [['Move', 'W A S D'], ['Look', 'mouse'], ['Fast', 'Shift'], ['Speed', 'mouse wheel'], ...(w.flyOnly ? [['Up', 'Space'], ['Down', 'Q']] : [['Jump', 'Space'], ['Fly', 'F']]), ...(w.shrink ? [['Smaller', 'Z'], ['Larger', 'X']] : []), ['Menu', 'M'], ['Free the mouse', 'Esc']];
+    tip(keys.map(k => k.join(': ') + '.').join(' ')); $('keys').replaceChildren(...keys.map(k => { const d = document.createElement('div'); d.append(...k.map((t, i) => Object.assign(document.createElement(i ? 'dd' : 'dt'), { textContent: t }))); return d; }));
   }, 60);
 }
 function leave() { opening++; if (document.pointerLockElement) document.exitPointerLock(); if (E) E.close(); $('stage').hidden = true; $('hall').hidden = false; document.body.classList.remove('in'); document.title = NAME; }
