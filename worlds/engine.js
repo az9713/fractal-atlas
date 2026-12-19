@@ -173,7 +173,8 @@ function Engine(canvas) {
   }
   /* The visitor becomes 3 times smaller or larger. The body keeps its 1.7 m and the world grows or shrinks around it: around the feet when walking, around the eye when flying. */
   function rescale(dt) {
-    anim.t = still ? 1 : Math.min(anim.t + dt / 1.1, 1); const n = anim.t === 1 ? anim.b : mix(anim.a, anim.b, smooth(0, 1, anim.t)), k = 3 ** (n - P.n), e = flying ? 0 : EYE;
+    anim.t = still ? 1 : Math.min(anim.t + dt / 1.1, 1); if (anim.t > .9999) anim.t = 1;   // a sum of steps can end just below 1: the size is final, but keys would wait one more frame
+    const n = anim.t === 1 ? anim.b : mix(anim.a, anim.b, smooth(0, 1, anim.t)), k = 3 ** (n - P.n), e = flying ? 0 : EYE;
     if (on) feet.multiplyScalar(k); P.n = n; me.set(me.x * k, (me.y - e) * k + e, me.z * k); w.fit(P); sync(); if (anim.t === 1) anim = null;
   }
   function size() {
