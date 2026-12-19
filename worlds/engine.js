@@ -168,7 +168,7 @@ function Engine(canvas) {
   let zq = 0;
   function zoomBy(dt) {
     const dz = still || Math.abs(zq) < .02 ? zq : zq * (1 - Math.exp(-dt * 10)), c = Math.cos(look.pitch), d = [-Math.sin(look.yaw) * c, Math.sin(look.pitch), -Math.cos(look.yaw) * c], B = box(), p = me.toArray(); zq -= dz;
-    const h = ray(p, d, B.R * 5), L = Math.max(h.hit ? h.t : d.reduce((v, x, k) => v + x * (B.c[k] - p[k]), 0), h.hit ? dz < 0 ? 2 : .5 : B.R * .1); let go = L * (1 - .85 ** dz);
+    const h = ray(p, d, B.R * 5), L = Math.max(h.hit ? h.t : d.reduce((v, x, k) => v + x * (B.c[k] - p[k]), 0), h.hit ? dz < 0 ? 8 : .5 : B.R * .1); let go = L * (1 - .85 ** dz);
     if (go < 0) go = -ray(p, d.map(v => -v), -go, .1).t; else if (h.hit) go = Math.min(go, h.t); me.add(tmp.set(...d).multiplyScalar(go)); me.y = Math.max(me.y, base() + .6);
   }
   /* The visitor becomes 3 times smaller or larger. The body keeps its 1.7 m and the world grows or shrinks around it: around the feet when walking, around the eye when flying. */
