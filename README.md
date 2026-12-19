@@ -18,7 +18,19 @@ Click a picture to enter that world in your browser. You need WebGL 2; there is 
 
 **Guided tour:** press T (or the Tour button) in any world. The camera visits a few places, and short captions explain what you see. Any movement key stops the tour.
 
-**Controls:** move with W A S D, look with the mouse, hold Shift to go faster, and press F to fly. Press G to hop on the shape: you then walk over every side of it, also upside down, and G lets go. Turn the mouse wheel, or press + and −, to zoom in and out. Press 1 to 6, or use the Speed slider, to change the speed of all movement. Press M to open or close the menu. In the Menger sponge, press Z to become 3 times smaller and X to become larger again. On a touch screen, drag on the left half to move and on the right half to look.
+**Controls:** move with W A S D, look with the mouse, hold Shift to go faster, and press F to fly. Press G to hop on the shape: you then walk over every side of it, also upside down, and G lets go. Turn the mouse wheel, or press + and −, to zoom in and out. Press 1 to 6, or use the Speed slider, to change the speed of all movement. Press M to open or close the menu. Press L to copy a link to the place where you are, and B to count boxes. In the Menger sponge, press Z to become 3 times smaller and X to become larger again. On a touch screen, drag on the left half to move and on the right half to look.
+
+### New: step inside, share, and measure
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/#t14-8"><img src="assets/screens/plate-to-world.jpg" alt="A plate with a button that opens its 3D world"></a><br><b>From a plate into its world.</b> The 73 plates that have a 3D world now have a button that opens it.<br><a href="https://az9713.github.io/fractal-atlas/#t14-8"><b>▶ Open plate 14.8 and walk in</b></a></td>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/worlds/#menger-sponge?at=60,12,0,1.45,-0.08,1&amp;level=5"><img src="assets/screens/share-link.jpg" alt="Inside the Menger sponge, with the message: Link copied"></a><br><b>Links that keep your view.</b> Copy link (or L in a world) saves your place, your view and the settings. On a plate it saves the sliders and the random start.<br><a href="https://az9713.github.io/fractal-atlas/worlds/#menger-sponge?at=60,12,0,1.45,-0.08,1&amp;level=5"><b>▶ Stand in this tunnel</b></a> · <a href="https://az9713.github.io/fractal-atlas/#t3-3?p=0.5&amp;run=1"><b>▶ Open a plate with saved settings</b></a></td>
+<td width="33%" valign="top"><a href="https://az9713.github.io/fractal-atlas/worlds/#menger-sponge?at=175,95,230,0.65,-0.3,1&amp;level=5&amp;measure=whole"><img src="assets/screens/measure.jpg" alt="The Menger sponge cut into 400 boxes, with a measured box dimension of 2.73"></a><br><b>Measure it yourself.</b> Press B or Measure to count boxes on the whole shape, or in a cube around you, and compare the slope with the expected dimension.<br><a href="https://az9713.github.io/fractal-atlas/worlds/#menger-sponge?at=175,95,230,0.65,-0.3,1&amp;level=5&amp;measure=whole"><b>▶ Measure the Menger sponge</b></a> · <a href="https://az9713.github.io/fractal-atlas/worlds/#dla?measure=whole"><b>▶ Measure a grown cluster</b></a></td>
+</tr>
+</table>
+
+**What the measurement can tell you.** On the Menger sponge the counts are exact: 20, 400, 8,000 and 160,000 boxes, so the slope is ln 20 / ln 3 ≈ 2.73. Other shapes cover only one or two decades of size, and the slope can be wrong by about 0.1 (four plain balls give 2.11, not 2). The panel therefore says "fractal-like", never "fractal". Worlds made of fog or birds have no surface to count, so they have no Measure button.
 
 <table>
 <tr>

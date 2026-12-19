@@ -140,7 +140,7 @@ class Bag { constructor(w, n = 1024) { this.w = w; this.n = 0; this.a = new Floa
 function Kit(scene, api, w, P) {
   const rods = new Bag(12), boxes = new Bag(10), stars = new Bag(8), meshes = [], drop = []; let fld = null, vol = null, tri = null, limit = Infinity, rodObj = null, sh = null, sunCam = null;
   const K = {
-    P, api, rods, boxes, r: RNG(P.seed || 7), objs: {},
+    P, api, rods, boxes, stars, r: RNG(P.seed || 7), objs: {},
     ball: (p, r, c, e = 0) => rods.push(p[0], p[1], p[2], r, p[0], p[1], p[2], r, c[0], c[1], c[2], e),
     rod: (a, b, ra, rb, c, e = 0) => rods.push(a[0], a[1], a[2], ra, b[0], b[1], b[2], rb, c[0], c[1], c[2], e),
     box: (c, h, k, e = 0) => boxes.push(c[0], c[1], c[2], h[0], h[1], h[2], k[0], k[1], k[2], e),

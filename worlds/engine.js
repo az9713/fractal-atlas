@@ -84,7 +84,7 @@ function Engine(canvas) {
   for (const k of ['skyA', 'skyB', 'skyC', 'light', 'amb']) U[k] = { value: new T.Vector3() };
   const me = new T.Vector3(), vel = new T.Vector3(), tmp = new T.Vector3(), nrm = new T.Vector3(), dirF = new T.Vector3(), dirR = new T.Vector3();
   const look = { yaw: 0, pitch: 0 }, key = {}, input = { x: 0, y: 0, up: 0 }, EYE = 1.7, RAD = .42;
-  let w = null, P = null, K = null, trip = null, scene = null, marchU = null, flying = false, onFloor = false, frames = 0, ema = 16, cool = 0, last = 0, speed = 2, anim = null, hook = () => {};
+  let w = null, P = null, K = null, extra = null, trip = null, scene = null, marchU = null, flying = false, onFloor = false, frames = 0, ema = 16, cool = 0, last = 0, speed = 2, anim = null, hook = () => {};
   const coarse = matchMedia('(pointer:coarse)').matches, still = matchMedia('(prefers-reduced-motion:reduce)').matches; let scale = coarse ? .5 : .8;
 
   /* distance to the fractal, in metres, from a point in metres */
@@ -238,7 +238,11 @@ function Engine(canvas) {
   function place() { zq = 0; on = false; hopT = null; ease = 0; const s = w.start ? w.start(P) : viewStart(); if (K && w.de && s.f !== false) for (let i = 0; i < 60 && at(...s.p) < 1.2; i++) { s.p[0] += Math.sin(s.l[0]) * 2; s.p[2] += Math.cos(s.l[0]) * 2; } me.set(...s.p); if (w.height && !s.f) me.y = w.height(me.x, me.z) + EYE; look.yaw = s.l[0]; look.pitch = s.l[1]; vel.set(0, 0, 0); flying = !!(s.f || w.flyOnly); }
   function make() { if (K) K.dispose(); K = Kit(scene, api, w, P); w.make(K, P); K.build(); if (P.grow !== undefined && P.grow < 100) K.grow(P.grow / 100); if (!w.ownRange) w.range = w.flyOnly || w.view && !w.view.walk ? box().R * 1.9 : box().R * 1.7; }
   const api = {
-    R, get K() { return K; }, get trip() { return trip; }, stop,
+    R, get K() { return K; }, get trip() { return trip; }, stop, at,
+    /* Where the visitor is and looks, for a shared link; null while the size changes. On the shape, the link keeps the view but not the hold. */
+    view() { if (anim) return null; let l = [look.yaw, look.pitch]; if (on || hopT) { const d = new T.Vector3(0, 0, -1).applyQuaternion(cam.quaternion); l = [Math.atan2(-d.x, -d.z), Math.asin(clamp(d.y, -.997, .997))]; } return { m: me.toArray(), l, f: flying || !!trip }; },
+    /* Show one extra object in the world, or null to remove it. */
+    overlay(o) { if (extra) { extra.removeFromParent(); extra.geometry.dispose(); extra.material.dispose(); } extra = o && scene ? o : null; if (extra) { extra.renderOrder = 99; extra.frustumCulled = false; scene.add(extra); } },
     /* say(i, text, cut) shows a caption; say(-1) ends the tour. */
     tour(say) { if (!say || trip) { const t = trip; trip = null; if (t) { flying = true; vel.set(0, 0, 0); if (t.say) t.say(-1); } return false; } if (!w.tour) return false; release(); anim = null; if (P.n) api.home(); trip = { text: w.tour.map(t => t[1]), stops: w.tour.map(t => stop(t[0])), say }; go(0); return true; },
     next() { if (trip) trip.i + 1 < trip.stops.length ? go(trip.i + 1) : api.tour(null); },
@@ -273,7 +277,7 @@ function Engine(canvas) {
     },
     /* A control changed: update the picture, and move the player out if the new shape closed around the player. */
     changed(k) { if (w.make) { if (k === 'grow') K.grow(P.grow / 100); else if (!(w.soft && w.soft.includes(k))) make(); } if (w.fit) w.fit(P); sync(); if (w.change) w.change(k, P, api); if (w.jump && w.jump.includes(k)) api.home(); else if (on) { if (hopT) release(); else if (settle(feet, near, 40) > 1) release(); } else if (w.de) { for (let i = 0; i < 40 && dist(me) < .3; i++) me.addScaledVector(grad(me, .2), .5); if (dist(me) < .02) api.home(); } },
-    close() { on = false; hopT = null; if (trip) api.tour(null); if (K) { K.dispose(); K = null; } if (scene) scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); if (w && w.close) w.close(); scene = marchU = w = null; for (const k in key) key[k] = false; input.x = input.y = input.up = 0; }
+    close() { api.overlay(null); on = false; hopT = null; if (trip) api.tour(null); if (K) { K.dispose(); K = null; } if (scene) scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); if (w && w.close) w.close(); scene = marchU = w = null; for (const k in key) key[k] = false; input.x = input.y = input.up = 0; }
   };
   return api;
 }

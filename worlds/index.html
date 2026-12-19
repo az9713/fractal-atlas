@@ -45,14 +45,18 @@ button:hover{border-color:var(--b)}button:disabled{opacity:.45;cursor:default}bu
 .ctl input{flex:1;min-width:90px;min-height:32px;accent-color:var(--a)}.ctl output{min-width:3em;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
 .ctl button{padding:4px 10px;font-size:14px}
 #tip{position:fixed;left:50%;top:20%;transform:translateX(-50%);background:#0f172ae6;border-radius:8px;padding:8px 16px;text-align:center;width:max-content;max-width:min(90vw,560px);pointer-events:none}
+#meas{position:fixed;right:12px;top:var(--bar,68px);width:min(340px,calc(100vw - 24px));max-height:calc(100dvh - var(--bar,68px) - 12px);overflow-y:auto;background:#0f172af2;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--ink2);z-index:1}
+#meas h2{font-size:18px;line-height:1.2;margin:0 0 8px;color:var(--ink)}#meas p{margin:0 0 8px}#meas svg{display:block;width:100%;height:auto;margin:0 0 8px}#meas text{font:11px system-ui,"Segoe UI",sans-serif;fill:var(--mut)}#meas .ctl button{min-height:40px}
+#mD{font-size:26px;font-weight:650;line-height:1.15;color:var(--ink)}#mD small{font-size:14px;font-weight:400;color:var(--ink2)}#mbar{height:4px;border-radius:2px;background:var(--line);margin:0 0 10px}#mbar b{display:block;height:100%;width:0;border-radius:2px;background:var(--b)}
+#stage.tour #meas{display:none}
 #dot{position:fixed;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:#fff;opacity:.7;pointer-events:none}
 #wait{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);font-size:18px}
 #stick{position:fixed;width:110px;height:110px;margin:-55px;border:2px solid #ffffff66;border-radius:50%;pointer-events:none}
 #stick b{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#ffffff77}
 #lift{position:fixed;right:12px;bottom:12px;display:flex;flex-direction:column;gap:8px}
 @media(max-width:700px){#tip{top:62%}}
-@media(pointer:coarse){#card{bottom:auto;top:66px;font-size:13px;padding:10px 12px}}
-@media(pointer:coarse) and (max-width:560px){#card{top:118px;max-height:calc(100dvh - 130px)}}
+@media(pointer:coarse){#card{bottom:auto;top:var(--bar,66px);font-size:13px;padding:10px 12px}}
+@media(pointer:coarse) and (max-width:560px){#card{max-height:calc(100dvh - var(--bar,118px) - 12px)}}
 </style>
 </head>
 <body>
@@ -66,8 +70,13 @@ button:hover{border-color:var(--b)}button:disabled{opacity:.45;cursor:default}bu
 <div id="stage" hidden>
   <canvas id="c" tabindex="0" aria-label="3D fractal world"></canvas>
   <div id="shut"></div><div id="dot"></div>
-  <div id="nav"><button id="back">All worlds</button><i></i><button id="less" hidden>Smaller</button><button id="more" hidden>Larger</button><button id="tour" aria-pressed="false">Tour</button><button id="home">Go to start</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="hop" aria-pressed="false">Hop on</button><button id="fly" aria-pressed="false">Fly</button><button id="info" aria-pressed="true">Info</button></div>
+  <div id="nav"><button id="back">All worlds</button><i></i><button id="less" hidden>Smaller</button><button id="more" hidden>Larger</button><button id="tour" aria-pressed="false">Tour</button><button id="home">Go to start</button><button id="share">Copy link</button><button id="measure" aria-pressed="false">Measure</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="hop" aria-pressed="false">Hop on</button><button id="fly" aria-pressed="false">Fly</button><button id="info" aria-pressed="true">Info</button></div>
   <section id="card"><h1 id="ct"></h1><p id="live"></p><div id="ctls"></div><div class="ctl"><label for="speed">Speed</label><input id="speed" type="range" min="0.5" max="6" step="0.5" value="2"><output id="speedv" for="speed">2×</output></div><dl id="keys" aria-label="Controls"></dl><p id="cp"></p><a id="ca" target="_blank" rel="noopener"></a></section>
+  <section id="meas" hidden aria-label="Box count"><h2>Is it a fractal here?</h2>
+    <div class="ctl"><button id="mall">Whole shape</button><button id="mhere">Around me</button></div>
+    <div id="mbar" role="progressbar" aria-label="Counting" aria-valuemin="0" aria-valuemax="100" hidden><b></b></div><p id="msay" role="status"></p>
+    <div id="mout" hidden><p id="mD"></p><p id="mth"></p><p id="mver"></p><div id="mplot"></div>
+      <div class="ctl"><label for="mk">Show boxes</label><input id="mk" type="range" min="0" step="1" value="0"><output id="mkv" for="mk"></output></div></div></section>
   <div id="stick" hidden><b></b></div>
   <div id="lift" hidden><button id="up">Up</button><button id="down">Down</button></div>
   <div id="tip" role="status" hidden></div>
@@ -76,6 +85,7 @@ button:hover{border-color:var(--b)}button:disabled{opacity:.45;cursor:default}bu
 </div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous"></script>
 <script src="kit.js"></script>
+<script src="measure.js"></script>
 <script src="engine.js"></script>
 <script src="worlds/island.js"></script>
 <script src="worlds/sponges.js"></script>
@@ -114,21 +124,79 @@ function hop() {
   tip(v ? (E.coarse ? 'You stand on the shape. Walk over every side of it. Tap Hop on again to let go.' : 'You stand on the shape. Walk over every side of it: W A S D. Jump: Space. Let go: G.') : was ? 'You let go. You fly now.' : 'No surface here. Go nearer to the shape, look at it, and try again.');
 }
 function shrink(d) {
-  const n = E.shrink(d); if (n === null) return; $('fly').setAttribute('aria-pressed', E.flying); $('lift').hidden = !(E.flying && E.coarse);
+  const n = E.shrink(d); if (n === null) return; clearM(); $('fly').setAttribute('aria-pressed', E.flying); $('lift').hidden = !(E.flying && E.coarse);
   tip(n ? `You are ${3 ** n}× smaller than at the start. To you, a tunnel ${lenText(81 / 3 ** n)} wide now looks like the 81 m tunnel did.` : 'You are back at your first size.');
 }
+/* ---------- box count ---------- */
+let job = null, res = null, turnM = 0; const solidM = w => !!(w.de || w.height || (E.K && E.K.stars.n > 1000)) && w.id !== 'murmuration';   // a few lamps are not a shape
+function clearM() { turnM++; job = res = null; if (E) E.overlay(null); $('mout').hidden = $('mbar').hidden = true; $('mall').disabled = $('mhere').disabled = false; $('msay').textContent = 'Cut a cube into smaller and smaller boxes, and count those that touch the shape. The count shows how the shape fills space.'; }
+function showM(v) { if (!v) clearM(); $('meas').hidden = !v; $('measure').setAttribute('aria-pressed', v); if (v && innerWidth < 800) card(false); }
+function cubeFor(here) {
+  const w = E.world, u = w.unit || 1; let lo, hi; if (w.height) { const r = w.range * .9; lo = [-r, -r, -r]; hi = [r, r, r]; } else { lo = w.lo.map(v => v * u); hi = w.hi.map(v => v * u); if (!w.de && E.K) [lo, hi] = E.K.core || [lo, hi]; }
+  const full = Math.max(...hi.map((v, k) => v - lo[k])) * (Measure.BASE3[w.id] ? 2 / 2.0006 : 1.01); if (!here) return { L: full, lo: lo.map((v, k) => (v + hi[k]) / 2 - full / 2), base: Measure.BASE3[w.id] ? 3 : 2 };
+  const me = E.me.toArray(), L = Math.min(full, Math.max(full / 4 / 3 ** (E.P.n || 0), E.dist() < 1e8 ? E.dist() * 3 : 0)); return { L, lo: me.map(v => v - L / 2), base: 2 };
+}
+function measure(here) {
+  if (E.trip) E.tour(null); clearM(); $('tip').hidden = true; const my = turnM, w = E.world, c = cubeFor(here), base = c.base, src = w.de ? { at: E.at } : w.height ? { height: (x, z) => w.height(x, z) } : { pts: E.K.stars.d.slice(), stride: 8 };
+  job = Measure.start({ ...c, depth: base === 3 ? 5 : 8, ...src }); job.here = here; $('mbar').hidden = false; $('mall').disabled = $('mhere').disabled = true; $('msay').textContent = 'Counting…';
+  const go = () => {
+    if (my !== turnM) return; const end = job.run(9), q = Math.round(job.done * 100); $('mbar').firstChild.style.width = q + '%'; $('mbar').setAttribute('aria-valuenow', q); if (!end) { requestAnimationFrame(go); return; }
+    $('mbar').hidden = true; $('mall').disabled = $('mhere').disabled = false; const lv = job.levels(), f = Measure.fit(lv, { L: c.L, floor: Measure.floor(w, E.P, E.K), cap: src.pts ? src.pts.length / 8 / 4 : Infinity });
+    if (!f) { $('msay').textContent = 'No surface in this cube. Go nearer to the shape, or choose the whole shape.'; return; }
+    const th = Measure.THEORY[w.id] && Measure.THEORY[w.id](E.P), [name, why] = Measure.verdict(f); res = { lv, f, here, name, L: c.L };
+    $('msay').textContent = `${here ? `A cube ${lenText(c.L)} wide around you` : `A cube ${lenText(c.L)} wide around the whole shape`}. ${src.pts ? 'Counted: boxes with a light in them.' : 'Counted: boxes that the surface goes through.'}`;
+    $('mD').textContent = f.D.toFixed(2) + ' '; const s = document.createElement('small'); s.textContent = 'box dimension: ' + name; $('mD').append(s);
+    $('mth').textContent = (th ? `Expected: ${th[0].toFixed(2)} (${th[1]}).` : 'No expected value is known for this shape.') + ` From one size to the next, the slope is ${f.lo.toFixed(2)} to ${f.hi.toFixed(2)}.` + (['mandelbox', 'quaternion-julia', 'tetrabrot', 'cubic'].includes(w.id) ? ' The distance formula here is an estimate, so the count is one too.' : '');
+    $('mver').textContent = why; plotM(lv, f); $('mk').max = lv.filter(v => v.count <= 6000).length; $('mk').value = 0; boxesM(0); $('mout').hidden = false;
+  }; requestAnimationFrame(go);
+}
+function plotM(lv, f) {                                                // one series: filled dots are in the fit, hollow dots are not
+  const W = 308, H = 178, l = 62, r = 10, t = 10, b = 36, q = lv.filter(v => v.count), X0 = Math.log10(q[q.length - 1].size), X1 = Math.log10(q[0].size), Y1 = Math.ceil(Math.log10(Math.max(...q.map(v => v.count)))), x = v => W - r - (Math.log10(v) - X0) / (X1 - X0) * (W - l - r), y = v => H - b - Math.log10(v) / Y1 * (H - b - t), line = s => Math.exp(f.c) * s ** -f.D; let g = '';
+  for (let i = 0; i <= Y1; i++) if (Y1 < 6 || i % 2 === 0) g += `<line x1="${l}" x2="${W - r}" y1="${y(10 ** i)}" y2="${y(10 ** i)}" stroke="#334155"/><text x="${l - 6}" y="${y(10 ** i) + 4}" text-anchor="end">${(10 ** i).toLocaleString('en')}</text>`;
+  g += `<line x1="${x(f.big)}" y1="${y(line(f.big))}" x2="${x(f.small)}" y2="${y(line(f.small))}" stroke="#2dd4bf" stroke-width="2"/>`;
+  lv.forEach((v, i) => { if (v.count) g += `<g><title>Boxes ${lenText(v.size)} wide: ${v.count.toLocaleString('en')} touch the shape${f.use[i] ? '' : ' (not in the fit)'}</title><circle cx="${x(v.size)}" cy="${y(v.count)}" r="12" fill="transparent"/><circle cx="${x(v.size)}" cy="${y(v.count)}" r="4.5" fill="${f.use[i] ? '#2dd4bf' : '#0f172a'}" stroke="${f.use[i] ? '#0f172a' : '#2dd4bf'}" stroke-width="2"/></g>`; });
+  g += `<text x="${l}" y="${H - 20}">${lenText(q[0].size)}</text><text x="${W - r}" y="${H - 20}" text-anchor="end">${lenText(q[q.length - 1].size)}</text><text x="${(l + W - r) / 2}" y="${H - 4}" text-anchor="middle">box width, smaller to the right${f.use.every(Boolean) ? '' : ' · hollow: not in the fit'}</text>`;
+  $('mplot').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Boxes that touch the shape, for each box width: ${q.map(v => lenText(v.size) + ': ' + v.count).join('; ')}">${g}</svg>`;
+}
+function boxesM(k) {                                                   // draw the counted boxes of one size
+  const v = res && res.lv[k - 1]; $('mkv').textContent = v ? `${v.count.toLocaleString('en')} × ${lenText(v.size)}` : 'off'; if (!v) { E.overlay(null); return; }
+  const s = v.size, e = []; for (let a = 0; a < 3; a++) for (const i of [0, 1]) for (const j of [0, 1]) { const p = [0, 0, 0]; p[(a + 1) % 3] = i; p[(a + 2) % 3] = j; const o = p.slice(); o[a] = 1; e.push(p, o); }
+  const bx = job.boxes(k), A = new Float32Array(bx.length * 72); let o = 0; for (const c of bx) for (const p of e) for (let d = 0; d < 3; d++) A[o++] = c[d] + p[d] * s;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(A, 3)); E.overlay(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x2dd4bf, transparent: true, opacity: clamp(40 / Math.sqrt(bx.length), .25, .9) })));
+}
+new ResizeObserver(() => $('stage').style.setProperty('--bar', $('nav').getBoundingClientRect().bottom + 8 + 'px')).observe($('nav'));   // the panels start below the buttons, also when these wrap
+$('measure').onclick = () => { showM($('meas').hidden); cv.focus(); }; $('mall').onclick = () => measure(false); $('mhere').onclick = () => measure(true); $('mk').oninput = e => { $('mk').value = e.target.value; boxesM(+e.target.value); };
+
+/* ---------- shared links ---------- #world?at=x,y,z,yaw,pitch,fly&control=value&measure=whole|here. Values that the world does not offer are ignored. */
+function shareText() {
+  const v = E.view(); if (!v) return null; const r = (x, n) => +x.toFixed(n), g = [`at=${[...v.m.map(x => r(x, 4)), r(v.l[0], 4), r(v.l[1], 4), v.f ? 1 : 0].join(',')}`], w = E.world;
+  for (const c of w.controls || []) g.push(c.k + '=' + encodeURIComponent(E.P[c.k])); if (w.shrink && Math.round(E.P.n)) g.push('n=' + Math.round(E.P.n)); if (res) g.push('measure=' + (res.here ? 'here' : 'whole')); return cur + '?' + g.join('&');
+}
+function readShare(w, q) {
+  if (!q) return undefined; const g = new URLSearchParams(q), P = {}, d = { P };
+  for (const c of w.controls || []) { if (!g.has(c.k)) continue; const x = g.get(c.k); if (c.opts) { if (c.opts.includes(x)) P[c.k] = x; } else if (x.trim() && isFinite(x)) P[c.k] = c.b ? clamp(Math.trunc(+x), 0, 2 ** 31 - 1) : clamp(+x, c.min, c.max); }
+  if (w.shrink && /^\d$/.test(g.get('n') || '')) P.n = Math.min(+g.get('n'), w.shrink);
+  const a = (g.get('at') || '').split(',').map(x => x.trim() ? +x : NaN); if (a.length === 6 && a.every(Number.isFinite) && a.slice(0, 3).every(x => Math.abs(x) < 1e6)) { d.m = a.slice(0, 3); d.l = [a[3], clamp(a[4], -1.5, 1.5)]; d.f = !!a[5] || !!w.flyOnly; }
+  const m = g.get('measure'); if (m === 'whole' || m === 'here') d.measure = m; return d;
+}
+function share() {
+  const h = shareText(); if (!h) return tip('Wait until your size stops changing, then copy the link.'); try { history.replaceState(null, '', '#' + h); } catch (e) {}
+  (navigator.clipboard ? navigator.clipboard.writeText(location.href.split('#')[0] + '#' + h) : Promise.reject()).then(() => tip('Link copied. It opens this world at this place, with these settings.'), () => tip('The link to this place is now in the address bar. Copy it from there.'));
+}
+$('share').onclick = () => { share(); cv.focus(); };
 function lock() { if (E && E.coarse) return; try { const p = cv.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
 function pace(v) { E.speed = v; $('speed').value = E.speed; $('speedv').textContent = E.speed + '×'; }
 $('speed').oninput = e => pace(+e.target.value);
+function changed(k) { clearM(); E.changed(k); }
 function controls(w) {
   $('ctls').replaceChildren(...(w.controls || []).map(c => {
     const d = document.createElement('div'); d.className = 'ctl'; const el = (t, x) => { const e = document.createElement(t); if (x !== undefined) e.textContent = x; d.append(e); return e; };
-    if (c.b) { el('button', c.b).onclick = () => { E.P[c.k] = c.set(); E.changed(c.k); }; return d; }
+    if (c.b) { el('button', c.b).onclick = () => { E.P[c.k] = c.set(); changed(c.k); }; return d; }
     const l = el('label', c.n);
-    if (c.opts) for (const o of c.opts) { const b = el('button', o.replace('-', '−')); b.setAttribute('aria-pressed', E.P[c.k] === o); b.onclick = () => { E.P[c.k] = o; E.changed(c.k); for (const x of d.querySelectorAll('button')) x.setAttribute('aria-pressed', x === b); }; }
+    if (c.opts) for (const o of c.opts) { const b = el('button', o.replace('-', '−')); b.setAttribute('aria-pressed', E.P[c.k] === o); b.onclick = () => { E.P[c.k] = o; changed(c.k); for (const x of d.querySelectorAll('button')) x.setAttribute('aria-pressed', x === b); }; }
     else {
       const i = el('input'), o = el('output', E.P[c.k]); i.type = 'range'; i.min = c.min; i.max = c.max; i.step = c.st; i.value = E.P[c.k]; i.id = 'ctl-' + c.k; l.htmlFor = i.id;
-      const set = () => { E.P[c.k] = +i.value; slow(() => E.changed(c.k)); }, slow = f => { if (!E.world.make || c.k === 'grow' || !c.slow) return f(); $('wait').textContent = 'Building the world…'; $('wait').hidden = false; setTimeout(() => { f(); $('wait').hidden = true; }, 40); }; i.oninput = () => { o.textContent = i.value; if (!c.slow) set(); }; if (c.slow) i.onchange = set;
+      const set = () => { E.P[c.k] = +i.value; slow(() => changed(c.k)); }, slow = f => { if (!E.world.make || c.k === 'grow' || !c.slow) return f(); $('wait').textContent = 'Building the world…'; $('wait').hidden = false; setTimeout(() => { f(); $('wait').hidden = true; }, 40); }; i.oninput = () => { o.textContent = i.value; if (!c.slow) set(); }; if (c.slow) i.onchange = set;
     }
     return d;
   }));
@@ -140,17 +208,17 @@ function enter(id, saved) {
     try { if (!window.THREE) throw 0; E = E || Engine(cv); } catch (e) { $('wait').textContent = window.THREE ? 'This browser does not give the page WebGL 2, which the worlds need.' : 'The 3D library did not load. Check the connection, then reload the page.'; $('nav').style.zIndex = 2; return; }
     E.hook = ms => { if (ms - shown > 150) { shown = ms; $('less').disabled = Math.round(E.P.n) === E.world.shrink; $('more').disabled = !Math.round(E.P.n); const s = E.world.live(E.P, E.dist()); if ($('live').textContent !== s) $('live').textContent = s; if (hint !== cur && solid(E.world) && !E.on && !E.trip && performance.now() - t0 > 8000 && E.dist() < 5) { hint = cur; tip(E.coarse ? 'Tap Hop on to stand on the shape.' : 'Press G to hop on the shape.'); } } };
     const t0 = performance.now();
-    E.open(w, saved && saved.P); if (saved && saved.m) { E.me.set(...saved.m); E.look.yaw = saved.l[0]; E.look.pitch = saved.l[1]; }
+    showM(false); E.open(w, saved && saved.P); if (saved && saved.m) { E.me.set(...saved.m); E.look.yaw = saved.l[0]; E.look.pitch = saved.l[1]; if (!(E.dist() > 0)) { E.home(); saved.f = E.flying; } }
     $('ct').textContent = w.title; $('cp').textContent = w.text; $('ca').textContent = `Plate ${w.plate[0]}: ${w.plate[2]}`; $('ca').href = 'https://az9713.github.io/fractal-atlas/#' + w.plate[1]; controls(w);
-    $('fly').hidden = !!w.flyOnly; $('hop').hidden = !solid(w); $('less').hidden = $('more').hidden = !w.shrink; fly(saved ? saved.f : E.flying); $('card').hidden = innerWidth < 700; $('info').setAttribute('aria-pressed', !$('card').hidden); $('wait').hidden = true; cv.focus();
-    const keys = E.coarse ? [['Move', 'drag on the left half'], ['Look', 'drag on the right half'], ['Zoom', 'tap + or −'], ...(w.flyOnly ? [] : [['Leave the ground', 'tap Fly']]), ...(solid(w) ? [['Stand on the shape', 'tap Hop on']] : []), ['Guided tour', 'tap Tour']]
-      : [['Move', 'W A S D'], ['Look', 'mouse'], ['Fast', 'Shift'], ['Zoom', 'mouse wheel, + and −'], ['Speed', '1 to 6'], ...(w.flyOnly ? [['Up', 'Space'], ['Down', 'Q']] : [['Jump', 'Space'], ['Fly', 'F']]), ...(w.shrink ? [['Smaller', 'Z'], ['Larger', 'X']] : []), ...(solid(w) ? [['Hop on the shape', 'G']] : []), ['Tour', 'T'], ['Menu', 'M'], ['Free the mouse', 'Esc']];
-    tip(keys.map(k => k.join(': ') + '.').join(' ')); $('keys').replaceChildren(...keys.map(k => { const d = document.createElement('div'); d.append(...k.map((t, i) => Object.assign(document.createElement(i ? 'dd' : 'dt'), { textContent: t }))); return d; }));
+    $('fly').hidden = !!w.flyOnly; $('hop').hidden = !solid(w); $('less').hidden = $('more').hidden = !w.shrink; fly(saved && saved.f !== undefined ? saved.f : E.flying); $('measure').hidden = !solidM(w); $('card').hidden = innerWidth < 700; $('info').setAttribute('aria-pressed', !$('card').hidden); $('wait').hidden = true; cv.focus(); if (saved && saved.measure && solidM(w)) { showM(true); measure(saved.measure === 'here'); }
+    const keys = E.coarse ? [['Move', 'drag on the left half'], ['Look', 'drag on the right half'], ['Zoom', 'tap + or −'], ...(w.flyOnly ? [] : [['Leave the ground', 'tap Fly']]), ...(solid(w) ? [['Stand on the shape', 'tap Hop on']] : []), ['Guided tour', 'tap Tour'], ...(solidM(w) ? [['Count boxes', 'tap Measure']] : [])]
+      : [['Move', 'W A S D'], ['Look', 'mouse'], ['Fast', 'Shift'], ['Zoom', 'mouse wheel, + and −'], ['Speed', '1 to 6'], ...(w.flyOnly ? [['Up', 'Space'], ['Down', 'Q']] : [['Jump', 'Space'], ['Fly', 'F']]), ...(w.shrink ? [['Smaller', 'Z'], ['Larger', 'X']] : []), ...(solid(w) ? [['Hop on the shape', 'G']] : []), ['Tour', 'T'], ...(solidM(w) ? [['Count boxes', 'B']] : []), ['Copy link', 'L'], ['Menu', 'M'], ['Free the mouse', 'Esc']];
+    tip(keys.map(k => k.join(': ') + '.').join(' ')); if (!$('meas').hidden) $('tip').hidden = true; $('keys').replaceChildren(...keys.map(k => { const d = document.createElement('div'); d.append(...k.map((t, i) => Object.assign(document.createElement(i ? 'dd' : 'dt'), { textContent: t }))); return d; }));
   }, 60);
 }
 function leave() { opening++; if (document.pointerLockElement) document.exitPointerLock(); if (E) E.close(); $('stage').hidden = true; $('hall').hidden = false; document.body.classList.remove('in'); document.title = NAME; }
 let cur = '', hint = '';
-function route(saved) { const id = location.hash.slice(1); if (WORLDS[id]) { if (id !== cur || saved) { cur = id; enter(id, saved); } } else if (cur) { const p = document.querySelector(`.panel[href="#${cur}"]`); cur = ''; leave(); if (p) p.focus(); } }
+function route(saved) { const [id, q] = location.hash.slice(1).split('?'); if (WORLDS[id]) { saved = saved || readShare(WORLDS[id], q); if (id !== cur || saved) { cur = id; enter(id, saved); } } else if (cur) { const p = document.querySelector(`.panel[href="#${cur}"]`); cur = ''; leave(); if (p) p.focus(); } }
 addEventListener('hashchange', () => route());
 for (const p of document.querySelectorAll('.panel')) p.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); $('stage').hidden = false; if (!matchMedia('(pointer:coarse)').matches) lock(); location.hash = p.getAttribute('href'); });
 $('back').onclick = () => { location.hash = 'gallery'; };
@@ -163,7 +231,7 @@ $('info').onclick = () => card($('card').hidden);
 function menu() { const v = $('card').hidden || document.pointerLockElement === cv; card(v); if (v) document.exitPointerLock(); else { cv.focus(); lock(); } }   // M: free the mouse and show the card, or hide it and take the mouse
 addEventListener('keydown', e => {
   if (!E || !E.world || e.ctrlKey || e.metaKey || e.altKey) return; if (/^(BUTTON|INPUT|A)$/.test(e.target.tagName) && /^(Space|Enter|Arrow|Tab)/.test(e.code)) return;
-  E.key[e.code] = true; if (E.trip && /^(Key[WASDQECFZX]|Arrow|Space)/.test(e.code)) E.tour(null); if (e.code === 'KeyT' && !e.repeat) tour(); if (e.code === 'KeyF' && !e.repeat) fly(E.on || !E.flying); if (e.code === 'KeyG' && !e.repeat && solid(E.world)) hop(); if (/^(Equal|NumpadAdd)$/.test(e.code)) zoom(1); if (/^(Minus|NumpadSubtract)$/.test(e.code)) zoom(-1); if (/^Digit[1-6]$/.test(e.code)) { pace(+e.code[5]); tip(`Speed ${E.speed}×`); } if (e.code === 'KeyM' && !e.repeat) menu(); if (e.code === 'KeyZ' && !e.repeat) shrink(1); if (e.code === 'KeyX' && !e.repeat) shrink(-1); if (/^(Space|Arrow)/.test(e.code)) e.preventDefault();
+  E.key[e.code] = true; if (E.trip && /^(Key[WASDQECFZX]|Arrow|Space)/.test(e.code)) E.tour(null); if (e.code === 'KeyT' && !e.repeat) tour(); if (e.code === 'KeyF' && !e.repeat) fly(E.on || !E.flying); if (e.code === 'KeyG' && !e.repeat && solid(E.world)) hop(); if (/^(Equal|NumpadAdd)$/.test(e.code)) zoom(1); if (/^(Minus|NumpadSubtract)$/.test(e.code)) zoom(-1); if (/^Digit[1-6]$/.test(e.code)) { pace(+e.code[5]); tip(`Speed ${E.speed}×`); } if (e.code === 'KeyM' && !e.repeat) menu(); if (e.code === 'KeyL' && !e.repeat) share(); if (e.code === 'KeyB' && !e.repeat && solidM(E.world)) { const v = $('meas').hidden; showM(v); if (v) { document.exitPointerLock(); measure(false); } } if (e.code === 'KeyZ' && !e.repeat) shrink(1); if (e.code === 'KeyX' && !e.repeat) shrink(-1); if (/^(Space|Arrow)/.test(e.code)) e.preventDefault();
 });
 addEventListener('keyup', e => { if (E) E.key[e.code] = false; }); addEventListener('blur', () => { if (E) for (const k in E.key) E.key[k] = false; });
 const turn = (x, y, k) => { E.look.yaw -= x * k; E.look.pitch = clamp(E.look.pitch - y * k, -1.5, 1.5); }, pt = {};
@@ -183,7 +251,7 @@ for (const [i, v] of [['up', 1], ['down', -1]]) { $(i).onpointerdown = () => { E
 Object.defineProperty(window, 'engine', { get: () => E });             // for tests
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) hot.snapshot(() => E && E.world ? { id: cur, P: { ...E.P }, m: E.me.toArray(), l: [E.look.yaw, E.look.pitch], f: E.flying } : { q: $('q').value, pick });
-const boot = d => { if (d && d.q !== undefined) { $('q').value = d.q; pick = d.pick || ''; filter(); } route(d && d.id && d.id === location.hash.slice(1) ? d : undefined); };
+const boot = d => { if (d && d.q !== undefined) { $('q').value = d.q; pick = d.pick || ''; filter(); } route(d && d.id && d.id === location.hash.slice(1).split('?')[0] ? d : undefined); };
 if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
 }
 </script>

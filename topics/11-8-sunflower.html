@@ -112,7 +112,8 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .dcell span.vchip,.vchip{color:#111;font-size:12px;display:inline-block}
 .dcell span.badge,.badge{color:#fff;display:inline-block}
 .btn.on,button.btn.on{color:light-dark(#fff,#0b0c14)}
-</style></head><body><div id="app"></div><script>window.ATLAS_STANDALONE="11.8";</script><script>/* The roster: 10 domains x 10 topics. Address d.t is literally an IFS address:
+.go3d{margin:14px 0 0}.go3d .btn{height:auto;padding:10px 18px;line-height:1.25}
+</style></head><body><div id="app"></div><script>window.ATLAS_WORLDS={"15.3":["gaudi","Stone trees that hold a roof"],"4.9":["lichtenberg","Spark frozen in plastic"],"17.1":["lightning","Lightning"],"16.1":["coral","Coral garden"],"16.2":["roots","Below a plant"],"6.2":["lung","Tree of air"],"10.5":["distributor","Pipes that reach everywhere"],"11.2":["trees","Leonardo's wood"],"11.3":["fern","Under a fern"],"11.7":["mycelium","The web under a mushroom"],"13.1":["neurons","Three nerve cells"],"20.4":["ink","A drop of ink"],"5.1":["colloids","Colloid clusters"],"5.2":["soot","Soot"],"7.6":["space-dust","Dust that makes planets"],"3.2":["dla","Grown by random walkers"],"5.3":["metal-trees","Forest of metal"],"20.8":["dust-bunny","Under the bed"],"18.10":["biofilm","City of bacteria"],"5.8":["gel","The moment of a gel"],"2.2":["mandelbox","Mandelbox"],"2.1":["quaternion-julia","Quaternion Julia set"],"10.7":["tetrabrot","Tetrabrot"],"15.1":["fractal-island","Fractal island"],"11.1":["cauliflower","Cauliflower mountain"],"6.7":["romanesco","Spiral of spirals"],"11.5":["lettuce","Waves on waves"],"11.8":["sunflower","Order that is not a fractal"],"11.9":["coneshell","Shell that computes"],"16.7":["ammonite","Frills of an ammonite"],"16.9":["nautilus","Rooms of a nautilus"],"6.8":["brain","Folds of a brain"],"13.3":["bone","Inside a bone"],"13.4":["tumour","Smooth or ragged"],"13.9":["gut","Canyon with fingers"],"13.2":["vessels","Inside an artery"],"14.1":["crumpled","Crumpled paper"],"14.5":["shatter","One second after the crash"],"14.7":["foam","Soap foam"],"5.9":["snowflake","Snow crystal"],"3.3":["percolation","The moment it connects"],"3.8":["ising","Magnet at its critical point"],"3.7":["identity","City of the sandpile"],"3.10":["kigami","Heat on a fractal"],"4.5":["fracton","Error with four corners"],"17.6":["soil","Water in soil"],"15.2":["temple","Tower of towers"],"15.10":["diffusers","Wall that scatters sound"],"17.10":["basalt","Columns by the sea"],"17.5":["cave","Cave with a lamp"],"11.6":["bread","Inside a loaf"],"16.6":["canopy","Gaps in the forest"],"7.3":["cloud","Fly through a cloud"],"7.5":["nebula","Where stars begin"],"12.8":["sandpile","Sand that falls by itself"],"16.4":["murmuration","Inside a flock"],"20.1":["baubles","Four mirror balls"],"20.2":["mirror-room","Between two mirrors"],"2.3":["cubic","Two critical points"],"5.6":["polymer","One long molecule"],"6.5":["globule","How DNA could fold"],"9.7":["hilbert","One road through every room"],"3.5":["walk-stairs","The walk that never returns"],"3.9":["levy","Flight with rare long jumps"],"1.4":["sphere-packing","Balls in every gap"],"1.5":["kleinian","Balls on a plane of symmetry"],"4.6":["anderson","An electron that cannot decide"],"4.8":["cascade","Storm of energy"],"7.2":["earthquakes","Under an earthquake zone"],"7.4":["cosmic-web","Map of the galaxies"],"12.10":["night-sky","Why the night is dark"],"14.8":["menger-sponge","Menger sponge"],"10.6":["hypersponge","Sponge from four dimensions"]};</script><script>window.ATLAS_STANDALONE="11.8";</script><script>/* The roster: 10 domains x 10 topics. Address d.t is literally an IFS address:
    topic t of domain d lives in disc f_d(f_t(D)) of the atlas's own attractor.
    "why" = the one-line justification for including the topic (see TOPICS.md). */
 window.ATLAS_ROSTER = [
@@ -481,6 +482,7 @@ const A = window.ATLAS = window.ATLAS || {};
 A.topics = A.topics || {};
 A.roster = window.ATLAS_ROSTER || [];
 A.USES = window.ATLAS_USES || {};
+A.WORLDS = window.ATLAS_WORLDS || {};   // plate id -> [world id, title]
 A.topic = def => { A.topics[def.id] = def; };
 const RHO = Math.sqrt(5) - 2;           // contraction ratio of the atlas IFS: ring of 10 tangent discs
 A.RHO = RHO;
@@ -556,7 +558,15 @@ const U = A.U = {
 };
 
 /* ---------------- simulation engine ---------------- */
-function mountSim(def, host) {
+// A shared link is #t8-3?name=value&run=5: the controls of the plate and the number that starts its random choices. Values that the plate does not offer are ignored.
+function sharedValues(def, q) {
+  const g = new URLSearchParams(q || ''), v = {};
+  (def.controls || []).forEach(c => { if (!g.has(c.k)) return; const x = g.get(c.k);
+    if (c.options) { const o = c.options.map(o => Array.isArray(o) ? o[0] : o).find(o => String(o) === x); if (o !== undefined) v[c.k] = o; }
+    else if (x.trim() && isFinite(x)) v[c.k] = Math.min(c.max, Math.max(c.min, +x)); });
+  const run = g.get('run'); return { v, run: /^\d{1,9}$/.test(run || '') ? +run : 0 };
+}
+function mountSim(def, host, query) {
   const stage = document.createElement('div'); stage.className = 'stage';
   const fig = document.createElement('div'); fig.className = 'fig';
   if (def.aspect) fig.style.aspectRatio = def.aspect;
@@ -566,25 +576,26 @@ function mountSim(def, host) {
   const cap = document.createElement('p'); cap.className = 'cap'; cap.setAttribute('aria-live', 'polite');
   host.append(stage, ctrl, cap);
   const p = {}, els = {};
-  (def.controls || []).forEach(c => { p[c.k] = c.v; });
+  const shared = sharedValues(def, query);
+  (def.controls || []).forEach(c => { p[c.k] = c.k in shared.v ? shared.v[c.k] : c.v; });
   (def.controls || []).forEach(c => {
     const lab = document.createElement('label');
     if (c.options) {
-      lab.innerHTML = `${esc(c.label)} <select>${c.options.map(o => { const [ov, ol] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(String(ov))}"${ov == c.v ? ' selected' : ''}>${esc(String(ol))}</option>`; }).join('')}</select>`;
+      lab.innerHTML = `${esc(c.label)} <select>${c.options.map(o => { const [ov, ol] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(String(ov))}"${ov == p[c.k] ? ' selected' : ''}>${esc(String(ol))}</option>`; }).join('')}</select>`;
       els[c.k] = { sel: lab.querySelector('select') };
       lab.querySelector('select').onchange = e => { p[c.k] = e.target.value; restart(); };
     } else {
-      lab.innerHTML = `${esc(c.label)} <input type="range" min="${c.min}" max="${c.max}" step="${c.step || 1}" value="${c.v}"><output>${c.v}</output>`;
-      const inp = lab.querySelector('input'), out = lab.querySelector('output'); els[c.k] = { inp, out };
+      lab.innerHTML = `${esc(c.label)} <input type="range" min="${c.min}" max="${c.max}" step="${c.step || 1}" value="${p[c.k]}"><output>${p[c.k]}</output>`;
+      const inp = lab.querySelector('input'), out = lab.querySelector('output'); els[c.k] = { inp, out }; if (c.k in shared.v) { p[c.k] = +inp.value; out.textContent = inp.value; }   // the slider rounds to its step
       inp.oninput = () => { p[c.k] = +inp.value; out.textContent = inp.value; if (c.live && def.sim.live) { try { def.sim.live(S, c.k); } catch (e) { fail(e); } } if (c.live && S.done) { S.done = false; clearHold(); if (!running) { running = true; pb().textContent = 'Pause'; } loop(); } };
       inp.onchange = () => { if (!c.live) restart(); };
     }
     ctrl.appendChild(lab);
   });
   const sp = document.createElement('div'); sp.className = 'sp';
-  sp.innerHTML = '<button type="button" data-a="play">Pause</button><button type="button" data-a="step">Step</button><button type="button" data-a="reset">Restart</button><span class="rp" aria-live="polite"></span>';
+  sp.innerHTML = '<button type="button" data-a="play">Pause</button><button type="button" data-a="step">Step</button><button type="button" data-a="reset">Restart</button><button type="button" data-a="link">Copy link</button><span class="rp" aria-live="polite"></span>';
   ctrl.appendChild(sp);
-  let running = true, visible = true, raf = 0, last = 0, dead = false, seed = 1, hold = 0, holdLeft = 0;
+  let running = true, visible = true, raf = 0, last = 0, dead = false, seed = shared.run || 1, run = seed, hold = 0, holdLeft = 0;
   const HOLD = (def.hold || (def.tour ? 5 : 8)), pb = () => sp.querySelector('[data-a=play]'), rp = () => sp.querySelector('.rp');
   // def.tour = { k, values? }: on each automatic new run, move control k to its next value so a deterministic picture changes
   function tourStep() {
@@ -606,8 +617,8 @@ function mountSim(def, host) {
     else { S.ctx = cv.getContext('2d'); S.ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   }
   function fail(e) { dead = true; console.error('[atlas sim ' + def.id + ']', e); cap.textContent = 'Simulation error: ' + (e && e.message || e); }
-  function restart() {
-    clearHold(); thSame = 0; thPrev = -1; if (dead && !def.sim) return; dead = false; S.t = 0; S.n = 0; S.done = false; S.data = {}; S.rand = U.rng(window.ATLAS_FIXSEED || seed++);
+  function restart(same) {
+    clearHold(); thSame = 0; thPrev = -1; if (dead && !def.sim) return; dead = false; S.t = 0; S.n = 0; S.done = false; S.data = {}; S.rand = U.rng(window.ATLAS_FIXSEED || (run = same ? run : seed++));
     size();
     if (S.ctx) { S.ctx.save(); S.ctx.setTransform(1, 0, 0, 1, 0, 0); S.ctx.fillStyle = def.bg || '#0f1016'; S.ctx.fillRect(0, 0, S.PW, S.PH); S.ctx.restore(); }
     try { def.sim.init(S); } catch (e) { fail(e); }
@@ -633,12 +644,19 @@ function mountSim(def, host) {
     const a = e.target.dataset.a; if (!a) return;
     if (a === 'play') { if (S.done) { if (hold) { clearHold(); running = false; e.target.textContent = 'Replay'; rp().textContent = 'run finished'; return; } running = true; e.target.textContent = 'Pause'; tourStep(); restart(); return; } running = !running; if (!running && raf) { cancelAnimationFrame(raf); raf = 0; } e.target.textContent = running ? 'Pause' : 'Play'; last = performance.now(); loop(); }
     if (a === 'step') { clearHold(); running = false; sp.querySelector('[data-a=play]').textContent = 'Play'; S.done = false; tick(performance.now()); }
+    if (a === 'link') { share(e.target); return; }
     if (a === 'reset') { S.done = false; running = true; sp.querySelector('[data-a=play]').textContent = 'Pause'; restart(); }
   };
+  function share(b) {                                              // the address bar gets the link too, for a browser that does not permit copying
+    const g = new URLSearchParams(); (def.controls || []).forEach(c => g.set(c.k, p[c.k])); g.set('run', run);
+    const h = (STAND ? '' : 't' + def.id.replace('.', '-')) + '?' + g; try { history.replaceState(null, '', '#' + h); } catch (e) {}
+    const url = location.href.split('#')[0] + '#' + h, say = s => { b.textContent = s; clearTimeout(b.t); b.t = setTimeout(() => { b.textContent = 'Copy link'; }, 2500); };
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => say('Link copied'), () => say('Link is in the address bar'));
+  }
   const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; last = performance.now(); loop(); });
   io.observe(fig);
   let lastW = 0;
-  const ro = new ResizeObserver(() => { const w = Math.round(fig.getBoundingClientRect().width); if (w && Math.abs(w - lastW) > 2) { const first = !lastW; lastW = w; if (first) restart(); else { clearTimeout(ro.t); ro.t = setTimeout(restart, 200); } } });
+  const ro = new ResizeObserver(() => { const w = Math.round(fig.getBoundingClientRect().width); if (w && Math.abs(w - lastW) > 2) { const first = !lastW; lastW = w; if (first) restart(); else { clearTimeout(ro.t); ro.t = setTimeout(() => restart(true), 200); } } });
   ro.observe(fig);
   document.addEventListener('visibilitychange', () => { last = performance.now(); loop(); });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches && !def.motionOK) { running = false; setTimeout(() => { sp.querySelector('[data-a=play]').textContent = 'Play'; }, 0); }
@@ -787,7 +805,7 @@ const badge = s => `<span class="badge st-${esc(s)}">${esc(STATUS[s] || s)}</spa
 const SECTIONS = [['plain', 'In plain words'], ['claim', 'The claim'], ['math', 'Mathematics'], ['sim', 'What the simulation computes'], ['caveats', 'Status, evidence and caveats'], ['uses', 'Practical uses'], ['frontier', 'Frontier'], ['build', 'Solo build']];
 const VERDICT = { yes: 'Yes', partly: 'Partly', no: 'No', model: 'Only as a model' };
 A.SECTIONS = SECTIONS;
-function topicView(id) {
+function topicView(id, query) {
   const def = A.topics[id]; const [d, t] = id.split('.').map(Number); const dom = A.roster[d - 1];
   if (def && A.USES[id] && def.sections && !def.sections.uses) def.sections.uses = A.USES[id];
   const ids = allTopics().map(o => o.id), ix = ids.indexOf(id), prev = ix > 0 ? ids[ix - 1] : null, next = ix < ids.length - 1 ? ids[ix + 1] : null;
@@ -802,6 +820,7 @@ function topicView(id) {
     <h1 style="margin-top:10px">${esc(def.title)}</h1>
     <p class="hook">${def.hook}</p>
     ${def.verdict ? `<div class="verdict v-${esc(def.verdict.answer)}"><b>Is it fractal? ${esc(VERDICT[def.verdict.answer] || def.verdict.answer)}.</b> ${def.verdict.text}</div>` : ''}
+    ${A.WORLDS[id] ? `<p class="go3d"><a class="btn on" href="${STAND ? '../' : ''}worlds/#${A.WORLDS[id][0]}">Walk inside it in 3D: ${esc(A.WORLDS[id][1])}</a></p>` : ''}
     <div class="meta">${badge(def.status)}<span>${def.statusNote || ''}</span>${dim}</div>
   </div><div class="mini" id="mini"></div></div>
   <div id="simhost"></div>
@@ -820,7 +839,7 @@ function topicView(id) {
   </main>`;
   app().querySelector('.toc').onclick = e => { const s = e.target.dataset.s; if (s) { e.preventDefault(); document.getElementById('s-' + s).scrollIntoView({ behavior: 'smooth' }); } };
   miniMap($('#mini'), id);
-  const sim = mountSim(def, $('#simhost')); cleanup.push(() => sim.stop());
+  const sim = mountSim(def, $('#simhost'), query); cleanup.push(() => sim.stop());
   window.scrollTo(0, 0);
 }
 function homeView() {
@@ -956,12 +975,12 @@ function docView(key, title) {
 }
 function route() {
   cleanup.forEach(f => f()); cleanup = [];
-  if (STAND) { topicView(STAND); return; }
-  const h = location.hash.slice(1);
+  const [h, query] = location.hash.slice(1).split('?');
+  if (STAND) { topicView(STAND, query); return; }
   let m;
   if (!h) homeView();
   else if ((m = h.match(/^d(\d+)$/))) domainView(+m[1]);
-  else if ((m = h.match(/^t(\d+)-(\d+)$/))) topicView(m[1] + '.' + m[2]);
+  else if ((m = h.match(/^t(\d+)-(\d+)$/))) topicView(m[1] + '.' + m[2], query);
   else if (h === 'index') indexView();
   else if (h === 'everyday') everydayView();
   else if (h === 'ladder') ladderView();
@@ -973,7 +992,7 @@ function route() {
 A.start = () => {
   const top = document.createElement('header'); top.className = 'top';
   top.innerHTML = STAND ? `<a class="brand" href="../index.html">Fractal atlas</a><a href="../index.html#everyday">Everyday</a><a href="../index.html#index">All plates</a>`
-    : `<a class="brand" href="#">Fractal atlas</a><a href="#everyday">Everyday</a><a href="#index">All plates</a><a href="#ladder">Dimension ladder</a><a href="#plan">Plan</a><a href="#topics">Justifications</a><a href="#journey">Journey</a>`;
+    : `<a class="brand" href="#">Fractal atlas</a><a href="#everyday">Everyday</a><a href="#index">All plates</a><a href="#ladder">Dimension ladder</a><a href="worlds/">3D worlds</a><a href="#plan">Plan</a><a href="#topics">Justifications</a><a href="#journey">Journey</a>`;
   document.body.prepend(top);
   window.addEventListener('hashchange', route); route();
 };

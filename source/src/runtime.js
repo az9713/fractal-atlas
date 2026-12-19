@@ -6,6 +6,7 @@ const A = window.ATLAS = window.ATLAS || {};
 A.topics = A.topics || {};
 A.roster = window.ATLAS_ROSTER || [];
 A.USES = window.ATLAS_USES || {};
+A.WORLDS = window.ATLAS_WORLDS || {};   // plate id -> [world id, title]
 A.topic = def => { A.topics[def.id] = def; };
 const RHO = Math.sqrt(5) - 2;           // contraction ratio of the atlas IFS: ring of 10 tangent discs
 A.RHO = RHO;
@@ -81,7 +82,15 @@ const U = A.U = {
 };
 
 /* ---------------- simulation engine ---------------- */
-function mountSim(def, host) {
+// A shared link is #t8-3?name=value&run=5: the controls of the plate and the number that starts its random choices. Values that the plate does not offer are ignored.
+function sharedValues(def, q) {
+  const g = new URLSearchParams(q || ''), v = {};
+  (def.controls || []).forEach(c => { if (!g.has(c.k)) return; const x = g.get(c.k);
+    if (c.options) { const o = c.options.map(o => Array.isArray(o) ? o[0] : o).find(o => String(o) === x); if (o !== undefined) v[c.k] = o; }
+    else if (x.trim() && isFinite(x)) v[c.k] = Math.min(c.max, Math.max(c.min, +x)); });
+  const run = g.get('run'); return { v, run: /^\d{1,9}$/.test(run || '') ? +run : 0 };
+}
+function mountSim(def, host, query) {
   const stage = document.createElement('div'); stage.className = 'stage';
   const fig = document.createElement('div'); fig.className = 'fig';
   if (def.aspect) fig.style.aspectRatio = def.aspect;
@@ -91,25 +100,26 @@ function mountSim(def, host) {
   const cap = document.createElement('p'); cap.className = 'cap'; cap.setAttribute('aria-live', 'polite');
   host.append(stage, ctrl, cap);
   const p = {}, els = {};
-  (def.controls || []).forEach(c => { p[c.k] = c.v; });
+  const shared = sharedValues(def, query);
+  (def.controls || []).forEach(c => { p[c.k] = c.k in shared.v ? shared.v[c.k] : c.v; });
   (def.controls || []).forEach(c => {
     const lab = document.createElement('label');
     if (c.options) {
-      lab.innerHTML = `${esc(c.label)} <select>${c.options.map(o => { const [ov, ol] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(String(ov))}"${ov == c.v ? ' selected' : ''}>${esc(String(ol))}</option>`; }).join('')}</select>`;
+      lab.innerHTML = `${esc(c.label)} <select>${c.options.map(o => { const [ov, ol] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(String(ov))}"${ov == p[c.k] ? ' selected' : ''}>${esc(String(ol))}</option>`; }).join('')}</select>`;
       els[c.k] = { sel: lab.querySelector('select') };
       lab.querySelector('select').onchange = e => { p[c.k] = e.target.value; restart(); };
     } else {
-      lab.innerHTML = `${esc(c.label)} <input type="range" min="${c.min}" max="${c.max}" step="${c.step || 1}" value="${c.v}"><output>${c.v}</output>`;
-      const inp = lab.querySelector('input'), out = lab.querySelector('output'); els[c.k] = { inp, out };
+      lab.innerHTML = `${esc(c.label)} <input type="range" min="${c.min}" max="${c.max}" step="${c.step || 1}" value="${p[c.k]}"><output>${p[c.k]}</output>`;
+      const inp = lab.querySelector('input'), out = lab.querySelector('output'); els[c.k] = { inp, out }; if (c.k in shared.v) { p[c.k] = +inp.value; out.textContent = inp.value; }   // the slider rounds to its step
       inp.oninput = () => { p[c.k] = +inp.value; out.textContent = inp.value; if (c.live && def.sim.live) { try { def.sim.live(S, c.k); } catch (e) { fail(e); } } if (c.live && S.done) { S.done = false; clearHold(); if (!running) { running = true; pb().textContent = 'Pause'; } loop(); } };
       inp.onchange = () => { if (!c.live) restart(); };
     }
     ctrl.appendChild(lab);
   });
   const sp = document.createElement('div'); sp.className = 'sp';
-  sp.innerHTML = '<button type="button" data-a="play">Pause</button><button type="button" data-a="step">Step</button><button type="button" data-a="reset">Restart</button><span class="rp" aria-live="polite"></span>';
+  sp.innerHTML = '<button type="button" data-a="play">Pause</button><button type="button" data-a="step">Step</button><button type="button" data-a="reset">Restart</button><button type="button" data-a="link">Copy link</button><span class="rp" aria-live="polite"></span>';
   ctrl.appendChild(sp);
-  let running = true, visible = true, raf = 0, last = 0, dead = false, seed = 1, hold = 0, holdLeft = 0;
+  let running = true, visible = true, raf = 0, last = 0, dead = false, seed = shared.run || 1, run = seed, hold = 0, holdLeft = 0;
   const HOLD = (def.hold || (def.tour ? 5 : 8)), pb = () => sp.querySelector('[data-a=play]'), rp = () => sp.querySelector('.rp');
   // def.tour = { k, values? }: on each automatic new run, move control k to its next value so a deterministic picture changes
   function tourStep() {
@@ -131,8 +141,8 @@ function mountSim(def, host) {
     else { S.ctx = cv.getContext('2d'); S.ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   }
   function fail(e) { dead = true; console.error('[atlas sim ' + def.id + ']', e); cap.textContent = 'Simulation error: ' + (e && e.message || e); }
-  function restart() {
-    clearHold(); thSame = 0; thPrev = -1; if (dead && !def.sim) return; dead = false; S.t = 0; S.n = 0; S.done = false; S.data = {}; S.rand = U.rng(window.ATLAS_FIXSEED || seed++);
+  function restart(same) {
+    clearHold(); thSame = 0; thPrev = -1; if (dead && !def.sim) return; dead = false; S.t = 0; S.n = 0; S.done = false; S.data = {}; S.rand = U.rng(window.ATLAS_FIXSEED || (run = same ? run : seed++));
     size();
     if (S.ctx) { S.ctx.save(); S.ctx.setTransform(1, 0, 0, 1, 0, 0); S.ctx.fillStyle = def.bg || '#0f1016'; S.ctx.fillRect(0, 0, S.PW, S.PH); S.ctx.restore(); }
     try { def.sim.init(S); } catch (e) { fail(e); }
@@ -158,12 +168,19 @@ function mountSim(def, host) {
     const a = e.target.dataset.a; if (!a) return;
     if (a === 'play') { if (S.done) { if (hold) { clearHold(); running = false; e.target.textContent = 'Replay'; rp().textContent = 'run finished'; return; } running = true; e.target.textContent = 'Pause'; tourStep(); restart(); return; } running = !running; if (!running && raf) { cancelAnimationFrame(raf); raf = 0; } e.target.textContent = running ? 'Pause' : 'Play'; last = performance.now(); loop(); }
     if (a === 'step') { clearHold(); running = false; sp.querySelector('[data-a=play]').textContent = 'Play'; S.done = false; tick(performance.now()); }
+    if (a === 'link') { share(e.target); return; }
     if (a === 'reset') { S.done = false; running = true; sp.querySelector('[data-a=play]').textContent = 'Pause'; restart(); }
   };
+  function share(b) {                                              // the address bar gets the link too, for a browser that does not permit copying
+    const g = new URLSearchParams(); (def.controls || []).forEach(c => g.set(c.k, p[c.k])); g.set('run', run);
+    const h = (STAND ? '' : 't' + def.id.replace('.', '-')) + '?' + g; try { history.replaceState(null, '', '#' + h); } catch (e) {}
+    const url = location.href.split('#')[0] + '#' + h, say = s => { b.textContent = s; clearTimeout(b.t); b.t = setTimeout(() => { b.textContent = 'Copy link'; }, 2500); };
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => say('Link copied'), () => say('Link is in the address bar'));
+  }
   const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; last = performance.now(); loop(); });
   io.observe(fig);
   let lastW = 0;
-  const ro = new ResizeObserver(() => { const w = Math.round(fig.getBoundingClientRect().width); if (w && Math.abs(w - lastW) > 2) { const first = !lastW; lastW = w; if (first) restart(); else { clearTimeout(ro.t); ro.t = setTimeout(restart, 200); } } });
+  const ro = new ResizeObserver(() => { const w = Math.round(fig.getBoundingClientRect().width); if (w && Math.abs(w - lastW) > 2) { const first = !lastW; lastW = w; if (first) restart(); else { clearTimeout(ro.t); ro.t = setTimeout(() => restart(true), 200); } } });
   ro.observe(fig);
   document.addEventListener('visibilitychange', () => { last = performance.now(); loop(); });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches && !def.motionOK) { running = false; setTimeout(() => { sp.querySelector('[data-a=play]').textContent = 'Play'; }, 0); }
@@ -312,7 +329,7 @@ const badge = s => `<span class="badge st-${esc(s)}">${esc(STATUS[s] || s)}</spa
 const SECTIONS = [['plain', 'In plain words'], ['claim', 'The claim'], ['math', 'Mathematics'], ['sim', 'What the simulation computes'], ['caveats', 'Status, evidence and caveats'], ['uses', 'Practical uses'], ['frontier', 'Frontier'], ['build', 'Solo build']];
 const VERDICT = { yes: 'Yes', partly: 'Partly', no: 'No', model: 'Only as a model' };
 A.SECTIONS = SECTIONS;
-function topicView(id) {
+function topicView(id, query) {
   const def = A.topics[id]; const [d, t] = id.split('.').map(Number); const dom = A.roster[d - 1];
   if (def && A.USES[id] && def.sections && !def.sections.uses) def.sections.uses = A.USES[id];
   const ids = allTopics().map(o => o.id), ix = ids.indexOf(id), prev = ix > 0 ? ids[ix - 1] : null, next = ix < ids.length - 1 ? ids[ix + 1] : null;
@@ -327,6 +344,7 @@ function topicView(id) {
     <h1 style="margin-top:10px">${esc(def.title)}</h1>
     <p class="hook">${def.hook}</p>
     ${def.verdict ? `<div class="verdict v-${esc(def.verdict.answer)}"><b>Is it fractal? ${esc(VERDICT[def.verdict.answer] || def.verdict.answer)}.</b> ${def.verdict.text}</div>` : ''}
+    ${A.WORLDS[id] ? `<p class="go3d"><a class="btn on" href="${STAND ? '../' : ''}worlds/#${A.WORLDS[id][0]}">Walk inside it in 3D: ${esc(A.WORLDS[id][1])}</a></p>` : ''}
     <div class="meta">${badge(def.status)}<span>${def.statusNote || ''}</span>${dim}</div>
   </div><div class="mini" id="mini"></div></div>
   <div id="simhost"></div>
@@ -345,7 +363,7 @@ function topicView(id) {
   </main>`;
   app().querySelector('.toc').onclick = e => { const s = e.target.dataset.s; if (s) { e.preventDefault(); document.getElementById('s-' + s).scrollIntoView({ behavior: 'smooth' }); } };
   miniMap($('#mini'), id);
-  const sim = mountSim(def, $('#simhost')); cleanup.push(() => sim.stop());
+  const sim = mountSim(def, $('#simhost'), query); cleanup.push(() => sim.stop());
   window.scrollTo(0, 0);
 }
 function homeView() {
@@ -481,12 +499,12 @@ function docView(key, title) {
 }
 function route() {
   cleanup.forEach(f => f()); cleanup = [];
-  if (STAND) { topicView(STAND); return; }
-  const h = location.hash.slice(1);
+  const [h, query] = location.hash.slice(1).split('?');
+  if (STAND) { topicView(STAND, query); return; }
   let m;
   if (!h) homeView();
   else if ((m = h.match(/^d(\d+)$/))) domainView(+m[1]);
-  else if ((m = h.match(/^t(\d+)-(\d+)$/))) topicView(m[1] + '.' + m[2]);
+  else if ((m = h.match(/^t(\d+)-(\d+)$/))) topicView(m[1] + '.' + m[2], query);
   else if (h === 'index') indexView();
   else if (h === 'everyday') everydayView();
   else if (h === 'ladder') ladderView();
@@ -498,7 +516,7 @@ function route() {
 A.start = () => {
   const top = document.createElement('header'); top.className = 'top';
   top.innerHTML = STAND ? `<a class="brand" href="../index.html">Fractal atlas</a><a href="../index.html#everyday">Everyday</a><a href="../index.html#index">All plates</a>`
-    : `<a class="brand" href="#">Fractal atlas</a><a href="#everyday">Everyday</a><a href="#index">All plates</a><a href="#ladder">Dimension ladder</a><a href="#plan">Plan</a><a href="#topics">Justifications</a><a href="#journey">Journey</a>`;
+    : `<a class="brand" href="#">Fractal atlas</a><a href="#everyday">Everyday</a><a href="#index">All plates</a><a href="#ladder">Dimension ladder</a><a href="worlds/">3D worlds</a><a href="#plan">Plan</a><a href="#topics">Justifications</a><a href="#journey">Journey</a>`;
   document.body.prepend(top);
   window.addEventListener('hashchange', route); route();
 };
