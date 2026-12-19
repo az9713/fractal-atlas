@@ -1,14 +1,16 @@
 # Fractal atlas
 
+**Is it really a fractal? 100 everyday things, tested. 73 worlds to step inside.**
+
 **200 fractals and lookalikes you can play with: 100 research topics and 100 everyday ones, each with a live simulation, the real mathematics, an honest verdict, and what (if anything) it is used for.**
 
 [**Open the atlas →**](https://az9713.github.io/fractal-atlas/) &nbsp;·&nbsp; [Everyday wing](https://az9713.github.io/fractal-atlas/#everyday) &nbsp;·&nbsp; [All 200 plates](https://az9713.github.io/fractal-atlas/#index) &nbsp;·&nbsp; [Dimension ladder](https://az9713.github.io/fractal-atlas/#ladder) &nbsp;·&nbsp; [**3D fractal worlds**](https://az9713.github.io/fractal-atlas/worlds/)
 
-[![The home page: the navigation map is itself a fractal](assets/screens/home.jpg)](https://az9713.github.io/fractal-atlas/)
+[![The home page: inside a Menger sponge, with the question Is it really a fractal?](assets/screens/home.jpg)](https://az9713.github.io/fractal-atlas/)
 
 Is cauliflower a fractal? Is a coastline? Your heartbeat, a crumpled paper ball, a coffee spill, a stock chart, lightning, a drop of ink in water? The atlas answers each question with a measurement you can run in your browser, and says plainly when the answer is "only partly" or "no".
 
-The home page map is part of the idea. It is a fractal: ten discs in a ring, each holding ten smaller discs, each smaller disc a plate. Mathematically it is the attractor of ten similitudes of ratio √5 − 2, with Hausdorff dimension ln 10 / ln(2 + √5) ≈ 1.5950. Click a disc to zoom in. The everyday wing in the centre is a ring of ten rooms with the same ratio, so the atlas repeats itself in its own middle.
+The map on the home page is part of the idea. It is a fractal: ten discs in a ring, each holding ten smaller discs, each smaller disc a plate. Mathematically it is the attractor of ten similitudes of ratio √5 − 2, with Hausdorff dimension ln 10 / ln(2 + √5) ≈ 1.5950. Click a disc to zoom in. The everyday wing in the centre is a ring of ten rooms with the same ratio, so the atlas repeats itself in its own middle.
 
 ## Fractal worlds: walk inside 73 plates in 3D
 
@@ -561,6 +563,15 @@ The status of each everyday plate is its verdict; the status of each research pl
 - QA scripts (Playwright) check every plate for errors and frame rate, check that Play, Pause and every slider visibly change the picture, and walk the site the way a visitor would.
 - The planning, the case for each topic and the development log are in [`docs/`](docs/): [PLAN.md](docs/PLAN.md), [TOPICS.md](docs/TOPICS.md) and [JOURNEY.md](docs/JOURNEY.md).
 
+- `node source/artifact.mjs <new folder> [public address]` collects the 91 files that a Claude artifact needs: the atlas and the 3D worlds, without the standalone plates.
+- Shared links keep their settings as letters, digits and hyphens (see [`worlds/link.js`](worlds/link.js)), because claude.ai passes on only those. Older links with `?` still open.
+
 ## Reading the plates
 
 Every plate states what kind of claim it makes. A *theorem* is proved; *empirical* means measured over a limited range of scales (often one or two decades, which the plate reports); *contested* means published work disagrees; *speculative* means there is no test yet.
+
+## Mistakes and licence
+
+Found a mistake? Please [open an issue](https://github.com/az9713/fractal-atlas/issues) with the plate number. The [About page](https://az9713.github.io/fractal-atlas/#about) says who made the atlas, how AI was used, and what was and was not checked.
+
+Code, text and pictures are free to use under the [MIT licence](LICENSE).

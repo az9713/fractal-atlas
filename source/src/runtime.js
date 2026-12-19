@@ -173,8 +173,8 @@ function mountSim(def, host, query) {
   };
   function share(b) {                                              // the address bar gets the link too, for a browser that does not permit copying
     const g = new URLSearchParams(); (def.controls || []).forEach(c => g.set(c.k, p[c.k])); g.set('run', run);
-    const h = (STAND ? '' : 't' + def.id.replace('.', '-')) + '?' + g; try { history.replaceState(null, '', '#' + h); } catch (e) {}
-    const url = location.href.split('#')[0] + '#' + h, say = s => { b.textContent = s; clearTimeout(b.t); b.t = setTimeout(() => { b.textContent = 'Copy link'; }, 2500); };
+    const h = Link.pack(STAND ? '' : 't' + def.id.replace('.', '-'), g.toString()); try { history.replaceState(null, '', '#' + h); } catch (e) {}
+    const url = Link.url(h), say = s => { b.textContent = s; clearTimeout(b.t); b.t = setTimeout(() => { b.textContent = 'Copy link'; }, 2500); };
     (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => say('Link copied'), () => say('Link is in the address bar'));
   }
   const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; last = performance.now(); loop(); });
@@ -345,7 +345,7 @@ function topicView(id, query) {
     <h1 style="margin-top:10px">${esc(def.title)}</h1>
     <p class="hook">${def.hook}</p>
     ${def.verdict ? `<div class="verdict v-${esc(def.verdict.answer)}"><b>Is it fractal? ${esc(VERDICT[def.verdict.answer] || def.verdict.answer)}.</b> ${def.verdict.text}</div>` : ''}
-    ${A.WORLDS[id] ? `<p class="go3d"><a class="btn on" href="${STAND ? '../' : ''}worlds/#${A.WORLDS[id][0]}">Walk inside it in 3D: ${esc(A.WORLDS[id][1])}</a></p>` : ''}
+    ${A.WORLDS[id] ? `<p class="go3d"><a class="btn on" href="${STAND ? '../' : ''}worlds/index.html#${A.WORLDS[id][0]}">Walk inside it in 3D: ${esc(A.WORLDS[id][1])}</a></p>` : ''}
     <div class="meta">${badge(def.status)}<span>${def.statusNote || ''}</span>${dim}</div>
   </div><div class="mini" id="mini"></div></div>
   <div id="simhost"></div>
@@ -367,26 +367,49 @@ function topicView(id, query) {
   const sim = mountSim(def, $('#simhost'), query); cleanup.push(() => sim.stop());
   window.scrollTo(0, 0);
 }
+const REPO = 'https://github.com/az9713/fractal-atlas', HOMEVIEW = '100,10,-6,1.5,0.06,1';   // the place in the sponge that assets/hero.jpg shows
 function tally() { const n = k => Object.values(A.topics).filter(t => t.verdict && t.verdict.answer === k).length; return `Only ${n('yes')} get a plain yes: ${n('partly')} are partly fractal, ${n('no')} are not, and ${n('model')} are fractal only as a model.`; }
 function homeView() {
-  document.title = 'Fractal atlas';
+  document.title = 'Is it really a fractal? | Fractal atlas';
   app().innerHTML = `<main>
+  <section class="open"><div>
+    <h1>Is it really a fractal?</h1>
+    <p>${NEVERY()} everyday things, tested: cauliflower, coastlines, crumpled paper, your own heartbeat. ${tally()}</p>
+    <p class="start"><a class="btn on" href="worlds/index.html#${Link.pack('menger-sponge', 'at=' + HOMEVIEW)}">Step inside a fractal</a> <a class="btn" href="#everyday">See the ${NEVERY()} verdicts</a></p>
+  </div></section>
+  <h2 style="margin:28px 0 8px">Everyday things, in ${NWING()} rooms</h2>
+  <div class="dgrid ten">${A.roster.filter(r => WING(r.d)).map(r => `<a class="dcell" href="#d${r.d}"><b><span class="dot" style="background:${hue(r.d)}"></span>${esc(r.name)}</b><span>${esc(r.blurb)}</span></a>`).join('')}</div>
   <section class="hero"><div class="fig" id="hero"></div><div>
-    <h1>${NALL()} fractals and lookalikes, on a map that is itself a fractal</h1>
-    <p class="start"><a class="btn on" href="#everyday">New to fractals? Start with the everyday wing</a></p>
-    <p class="lede">${NEVERY()} things you can see or touch, from cauliflower and coastlines to crumpled paper and your own heartbeat, each with a plain answer to the question "is it really fractal?" and an honest note on practical uses. ${tally()}</p>
-    <p class="lede">One hundred lesser-known fractal phenomena from pure mathematics to cosmology, finance and machine learning, each a self-contained plate: the claim, rigorous mathematics, a live simulation, the status of the evidence, the frontier and a project to build.</p>
-    <p>The map on this page is the navigation. It is the attractor of ten similitudes, each shrinking the disc by √5−2 into a ring of tangent discs. Domain <i>d</i> is disc <i>f<sub>d</sub></i>(D); topic <i>t</i> of that domain is <i>f<sub>d</sub></i>(<i>f<sub>t</sub></i>(D)); a topic's address is its IFS address. The open set condition holds, so the atlas has Hausdorff dimension ln 10 / ln(2+√5) = ln 10 / (3 ln φ) ≈ ${A.DIM.toFixed(4)}. Click a disc to zoom in.</p>
-    <div class="lenses"><a class="btn" href="#everyday">Everyday wing</a><a class="btn" href="#index">All ${NALL()} plates</a><a class="btn" href="#ladder">Dimension ladder</a><a class="btn" href="#topics">Justifications</a></div>
+    <h2 style="margin-top:0">${NALL()} fractals and lookalikes, on a map that is itself a fractal</h2>
+    <p class="lede">The outer ring holds one hundred lesser-known fractals from pure mathematics to cosmology, finance and machine learning. Each has its mathematics, a live simulation, the status of the evidence and a project to build. Click a disc to zoom in.</p>
+    <p>The map is the attractor of ten similitudes, each shrinking the disc by √5−2 into a ring of tangent discs. Domain <i>d</i> is disc <i>f<sub>d</sub></i>(D); topic <i>t</i> of that domain is <i>f<sub>d</sub></i>(<i>f<sub>t</sub></i>(D)); a topic's address is its IFS address. The open set condition holds, so the atlas has Hausdorff dimension ln 10 / ln(2+√5) = ln 10 / (3 ln φ) ≈ ${A.DIM.toFixed(4)}.</p>
+    <div class="lenses"><a class="btn" href="worlds/index.html">${Object.keys(A.WORLDS).length} worlds in 3D</a><a class="btn" href="#index">All ${NALL()} plates</a><a class="btn" href="#ladder">Dimension ladder</a></div>
   </div></section>
   <h2 style="margin:24px 0 8px">The research atlas: ten domains</h2>
-  <div class="dgrid">${A.roster.filter(r => !WING(r.d)).map(r => `<a class="dcell" href="#d${r.d}"><b><span class="dot" style="background:${hue(r.d)}"></span>${r.d}. ${esc(r.name)}</b><span>${esc(r.blurb)}</span></a>`).join('')}</div>
-  <h2 style="margin:24px 0 8px">The everyday wing: ${NWING()} rooms</h2>
-  <div class="dgrid">${A.roster.filter(r => WING(r.d)).map(r => `<a class="dcell" href="#d${r.d}"><b><span class="dot" style="background:${hue(r.d)}"></span>${esc(r.name)}</b><span>${esc(r.blurb)}</span></a>`).join('')}</div>
+  <div class="dgrid ten">${A.roster.filter(r => !WING(r.d)).map(r => `<a class="dcell" href="#d${r.d}"><b><span class="dot" style="background:${hue(r.d)}"></span>${r.d}. ${esc(r.name)}</b><span>${esc(r.blurb)}</span></a>`).join('')}</div>
   ${statusStrip()}
-  <p class="foot">Every plate also exists as a standalone file in <code>topics/</code>. Status colours: ${Object.keys(STATUS).map(badge).join(' ')}</p>
+  <p class="foot">Status colours: ${Object.keys(STATUS).map(badge).join(' ')}</p>
   </main>`;
   heroCanvas($('#hero'), []);
+}
+function aboutView() {
+  document.title = 'About | Fractal atlas'; const n = Object.values(A.topics).reduce((v, t) => v + (t.sources || []).length, 0);
+  app().innerHTML = `<main><div class="doc"><h1 style="margin:28px 0 12px">About the Fractal atlas</h1>
+  <p class="lede">People call many things fractals. This atlas asks what was measured, over which range of sizes, and whether the word fits.</p>
+  <h2>Who made it</h2>
+  <p>The atlas is a project of <a href="${REPO}">az9713</a>. Claude, an AI model made by Anthropic, wrote most of the text, the simulations and the 3D worlds, following the maker's directions and reviews. It is not a product of Anthropic.</p>
+  <h2>What was checked</h2>
+  <ul><li>Every plate was run in a browser and its controls were tested.</li>
+  <li>Every DOI and arXiv link was compared with the publisher records for title, authors and year in December 2026.</li></ul>
+  <h2>What was not checked</h2>
+  <ul><li>No expert in each field has reviewed the plates.</li>
+  <li>Nobody has confirmed that each of the ${n.toLocaleString('en')} sources supports the sentence that cites it. Some sources have no link, and those were not compared with any record.</li>
+  <li>The simulations are models. A number that you measure here describes the model, not the real object, unless the plate says otherwise.</li></ul>
+  <h2>Found a mistake?</h2>
+  <p>Please <a href="${REPO}/issues">report it on GitHub</a> with the plate number. Corrections are very welcome.</p>
+  <h2>Use it</h2>
+  <p>Everything here, code, text and pictures, is free to use, change and share under the <a href="${REPO}/blob/main/LICENSE">MIT licence</a>. Keep the copyright line and the licence text with your copy. The 3D worlds use three.js, which also has the MIT licence.</p>
+  <p>Curious how the topics were chosen? Read <a href="#topics">the case for each topic</a>.</p></div></main>`; window.scrollTo(0, 0);
 }
 function statusStrip() {
   const c = {}; let n = 0; Object.values(A.topics).forEach(t => { c[t.status] = (c[t.status] || 0) + 1; n++; });
@@ -502,8 +525,9 @@ function docView(key, title) {
 }
 function route() {
   cleanup.forEach(f => f()); cleanup = [];
-  const [h, query] = location.hash.slice(1).split('?');
+  const raw = location.hash.slice(1), [h, query] = Link.unpack(raw);
   if (STAND) { topicView(STAND, query); return; }
+  if (h === 'worlds' || h === 'gallery' || Object.values(A.WORLDS).some(w => w[0] === h)) { location.replace('worlds/index.html#' + (h === 'worlds' ? '' : raw)); return; }   // one address for plates and worlds
   let m;
   if (!h) homeView();
   else if ((m = h.match(/^d(\d+)$/))) domainView(+m[1]);
@@ -511,13 +535,15 @@ function route() {
   else if (h === 'index') indexView();
   else if (h === 'everyday') everydayView();
   else if (h === 'ladder') ladderView();
-  else if (h === 'topics') docView('topics', 'Justifications');
+  else if (h === 'topics') docView('topics', 'Why these topics');
+  else if (h === 'about') aboutView();
   else homeView();
 }
 A.start = () => {
   const top = document.createElement('header'); top.className = 'top';
   top.innerHTML = STAND ? `<a class="brand" href="../index.html">Fractal atlas</a><a href="../index.html#everyday">Everyday</a><a href="../index.html#index">All plates</a>`
-    : `<a class="brand" href="#">Fractal atlas</a><a href="#everyday">Everyday</a><a href="#index">All plates</a><a href="#ladder">Dimension ladder</a><a href="worlds/">3D worlds</a><a href="#topics">Justifications</a>`;
+    : `<a class="brand" href="#">Fractal atlas</a><button class="btn menu" aria-expanded="false" aria-controls="links">Menu</button><nav id="links"><a href="#everyday">Everyday</a><a href="worlds/index.html">3D worlds</a><a href="#index">All plates</a><a href="#ladder">Dimension ladder</a><a href="#about">About</a></nav>`;
+  const mb = top.querySelector('.menu'), open = v => { top.classList.toggle('open', v); mb.setAttribute('aria-expanded', v); }; if (mb) { mb.onclick = () => open(!top.classList.contains('open')); top.querySelector('nav').onclick = () => open(false); }
   document.body.prepend(top);
   window.addEventListener('hashchange', route); route();
 };

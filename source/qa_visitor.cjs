@@ -8,7 +8,7 @@ const { chromium } = require('playwright'); const fs = require('fs');
   const base = 'file://' + __dirname + '/dist/index.html';
   await p.goto(base); await p.waitForTimeout(1200);
   // centre disc of the home ring -> everyday wing
-  const box = await p.locator('#hero canvas').boundingBox();
+  await p.locator('#hero canvas').scrollIntoViewIfNeeded(); const box = await p.locator('#hero canvas').boundingBox();
   const R0 = Math.min(box.width, box.height) / 2 * 0.95;
   await p.mouse.click(box.x + box.width / 2, box.y + box.height / 2 + 0.2 * R0); await p.waitForTimeout(800);
   ok(p.url().endsWith('#everyday'), 'home: clicking the centre disc opens the everyday wing');

@@ -2,7 +2,7 @@
 import fs from 'fs'; import path from 'path'; import vm from 'vm';
 const root = path.dirname(new URL(import.meta.url).pathname);
 const rd = f => fs.readFileSync(path.join(root, f), 'utf8');
-const css = rd('src/runtime.css'), runtime = rd('src/runtime.js'), roster = rd('src/roster.js') + '\n' + rd('src/uses.js'), worldsJs = () => `<script>window.ATLAS_WORLDS=${safe(JSON.stringify(worlds))};</script>`;
+const css = rd('src/runtime.css'), runtime = rd('../worlds/link.js') + rd('src/runtime.js'), roster = rd('src/roster.js') + '\n' + rd('src/uses.js'), worldsJs = () => `<script>window.ATLAS_WORLDS=${safe(JSON.stringify(worlds))};</script>`;
 const topicFiles = fs.readdirSync(path.join(root, 'topics')).filter(f => f.endsWith('.js'))
   .sort((a, b) => { const p = s => s.split('-').slice(0, 2).map(Number); const [a1, a2] = p(a), [b1, b2] = p(b); return a1 - b1 || a2 - b2; });
 const docs = {};
@@ -12,22 +12,25 @@ const worlds = {}; { const dir = '../worlds/worlds/', box = vm.createContext({ w
   vm.runInContext(rd('../worlds/kit.js'), box); for (const f of fs.readdirSync(path.join(root, dir)).filter(f => f.endsWith('.js'))) vm.runInContext(rd(dir + f), box); }
 const safe = s => s.replace(/<\/script/gi, '<\\/script');
 const fonts = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">`;
-const head = (title, desc) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title>
-<meta name="claude:search" content="${desc}">${fonts}<style>${css}</style></head><body><div id="app"></div>`;
-const DESC = 'An interactive atlas of 100 lesser-known fractal phenomena across mathematics, physics, chemistry, biology, earth science, cosmology, finance, AI and art. Each plate has rigorous mathematics, a live canvas simulation, evidence status and sources. Navigation is itself a fractal: a ring of ten tangent discs repeated at every scale, like a scientific atlas or field guide.';
+const SITE = 'https://az9713.github.io/fractal-atlas/', att = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const ICON = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 32 32">' + Array.from({ length: 10 }, (_, k) => `<circle cx="${(11.6 * Math.sin(k * Math.PI / 5)).toFixed(1)}" cy="${(-11.6 * Math.cos(k * Math.PI / 5)).toFixed(1)}" r="3.6" fill="hsl(${k * 36} 70% 50%)"/>`).join('') + '</svg>');
+const head = (title, desc, url = '', up = '') => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${att(title)}</title>
+<meta name="claude:search" content="${att(desc)}"><meta name="description" content="${att(desc)}"><link rel="artifact-thumbnail" href="${up}assets/share.jpg"><link rel="icon" href="${ICON}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Fractal atlas"><meta property="og:title" content="${att(title)}"><meta property="og:description" content="${att(desc)}"><meta property="og:url" content="${SITE + url}"><meta property="og:image" content="${SITE}assets/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Inside a Menger sponge, with the words: Is it really a fractal?"><meta name="twitter:card" content="summary_large_image">
+${fonts}<style>${css}</style></head><body><div id="app"></div>`;
+const DESC = 'Is it really a fractal? 100 everyday things, from cauliflower and coastlines to your own heartbeat, each with a plain verdict, the evidence and a live simulation. Also 100 lesser-known fractals from mathematics and science, and 73 worlds in 3D that you can walk or fly through. An interactive atlas whose map is itself a fractal.';
 fs.mkdirSync(path.join(root, 'dist/topics'), { recursive: true }); fs.mkdirSync(path.join(root, 'dist/docs'), { recursive: true });
 const topicsSrc = topicFiles.map(f => `<script>/* ${f} */\n` + safe(rd('topics/' + f)) + '</script>').join('\n');
-const idx = head('Fractal atlas', DESC) + worldsJs() + `<script>${safe(roster)}</script><script>${safe(runtime)}</script><script>window.ATLAS_DOCS=${safe(JSON.stringify(docs))};</script>${topicsSrc}<script>ATLAS.start()</script></body></html>`;
+const idx = head('Is it really a fractal? | Fractal atlas', DESC) + worldsJs() + `<script>${safe(roster)}</script><script>${safe(runtime)}</script><script>window.ATLAS_DOCS=${safe(JSON.stringify(docs))};</script>${topicsSrc}<script>ATLAS.start()</script></body></html>`;
 { const tmp = path.join(root, 'dist/.index.' + process.pid + '.html'); fs.writeFileSync(tmp, idx); fs.renameSync(tmp, path.join(root, 'dist/index.html')); }
-// standalone plates
+// standalone plates; the file name uses the roster slug
+const ROSTER = (() => { const w = {}; new Function('window', roster)(w); return w.ATLAS_ROSTER; })(), fileOf = (d, t) => `${d}-${t}-${ROSTER[d - 1].topics[t - 1][0]}.html`, strip = s => s.replace(/<[^>]+>/g, '');
+const plate = src => { let r; new Function('ATLAS', 'window', src)({ topic: t => { r = t; } }, {}); return r; };
 for (const f of topicFiles) {
   const src = rd('topics/' + f); const id = (src.match(/id:\s*["'](\d+\.\d+)["']/) || [])[1]; if (!id) { console.warn('no id in', f); continue; }
   const [d, t] = id.split('.').map(Number);
-  const html = head('Plate ' + id + ' | Fractal atlas', 'Standalone plate ' + id + ' of an interactive fractal atlas: mathematics, live simulation, evidence status and sources.') +
+  const T = plate(src), name = fileOf(d, t), html = head(T.title + ' | Fractal atlas', strip(T.hook) + ` Plate ${id} of an interactive fractal atlas, with a live simulation and sources.`, 'topics/' + name, '../') +
     worldsJs() + `<script>window.ATLAS_STANDALONE=${JSON.stringify(id)};</script><script>${safe(roster)}</script><script>${safe(runtime)}</script><script>${safe(src)}</script><script>ATLAS.start()</script></body></html>`;
-  // file name uses the roster slug
-  const rosterObj = (() => { const w = {}; new Function('window', roster)(w); return w.ATLAS_ROSTER; })();
-  const name = `${d}-${t}-${rosterObj[d - 1].topics[t - 1][0]}.html`;
   fs.writeFileSync(path.join(root, 'dist/topics', name), html);
 }
 for (const f of ['PLAN.md', 'TOPICS.md', 'JOURNEY.md']) { try { fs.copyFileSync(path.join(root, 'docs', f), path.join(root, 'dist/docs', f)); } catch {} }
