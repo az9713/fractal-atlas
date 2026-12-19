@@ -22,7 +22,7 @@ Click a picture to enter that world in your browser. You need WebGL 2; there is 
 
 **Guided tour of one world:** press T (or the Tour button) in any world. The camera visits a few places, and short captions explain what you see. Any movement key stops the tour.
 
-**Controls:** move with W A S D, look with the mouse, hold Shift to go faster, and press F to fly. Press G to hop on the shape: you then walk over every side of it, also upside down, and G lets go. Turn the mouse wheel, or press + and −, to zoom in and out. Press 1 to 6, or use the Speed slider, to change the speed of all movement. Press M to open or close the menu. Press L to copy a link to the place where you are, B to count boxes, and P for a clean picture with a caption. In the Menger sponge, press Z to become 3 times smaller and X to become larger again. On a touch screen, drag on the left half to move and on the right half to look.
+**Controls:** move with W A S D, look with the mouse, hold Shift to go faster, and press F to fly. Press G to hop on the shape: you then walk over every side of it, also upside down, and G lets go. Turn the mouse wheel, or press + and −, to zoom in and out. Press 1 to 6, or use the Speed slider, to change the speed of all movement. Press M to open or close the menu. Press L to copy a link to the place where you are, B to count boxes, P for a clean picture with a caption, and N for sound. In the Menger sponge, press Z to become 3 times smaller and X to become larger again. On a touch screen, drag on the left half to move and on the right half to look.
 
 ### New: step inside, share, and measure
 
@@ -565,7 +565,7 @@ The status of each everyday plate is its verdict; the status of each research pl
 - QA scripts (Playwright) check every plate for errors and frame rate, check that Play, Pause and every slider visibly change the picture, and walk the site the way a visitor would.
 - The planning, the case for each topic and the development log are in [`docs/`](docs/): [PLAN.md](docs/PLAN.md), [TOPICS.md](docs/TOPICS.md) and [JOURNEY.md](docs/JOURNEY.md).
 
-- `node source/artifact.mjs <new folder> [public address]` collects the 92 files that a Claude artifact needs: the atlas and the 3D worlds, without the standalone plates.
+- `node source/artifact.mjs <new folder> [public address]` collects the 93 files that a Claude artifact needs: the atlas and the 3D worlds, without the standalone plates.
 - Shared links keep their settings as letters, digits and hyphens (see [`worlds/link.js`](worlds/link.js)), because claude.ai passes on only those. Older links with `?` still open.
 
 ## Reading the plates

@@ -67,7 +67,7 @@ button:hover{border-color:var(--b)}button:disabled{opacity:.45;cursor:default}bu
 #stick b{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#ffffff77}
 #lift{position:fixed;right:12px;bottom:12px;display:flex;flex-direction:column;gap:8px}
 #etc{display:none}
-@media(max-width:700px){#cap i{flex:1 1 100%}#tip{top:62%}#nav button{padding:6px 12px}}@media(max-width:1230px){#etc{display:block}#nav:not(.open) .x{display:none}} /* a narrow window shows one row; More opens the rest */
+@media(max-width:1420px){#nav button{padding:6px 10px}}@media(max-width:700px){#cap i{flex:1 1 100%}#tip{top:62%}#nav button{padding:6px 12px}}@media(max-width:1230px){#etc{display:block}#nav:not(.open) .x{display:none}} /* a narrow window shows one row; More opens the rest */
 @media(pointer:coarse){#card{bottom:auto;top:var(--bar,66px);font-size:13px;padding:10px 12px}}
 @media(pointer:coarse) and (max-width:560px){#card{max-height:calc(100dvh - var(--bar,118px) - 12px)}}
 </style>
@@ -87,7 +87,7 @@ button:hover{border-color:var(--b)}button:disabled{opacity:.45;cursor:default}bu
 <div id="stage" hidden>
   <canvas id="c" tabindex="0" aria-label="3D fractal world"></canvas>
   <div id="shut"></div><div id="dot"></div>
-  <div id="nav"><button id="back">All worlds</button><i></i><button id="tour" aria-pressed="false">Tour</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="etc" aria-expanded="false">More</button><button class="x" id="less" hidden>Smaller</button><button class="x" id="more" hidden>Larger</button><button class="x" id="hop" aria-pressed="false">Hop on</button><button class="x" id="fly" aria-pressed="false">Fly</button><button class="x" id="measure" aria-pressed="false">Measure</button><button class="x" id="home">Go to start</button><button class="x" id="share">Copy link</button><button class="x" id="photo">Photo</button><button class="x" id="lucky">Surprise me</button><button class="x" id="info" aria-pressed="true">Info</button></div>
+  <div id="nav"><button id="back">All worlds</button><i></i><button id="tour" aria-pressed="false">Tour</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="etc" aria-expanded="false">More</button><button class="x" id="less" hidden>Smaller</button><button class="x" id="more" hidden>Larger</button><button class="x" id="hop" aria-pressed="false">Hop on</button><button class="x" id="fly" aria-pressed="false">Fly</button><button class="x" id="measure" aria-pressed="false">Measure</button><button class="x" id="home">Go to start</button><button class="x" id="share">Copy link</button><button class="x" id="photo">Photo</button><button class="x" id="sound" aria-pressed="false">Sound</button><button class="x" id="lucky">Surprise me</button><button class="x" id="info" aria-pressed="true">Info</button></div>
   <section id="card"><h1 id="ct"></h1><p id="live"></p><div id="ctls"></div><div class="ctl"><label for="speed">Speed</label><input id="speed" type="range" min="0.5" max="6" step="0.5" value="2"><output id="speedv" for="speed">2×</output></div><dl id="keys" aria-label="Controls"></dl><p id="cp"></p><a id="ca"></a></section>
   <section id="meas" hidden aria-label="Box count"><h2>Is it a fractal here?</h2>
     <div class="ctl"><button id="mall">Whole shape</button><button id="mhere">Around me</button></div>
@@ -106,6 +106,7 @@ button:hover{border-color:var(--b)}button:disabled{opacity:.45;cursor:default}bu
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous"></script>
 <script src="link.js"></script>
 <script src="trails.js"></script>
+<script src="sound.js"></script>
 <script src="kit.js"></script>
 <script src="measure.js"></script>
 <script src="engine.js"></script>
@@ -256,13 +257,13 @@ function enter(id, saved, auto) {
     const t0 = performance.now();
     showM(false); E.open(w, saved && saved.P); if (saved && saved.m) { E.me.set(...saved.m); E.look.yaw = saved.l[0]; E.look.pitch = saved.l[1]; if (!(E.dist() > 0)) { E.home(); saved.f = E.flying; } }
     $('ct').textContent = w.title; $('cp').textContent = w.text; $('ca').textContent = `Plate ${w.plate[0]}: ${w.plate[2]}`; $('ca').href = '../index.html#' + w.plate[1]; controls(w);
-    $('fly').hidden = !!w.flyOnly; $('hop').hidden = !solid(w); $('less').hidden = $('more').hidden = !w.shrink; fly(saved && saved.f !== undefined ? saved.f : E.flying); $('measure').hidden = !solidM(w); $('card').hidden = innerWidth < 700; $('info').setAttribute('aria-pressed', !$('card').hidden); $('wait').hidden = true; $('shut').classList.remove('on'); saw(id); cv.focus(); if (saved && saved.measure && solidM(w)) { showM(true); measure(saved.measure === 'here'); }
+    $('fly').hidden = !!w.flyOnly; $('hop').hidden = !solid(w); $('less').hidden = $('more').hidden = !w.shrink; fly(saved && saved.f !== undefined ? saved.f : E.flying); $('measure').hidden = !solidM(w); $('card').hidden = innerWidth < 700; $('info').setAttribute('aria-pressed', !$('card').hidden); $('wait').hidden = true; $('shut').classList.remove('on'); saw(id); Sound.world(id); cv.focus(); if (saved && saved.measure && solidM(w)) { showM(true); measure(saved.measure === 'here'); }
     const tap = innerWidth <= 1230 ? 'tap More, then ' : 'tap ', keys = E.coarse ? [['Move', 'drag on the left half'], ['Look', 'drag on the right half'], ['Zoom', 'tap + or −'], ...(w.flyOnly ? [] : [['Leave the ground', tap + 'Fly']]), ...(solid(w) ? [['Stand on the shape', tap + 'Hop on']] : []), ['Guided tour', 'tap Tour'], ...(solidM(w) ? [['Count boxes', tap + 'Measure']] : [])]
-      : [['Move', 'W A S D'], ['Look', 'mouse'], ['Fast', 'Shift'], ['Zoom', 'mouse wheel, + and −'], ['Speed', '1 to 6'], ...(w.flyOnly ? [['Up', 'Space'], ['Down', 'Q']] : [['Jump', 'Space'], ['Fly', 'F']]), ...(w.shrink ? [['Smaller', 'Z'], ['Larger', 'X']] : []), ...(solid(w) ? [['Hop on the shape', 'G']] : []), ['Tour', 'T'], ...(solidM(w) ? [['Count boxes', 'B']] : []), ['Copy link', 'L'], ['Photo', 'P'], ['Menu', 'M'], ['Free the mouse', 'Esc']];
+      : [['Move', 'W A S D'], ['Look', 'mouse'], ['Fast', 'Shift'], ['Zoom', 'mouse wheel, + and −'], ['Speed', '1 to 6'], ...(w.flyOnly ? [['Up', 'Space'], ['Down', 'Q']] : [['Jump', 'Space'], ['Fly', 'F']]), ...(w.shrink ? [['Smaller', 'Z'], ['Larger', 'X']] : []), ...(solid(w) ? [['Hop on the shape', 'G']] : []), ['Tour', 'T'], ...(solidM(w) ? [['Count boxes', 'B']] : []), ['Copy link', 'L'], ['Photo', 'P'], ['Sound', 'N'], ['Menu', 'M'], ['Free the mouse', 'Esc']];
     tip(keys.map(k => k.join(': ') + '.').join(' ')); if (!$('meas').hidden) $('tip').hidden = true; $('keys').replaceChildren(...keys.map(k => { const d = document.createElement('div'); d.append(...k.map((t, i) => Object.assign(document.createElement(i ? 'dd' : 'dt'), { textContent: t }))); return d; })); if (auto) tour();
   }, 60);
 }
-function leave() { opening++; trail = null; if (document.pointerLockElement) document.exitPointerLock(); if (E) E.close(); $('stage').hidden = true; $('hall').hidden = false; document.body.classList.remove('in'); document.title = NAME; }
+function leave() { opening++; trail = null; Sound.world(null); if (document.pointerLockElement) document.exitPointerLock(); if (E) E.close(); $('stage').hidden = true; $('hall').hidden = false; document.body.classList.remove('in'); document.title = NAME; }
 let cur = '', hint = '';
 function route(saved) { const [id, q] = Link.unpack(location.hash.slice(1)), m = /^trail-([a-z]+)(?:-(\d+))?$/.exec(id), t = m && TRAILS.find(x => x.id === m[1]);
   if (id === 'surprise') { location.replace('#' + fresh(1)[0].id); return; }
@@ -273,7 +274,8 @@ for (const p of document.querySelectorAll('#panels .panel')) p.addEventListener(
 $('back').onclick = () => { location.hash = 'gallery'; };
 $('less').onclick = () => { shrink(1); cv.focus(); }; $('more').onclick = () => { shrink(-1); cv.focus(); };
 $('home').onclick = () => { E.home(); fly(E.flying); cv.focus(); };
-$('photo').onclick = () => photo(true); $('lucky').onclick = () => { location.hash = fresh(1)[0].id; }; $('cont').onclick = onward; $('skip').onclick = onward; $('stay').onclick = stay;
+function sound() { $('sound').setAttribute('aria-pressed', Sound.set(!Sound.on)); cv.focus(); }
+$('sound').onclick = sound; $('photo').onclick = () => photo(true); $('lucky').onclick = () => { location.hash = fresh(1)[0].id; }; $('cont').onclick = onward; $('skip').onclick = onward; $('stay').onclick = stay;
 $('tour').onclick = tour; $('next').onclick = () => { E.next(); cv.focus(); }; $('stop').onclick = () => { E.tour(null); cv.focus(); };
 $('zin').onclick = () => { zoom(2); cv.focus(); }; $('zout').onclick = () => { zoom(-2); cv.focus(); }; $('hop').onclick = hop; $('fly').onclick = () => { fly(E.on || !E.flying); cv.focus(); };
 function etc(v) { $('nav').classList.toggle('open', v); $('etc').setAttribute('aria-expanded', v); }
@@ -283,7 +285,7 @@ $('info').onclick = () => card($('card').hidden);
 function menu() { const v = $('card').hidden || document.pointerLockElement === cv; card(v); if (v) document.exitPointerLock(); else { cv.focus(); lock(); } }   // M: free the mouse and show the card, or hide it and take the mouse
 addEventListener('keydown', e => {
   if (!E || !E.world || e.ctrlKey || e.metaKey || e.altKey) return; if (/^(BUTTON|INPUT|A)$/.test(e.target.tagName) && /^(Space|Enter|Arrow|Tab)/.test(e.code)) return;
-  if (!$('after').hidden) { if (/^(Key[WASDQEF]|Escape)$/.test(e.code)) stay(); else return; } if (isPhoto() && /^(KeyP|Escape)$/.test(e.code)) { if (!e.repeat) photo(false); return; } if (e.code === 'KeyP' && !e.repeat) { photo(true); return; }
+  if (!$('after').hidden) { if (/^(Key[WASDQEF]|Escape)$/.test(e.code)) stay(); else return; } if (isPhoto() && /^(KeyP|Escape)$/.test(e.code)) { if (!e.repeat) photo(false); return; } if (e.code === 'KeyP' && !e.repeat) { photo(true); return; } if (e.code === 'KeyN' && !e.repeat) sound();
   E.key[e.code] = true; if (E.trip && /^(Key[WASDQECFZX]|Arrow|Space)/.test(e.code)) E.tour(null); if (e.code === 'KeyT' && !e.repeat) tour(); if (e.code === 'KeyF' && !e.repeat) fly(E.on || !E.flying); if (e.code === 'KeyG' && !e.repeat && solid(E.world)) hop(); if (/^(Equal|NumpadAdd)$/.test(e.code)) zoom(1); if (/^(Minus|NumpadSubtract)$/.test(e.code)) zoom(-1); if (/^Digit[1-6]$/.test(e.code)) { pace(+e.code[5]); tip(`Speed ${E.speed}×`); } if (e.code === 'KeyM' && !e.repeat) menu(); if (e.code === 'KeyL' && !e.repeat) share(); if (e.code === 'KeyB' && !e.repeat && solidM(E.world)) { const v = $('meas').hidden; showM(v); if (v) { document.exitPointerLock(); measure(false); } } if (e.code === 'KeyZ' && !e.repeat) shrink(1); if (e.code === 'KeyX' && !e.repeat) shrink(-1); if (/^(Space|Arrow)/.test(e.code)) e.preventDefault();
 });
 addEventListener('keyup', e => { if (E) E.key[e.code] = false; }); addEventListener('blur', () => { if (E) for (const k in E.key) E.key[k] = false; });
