@@ -22,7 +22,7 @@ build: `<p>Take a fully mapped plot (such as a forest census), count richness in
 sources: [
  { t: "J. Harte, A. Kinzig, J. Green, Self-similarity in the distribution and abundance of species, Science 284 (1999) 334–336.", u: "https://pubmed.ncbi.nlm.nih.gov/10195901/" },
  { t: "O. Arrhenius, Species and area, J. Ecol. 9 (1921) 95–99." },
- { t: "J. Harte et al., Self-similarity and clustering in the spatial distribution of species (Smithsonian repository record).", u: "https://repository.si.edu/items/3bc5e306-1d5a-44e4-9fec-008e33e09357" },
+ { t: "A. Ostling, J. Harte and J. Green, Self-similarity and clustering in the spatial distribution of species, Science 290 (2000) 671.", u: "https://doi.org/10.1126/science.290.5492.671a" },
  { t: "J. Harte, Maximum Entropy and Ecology, Oxford University Press (2011)." }
 ],
 controls: [

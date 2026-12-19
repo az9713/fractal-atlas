@@ -23,7 +23,7 @@ build: `<p>Implement Gaussian-integer arithmetic in base <span class="m">−1 + 
 sources: [
  { t: "W. Penney, A “binary” system for complex numbers, J. ACM 12 (1965) 247–248.", u: "https://doi.org/10.1145/321264.321274" },
  { t: "D. E. Knuth, The Art of Computer Programming, Vol. 2: Seminumerical Algorithms, §4.1 (3rd ed., 1997).", u: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html" },
- { t: "W. J. Gilbert, Fractal geometry derived from complex bases, Math. Intelligencer 4 (1982) 78–86.", u: "https://doi.org/10.1007/BF03023485" },
+ { t: "W. J. Gilbert, Fractal geometry derived from complex bases, Math. Intelligencer 4 (1982) 78–86.", u: "https://doi.org/10.1007/BF03023486" },
  { t: "J. C. Lagarias, Y. Wang, Self-affine tiles in R^n, Adv. Math. 121 (1996) 21–49.", u: "https://doi.org/10.1006/aima.1996.0045" },
  { t: "R. S. Strichartz, Y. Wang, Geometry of self-affine tiles I, Indiana Univ. Math. J. 48 (1999) 1–23.", u: "https://doi.org/10.1512/iumj.1999.48.1616" },
  { t: "D. Smith, J. S. Myers, C. S. Kaplan, C. Goodman-Strauss, An aperiodic monotile (2023).", u: "https://arxiv.org/abs/2303.10798" }

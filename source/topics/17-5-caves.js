@@ -30,7 +30,7 @@ uses: `<p>Fractal extrapolation of cave survey data has been used in research to
 sources: [
  { t: "R. L. Curl, Fractal dimensions and geometries of caves, Mathematical Geology 18 (1986) 765–783.", u: "https://doi.org/10.1007/bf00899743" },
  { t: "E. Pardo-Igúzquiza, P. A. Dowd, A. Durán, P. A. Robledo Ardila, A review of fractals in karst, International Journal of Speleology 48 (2019) 11–20.", u: "https://doi.org/10.5038/1827-806x.48.1.2218" },
- { t: "E. Pardo-Igúzquiza, J. J. Durán-Valsero, V. F. Rodríguez-Galiano, Morphometric analysis of three-dimensional networks of karst conduits, Geomorphology (2011).", u: "https://www.sciencedirect.com/science/article/abs/pii/S0169555X11001991" }
+ { t: "E. Pardo-Igúzquiza, J. J. Durán-Valsero, V. F. Rodríguez-Galiano, Morphometric analysis of three-dimensional networks of karst conduits, Geomorphology (2011).", u: "https://doi.org/10.1016/j.geomorph.2011.04.030" }
 ],
 controls: [
  { k: "n", label: "Conduit sites", min: 200, max: 1400, step: 200, v: 800 },

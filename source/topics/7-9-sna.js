@@ -31,7 +31,7 @@ sources: [
  { t: "C. Grebogi, E. Ott, S. Pelikan, J. A. Yorke, Strange attractors that are not chaotic, Physica D 13 (1984) 261–268.", u: "https://doi.org/10.1016/0167-2789(84)90282-3" },
  { t: "J. F. Lindner, V. Kohar, B. Kia, M. Hippke, J. G. Learned, W. L. Ditto, Strange nonchaotic stars, Phys. Rev. Lett. 114 (2015) 054101.", u: "https://arxiv.org/abs/1501.01747" },
  { t: "A. S. Pikovsky, U. Feudel, Characterizing strange nonchaotic attractors, Chaos 5 (1995) 253–260." },
- { t: "G. Keller, A note on strange nonchaotic attractors, Fund. Math. 151 (1996) 139–148.", u: "https://doi.org/10.4064/fm-151-2-139-148" },
+ { t: "G. Keller, A note on strange nonchaotic attractors, Fund. Math. 151 (1996) 139–148.", u: "https://eudml.org/doc/212186" },
  { t: "U. Feudel, S. Kuznetsov, A. Pikovsky, Strange Nonchaotic Attractors: Dynamics between Order and Chaos in Quasiperiodically Forced Systems, World Scientific (2006).", u: "https://doi.org/10.1142/6006" }
 ],
 controls: [

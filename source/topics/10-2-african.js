@@ -30,7 +30,7 @@ sources: [
  { t: "R. Eglash, Bamana sand divination: recursion in ethnomathematics, American Anthropologist 99 (1997) 112–122.", u: "https://doi.org/10.1525/aa.1997.99.1.112" },
  { t: "R. Eglash, A. Bennett, C. O'Donnell, S. Jennings, M. Cintorino, Culturally situated design tools: ethnocomputing from field site to classroom, American Anthropologist 108 (2006) 347–362.", u: "https://doi.org/10.1525/aa.2006.108.2.347" },
  { t: "C. Zaslavsky, Africa Counts: Number and Pattern in African Culture, Prindle, Weber & Schmidt (1973)." },
- { t: "S. J. Willson, Cellular automata can generate fractals, Discrete Applied Math. 8 (1984) 91–99.", u: "https://doi.org/10.1016/0166-218X(84)90081-7" }
+ { t: "S. J. Willson, Cellular automata can generate fractals, Discrete Applied Math. 8 (1984) 91–99.", u: "https://doi.org/10.1016/0166-218X(84)90082-9" }
 ],
 controls: [
  { k: "q", label: "Size ratio toward back q", min: 1.0, max: 1.25, step: 0.01, v: 1.12 },

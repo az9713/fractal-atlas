@@ -32,7 +32,7 @@ sources: [
  { t: "R. Salem, On some singular monotonic functions which are strictly increasing, Trans. Amer. Math. Soc. 53 (1943) 427–439.", u: "https://doi.org/10.1090/S0002-9947-1943-0007929-6" },
  { t: "A. A. Dushistova, N. G. Moshchevitin, On the derivative of the Minkowski question mark function ?(x), arXiv:0706.2219.", u: "https://arxiv.org/abs/0706.2219" },
  { t: "J. Paradis, P. Viader, L. Bibiloni, The derivative of Minkowski's ?(x) function, J. Math. Anal. Appl. 253 (2001) 107–125." },
- { t: "J. R. Kinney, Note on a singular function of Minkowski, Proc. Amer. Math. Soc. 11 (1960) 788–794.", u: "https://doi.org/10.1090/S0002-9939-1960-0120327-4" },
+ { t: "J. R. Kinney, Note on a singular function of Minkowski, Proc. Amer. Math. Soc. 11 (1960) 788–794.", u: "https://doi.org/10.1090/S0002-9939-1960-0130330-7" },
  { t: "T. Jordan, T. Sahlsten, Fourier transforms of Gibbs measures for the Gauss map, Math. Ann. 364 (2016) 983–1023.", u: "https://arxiv.org/abs/1312.3619" },
  { t: "G. Alkauskas, The Minkowski question mark function: explicit series for the dyadic period function and moments, Math. Comp. 79 (2010) 383–418." }
 ],

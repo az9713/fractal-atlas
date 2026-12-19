@@ -24,7 +24,7 @@ sources: [
  { t: "R. F. Voss, J. Clarke, ‘1/f noise’ in music and speech, Nature 258 (1975) 317–318.", u: "https://doi.org/10.1038/258317a0" },
  { t: "R. F. Voss, J. Clarke, “1/f noise” in music: music from 1/f noise, J. Acoust. Soc. Am. 63 (1978) 258–263.", u: "https://doi.org/10.1121/1.381721" },
  { t: "D. J. Levitin, P. Chordia, V. Menon, Musical rhythm spectra from Bach to Joplin obey a 1/f power law, PNAS 109 (2012) 3716–3720.", u: "https://doi.org/10.1073/pnas.1113828109" },
- { t: "N. Nettheim, On the spectral analysis of melody, Interface (J. New Music Research) 21 (1992) 135–148.", u: "https://doi.org/10.1080/09298219208570602" },
+ { t: "N. Nettheim, On the spectral analysis of melody, Interface (J. New Music Research) 21 (1992) 135–148.", u: "https://doi.org/10.1080/09298219208570604" },
  { t: "H. Hennig et al., The nature and perception of fluctuations in human musical rhythms, PLoS ONE 6 (2011) e26457.", u: "https://doi.org/10.1371/journal.pone.0026457" }
 ],
 controls: [],

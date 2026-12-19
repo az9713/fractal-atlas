@@ -26,7 +26,7 @@ build: `<p>Write the percolation model yourself: random weak sites, breadth-firs
 uses: `<p>No established practical use of the fractal dimension of corrosion fronts that I could verify. Corrosion engineering uses pit depth and density statistics to assess damage, but I did not verify a use of the fractal dimension itself.</p>`
 },
 sources: [
- { t: "Balázs, Phys. Rev. E 54 (1996) 1183–1189 (pitting of aluminium thin films, D = 1.33 ± 0.01; I verified the value from the abstract, not the author's initials).", u: "https://doi.org/10.1103/PhysRevE.54.1183" },
+ { t: "L. Balázs, Corrosion front roughening in two-dimensional pitting of aluminum thin layers, Phys. Rev. E 54 (1996) 1183–1189.", u: "https://doi.org/10.1103/PhysRevE.54.1183" },
  { t: "M. Aizenman, B. Duplantier and A. Aharony, Path-crossing exponents and the external perimeter in 2D percolation, Phys. Rev. Lett. 83 (1999) 1359–1362, arXiv:cond-mat/9901018.", u: "https://arxiv.org/abs/cond-mat/9901018" },
  { t: "H. Saleur and B. Duplantier, Exact determination of the percolation hull exponent in two dimensions, Phys. Rev. Lett. 58 (1987) 2325–2328.", u: "https://doi.org/10.1103/PhysRevLett.58.2325" }
 ],

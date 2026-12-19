@@ -34,6 +34,7 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px) 80px}
 .fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .lede{font-size:19px;color:var(--ink)}
 .small{font-size:14px;color:var(--mute)}
+.start{margin:16px 0}
 .lenses{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);font:600 15px var(--sans);text-decoration:none;cursor:pointer}
 .btn:hover,.btn:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
@@ -733,7 +734,8 @@ function heroCanvas(fig, path) {
       ctx.font = `700 ${Math.max(13, m.z * .09)}px Archivo, Arial, sans-serif`; ctx.fillStyle = ink;
       ctx.fillText('100 research plates', m.sx(0), m.sy(-0.16));
       ctx.fillStyle = hue(12); ctx.globalAlpha = .18; ctx.beginPath(); ctx.arc(m.sx(0), m.sy(0.2), m.z * 0.2, 0, 7); ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = hue(12); ctx.lineWidth = st.hoverC ? 2.4 : 1.4; ctx.stroke();
-      ctx.fillStyle = ink; ctx.font = `700 ${Math.max(12, m.z * .055)}px Archivo, Arial, sans-serif`; ctx.fillText('Everyday wing', m.sx(0), m.sy(0.17)); ctx.font = `${Math.max(10, m.z * .04)}px Archivo, Arial, sans-serif`; ctx.fillText(NEVERY() + ' plates, start here', m.sx(0), m.sy(0.24));
+      { const R = m.z * .2, line = (t, y, bold, max) => { ctx.font = `${bold} ${max}px Archivo, Arial, sans-serif`; const k = Math.min(1, R * 1.65 / ctx.measureText(t).width); ctx.font = `${bold} ${max * k}px Archivo, Arial, sans-serif`; ctx.fillText(t, m.sx(0), m.sy(y)); };   // the words must stay inside the disc
+        ctx.fillStyle = ink; if (R < 50) { line('Everyday', .16, 700, 13); line('wing', .24, 700, 13); } else { line('Everyday wing', .17, 700, Math.max(12, m.z * .055)); line('Start here', .24, 400, Math.max(11, m.z * .042)); } }
       ctx.font = `700 ${Math.max(13, m.z * .09)}px Archivo, Arial, sans-serif`; ctx.font = `${Math.max(11, m.z * .05)}px Newsreader, Georgia, serif`; ctx.fillStyle = isDark() ? '#a2a6b3' : '#5b5f6b';
       ctx.fillText('dim = ln 10 / ln(2+√5) ≈ ' + A.DIM.toFixed(4), m.sx(0), m.sy(-0.07));
     } else if (path.length === 1) {
@@ -842,15 +844,17 @@ function topicView(id, query) {
   const sim = mountSim(def, $('#simhost'), query); cleanup.push(() => sim.stop());
   window.scrollTo(0, 0);
 }
+function tally() { const n = k => Object.values(A.topics).filter(t => t.verdict && t.verdict.answer === k).length; return `Only ${n('yes')} get a plain yes: ${n('partly')} are partly fractal, ${n('no')} are not, and ${n('model')} are fractal only as a model.`; }
 function homeView() {
   document.title = 'Fractal atlas';
   app().innerHTML = `<main>
   <section class="hero"><div class="fig" id="hero"></div><div>
-    <h1>An atlas of ${NALL()} fractals that is itself a fractal</h1>
-    <p class="lede"><a class="btn on" href="#everyday">New to fractals? Start with the everyday wing</a> ${NEVERY()} things you can see or touch, from cauliflower and coastlines to crumpled paper and your own heartbeat, each with a plain answer to the question "is it really fractal?" and an honest note on practical uses.</p>
+    <h1>${NALL()} fractals and lookalikes, on a map that is itself a fractal</h1>
+    <p class="start"><a class="btn on" href="#everyday">New to fractals? Start with the everyday wing</a></p>
+    <p class="lede">${NEVERY()} things you can see or touch, from cauliflower and coastlines to crumpled paper and your own heartbeat, each with a plain answer to the question "is it really fractal?" and an honest note on practical uses. ${tally()}</p>
     <p class="lede">One hundred lesser-known fractal phenomena from pure mathematics to cosmology, finance and machine learning, each a self-contained plate: the claim, rigorous mathematics, a live simulation, the status of the evidence, the frontier and a project to build.</p>
     <p>The map on this page is the navigation. It is the attractor of ten similitudes, each shrinking the disc by √5−2 into a ring of tangent discs. Domain <i>d</i> is disc <i>f<sub>d</sub></i>(D); topic <i>t</i> of that domain is <i>f<sub>d</sub></i>(<i>f<sub>t</sub></i>(D)); a topic's address is its IFS address. The open set condition holds, so the atlas has Hausdorff dimension ln 10 / ln(2+√5) = ln 10 / (3 ln φ) ≈ ${A.DIM.toFixed(4)}. Click a disc to zoom in.</p>
-    <div class="lenses"><a class="btn" href="#everyday">Everyday wing</a><a class="btn" href="#index">All ${NALL()} plates</a><a class="btn" href="#ladder">Dimension ladder</a><a class="btn" href="#plan">Plan</a><a class="btn" href="#topics">Justifications</a><a class="btn" href="#journey">Development journey</a></div>
+    <div class="lenses"><a class="btn" href="#everyday">Everyday wing</a><a class="btn" href="#index">All ${NALL()} plates</a><a class="btn" href="#ladder">Dimension ladder</a><a class="btn" href="#topics">Justifications</a></div>
   </div></section>
   <h2 style="margin:24px 0 8px">The research atlas: ten domains</h2>
   <div class="dgrid">${A.roster.filter(r => !WING(r.d)).map(r => `<a class="dcell" href="#d${r.d}"><b><span class="dot" style="background:${hue(r.d)}"></span>${r.d}. ${esc(r.name)}</b><span>${esc(r.blurb)}</span></a>`).join('')}</div>
@@ -863,7 +867,7 @@ function homeView() {
 }
 function statusStrip() {
   const c = {}; let n = 0; Object.values(A.topics).forEach(t => { c[t.status] = (c[t.status] || 0) + 1; n++; });
-  return `<p class="small">${n} of ${allTopics().length} plates present. ${Object.entries(c).map(([k, v]) => `${v} ${esc((STATUS[k] || k).toLowerCase())}`).join(', ')}.</p>`;
+  return `<p class="small">${n} plates: ${Object.entries(c).map(([k, v]) => `${v} ${esc((STATUS[k] || k).toLowerCase())}`).join(', ')}.</p>`;
 }
 function wingCanvas(fig, path) {
   const cv = document.createElement('canvas'); fig.appendChild(cv); cv.style.width = '100%'; cv.style.height = '100%'; cv.style.cursor = 'pointer'; let hov = null, rooms = [];
@@ -984,15 +988,13 @@ function route() {
   else if (h === 'index') indexView();
   else if (h === 'everyday') everydayView();
   else if (h === 'ladder') ladderView();
-  else if (h === 'plan') docView('plan', 'Plan');
   else if (h === 'topics') docView('topics', 'Justifications');
-  else if (h === 'journey') docView('journey', 'Development journey');
   else homeView();
 }
 A.start = () => {
   const top = document.createElement('header'); top.className = 'top';
   top.innerHTML = STAND ? `<a class="brand" href="../index.html">Fractal atlas</a><a href="../index.html#everyday">Everyday</a><a href="../index.html#index">All plates</a>`
-    : `<a class="brand" href="#">Fractal atlas</a><a href="#everyday">Everyday</a><a href="#index">All plates</a><a href="#ladder">Dimension ladder</a><a href="worlds/">3D worlds</a><a href="#plan">Plan</a><a href="#topics">Justifications</a><a href="#journey">Journey</a>`;
+    : `<a class="brand" href="#">Fractal atlas</a><a href="#everyday">Everyday</a><a href="#index">All plates</a><a href="#ladder">Dimension ladder</a><a href="worlds/">3D worlds</a><a href="#topics">Justifications</a>`;
   document.body.prepend(top);
   window.addEventListener('hashchange', route); route();
 };
@@ -1001,10 +1003,10 @@ A.start = () => {
 id: "16.7",
 title: "Ammonite suture lines",
 hook: "Fossil ammonites show suture lines where internal walls meet the shell. Some are simple waves, others are frilled on frills, and the fractal dimension of the line has been measured for hundreds of species.",
-verdict: { answer: "partly", text: "Fractal dimensions of ammonite suture lines have been measured: for example mean 1.42 (range 1.19 to 1.66) for 507 Late Jurassic sutures (Olóriz, Palmqvist and Pérez-Claros 1997) and mean 1.39 (range 1.16 to 1.62) for Cretaceous heteromorph ammonites (Kruta 2018). The dimension works as a complexity index, but the three classic suture types overlap in it, and whether complexity rose steadily through evolution depends on the data: it increased in range, not in a simple trend." },
+verdict: { answer: "partly", text: "Fractal dimensions of ammonite suture lines have been measured: for example mean 1.42 (range 1.19 to 1.66) for 507 Late Jurassic sutures (Olóriz, Palmqvist and Pérez-Claros 1997) and mean 1.39 (range 1.16 to 1.62) for Cretaceous heteromorph ammonites (Peterman and Barton 2019). The dimension works as a complexity index, but the three classic suture types overlap in it, and whether complexity rose steadily through evolution depends on the data: it increased in range, not in a simple trend." },
 status: "empirical",
 statusNote: "Dimensions of sutures are measured routinely with the divider and box methods; the evolutionary interpretation (a trend toward complexity) is contested, and the scaling range of a suture is short.",
-dim: { value: 1.4, lo: 1.16, hi: 1.66, approx: true, text: "Typical measured values for ammonite sutures: means near 1.4, individual sutures from 1.16 to 1.66 (Olóriz et al. 1997; Kruta 2018)." },
+dim: { value: 1.4, lo: 1.16, hi: 1.66, approx: true, text: "Typical measured values for ammonite sutures: means near 1.4, individual sutures from 1.16 to 1.66 (Olóriz et al. 1997; Peterman and Barton 2019)." },
 tags: ["ammonites", "suture lines", "divider method", "fractal dimension", "evolution of complexity"],
 kin: ["2.1", "16.9", "16.2"],
 sections: {
@@ -1018,7 +1020,7 @@ math: `<h3>The divider (Richardson) dimension</h3>
 <p>A straight line gives <span class="m">D = 1</span>. The box method counts squares of side <span class="m">ε</span> that meet the curve, <span class="m">N(ε) ∝ ε<sup>−D</sup></span>. Lutz and Boyajian (1995) found that the two methods agree for complex ammonitic sutures but that the divider method is more precise for simpler ones.</p>
 <h3>A fractal construction</h3>
 <p>Take the polyline, insert a point at the midpoint of every segment and displace it perpendicular to the segment by <span class="m">a</span> times the segment length with a random sign. Repeat <span class="m">n</span> times. The result has dimension depending on <span class="m">a</span> and tends to 1 when <span class="m">a → 0</span>. For a mathematically exact curve, such as the Koch curve, the dimension follows from <span class="m">D = log N / log(1/r)</span> with <span class="m">N</span> pieces each scaled by <span class="m">r</span>.</p>`,
-sim: `<p>A baseline of 5 smooth lobes (goniatitic-like) is refined by midpoint displacement. <b>Fold orders</b> sets how many refinements are applied and <b>Frill amplitude</b> sets the displacement. The animation ramps the orders in from 1 to the set value over about six seconds, then holds. The divider dimension is measured with 12 step sizes from 1% to 25% of the baseline length, and the fit line is drawn on the right. The result is printed against the means of two published collections: 1.42 (Olóriz et al. 1997, Late Jurassic, 507 sutures) and 1.39 (Kruta 2018, Cretaceous heteromorphs).</p>`,
+sim: `<p>A baseline of 5 smooth lobes (goniatitic-like) is refined by midpoint displacement. <b>Fold orders</b> sets how many refinements are applied and <b>Frill amplitude</b> sets the displacement. The animation ramps the orders in from 1 to the set value over about six seconds, then holds. The divider dimension is measured with 12 step sizes from 1% to 25% of the baseline length, and the fit line is drawn on the right. The result is printed against the means of two published collections: 1.42 (Olóriz et al. 1997, Late Jurassic, 507 sutures) and 1.39 (Peterman and Barton 2019, Cretaceous heteromorphs).</p>`,
 caveats: `<p>The sutures measured in the literature are traced from published drawings or photographs of mature specimens, so the numbers include tracing error and a limited range of scales (Lutz and Boyajian 1995 introduced extra parameters just to quantify the range over which a suture is fractal). The dimension of a real suture does not extend to arbitrarily fine scales: the frilling stops. The curve in the animation is random, while sutures are organised. A single dimension cannot distinguish designs with similar folding but different shapes (Olóriz et al. 1997). I do not claim that fractal geometry explains how the suture forms; the Saffman–Taylor analogy is a hypothesis.</p>`,
 frontier: `<p>Current work compares suture complexity with shell shape and habitat (Olóriz et al. 1997), measures complete hemisutures versus partial ones, and tests whether complexity relates to mechanical loading in the shell. The 2018 study of Cretaceous heteromorphs found dimension linked to whorl height only weakly in its sample.</p>`,
 build: `<p>Take 20 suture drawings from a monograph, trace each as a polyline, and measure the divider dimension with 10 step sizes. Then do the box count on the same tracings and compare the two numbers for the simplest and most complex sutures.</p>`,
@@ -1028,7 +1030,7 @@ sources: [
  { t: "G. E. Boyajian, T. Lutz, Evolution of biological complexity and its relation to taxonomic longevity in the Ammonoidea, Geology 20 (1992) 983–986.", u: "https://doi.org/10.1130/0091-7613(1992)020<0983:EOBCAI>2.3.CO;2" },
  { t: "T. Lutz, G. E. Boyajian, Fractal geometry of ammonoid sutures, Paleobiology 21 (1995) 329–342.", u: "https://doi.org/10.1017/s0094837300013336" },
  { t: "F. Olóriz, P. Palmqvist, J. A. Pérez-Claros, Shell features, main colonized environments, and fractal analysis of sutures in Late Jurassic ammonites, Lethaia 30 (1997) 191–204.", u: "https://doi.org/10.1111/j.1502-3931.1997.tb00461.x" },
- { t: "I. Kruta, Power scaling of ammonitic suture patterns from Cretaceous Ancyloceratina: constraints on septal/sutural complexity, Lethaia (2018).", u: "https://doi.org/10.1111/let.12291" },
+ { t: "D. J. Peterman and C. C. Barton, Power scaling of ammonitic suture patterns from Cretaceous Ancyloceratina: constraints on septal/sutural complexity, Lethaia 52 (2019) 77–90.", u: "https://doi.org/10.1111/let.12291" },
  { t: "J. M. García-Ruiz, A. G. Checa, P. Rivas, On the origin of ammonite sutures, Paleobiology 16 (1990) 349–354.", u: "https://doi.org/10.1017/s0094837300010046" },
  { t: "W. B. Saunders, D. M. Work, S. V. Nikolaeva, Evolution of complexity in Paleozoic ammonoid sutures, Science 286 (1999) 760–763.", u: "https://doi.org/10.1126/science.286.5440.760" }
 ],
@@ -1066,7 +1068,7 @@ sim: {
   ctx.strokeStyle = '#f2994a'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(P.X(-2.1), P.Y(b + slope * -2.1)); ctx.lineTo(P.X(-0.5), P.Y(b + slope * -0.5)); ctx.stroke();
   U.text(ctx, 'divider dimension D = ' + d.D.toFixed(2), px, py + ph + 40, { color: '#fff' });
   U.text(ctx, 'real sutures: mean 1.42 (Jurassic, n = 507), 1.39 (Cretaceous)', px, py + ph + 60, { color: '#f2994a', size: 12 });
-  S.say('Constructed curve with ' + (Math.round(eff * 10) / 10) + ' fold orders: divider dimension ' + d.D.toFixed(2) + '. Measured ammonite sutures: mean 1.42, range 1.19 to 1.66 (507 Late Jurassic sutures, Olóriz et al. 1997); mean 1.39, range 1.16 to 1.62 (Kruta 2018). The curve here is random; real sutures are organised lobes and saddles.');
+  S.say('Constructed curve with ' + (Math.round(eff * 10) / 10) + ' fold orders: divider dimension ' + d.D.toFixed(2) + '. Measured ammonite sutures: mean 1.42, range 1.19 to 1.66 (507 Late Jurassic sutures, Olóriz et al. 1997); mean 1.39, range 1.16 to 1.62 (Peterman and Barton 2019). The curve here is random; real sutures are organised lobes and saddles.');
  }
 }
 });

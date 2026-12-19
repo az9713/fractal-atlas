@@ -35,7 +35,7 @@ sources: [
  { t: "B. Duplantier, K.-H. Kwon, Conformal invariance and intersections of random walks, Phys. Rev. Lett. 61 (1988) 2514–2517.", u: "https://doi.org/10.1103/PhysRevLett.61.2514" },
  { t: "S. Rohde, O. Schramm, Basic properties of SLE, Ann. of Math. 161 (2005) 883–924.", u: "https://doi.org/10.4007/annals.2005.161.883" },
  { t: "V. Beffara, The dimension of the SLE curves, Ann. Probab. 36 (2008) 1421–1452.", u: "https://doi.org/10.1214/07-AOP364" },
- { t: "C. J. Bishop, P. W. Jones, R. Pemantle, Y. Peres, The dimension of the Brownian frontier is greater than 1, J. Funct. Anal. 143 (1997) 309–336.", u: "https://doi.org/10.1006/jfan.1996.2960" },
+ { t: "C. J. Bishop, P. W. Jones, R. Pemantle, Y. Peres, The dimension of the Brownian frontier is greater than 1, J. Funct. Anal. 143 (1997) 309–336.", u: "https://doi.org/10.1006/jfan.1996.2928" },
  { t: "B. B. Mandelbrot, The Fractal Geometry of Nature, W. H. Freeman (1982)." }
 ],
 controls: [

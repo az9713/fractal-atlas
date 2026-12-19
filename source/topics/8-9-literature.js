@@ -25,7 +25,7 @@ sources: [
  { t: "J. W. Kantelhardt, S. A. Zschiegner, E. Koscielny-Bunde, S. Havlin, A. Bunde, H. E. Stanley, Multifractal detrended fluctuation analysis of nonstationary time series, Physica A 316 (2002) 87–114.", u: "https://arxiv.org/abs/physics/0202070" },
  { t: "IFJ PAN press release, The world’s greatest literature reveals multifractals and cascades of consciousness (2016).", u: "https://press.ifj.edu.pl/en/news/2016/01" },
  { t: "S. Drożdż, J. Kwapień, P. Oświęcimka, T. Stanisz, M. Wątorek, Complex systems approach to natural language, Physics Reports (2024).", u: "https://arxiv.org/abs/2401.02772" },
- { t: "P. Oświęcimka, J. Kwapień, S. Drożdż, Wavelet versus detrended fluctuation analysis of multifractal structures, Phys. Rev. E 74 (2006) 016103.", u: "https://arxiv.org/abs/physics/0606047" }
+ { t: "P. Oświęcimka, J. Kwapień, S. Drożdż, Wavelet versus detrended fluctuation analysis of multifractal structures, Phys. Rev. E 74 (2006) 016103.", u: "https://doi.org/10.1103/PhysRevE.74.016103" }
 ],
 controls: [],
 sim: {

@@ -34,7 +34,7 @@ sources: [
  { t: "J. von Neumann, Discussion: Shape of metal grains, in Metal Interfaces, American Society for Metals (1952) 108–110." },
  { t: "W. W. Mullins, Two-dimensional motion of idealized grain boundaries, J. Appl. Phys. 27 (1956) 900–904.", u: "https://doi.org/10.1063/1.1722511" },
  { t: "J. Stavans, J. A. Glazier, Soap froth revisited: dynamic scaling in the two-dimensional froth, Phys. Rev. Lett. 62 (1989) 1318–1321.", u: "https://doi.org/10.1103/PhysRevLett.62.1318" },
- { t: "J. A. Glazier, M. P. Anderson, G. S. Grest, Coarsening in the two-dimensional soap froth and the large-Q Potts model: a detailed comparison, Phil. Mag. B 62 (1990) 615–645.", u: "https://doi.org/10.1080/13642819008206554" },
+ { t: "J. A. Glazier, M. P. Anderson, G. S. Grest, Coarsening in the two-dimensional soap froth and the large-Q Potts model: a detailed comparison, Phil. Mag. B 62 (1990) 615–645.", u: "https://doi.org/10.1080/13642819008215259" },
  { t: "D. Weaire, S. Hutzler, The Physics of Foams, Oxford University Press (1999)." },
  { t: "R. D. MacPherson, D. J. Srolovitz, The von Neumann relation generalized to coarsening of three-dimensional microstructures, Nature 446 (2007) 1053–1055.", u: "https://doi.org/10.1038/nature05745" }
 ],

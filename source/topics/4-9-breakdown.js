@@ -26,7 +26,7 @@ sources: [
  { t: "L. Niemeyer, L. Pietronero, H. J. Wiesmann, Fractal dimension of dielectric breakdown, Phys. Rev. Lett. 52 (1984) 1033–1036.", u: "https://doi.org/10.1103/PhysRevLett.52.1033" },
  { t: "T. A. Witten, L. M. Sander, Diffusion-limited aggregation, a kinetic critical phenomenon, Phys. Rev. Lett. 47 (1981) 1400–1403.", u: "https://doi.org/10.1103/PhysRevLett.47.1400" },
  { t: "M. B. Hastings, L. S. Levitov, Laplacian growth as one-dimensional turbulence, Physica D 116 (1998) 244–252.", u: "https://doi.org/10.1016/S0167-2789(97)00244-3" },
- { t: "T. C. Halsey, Diffusion-limited aggregation: a model for pattern formation, Physics Today 53 (11) (2000) 36–41.", u: "https://doi.org/10.1063/1.1334478" },
+ { t: "T. C. Halsey, Diffusion-limited aggregation: a model for pattern formation, Physics Today 53 (11) (2000) 36–41.", u: "https://doi.org/10.1063/1.1333284" },
  { t: "G. C. Lichtenberg, De nova methodo naturam ac motum fluidi electrici investigandi, Novi Commentarii Societatis Regiae Scientiarum Gottingensis 8 (1777) 168–180." }
 ],
 controls: [

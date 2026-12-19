@@ -1,6 +1,6 @@
 # Fractal atlas
 
-**200 fractals you can play with: 100 research topics and 100 everyday ones, each with a live simulation, the real mathematics, an honest verdict, and what (if anything) it is used for.**
+**200 fractals and lookalikes you can play with: 100 research topics and 100 everyday ones, each with a live simulation, the real mathematics, an honest verdict, and what (if anything) it is used for.**
 
 [**Open the atlas →**](https://az9713.github.io/fractal-atlas/) &nbsp;·&nbsp; [Everyday wing](https://az9713.github.io/fractal-atlas/#everyday) &nbsp;·&nbsp; [All 200 plates](https://az9713.github.io/fractal-atlas/#index) &nbsp;·&nbsp; [Dimension ladder](https://az9713.github.io/fractal-atlas/#ladder) &nbsp;·&nbsp; [**3D fractal worlds**](https://az9713.github.io/fractal-atlas/worlds/)
 

@@ -33,7 +33,7 @@ sources: [
  { t: "N. Madras, A. D. Sokal, The pivot algorithm: a highly efficient Monte Carlo method for the self-avoiding walk, J. Stat. Phys. 50 (1988) 109–186.", u: "https://doi.org/10.1007/BF01022990" },
  { t: "B. Nienhuis, Exact critical point and critical exponents of O(n) models in two dimensions, Phys. Rev. Lett. 49 (1982) 1062–1065.", u: "https://doi.org/10.1103/PhysRevLett.49.1062" },
  { t: "G. F. Lawler, O. Schramm, W. Werner, On the scaling limit of planar self-avoiding walk, Proc. Sympos. Pure Math. 72 (2004) 339–364.", u: "https://arxiv.org/abs/math/0204277" },
- { t: "H. Duminil-Copin, A. Hammond, Self-avoiding walk is sub-ballistic, Comm. Math. Phys. 324 (2013) 401–423.", u: "https://doi.org/10.1007/s00220-013-1716-9" },
+ { t: "H. Duminil-Copin, A. Hammond, Self-avoiding walk is sub-ballistic, Comm. Math. Phys. 324 (2013) 401–423.", u: "https://doi.org/10.1007/s00220-013-1811-1" },
  { t: "N. Clisby, Accurate estimate of the critical exponent ν for self-avoiding walks via a fast implementation of the pivot algorithm, Phys. Rev. Lett. 104 (2010) 055702.", u: "https://doi.org/10.1103/PhysRevLett.104.055702" },
  { t: "T. Hara, G. Slade, Self-avoiding walk in five or more dimensions. I. The critical behaviour, Comm. Math. Phys. 147 (1992) 101–136.", u: "https://doi.org/10.1007/BF02099530" }
 ],

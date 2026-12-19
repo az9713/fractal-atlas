@@ -42,8 +42,7 @@ const { chromium } = require('playwright'); const fs = require('fs');
   ok(miss2.length === 0, 'all 100 everyday plates show verdict, plain words and uses' + (miss2.length ? ' (missing ' + miss2.join(' ') + ')' : ''));
   await p.goto(base + '#index'); await p.waitForTimeout(600); ok((await p.$$('#rows tr')).length === 200, 'index lists 200 plates');
   await p.fill('#q', 'cauliflower'); await p.waitForTimeout(300); ok((await p.$$('#rows tr')).length >= 1, 'index search finds cauliflower');
-  for (const h of ['ladder', 'plan', 'topics', 'journey', 'd3', 'd15']) { await p.goto(base + '#' + h); await p.waitForTimeout(500); ok((await p.textContent('main')).length > 200, 'page #' + h + ' renders'); }
-  const jt = await (await p.goto(base + '#journey'), p.textContent('main')); ok(jt.includes('Phase 2'), 'journey includes phase 2');
+  for (const h of ['ladder', 'topics', 'd3', 'd15']) { await p.goto(base + '#' + h); await p.waitForTimeout(500); ok((await p.textContent('main')).length > 200, 'page #' + h + ' renders'); }
   // mobile
   const m = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
   m.on('pageerror', e => errs.push('mobile: ' + e.message));

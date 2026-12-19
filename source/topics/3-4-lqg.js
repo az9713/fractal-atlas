@@ -31,7 +31,7 @@ frontier: `<p>Main open problems: the value of <span class="m">d<sub>γ</sub></s
 build: `<p>Implement Liouville first-passage percolation on a 512² lattice: sample the free field, set edge weights <span class="m">e<sup>ξ h</sup></span>, run Dijkstra between random pairs at several lattice sizes, and fit the exponent of the typical distance against the scale. Do it for several γ and compare with Watabiki's <span class="m">d<sub>γ</sub></span> via the relation <span class="m">distance ∼ N<sup>1/d<sub>γ</sub></sup></span>, using <span class="m">ξ = γ/d<sub>γ</sub></span>, then see how far the numerics can distinguish Watabiki from the rigorous bounds.</p>`
 },
 sources: [
- { t: "B. Duplantier, S. Sheffield, Liouville quantum gravity and KPZ, Invent. Math. 185 (2011) 333–393.", u: "https://doi.org/10.1007/s00222-010-0276-5" },
+ { t: "B. Duplantier, S. Sheffield, Liouville quantum gravity and KPZ, Invent. Math. 185 (2011) 333–393.", u: "https://doi.org/10.1007/s00222-010-0308-1" },
  { t: "R. Rhodes, V. Vargas, Gaussian multiplicative chaos and applications: a review, Probab. Surv. 11 (2014) 315–392.", u: "https://doi.org/10.1214/13-PS218" },
  { t: "X. Hu, J. Miller, Y. Peres, Thick points of the Gaussian free field, Ann. Probab. 38 (2010) 896–926.", u: "https://doi.org/10.1214/09-AOP498" },
  { t: "J. Ding, J. Dubédat, A. Dunlap, H. Falconet, Tightness of Liouville first passage percolation for γ ∈ (0,2), Publ. Math. IHÉS 132 (2020) 353–403.", u: "https://doi.org/10.1007/s10240-020-00121-1" },

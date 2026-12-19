@@ -26,10 +26,10 @@ build: `<p>Download a one-dimensional elevation transect from open topographic d
 uses: `<p>No established practical use of the fractal dimension of skylines. Fractional-Brownian profiles and surfaces are used in computer graphics to generate landscapes, and roughness measures from elevation models are used in terrain description, but I did not verify a specific application for this plate.</p>`
 },
 sources: [
- { t: "D. M. Mark and P. B. Aronson, Scale-dependent fractal dimensions of topographic surfaces: an empirical investigation, with applications in geomorphology and computer mapping, Math. Geol. 16 (1984) 671–683 (read through a secondary description).", u: "https://scixplorer.org/abs/1984MatG...16..671M/abstract" },
- { t: "B. Klinkenberg and M. F. Goodchild, The fractal properties of topography: a comparison of methods, Earth Surf. Process. Landforms 17 (1992) 217–234.", u: "https://asu.elsevierpure.com/en/publications/the-fractal-properties-of-topography-a-comparison-of-methods/" },
+ { t: "D. M. Mark and P. B. Aronson, Scale-dependent fractal dimensions of topographic surfaces: an empirical investigation, with applications in geomorphology and computer mapping, Math. Geol. 16 (1984) 671–683.", u: "https://doi.org/10.1007/BF01033029" },
+ { t: "B. Klinkenberg and M. F. Goodchild, The fractal properties of topography: a comparison of methods, Earth Surf. Process. Landforms 17 (1992) 217–234.", u: "https://doi.org/10.1002/esp.3290170303" },
  { t: "J. Huang and D. L. Turcotte, Fractal mapping of digitized images: application to the topography of Arizona and comparisons with synthetic images, J. Geophys. Res. 94 (1989) 7491–7495.", u: "https://doi.org/10.1029/JB094iB06p07491" },
- { t: "B. Klinkenberg, A review of methods used to determine the fractal dimension of linear features, Math. Geol. 26 (1994) 23–46.", u: "https://ibis.geog.ubc.ca/~brian/publications/review_of_methods_fractals.pdf" }
+ { t: "B. Klinkenberg, A review of methods used to determine the fractal dimension of linear features, Math. Geol. 26 (1994) 23–46.", u: "https://doi.org/10.1007/BF02065874" }
 ],
 controls: [
  { k: "H", label: "Roughness H (coarse scales)", min: 0.1, max: 0.9, step: 0.1, v: 0.6 },

@@ -35,8 +35,8 @@ sources: [
  { t: "U. Wolff, Collective Monte Carlo updating for spin systems, Phys. Rev. Lett. 62 (1989) 361–364.", u: "https://doi.org/10.1103/PhysRevLett.62.361" },
  { t: "S. Smirnov, Conformal invariance in random cluster models. I. Holomorphic fermions in the Ising model, Ann. of Math. 172 (2010) 1435–1467.", u: "https://doi.org/10.4007/annals.2010.172.1435" },
  { t: "D. Chelkak, S. Smirnov, Universality in the 2D Ising model and conformal invariance of fermionic observables, Invent. Math. 189 (2012) 515–580.", u: "https://doi.org/10.1007/s00222-011-0371-2" },
- { t: "S. Benoist, C. Hongler, The scaling limit of critical Ising interfaces is CLE<sub>3</sub>, Ann. Probab. 47 (2019) 2049–2086.", u: "https://doi.org/10.1214/18-AOP1297" },
- { t: "J. Miller, N. Sun, D. B. Wilson, The Hausdorff dimension of the CLE gasket, Ann. Probab. 42 (2014) 1644–1665.", u: "https://doi.org/10.1214/13-AOP884" },
+ { t: "S. Benoist, C. Hongler, The scaling limit of critical Ising interfaces is CLE<sub>3</sub>, Ann. Probab. 47 (2019) 2049–2086.", u: "https://doi.org/10.1214/18-AOP1301" },
+ { t: "J. Miller, N. Sun, D. B. Wilson, The Hausdorff dimension of the CLE gasket, Ann. Probab. 42 (2014) 1644–1665.", u: "https://doi.org/10.1214/12-AOP820" },
  { t: "A. L. Stella, C. Vanderzande, Scaling and fractal dimension of Ising clusters at the d = 2 critical point, Phys. Rev. Lett. 62 (1989) 1067–1070.", u: "https://doi.org/10.1103/PhysRevLett.62.1067" }
 ],
 controls: [

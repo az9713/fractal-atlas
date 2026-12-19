@@ -30,7 +30,7 @@ uses: `<p>Real, but of the statistics, not of a fractal dimension: heavy-tailed 
 },
 sources: [
  { t: "B. A. Carreras, D. E. Newman, I. Dobson and A. B. Poole, Evidence for self-organized criticality in a time series of electric power system blackouts, IEEE Trans. Circuits Syst. I 51 (2004) 1733–1740.", u: "https://doi.org/10.1109/TCSI.2004.834513" },
- { t: "I. Dobson, B. A. Carreras and D. E. Newman, A loading-dependent model of probabilistic cascading failure, Probability in the Engineering and Informational Sciences 19 (2005).", u: "https://ffden-2.phys.uaf.edu/papers/dobsonpeis05.pdf" },
+ { t: "I. Dobson, B. A. Carreras and D. E. Newman, A loading-dependent model of probabilistic cascading failure, Probability in the Engineering and Informational Sciences 19 (2005).", u: "https://doi.org/10.1017/S0269964805050023" },
  { t: "I. Dobson, B. A. Carreras, V. E. Lynch and D. E. Newman, Complex systems analysis of series of blackouts: cascading failure, critical points, and self-organization, Chaos 17 (2007) 026103." },
  { t: "P. Hines, J. Apt and S. Talukdar, Large blackouts in North America: historical trends and policy implications, Energy Policy 37 (2009) 5249–5259.", u: "https://ideas.repec.org/a/eee/enepol/v37y2009i12p5249-5259.html" },
  { t: "A. Clauset, C. R. Shalizi and M. E. J. Newman, Power-law distributions in empirical data, SIAM Review 51 (2009) 661–703.", u: "https://arxiv.org/abs/0706.1062" }

@@ -26,10 +26,10 @@ build: `<p>Compute the 4-dimensional Pascal simplex mod 3 (dimension log 15/log 
 },
 sources: [
  { t: "É. Lucas, Théorie des fonctions numériques simplement périodiques, Amer. J. Math. 1 (1878).", u: "https://doi.org/10.2307/2369308" },
- { t: "A. Granville, Arithmetic properties of binomial coefficients I: binomial coefficients modulo prime powers, CMS Conf. Proc. 20 (1997).", u: "https://dms.umontreal.ca/~andrew/PDF/BinCoeff.pdf" },
+ { t: "A. Granville, Arithmetic properties of binomial coefficients I: binomial coefficients modulo prime powers, CMS Conf. Proc. 20 (1997).", u: "https://www.cecm.sfu.ca/organics/papers/granville/" },
  { t: "S. Wolfram, Geometry of binomial coefficients, Amer. Math. Monthly 91 (1984) 566–571.", u: "https://doi.org/10.2307/2323743" },
  { t: "J.-P. Allouche, J. Shallit, Automatic Sequences, Cambridge University Press (2003).", u: "https://doi.org/10.1017/CBO9780511546563" },
- { t: "S. J. Willson, Cellular automata can generate fractals, Discrete Appl. Math. 8 (1984) 91–99.", u: "https://doi.org/10.1016/0166-218X(84)90081-7" }
+ { t: "S. J. Willson, Cellular automata can generate fractals, Discrete Appl. Math. 8 (1984) 91–99.", u: "https://doi.org/10.1016/0166-218X(84)90082-9" }
 ],
 controls: [
  { k: "p", label: "prime p", type: "select", options: [["2", "2"], ["3", "3"], ["5", "5"], ["7", "7"]], v: "3" },

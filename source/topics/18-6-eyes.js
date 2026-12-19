@@ -27,7 +27,7 @@ build: `<p>Take a public eye-tracking data set (many exist for free viewing of n
 uses: `<p>No established practical use of the fractal or scale-free analysis of gaze. Eye tracking itself is used in usability research and clinical neurology, but those uses do not rely on a fractal dimension. In research, power-law and path-dimension descriptions are used to compare viewing behaviour across images and across individuals.</p>`
 },
 sources: [
- { t: "D. Brockmann and T. Geisel, The ecology of gaze shifts, Neurocomputing 32–33 (2000) 643–650.", u: "https://rocs.tech.northwestern.edu/publications/index_assets/brockmann2000neurocomputing.pdf" },
+ { t: "D. Brockmann and T. Geisel, The ecology of gaze shifts, Neurocomputing 32–33 (2000) 643–650.", u: "https://doi.org/10.1016/S0925-2312(00)00227-7" },
  { t: "R. P. Taylor, B. Spehar, P. Van Donkelaar and C. M. Hagerhall, Perceptual and physiological responses to Jackson Pollock's fractals, Front. Hum. Neurosci. 5 (2011) 60.", u: "https://doi.org/10.3389/fnhum.2011.00060" },
  { t: "P. Moon, J. Muday, S. Raynor, J. Schirillo, C. Boydston, M. S. Fairbanks and R. P. Taylor, Fractal images induce fractal pupil dilations and constrictions, Int. J. Psychophysiol. 93 (2014) 316–321.", u: "https://doi.org/10.1016/j.ijpsycho.2014.06.013" }
 ],

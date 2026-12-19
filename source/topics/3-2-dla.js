@@ -32,11 +32,11 @@ build: `<p>Write DLA in C with the "random walk on a nested circles hierarchy" s
 sources: [
  { t: "T. A. Witten, L. M. Sander, Diffusion-limited aggregation, a kinetic critical phenomenon, Phys. Rev. Lett. 47 (1981) 1400–1403.", u: "https://doi.org/10.1103/PhysRevLett.47.1400" },
  { t: "T. A. Witten, L. M. Sander, Diffusion-limited aggregation, Phys. Rev. B 27 (1983) 5686–5697.", u: "https://doi.org/10.1103/PhysRevB.27.5686" },
- { t: "H. Kesten, How long are the arms in DLA?, J. Phys. A 20 (1987) L29–L33.", u: "https://doi.org/10.1088/0305-4470/20/1/006" },
+ { t: "H. Kesten, How long are the arms in DLA?, J. Phys. A 20 (1987) L29–L33.", u: "https://doi.org/10.1088/0305-4470/20/1/007" },
  { t: "B. Tolman, P. Meakin, Off-lattice and hypercubic-lattice models for diffusion-limited aggregation in dimensionalities 2–8, Phys. Rev. A 40 (1989) 428–437.", u: "https://doi.org/10.1103/PhysRevA.40.428" },
  { t: "P. Meakin, Formation of fractal clusters and networks by irreversible diffusion-limited aggregation, Phys. Rev. Lett. 51 (1983) 1119–1122.", u: "https://doi.org/10.1103/PhysRevLett.51.1119" },
  { t: "M. B. Hastings, L. S. Levitov, Laplacian growth as one-dimensional turbulence, Physica D 116 (1998) 244–252.", u: "https://doi.org/10.1016/S0167-2789(97)00244-3" },
- { t: "J. Norris, A. Turner, Hastings–Levitov aggregation in the small-particle limit, Comm. Math. Phys. 316 (2012) 809–841.", u: "https://doi.org/10.1007/s00220-012-1552-3" }
+ { t: "J. Norris, A. Turner, Hastings–Levitov aggregation in the small-particle limit, Comm. Math. Phys. 316 (2012) 809–841.", u: "https://doi.org/10.1007/s00220-012-1552-6" }
 ],
 controls: [
  { k: "stick", label: "Stickiness", min: 0.1, max: 1, step: 0.1, v: 1 }

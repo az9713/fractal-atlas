@@ -33,7 +33,7 @@ sources: [
  { t: "R. F. Voss, J. Clarke, '1/f noise' in music and speech, Nature 258 (1975) 317–318.", u: "https://doi.org/10.1038/258317a0" },
  { t: "R. F. Voss, J. Clarke, '1/f noise' in music: Music from 1/f noise, J. Acoust. Soc. Am. 63 (1978) 258–263.", u: "https://doi.org/10.1121/1.381721" },
  { t: "M. Gardner, White and brown music, fractal curves and one-over-f fluctuations, Scientific American 238(4) (1978) 16–32." },
- { t: "N. Nettheim, On the spectral analysis of melody, J. New Music Res. 21 (1992) 135–148.", u: "https://nettheim.com/publications/spectral-analysis-of-melody/spectral-analysis-of-melody.html" },
+ { t: "N. Nettheim, On the spectral analysis of melody, J. New Music Res. 21 (1992) 135–148.", u: "https://doi.org/10.1080/09298219208570604" },
  { t: "N. Papalambros et al., Acoustic enhancement of sleep slow oscillations and concomitant memory improvement in older adults, Front. Hum. Neurosci. 11 (2017) 109.", u: "https://doi.org/10.3389/fnhum.2017.00109" },
  { t: "E. Capezuti et al., Systematic review: auditory stimulation and sleep, J. Clin. Sleep Med. 18 (2022) 1697 ff.", u: "https://doi.org/10.5664/jcsm.9860" }
 ],

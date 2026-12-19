@@ -257,7 +257,8 @@ function heroCanvas(fig, path) {
       ctx.font = `700 ${Math.max(13, m.z * .09)}px Archivo, Arial, sans-serif`; ctx.fillStyle = ink;
       ctx.fillText('100 research plates', m.sx(0), m.sy(-0.16));
       ctx.fillStyle = hue(12); ctx.globalAlpha = .18; ctx.beginPath(); ctx.arc(m.sx(0), m.sy(0.2), m.z * 0.2, 0, 7); ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = hue(12); ctx.lineWidth = st.hoverC ? 2.4 : 1.4; ctx.stroke();
-      ctx.fillStyle = ink; ctx.font = `700 ${Math.max(12, m.z * .055)}px Archivo, Arial, sans-serif`; ctx.fillText('Everyday wing', m.sx(0), m.sy(0.17)); ctx.font = `${Math.max(10, m.z * .04)}px Archivo, Arial, sans-serif`; ctx.fillText(NEVERY() + ' plates, start here', m.sx(0), m.sy(0.24));
+      { const R = m.z * .2, line = (t, y, bold, max) => { ctx.font = `${bold} ${max}px Archivo, Arial, sans-serif`; const k = Math.min(1, R * 1.65 / ctx.measureText(t).width); ctx.font = `${bold} ${max * k}px Archivo, Arial, sans-serif`; ctx.fillText(t, m.sx(0), m.sy(y)); };   // the words must stay inside the disc
+        ctx.fillStyle = ink; if (R < 50) { line('Everyday', .16, 700, 13); line('wing', .24, 700, 13); } else { line('Everyday wing', .17, 700, Math.max(12, m.z * .055)); line('Start here', .24, 400, Math.max(11, m.z * .042)); } }
       ctx.font = `700 ${Math.max(13, m.z * .09)}px Archivo, Arial, sans-serif`; ctx.font = `${Math.max(11, m.z * .05)}px Newsreader, Georgia, serif`; ctx.fillStyle = isDark() ? '#a2a6b3' : '#5b5f6b';
       ctx.fillText('dim = ln 10 / ln(2+√5) ≈ ' + A.DIM.toFixed(4), m.sx(0), m.sy(-0.07));
     } else if (path.length === 1) {
@@ -366,15 +367,17 @@ function topicView(id, query) {
   const sim = mountSim(def, $('#simhost'), query); cleanup.push(() => sim.stop());
   window.scrollTo(0, 0);
 }
+function tally() { const n = k => Object.values(A.topics).filter(t => t.verdict && t.verdict.answer === k).length; return `Only ${n('yes')} get a plain yes: ${n('partly')} are partly fractal, ${n('no')} are not, and ${n('model')} are fractal only as a model.`; }
 function homeView() {
   document.title = 'Fractal atlas';
   app().innerHTML = `<main>
   <section class="hero"><div class="fig" id="hero"></div><div>
-    <h1>An atlas of ${NALL()} fractals that is itself a fractal</h1>
-    <p class="lede"><a class="btn on" href="#everyday">New to fractals? Start with the everyday wing</a> ${NEVERY()} things you can see or touch, from cauliflower and coastlines to crumpled paper and your own heartbeat, each with a plain answer to the question "is it really fractal?" and an honest note on practical uses.</p>
+    <h1>${NALL()} fractals and lookalikes, on a map that is itself a fractal</h1>
+    <p class="start"><a class="btn on" href="#everyday">New to fractals? Start with the everyday wing</a></p>
+    <p class="lede">${NEVERY()} things you can see or touch, from cauliflower and coastlines to crumpled paper and your own heartbeat, each with a plain answer to the question "is it really fractal?" and an honest note on practical uses. ${tally()}</p>
     <p class="lede">One hundred lesser-known fractal phenomena from pure mathematics to cosmology, finance and machine learning, each a self-contained plate: the claim, rigorous mathematics, a live simulation, the status of the evidence, the frontier and a project to build.</p>
     <p>The map on this page is the navigation. It is the attractor of ten similitudes, each shrinking the disc by √5−2 into a ring of tangent discs. Domain <i>d</i> is disc <i>f<sub>d</sub></i>(D); topic <i>t</i> of that domain is <i>f<sub>d</sub></i>(<i>f<sub>t</sub></i>(D)); a topic's address is its IFS address. The open set condition holds, so the atlas has Hausdorff dimension ln 10 / ln(2+√5) = ln 10 / (3 ln φ) ≈ ${A.DIM.toFixed(4)}. Click a disc to zoom in.</p>
-    <div class="lenses"><a class="btn" href="#everyday">Everyday wing</a><a class="btn" href="#index">All ${NALL()} plates</a><a class="btn" href="#ladder">Dimension ladder</a><a class="btn" href="#plan">Plan</a><a class="btn" href="#topics">Justifications</a><a class="btn" href="#journey">Development journey</a></div>
+    <div class="lenses"><a class="btn" href="#everyday">Everyday wing</a><a class="btn" href="#index">All ${NALL()} plates</a><a class="btn" href="#ladder">Dimension ladder</a><a class="btn" href="#topics">Justifications</a></div>
   </div></section>
   <h2 style="margin:24px 0 8px">The research atlas: ten domains</h2>
   <div class="dgrid">${A.roster.filter(r => !WING(r.d)).map(r => `<a class="dcell" href="#d${r.d}"><b><span class="dot" style="background:${hue(r.d)}"></span>${r.d}. ${esc(r.name)}</b><span>${esc(r.blurb)}</span></a>`).join('')}</div>
@@ -387,7 +390,7 @@ function homeView() {
 }
 function statusStrip() {
   const c = {}; let n = 0; Object.values(A.topics).forEach(t => { c[t.status] = (c[t.status] || 0) + 1; n++; });
-  return `<p class="small">${n} of ${allTopics().length} plates present. ${Object.entries(c).map(([k, v]) => `${v} ${esc((STATUS[k] || k).toLowerCase())}`).join(', ')}.</p>`;
+  return `<p class="small">${n} plates: ${Object.entries(c).map(([k, v]) => `${v} ${esc((STATUS[k] || k).toLowerCase())}`).join(', ')}.</p>`;
 }
 function wingCanvas(fig, path) {
   const cv = document.createElement('canvas'); fig.appendChild(cv); cv.style.width = '100%'; cv.style.height = '100%'; cv.style.cursor = 'pointer'; let hov = null, rooms = [];
@@ -508,15 +511,13 @@ function route() {
   else if (h === 'index') indexView();
   else if (h === 'everyday') everydayView();
   else if (h === 'ladder') ladderView();
-  else if (h === 'plan') docView('plan', 'Plan');
   else if (h === 'topics') docView('topics', 'Justifications');
-  else if (h === 'journey') docView('journey', 'Development journey');
   else homeView();
 }
 A.start = () => {
   const top = document.createElement('header'); top.className = 'top';
   top.innerHTML = STAND ? `<a class="brand" href="../index.html">Fractal atlas</a><a href="../index.html#everyday">Everyday</a><a href="../index.html#index">All plates</a>`
-    : `<a class="brand" href="#">Fractal atlas</a><a href="#everyday">Everyday</a><a href="#index">All plates</a><a href="#ladder">Dimension ladder</a><a href="worlds/">3D worlds</a><a href="#plan">Plan</a><a href="#topics">Justifications</a><a href="#journey">Journey</a>`;
+    : `<a class="brand" href="#">Fractal atlas</a><a href="#everyday">Everyday</a><a href="#index">All plates</a><a href="#ladder">Dimension ladder</a><a href="worlds/">3D worlds</a><a href="#topics">Justifications</a>`;
   document.body.prepend(top);
   window.addEventListener('hashchange', route); route();
 };

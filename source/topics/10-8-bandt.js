@@ -26,7 +26,7 @@ frontier: `<p>Open: is <span class="m">M<sub>0</sub></span> locally connected? W
 build: `<p>Train a small convolutional network to predict membership in <span class="m">M<sub>0</sub></span> from a 64×64 rendering of <span class="m">A<sub>λ</sub></span>, then invert the question: use the network's gradient to walk along <span class="m">∂M<sub>0</sub></span>. Compare its boundary with the exact search here. It is a clean test of whether a network learns the topological invariant (connectedness) or a texture proxy.</p>`
 },
 sources: [
- { t: "M. F. Barnsley, A. N. Harrington, A Mandelbrot set for pairs of linear maps, Physica D 15 (1985) 421–432.", u: "https://doi.org/10.1016/S0167-2789(85)80008-4" },
+ { t: "M. F. Barnsley, A. N. Harrington, A Mandelbrot set for pairs of linear maps, Physica D 15 (1985) 421–432.", u: "https://doi.org/10.1016/S0167-2789(85)80008-7" },
  { t: "C. Bandt, On the Mandelbrot set for pairs of linear maps, Nonlinearity 15 (2002) 1127–1147.", u: "https://doi.org/10.1088/0951-7715/15/4/309" },
  { t: "B. Solomyak, H. Xu, On the 'Mandelbrot set' for a pair of linear maps and complex Bernoulli convolutions, Nonlinearity 16 (2003) 1733–1749." },
  { t: "D. Calegari, S. Koch, A. Walker, Roots, Schottky semigroups, and a proof of Bandt's conjecture, Ergodic Theory Dynam. Systems 37 (2017) 2487–2555.", u: "https://arxiv.org/abs/1410.8542" },

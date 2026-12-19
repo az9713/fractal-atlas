@@ -36,7 +36,7 @@ sources: [
  { t: "R. Merlin, K. Bajema, R. Clarke, F.-Y. Juang, P. K. Bhattacharya, Quasiperiodic GaAs–AlAs heterostructures, Phys. Rev. Lett. 55 (1985) 1768–1770.", u: "https://doi.org/10.1103/PhysRevLett.55.1768" },
  { t: "S. Ostlund, R. Pandit, D. Rand, H. J. Schellnhuber, E. D. Siggia, One-dimensional Schrödinger equation with an almost periodic potential, Phys. Rev. Lett. 50 (1983) 1873–1876.", u: "https://doi.org/10.1103/PhysRevLett.50.1873" },
  { t: "D. Damanik, M. Embree, A. Gorodetski, S. Tcheremchantsev, The fractal dimension of the spectrum of the Fibonacci Hamiltonian, Comm. Math. Phys. 280 (2008) 499–516.", u: "https://doi.org/10.1007/s00220-008-0451-3" },
- { t: "D. Damanik, A. Gorodetski, Spectral and quantum dynamical properties of the weakly coupled Fibonacci Hamiltonian, Comm. Math. Phys. 305 (2011) 221–277.", u: "https://doi.org/10.1007/s00220-011-1249-z" },
+ { t: "D. Damanik, A. Gorodetski, Spectral and quantum dynamical properties of the weakly coupled Fibonacci Hamiltonian, Comm. Math. Phys. 305 (2011) 221–277.", u: "https://doi.org/10.1007/s00220-011-1220-2" },
  { t: "D. Damanik, A. Gorodetski, W. Yessen, The Fibonacci Hamiltonian, Invent. Math. 206 (2016) 629–692.", u: "https://doi.org/10.1007/s00222-016-0660-x" }
 ],
 controls: [

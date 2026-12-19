@@ -53,6 +53,8 @@ All 100 plates pass the headless check in the integrated build (98 at 59-62 fps;
 
 Every plate passed the automated headless check (no errors, all fields, non-blank canvas, about 60 fps) and every final frame was inspected visually on contact sheets of ten plates. Citation checking relied on web search; a helper found the Crossref API unreachable from the sandbox, so where a DOI or link could not be confirmed, the source is given by title and venue only. Specific uncertain items flagged by helpers were either confirmed, hedged in the text or removed.
 
+**Recheck, 19 December 2026.** Every DOI and arXiv link on every plate was compared with the publisher records (Crossref, doi.org, arXiv). Some links opened a different paper, some did not exist, and a few sources had wrong or missing authors or titles. All of these were corrected. The check compares title, authors and year; it does not show that a paper supports the sentence that cites it. Sources without a link were not part of it.
+
 ## 7. Phase 2 (8 December 2026): the owner's review, the player and the everyday wing
 
 **What the owner found.** Two messages after delivery: Play and Pause seemed to do nothing on Newton basins and the Wada property (2.7), then on many pages. The earlier headless check had passed because it tested that a canvas was drawn and frames were fast, not that a visitor could see the buttons act. That was the most important lesson of the project: a check has to test what a visitor perceives.

@@ -6,7 +6,7 @@ const css = rd('src/runtime.css'), runtime = rd('src/runtime.js'), roster = rd('
 const topicFiles = fs.readdirSync(path.join(root, 'topics')).filter(f => f.endsWith('.js'))
   .sort((a, b) => { const p = s => s.split('-').slice(0, 2).map(Number); const [a1, a2] = p(a), [b1, b2] = p(b); return a1 - b1 || a2 - b2; });
 const docs = {};
-for (const [k, f] of [['plan', 'PLAN.md'], ['topics', 'TOPICS.md'], ['journey', 'JOURNEY.md']]) { try { docs[k] = rd('docs/' + f); } catch { try { docs[k] = rd('../docs/' + f).replaceAll('https://az9713.github.io/fractal-atlas/#t', '#t'); } catch { docs[k] = '# ' + f + '\n\nNot written yet.'; } } }   // in the repository the documents are one folder up, with full links
+for (const [k, f] of [['topics', 'TOPICS.md']]) { try { docs[k] = rd('docs/' + f); } catch { try { docs[k] = rd('../docs/' + f).replaceAll('https://az9713.github.io/fractal-atlas/#t', '#t'); } catch { docs[k] = '# ' + f + '\n\nNot written yet.'; } } }   // in the repository the documents are one folder up, with full links
 // plate id -> its 3D world, read from the world files themselves
 const worlds = {}; { const dir = '../worlds/worlds/', box = vm.createContext({ window: {}, Math, Float32Array, Float64Array, clamp: (x, a, b) => Math.min(b, Math.max(a, x)), mix: (a, b, t) => a + (b - a) * t, smooth: () => 0, lenText: String, T: {}, WORLD: w => { worlds[w.plate[0]] = [w.id, w.title]; } });
   vm.runInContext(rd('../worlds/kit.js'), box); for (const f of fs.readdirSync(path.join(root, dir)).filter(f => f.endsWith('.js'))) vm.runInContext(rd(dir + f), box); }

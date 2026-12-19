@@ -30,10 +30,10 @@ build: `<p>Replace annealing by a landscape-evolution loop: evolve elevation und
 sources: [
  { t: "J. T. Hack, Studies of longitudinal stream profiles in Virginia and Maryland, U.S. Geological Survey Professional Paper 294-B (1957) 45–97.", u: "https://doi.org/10.3133/PP294B" },
  { t: "I. Rodriguez-Iturbe, A. Rinaldo, R. Rigon, R. L. Bras, E. Ijjasz-Vasquez, A. Marani, Fractal structures as least energy patterns: the case of river networks, Geophys. Res. Lett. 19 (1992) 889–892.", u: "https://doi.org/10.1029/92GL00938" },
- { t: "A. Rinaldo, I. Rodriguez-Iturbe, R. Rigon, R. L. Bras, E. Ijjasz-Vasquez, A. Marani, Minimum energy and fractal structures of drainage networks, Water Resour. Res. 28 (1992) 2183–2195.", u: "https://infoscience.epfl.ch/record/141459" },
+ { t: "A. Rinaldo, I. Rodriguez-Iturbe, R. Rigon, R. L. Bras, E. Ijjasz-Vasquez, A. Marani, Minimum energy and fractal structures of drainage networks, Water Resour. Res. 28 (1992) 2183–2195.", u: "https://doi.org/10.1029/92WR00801" },
  { t: "A. Maritan, A. Rinaldo, R. Rigon, A. Giacometti, I. Rodriguez-Iturbe, Scaling laws for river networks, Phys. Rev. E 53 (1996) 1510–1515." },
  { t: "I. Rodriguez-Iturbe, A. Rinaldo, Fractal River Basins: Chance and Self-Organization, Cambridge University Press (1997)." },
- { t: "P. S. Dodds, D. H. Rothman, Scaling, universality, and geomorphology, Annu. Rev. Earth Planet. Sci. 28 (2000) 571–610.", u: "https://arxiv.org/abs/physics/0005047" }
+ { t: "P. S. Dodds, D. H. Rothman, Scaling, universality, and geomorphology, Annu. Rev. Earth Planet. Sci. 28 (2000) 571–610.", u: "https://doi.org/10.1146/annurev.earth.28.1.571" }
 ],
 controls: [
  { k: "g", label: "energy exponent γ", min: 0.3, max: 1.0, step: 0.1, v: 0.5 }

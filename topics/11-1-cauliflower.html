@@ -34,6 +34,7 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px) 80px}
 .fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .lede{font-size:19px;color:var(--ink)}
 .small{font-size:14px;color:var(--mute)}
+.start{margin:16px 0}
 .lenses{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);font:600 15px var(--sans);text-decoration:none;cursor:pointer}
 .btn:hover,.btn:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
@@ -733,7 +734,8 @@ function heroCanvas(fig, path) {
       ctx.font = `700 ${Math.max(13, m.z * .09)}px Archivo, Arial, sans-serif`; ctx.fillStyle = ink;
       ctx.fillText('100 research plates', m.sx(0), m.sy(-0.16));
       ctx.fillStyle = hue(12); ctx.globalAlpha = .18; ctx.beginPath(); ctx.arc(m.sx(0), m.sy(0.2), m.z * 0.2, 0, 7); ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = hue(12); ctx.lineWidth = st.hoverC ? 2.4 : 1.4; ctx.stroke();
-      ctx.fillStyle = ink; ctx.font = `700 ${Math.max(12, m.z * .055)}px Archivo, Arial, sans-serif`; ctx.fillText('Everyday wing', m.sx(0), m.sy(0.17)); ctx.font = `${Math.max(10, m.z * .04)}px Archivo, Arial, sans-serif`; ctx.fillText(NEVERY() + ' plates, start here', m.sx(0), m.sy(0.24));
+      { const R = m.z * .2, line = (t, y, bold, max) => { ctx.font = `${bold} ${max}px Archivo, Arial, sans-serif`; const k = Math.min(1, R * 1.65 / ctx.measureText(t).width); ctx.font = `${bold} ${max * k}px Archivo, Arial, sans-serif`; ctx.fillText(t, m.sx(0), m.sy(y)); };   // the words must stay inside the disc
+        ctx.fillStyle = ink; if (R < 50) { line('Everyday', .16, 700, 13); line('wing', .24, 700, 13); } else { line('Everyday wing', .17, 700, Math.max(12, m.z * .055)); line('Start here', .24, 400, Math.max(11, m.z * .042)); } }
       ctx.font = `700 ${Math.max(13, m.z * .09)}px Archivo, Arial, sans-serif`; ctx.font = `${Math.max(11, m.z * .05)}px Newsreader, Georgia, serif`; ctx.fillStyle = isDark() ? '#a2a6b3' : '#5b5f6b';
       ctx.fillText('dim = ln 10 / ln(2+√5) ≈ ' + A.DIM.toFixed(4), m.sx(0), m.sy(-0.07));
     } else if (path.length === 1) {
@@ -842,15 +844,17 @@ function topicView(id, query) {
   const sim = mountSim(def, $('#simhost'), query); cleanup.push(() => sim.stop());
   window.scrollTo(0, 0);
 }
+function tally() { const n = k => Object.values(A.topics).filter(t => t.verdict && t.verdict.answer === k).length; return `Only ${n('yes')} get a plain yes: ${n('partly')} are partly fractal, ${n('no')} are not, and ${n('model')} are fractal only as a model.`; }
 function homeView() {
   document.title = 'Fractal atlas';
   app().innerHTML = `<main>
   <section class="hero"><div class="fig" id="hero"></div><div>
-    <h1>An atlas of ${NALL()} fractals that is itself a fractal</h1>
-    <p class="lede"><a class="btn on" href="#everyday">New to fractals? Start with the everyday wing</a> ${NEVERY()} things you can see or touch, from cauliflower and coastlines to crumpled paper and your own heartbeat, each with a plain answer to the question "is it really fractal?" and an honest note on practical uses.</p>
+    <h1>${NALL()} fractals and lookalikes, on a map that is itself a fractal</h1>
+    <p class="start"><a class="btn on" href="#everyday">New to fractals? Start with the everyday wing</a></p>
+    <p class="lede">${NEVERY()} things you can see or touch, from cauliflower and coastlines to crumpled paper and your own heartbeat, each with a plain answer to the question "is it really fractal?" and an honest note on practical uses. ${tally()}</p>
     <p class="lede">One hundred lesser-known fractal phenomena from pure mathematics to cosmology, finance and machine learning, each a self-contained plate: the claim, rigorous mathematics, a live simulation, the status of the evidence, the frontier and a project to build.</p>
     <p>The map on this page is the navigation. It is the attractor of ten similitudes, each shrinking the disc by √5−2 into a ring of tangent discs. Domain <i>d</i> is disc <i>f<sub>d</sub></i>(D); topic <i>t</i> of that domain is <i>f<sub>d</sub></i>(<i>f<sub>t</sub></i>(D)); a topic's address is its IFS address. The open set condition holds, so the atlas has Hausdorff dimension ln 10 / ln(2+√5) = ln 10 / (3 ln φ) ≈ ${A.DIM.toFixed(4)}. Click a disc to zoom in.</p>
-    <div class="lenses"><a class="btn" href="#everyday">Everyday wing</a><a class="btn" href="#index">All ${NALL()} plates</a><a class="btn" href="#ladder">Dimension ladder</a><a class="btn" href="#plan">Plan</a><a class="btn" href="#topics">Justifications</a><a class="btn" href="#journey">Development journey</a></div>
+    <div class="lenses"><a class="btn" href="#everyday">Everyday wing</a><a class="btn" href="#index">All ${NALL()} plates</a><a class="btn" href="#ladder">Dimension ladder</a><a class="btn" href="#topics">Justifications</a></div>
   </div></section>
   <h2 style="margin:24px 0 8px">The research atlas: ten domains</h2>
   <div class="dgrid">${A.roster.filter(r => !WING(r.d)).map(r => `<a class="dcell" href="#d${r.d}"><b><span class="dot" style="background:${hue(r.d)}"></span>${r.d}. ${esc(r.name)}</b><span>${esc(r.blurb)}</span></a>`).join('')}</div>
@@ -863,7 +867,7 @@ function homeView() {
 }
 function statusStrip() {
   const c = {}; let n = 0; Object.values(A.topics).forEach(t => { c[t.status] = (c[t.status] || 0) + 1; n++; });
-  return `<p class="small">${n} of ${allTopics().length} plates present. ${Object.entries(c).map(([k, v]) => `${v} ${esc((STATUS[k] || k).toLowerCase())}`).join(', ')}.</p>`;
+  return `<p class="small">${n} plates: ${Object.entries(c).map(([k, v]) => `${v} ${esc((STATUS[k] || k).toLowerCase())}`).join(', ')}.</p>`;
 }
 function wingCanvas(fig, path) {
   const cv = document.createElement('canvas'); fig.appendChild(cv); cv.style.width = '100%'; cv.style.height = '100%'; cv.style.cursor = 'pointer'; let hov = null, rooms = [];
@@ -984,15 +988,13 @@ function route() {
   else if (h === 'index') indexView();
   else if (h === 'everyday') everydayView();
   else if (h === 'ladder') ladderView();
-  else if (h === 'plan') docView('plan', 'Plan');
   else if (h === 'topics') docView('topics', 'Justifications');
-  else if (h === 'journey') docView('journey', 'Development journey');
   else homeView();
 }
 A.start = () => {
   const top = document.createElement('header'); top.className = 'top';
   top.innerHTML = STAND ? `<a class="brand" href="../index.html">Fractal atlas</a><a href="../index.html#everyday">Everyday</a><a href="../index.html#index">All plates</a>`
-    : `<a class="brand" href="#">Fractal atlas</a><a href="#everyday">Everyday</a><a href="#index">All plates</a><a href="#ladder">Dimension ladder</a><a href="worlds/">3D worlds</a><a href="#plan">Plan</a><a href="#topics">Justifications</a><a href="#journey">Journey</a>`;
+    : `<a class="brand" href="#">Fractal atlas</a><a href="#everyday">Everyday</a><a href="#index">All plates</a><a href="#ladder">Dimension ladder</a><a href="worlds/">3D worlds</a><a href="#topics">Justifications</a>`;
   document.body.prepend(top);
   window.addEventListener('hashchange', route); route();
 };
@@ -1025,7 +1027,7 @@ math: `<h3>Box dimension of a finite hierarchy</h3>
 <h3>Why spirals</h3>
 <p>Buds on a normal shoot are initiated at the divergence angle of about 137.5° (golden angle), giving Fibonacci spiral counts (plate 11.8). In a cauliflower mutant, meristems that fail to take floral identity are repeatedly re-initiated on each other, which yields spirals nested within spirals. Azpeitia et al. model this as a gene regulatory network in which meristems pass through a transient floral state and carry a memory of it, coupled to a growth rule; changing the growth dynamics gives cone-shaped, Romanesco-like forms (plate 6.7).</p>`,
 sim: `<p>The animation is an <b>idealised model</b>, not data from a vegetable. A bud is a disc. It holds <span class="m">m</span> child discs of radius <span class="m">r</span> times its own, placed on a Vogel (golden-angle) spiral inside it, and this repeats to <span class="m">L</span> levels. The camera zooms in on a path of children, then out again, so you pass through the levels. Below the finest level the bud is a plain disc, which is what a real head shows when you go beyond the millimetre scale.</p>
-<p>The inset is a real box count of the centres of the finest buds, on grid sizes <span class="m">2<sup>−1</sup>…2<sup>−8</sup></span> of the head width. Its slope is fitted over the range where boxes are larger than the finest buds and compared with the similarity value <span class="m">log m / log(1/r)</span> and with Kim's measured 1.88. Because spiral placement makes discs overlap when <span class="m">m r<sup>2</sup></span> is large, the measured value is lower than the similarity value there; the open set condition fails.</p>`,
+<p>The inset is a real box count of the centres of the finest buds, on grid sizes <span class="m">2<sup>−1</sup>…2<sup>−8</sup></span> of the head width. It is not comparable with Kim's 1.88: scattered centres fill less space than the solid cut face that Kim photographed. Its slope is fitted over the range where boxes are larger than the finest buds and compared with the similarity value <span class="m">log m / log(1/r)</span>. Because spiral placement makes discs overlap when <span class="m">m r<sup>2</sup></span> is large, the measured value is lower than the similarity value there; the open set condition fails.</p>`,
 caveats: `<p>Kim's paper is a preprint on arXiv (cond-mat/0411597 and cond-mat/0409763); I could not find a journal version in the sources I could verify, and the two preprints give the same cauliflower figure. The bulk dimension of 2.8 is not a measurement. Box counting of a single image of a cut face is sensitive to image resolution, threshold and the range of box sizes. No one has shown scaling across more than about two decades because the head is not that large relative to its smallest bud.</p>
 <p>The Azpeitia et al. study was done mostly in <i>Arabidopsis</i> mutants with computational modelling, and it explains self-similar curd formation qualitatively; it does not predict a dimension. Whether the cauliflower itself is a fractal in the strict mathematical sense is not even well posed for a 10 cm object.</p>`,
 frontier: `<p>Current work asks which gene-network and growth parameters give each form (cauliflower, Romanesco, broccoli) and whether those parameter changes happened during domestication of <i>Brassica oleracea</i>. Quantitative 3-D scanning of heads to measure the true volume dimension and the number of levels, rather than extrapolating from sections, appears not to have been done in the literature I could verify, and would settle the 2.8 figure.</p>`,
@@ -1084,11 +1086,12 @@ sim: {
   U.text(ctx, 'zoom level: ' + u.toFixed(2) + ' of ' + L + ' bud generations', 16, 22, { color: '#fff' });
   if (u > L) U.text(ctx, 'below the finest bud: smooth surface, nothing more to see', 16, 42, { color: '#f2d16b' });
   // inset
-  const bc = d.bc, iw = W * 0.19, ih = H * 0.32, ix = W - iw - 14, iy = 40;
+  const bc = d.bc, iw = Math.max(W * 0.19, 124), ih = H * 0.32, ix = W - iw - 14, iy = 40;
   ctx.fillStyle = 'rgba(15,16,22,.9)'; ctx.fillRect(ix - 38, iy - 22, iw + 48, ih + 62);
-  const P = U.plot(ctx, ix, iy, iw, ih, [0, bc.xs[bc.xs.length - 1] * 1.02], [0, Math.max(...bc.ys) * 1.05], { xl: 'log (1/box size)', yl: 'log (box count)', title: 'box count of buds' });
+  const P = U.plot(ctx, ix, iy, iw, ih, [0, bc.xs[bc.xs.length - 1] * 1.02], [0, Math.max(...bc.ys) * 1.05], { xl: 'log (1/box size)', yl: 'log (box count)', title: 'model: bud centres' });
   bc.xs.forEach((x, i) => { ctx.fillStyle = i < bc.fitTo ? '#8fd3ff' : 'rgba(143,211,255,.35)'; ctx.beginPath(); ctx.arc(P.X(x), P.Y(bc.ys[i]), 3, 0, 7); ctx.fill(); });
-  U.text(ctx, 'slope ' + bc.slope.toFixed(2), ix + 6, iy + ih - 8, { color: '#fff' });
+  U.text(ctx, 'model slope ' + bc.slope.toFixed(2), ix + 6, iy + ih - 8, { color: '#fff' });
+  ctx.fillStyle = 'rgba(15,16,22,.85)'; ctx.fillRect(8, H - 50, 280, 42); U.text(ctx, 'The chart counts bud centres in this model.', 16, H - 34, { color: '#fff', size: 12 }); U.text(ctx, 'The 1.88 above is a cut face of a real cauliflower.', 16, H - 16, { color: '#fff', size: 12 });
   S.say('Model with ' + m + ' buds per bud, shrink ' + r.toFixed(2) + ', ' + L + ' levels. Measured box dimension ' + bc.slope.toFixed(2) + ' (similarity value ' + d.sim.toFixed(2) + '; discs overlap when this is close to 2). Real cauliflower sections: 1.88 ± 0.02 (Kim 2004). The line is straight only between head size and the finest bud.');
  }
 }

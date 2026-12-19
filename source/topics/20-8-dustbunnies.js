@@ -27,7 +27,7 @@ uses: `<p>No established practical use of a fractal dimension of household dust.
 },
 sources: [
  { t: "P. Meakin, Formation of fractal clusters and networks by irreversible diffusion-limited aggregation, Phys. Rev. Lett. 51 (1983) 1119–1122.", u: "https://doi.org/10.1103/PhysRevLett.51.1119" },
- { t: "Arakawa et al., on ballistic cluster-cluster aggregation (dimension about 1.88), arXiv:1908.03125 (author list not verified).", u: "https://arxiv.org/abs/1908.03125" }
+ { t: "S. Arakawa, M. Takemoto and T. Nakamoto, Geometrical structure and thermal conductivity of dust aggregates formed via ballistic cluster-cluster aggregation, Prog. Theor. Exp. Phys. (2019), arXiv:1908.03125.", u: "https://arxiv.org/abs/1908.03125" }
 ],
 controls: [
  { k: "phi", label: "Initial density", min: 0.02, max: 0.12, step: 0.02, v: 0.06 },

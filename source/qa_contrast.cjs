@@ -1,6 +1,6 @@
 const { chromium } = require('playwright');
 const url = 'file://' + require('path').resolve(__dirname, '..', 'index.html');
-const views = ['', '#everyday', '#d11', '#d14', '#d16', '#d20', '#d3', '#index', '#ladder', '#plan', '#journey', '#topics', '#t14-1', '#t3-2', '#t18-1', '#t9-3'];
+const views = ['', '#everyday', '#d11', '#d14', '#d16', '#d20', '#d3', '#index', '#ladder', '#topics', '#t14-1', '#t3-2', '#t18-1', '#t9-3'];
 (async () => {
   const b = await chromium.launch(); const out = {};
   for (const scheme of ['dark', 'light']) {

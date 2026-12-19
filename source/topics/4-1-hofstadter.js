@@ -38,7 +38,7 @@ build: `<p>Reproduce the butterfly in a more physical setting: compute the Hofst
 sources: [
  { t: "D. R. Hofstadter, Energy levels and wave functions of Bloch electrons in rational and irrational magnetic fields, Phys. Rev. B 14 (1976) 2239–2249.", u: "https://doi.org/10.1103/PhysRevB.14.2239" },
  { t: "A. Avila, S. Jitomirskaya, The Ten Martini Problem, Ann. of Math. 170 (2009) 303–342.", u: "https://doi.org/10.4007/annals.2009.170.303" },
- { t: "Y. Last, Zero measure spectrum for the almost Mathieu operator, Comm. Math. Phys. 164 (1994) 421–432.", u: "https://doi.org/10.1007/BF02096752" },
+ { t: "Y. Last, Zero measure spectrum for the almost Mathieu operator, Comm. Math. Phys. 164 (1994) 421–432.", u: "https://doi.org/10.1007/BF02101708" },
  { t: "S. Jitomirskaya, I. Krasovsky, Critical almost Mathieu operator: hidden singularity, gap continuity, and the Hausdorff dimension of the spectrum, arXiv:1909.04429 (2019).", u: "https://arxiv.org/abs/1909.04429" },
  { t: "A. Avila, J. You, Q. Zhou, Dry Ten Martini problem in the non-critical case, arXiv:2306.16254 (2023).", u: "https://arxiv.org/abs/2306.16254" },
  { t: "D. J. Thouless, M. Kohmoto, M. P. Nightingale, M. den Nijs, Quantized Hall conductance in a two-dimensional periodic potential, Phys. Rev. Lett. 49 (1982) 405–408.", u: "https://doi.org/10.1103/PhysRevLett.49.405" },

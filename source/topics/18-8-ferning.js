@@ -31,7 +31,7 @@ sources: [
  { t: "R. P. Smith, A technic for the detection of rupture of the membranes: a review and preliminary report, Obstet. Gynecol. 48 (1976) 172–176." },
  { t: "M. Rolando, Tear mucus ferning test in normal and keratoconjunctivitis sicca eyes, Chibret Int. J. Ophthalmol. 2 (1984) 32–41. (As summarised in the TFOS DEWS report on tear ferning, see link.)", u: "https://www.tearfilm.org/dewsreport_German/pdfs/Ferning%20Tear%20ferning%20test%20%5BTFT%5D%20(Rolando).pdf" },
  { t: "Fern test, summary page with sensitivity and specificity figures and references.", u: "https://en.wikipedia.org/wiki/Fern_test" },
- { t: "PubMed record 23763001: multicentre study of 285 patients comparing a PP12/AFP immunoassay with ferning and nitrazine for ruptured membranes (authors not retrieved).", u: "https://pubmed.ncbi.nlm.nih.gov/23763001/" },
+ { t: "T. Thomasino, C. Levi, M. Draper and A. G. Neubert, Diagnosing rupture of membranes using combination monoclonal/polyclonal immunologic protein detection, J. Reprod. Med. 58 (2013) 187–194.", u: "https://pubmed.ncbi.nlm.nih.gov/23763001/" },
  { t: "T. A. Witten and L. M. Sander, Diffusion-limited aggregation, a kinetic critical phenomenon, Phys. Rev. Lett. 47 (1981) 1400–1403.", u: "https://doi.org/10.1103/PhysRevLett.47.1400" }
 ],
 controls: [

@@ -22,7 +22,7 @@ frontier: `<p>Urban scaling theory (Bettencourt, Lobo, Helbing, Kühnert, West 2
 build: `<p>Download a global settlement raster for a region you know, extract urban clusters by threshold, compute their sizes and box dimensions, and test Zipf with the maximum-likelihood estimator and a log-normal alternative (Clauset–Shalizi–Newman 2009 methods). Then vary the threshold and record how both conclusions move.</p>`
 },
 sources: [
- { t: "M. Batty, P. A. Longley, Fractal Cities: A Geometry of Form and Function, Academic Press (1994).", u: "https://www.fractalcities.org" },
+ { t: "M. Batty, P. A. Longley, Fractal Cities: A Geometry of Form and Function, Academic Press (1994).", u: "https://discovery.ucl.ac.uk/id/eprint/1370661/" },
  { t: "H. A. Makse, S. Havlin, H. E. Stanley, Modelling urban growth patterns, Nature 377 (1995) 608–612.", u: "https://doi.org/10.1038/377608a0" },
  { t: "X. Gabaix, Zipf’s law for cities: an explanation, Quarterly J. Economics 114 (1999) 739–767.", u: "https://doi.org/10.1162/003355399556133" },
  { t: "J. Eeckhout, Gibrat’s law for (all) cities, American Economic Review 94 (2004) 1429–1451.", u: "https://doi.org/10.1257/0002828043052303" },

@@ -27,9 +27,9 @@ uses: `<p>No established practical use of a fractal dimension of a metro map. Th
 },
 sources: [
  { t: "L. Benguigui, The fractal dimension of some railway networks, J. Phys. I France 2 (1992) 385–388.", u: "https://doi.org/10.1051/jp1:1992151" },
- { t: "L. Benguigui, Some speculations on fractals and railway networks, Physica A 191 (1992) 75–78.", u: "https://doi.org/10.1016/0378-4371(92)90508-A" },
+ { t: "L. Benguigui, Some speculations on fractals and railway networks, Physica A 191 (1992) 75–78.", u: "https://doi.org/10.1016/0378-4371(92)90508-N" },
  { t: "C. Roth, S. M. Kang, M. Batty and M. Barthelemy, A long-time limit for world subway networks, J. R. Soc. Interface 9 (2012) 2540–2550, arXiv:1105.5294.", u: "https://arxiv.org/abs/1105.5294" },
- { t: "C. von Ferber and Yu. Holovatch et al., Public transport networks: empirical analysis and modeling, arXiv:1209.2590.", u: "https://arxiv.org/abs/1209.2590" }
+ { t: "C. von Ferber and Yu. Holovatch, Fractal transit networks: self-avoiding walks and Lévy flights, arXiv:1209.2590 (2012).", u: "https://arxiv.org/abs/1209.2590" }
 ],
 controls: [
  { k: "N", label: "Stations N", min: 200, max: 2400, step: 200, v: 1200 },

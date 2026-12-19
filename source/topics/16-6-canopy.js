@@ -31,7 +31,7 @@ sources: [
  { t: "J. R. Kellner, G. P. Asner, Convergent structural responses of tropical forests to diverse disturbance regimes, Ecology Letters 12 (2009) 887–897.", u: "https://doi.org/10.1111/j.1461-0248.2009.01345.x" },
  { t: "G. P. Asner, J. R. Kellner, T. Kennedy-Bowdoin, D. E. Knapp, C. Anderson, R. E. Martin, Forest canopy gap distributions in the southern Peruvian Amazon, PLoS ONE 8(4) (2013) e60875.", u: "https://doi.org/10.1371/journal.pone.0060875" },
  { t: "J. Lloyd, E. U. Gloor, S. L. Lewis, Are the dynamics of tropical forests dominated by large and rare disturbance events?, Ecology Letters 12 (2009).", u: "https://doi.org/10.1111/j.1461-0248.2009.01326.x" },
- { t: "Deciphering the fingerprint of disturbance on the three-dimensional structure of the world's forests, New Phytologist (review).", u: "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.17729" }
+ { t: "T. Jucker, Deciphering the fingerprint of disturbance on the three-dimensional structure of the world's forests, New Phytologist 233 (2022) 612–617.", u: "https://doi.org/10.1111/nph.17729" }
 ],
 controls: [
  { k: "p", label: "Domino probability", min: 0.15, max: 0.38, step: 0.02, v: 0.3 },

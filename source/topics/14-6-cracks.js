@@ -29,7 +29,7 @@ frontier: `<p>Current research studies how cracks nucleate and select angle and 
 build: `<p>Spread a thin layer of cornstarch-and-water paste on a tray at three different thicknesses and let it dry under a lamp. Photograph the dry cracks and plot mean cell size against thickness. Then compute the box-count local slope and see the crossover from 2 to 1 for yourself.</p>`
 },
 sources: [
- { t: "A. Groisman, E. Kaplan, An experimental study of cracking induced by desiccation, Europhys. Lett. 25 (1994) 415–420.", u: "https://doi.org/10.1209/0295-5075/25/6/005" },
+ { t: "A. Groisman, E. Kaplan, An experimental study of cracking induced by desiccation, Europhys. Lett. 25 (1994) 415–420.", u: "https://doi.org/10.1209/0295-5075/25/6/004" },
  { t: "S. Bohn, L. Pauchard, Y. Couder, Hierarchical crack pattern as formed by successive domain divisions. I. Temporal and geometrical hierarchy, Phys. Rev. E 71 (2005) 046214.", u: "https://doi.org/10.1103/PhysRevE.71.046214" },
  { t: "S. Bohn, L. Pauchard, Y. Couder, Hierarchical crack pattern as formed by successive domain divisions. II. From disordered to deterministic behavior, Phys. Rev. E 71 (2005) 046215.", u: "https://doi.org/10.1103/PhysRevE.71.046215" },
  { t: "M. S. Tirumkudulu, W. B. Russel, Cracking in drying latex films, Langmuir 21 (2005) 4938–4948.", u: "https://doi.org/10.1021/la048298k" }

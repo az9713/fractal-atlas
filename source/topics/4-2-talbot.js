@@ -37,7 +37,7 @@ sources: [
  { t: "M. V. Berry, S. Klein, Integer, fractional and fractal Talbot effects, J. Mod. Opt. 43 (1996) 2139–2164.", u: "https://doi.org/10.1080/09500349608232876" },
  { t: "I. Rodnianski, Fractal solutions of the Schrödinger equation, Contemp. Math. 255 (2000) 181–187." },
  { t: "V. Chousionis, M. B. Erdoğan, N. Tzirakis, Fractal solutions of linear and nonlinear dispersive partial differential equations, arXiv:1406.3283 (2014).", u: "https://arxiv.org/abs/1406.3283" },
- { t: "I. Sh. Averbukh, N. F. Perelman, Fractional revivals: universality in the long-term evolution of quantum wave packets beyond the correspondence principle dynamics, Phys. Lett. A 139 (1989) 449–453.", u: "https://doi.org/10.1016/0375-9601(89)90756-6" },
+ { t: "I. Sh. Averbukh, N. F. Perelman, Fractional revivals: universality in the long-term evolution of quantum wave packets beyond the correspondence principle dynamics, Phys. Lett. A 139 (1989) 449–453.", u: "https://doi.org/10.1016/0375-9601(89)90943-2" },
  { t: "H. F. Talbot, Facts relating to optical science. No. IV, Phil. Mag. 9 (1836) 401–407." },
  { t: "S. Nowak, C. Kurtsiefer, T. Pfau, C. David, High-order Talbot fringes for atomic matter waves, Opt. Lett. 22 (1997) 1430–1432.", u: "https://doi.org/10.1364/OL.22.001430" }
 ],
