@@ -52,7 +52,7 @@ button:hover{border-color:var(--b)}button:disabled{opacity:.45;cursor:default}bu
 #lift{position:fixed;right:12px;bottom:12px;display:flex;flex-direction:column;gap:8px}
 @media(max-width:700px){#tip{top:62%}}
 @media(pointer:coarse){#card{bottom:auto;top:66px;font-size:13px;padding:10px 12px}}
-@media(pointer:coarse) and (max-width:560px){#nav:has(#less:not([hidden]))~#card{top:118px;max-height:calc(100dvh - 130px)}}
+@media(pointer:coarse) and (max-width:560px){#card{top:118px;max-height:calc(100dvh - 130px)}}
 </style>
 </head>
 <body>
@@ -66,7 +66,7 @@ button:hover{border-color:var(--b)}button:disabled{opacity:.45;cursor:default}bu
 <div id="stage" hidden>
   <canvas id="c" tabindex="0" aria-label="3D fractal world"></canvas>
   <div id="shut"></div><div id="dot"></div>
-  <div id="nav"><button id="back">All worlds</button><i></i><button id="less" hidden>Smaller</button><button id="more" hidden>Larger</button><button id="tour" aria-pressed="false">Tour</button><button id="home">Go to start</button><button id="fly" aria-pressed="false">Fly</button><button id="info" aria-pressed="true">Info</button></div>
+  <div id="nav"><button id="back">All worlds</button><i></i><button id="less" hidden>Smaller</button><button id="more" hidden>Larger</button><button id="tour" aria-pressed="false">Tour</button><button id="home">Go to start</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="hop" aria-pressed="false">Hop on</button><button id="fly" aria-pressed="false">Fly</button><button id="info" aria-pressed="true">Info</button></div>
   <section id="card"><h1 id="ct"></h1><p id="live"></p><div id="ctls"></div><div class="ctl"><label for="speed">Speed</label><input id="speed" type="range" min="0.5" max="6" step="0.5" value="2"><output id="speedv" for="speed">2×</output></div><dl id="keys" aria-label="Controls"></dl><p id="cp"></p><a id="ca" target="_blank" rel="noopener"></a></section>
   <div id="stick" hidden><b></b></div>
   <div id="lift" hidden><button id="up">Up</button><button id="down">Down</button></div>
@@ -106,7 +106,13 @@ function say(i, text, cut) {
 }
 function tour() { if (E.trip) E.tour(null); else if (E.tour(say)) { $('fly').setAttribute('aria-pressed', true); } cv.focus(); }
 function tip(s) { $('tip').textContent = s; $('tip').hidden = false; clearTimeout(tipT); tipT = setTimeout(() => $('tip').hidden = true, 6000); }
-function fly(v) { v = E.setFly(v); $('fly').setAttribute('aria-pressed', v); $('lift').hidden = !(v && E.coarse); }
+function fly(v) { v = E.setFly(v); $('hop').setAttribute('aria-pressed', false); $('fly').setAttribute('aria-pressed', v); $('lift').hidden = !(v && E.coarse); }
+const solid = w => !!(w.de || w.height);
+function zoom(d) { E.zoom(d); $('hop').setAttribute('aria-pressed', false); $('fly').setAttribute('aria-pressed', true); $('lift').hidden = !E.coarse; }
+function hop() {
+  const was = E.on, v = E.hop(); $('hop').setAttribute('aria-pressed', v); $('fly').setAttribute('aria-pressed', E.flying); $('lift').hidden = !(E.flying && E.coarse); cv.focus();
+  tip(v ? (E.coarse ? 'You stand on the shape. Walk over every side of it. Tap Hop on again to let go.' : 'You stand on the shape. Walk over every side of it: W A S D. Jump: Space. Let go: G.') : was ? 'You let go. You fly now.' : 'No surface here. Go nearer to the shape, look at it, and try again.');
+}
 function shrink(d) {
   const n = E.shrink(d); if (n === null) return; $('fly').setAttribute('aria-pressed', E.flying); $('lift').hidden = !(E.flying && E.coarse);
   tip(n ? `You are ${3 ** n}× smaller than at the start. To you, a tunnel ${lenText(81 / 3 ** n)} wide now looks like the 81 m tunnel did.` : 'You are back at your first size.');
@@ -132,17 +138,18 @@ function enter(id, saved) {
   setTimeout(() => {                                                  // let the browser draw the waiting message first
     if (n !== opening) return;
     try { if (!window.THREE) throw 0; E = E || Engine(cv); } catch (e) { $('wait').textContent = window.THREE ? 'This browser does not give the page WebGL 2, which the worlds need.' : 'The 3D library did not load. Check the connection, then reload the page.'; $('nav').style.zIndex = 2; return; }
-    E.hook = ms => { if (ms - shown > 150) { shown = ms; $('less').disabled = Math.round(E.P.n) === E.world.shrink; $('more').disabled = !Math.round(E.P.n); const s = E.world.live(E.P, E.dist()); if ($('live').textContent !== s) $('live').textContent = s; } };
+    E.hook = ms => { if (ms - shown > 150) { shown = ms; $('less').disabled = Math.round(E.P.n) === E.world.shrink; $('more').disabled = !Math.round(E.P.n); const s = E.world.live(E.P, E.dist()); if ($('live').textContent !== s) $('live').textContent = s; if (hint !== cur && solid(E.world) && !E.on && !E.trip && performance.now() - t0 > 8000 && E.dist() < 5) { hint = cur; tip(E.coarse ? 'Tap Hop on to stand on the shape.' : 'Press G to hop on the shape.'); } } };
+    const t0 = performance.now();
     E.open(w, saved && saved.P); if (saved && saved.m) { E.me.set(...saved.m); E.look.yaw = saved.l[0]; E.look.pitch = saved.l[1]; }
     $('ct').textContent = w.title; $('cp').textContent = w.text; $('ca').textContent = `Plate ${w.plate[0]}: ${w.plate[2]}`; $('ca').href = 'https://az9713.github.io/fractal-atlas/#' + w.plate[1]; controls(w);
-    $('fly').hidden = !!w.flyOnly; $('less').hidden = $('more').hidden = !w.shrink; fly(saved ? saved.f : E.flying); $('card').hidden = innerWidth < 700; $('info').setAttribute('aria-pressed', !$('card').hidden); $('wait').hidden = true; cv.focus();
-    const keys = E.coarse ? [['Move', 'drag on the left half'], ['Look', 'drag on the right half'], ...(w.flyOnly ? [] : [['Leave the ground', 'tap Fly']]), ['Guided tour', 'tap Tour']]
-      : [['Move', 'W A S D'], ['Look', 'mouse'], ['Fast', 'Shift'], ['Speed', 'mouse wheel'], ...(w.flyOnly ? [['Up', 'Space'], ['Down', 'Q']] : [['Jump', 'Space'], ['Fly', 'F']]), ...(w.shrink ? [['Smaller', 'Z'], ['Larger', 'X']] : []), ['Tour', 'T'], ['Menu', 'M'], ['Free the mouse', 'Esc']];
+    $('fly').hidden = !!w.flyOnly; $('hop').hidden = !solid(w); $('less').hidden = $('more').hidden = !w.shrink; fly(saved ? saved.f : E.flying); $('card').hidden = innerWidth < 700; $('info').setAttribute('aria-pressed', !$('card').hidden); $('wait').hidden = true; cv.focus();
+    const keys = E.coarse ? [['Move', 'drag on the left half'], ['Look', 'drag on the right half'], ['Zoom', 'tap + or −'], ...(w.flyOnly ? [] : [['Leave the ground', 'tap Fly']]), ...(solid(w) ? [['Stand on the shape', 'tap Hop on']] : []), ['Guided tour', 'tap Tour']]
+      : [['Move', 'W A S D'], ['Look', 'mouse'], ['Fast', 'Shift'], ['Zoom', 'mouse wheel, + and −'], ['Speed', '1 to 6'], ...(w.flyOnly ? [['Up', 'Space'], ['Down', 'Q']] : [['Jump', 'Space'], ['Fly', 'F']]), ...(w.shrink ? [['Smaller', 'Z'], ['Larger', 'X']] : []), ...(solid(w) ? [['Hop on the shape', 'G']] : []), ['Tour', 'T'], ['Menu', 'M'], ['Free the mouse', 'Esc']];
     tip(keys.map(k => k.join(': ') + '.').join(' ')); $('keys').replaceChildren(...keys.map(k => { const d = document.createElement('div'); d.append(...k.map((t, i) => Object.assign(document.createElement(i ? 'dd' : 'dt'), { textContent: t }))); return d; }));
   }, 60);
 }
 function leave() { opening++; if (document.pointerLockElement) document.exitPointerLock(); if (E) E.close(); $('stage').hidden = true; $('hall').hidden = false; document.body.classList.remove('in'); document.title = NAME; }
-let cur = '';
+let cur = '', hint = '';
 function route(saved) { const id = location.hash.slice(1); if (WORLDS[id]) { if (id !== cur || saved) { cur = id; enter(id, saved); } } else if (cur) { const p = document.querySelector(`.panel[href="#${cur}"]`); cur = ''; leave(); if (p) p.focus(); } }
 addEventListener('hashchange', () => route());
 for (const p of document.querySelectorAll('.panel')) p.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); $('stage').hidden = false; if (!matchMedia('(pointer:coarse)').matches) lock(); location.hash = p.getAttribute('href'); });
@@ -150,18 +157,18 @@ $('back').onclick = () => { location.hash = 'gallery'; };
 $('less').onclick = () => { shrink(1); cv.focus(); }; $('more').onclick = () => { shrink(-1); cv.focus(); };
 $('home').onclick = () => { E.home(); fly(E.flying); cv.focus(); };
 $('tour').onclick = tour; $('next').onclick = () => { E.next(); cv.focus(); }; $('stop').onclick = () => { E.tour(null); cv.focus(); };
-$('fly').onclick = () => { fly(!E.flying); cv.focus(); };
+$('zin').onclick = () => { zoom(2); cv.focus(); }; $('zout').onclick = () => { zoom(-2); cv.focus(); }; $('hop').onclick = hop; $('fly').onclick = () => { fly(E.on || !E.flying); cv.focus(); };
 function card(v) { $('card').hidden = !v; $('info').setAttribute('aria-pressed', v); }
 $('info').onclick = () => card($('card').hidden);
 function menu() { const v = $('card').hidden || document.pointerLockElement === cv; card(v); if (v) document.exitPointerLock(); else { cv.focus(); lock(); } }   // M: free the mouse and show the card, or hide it and take the mouse
 addEventListener('keydown', e => {
   if (!E || !E.world || e.ctrlKey || e.metaKey || e.altKey) return; if (/^(BUTTON|INPUT|A)$/.test(e.target.tagName) && /^(Space|Enter|Arrow|Tab)/.test(e.code)) return;
-  E.key[e.code] = true; if (E.trip && /^(Key[WASDQECFZX]|Arrow|Space)/.test(e.code)) E.tour(null); if (e.code === 'KeyT' && !e.repeat) tour(); if (e.code === 'KeyF' && !e.repeat) fly(!E.flying); if (e.code === 'KeyM' && !e.repeat) menu(); if (e.code === 'KeyZ' && !e.repeat) shrink(1); if (e.code === 'KeyX' && !e.repeat) shrink(-1); if (/^(Space|Arrow)/.test(e.code)) e.preventDefault();
+  E.key[e.code] = true; if (E.trip && /^(Key[WASDQECFZX]|Arrow|Space)/.test(e.code)) E.tour(null); if (e.code === 'KeyT' && !e.repeat) tour(); if (e.code === 'KeyF' && !e.repeat) fly(E.on || !E.flying); if (e.code === 'KeyG' && !e.repeat && solid(E.world)) hop(); if (/^(Equal|NumpadAdd)$/.test(e.code)) zoom(1); if (/^(Minus|NumpadSubtract)$/.test(e.code)) zoom(-1); if (/^Digit[1-6]$/.test(e.code)) { pace(+e.code[5]); tip(`Speed ${E.speed}×`); } if (e.code === 'KeyM' && !e.repeat) menu(); if (e.code === 'KeyZ' && !e.repeat) shrink(1); if (e.code === 'KeyX' && !e.repeat) shrink(-1); if (/^(Space|Arrow)/.test(e.code)) e.preventDefault();
 });
 addEventListener('keyup', e => { if (E) E.key[e.code] = false; }); addEventListener('blur', () => { if (E) for (const k in E.key) E.key[k] = false; });
 const turn = (x, y, k) => { E.look.yaw -= x * k; E.look.pitch = clamp(E.look.pitch - y * k, -1.5, 1.5); }, pt = {};
 addEventListener('mousemove', e => { if (E && !E.trip && document.pointerLockElement === cv) turn(clamp(e.movementX, -200, 200), clamp(e.movementY, -200, 200), .0022); });
-cv.addEventListener('wheel', e => { e.preventDefault(); if (E && E.world && !e.ctrlKey && e.deltaY) { pace(E.speed - Math.sign(e.deltaY) * .5); tip(`Speed ${E.speed}×`); } }, { passive: false });
+cv.addEventListener('wheel', e => { e.preventDefault(); if (E && E.world && !e.ctrlKey && e.deltaY) { zoom(clamp(-e.deltaY / (e.deltaMode ? 3 : 100), -2, 2)); } }, { passive: false });
 cv.addEventListener('pointerdown', e => {
   if (!E) return; if (E.trip) E.tour(null); if (e.pointerType === 'mouse' && document.pointerLockElement !== cv) lock(); const left = e.pointerType !== 'mouse' && e.clientX < innerWidth / 2 && !Object.values(pt).some(p => p.left);
   pt[e.pointerId] = { x: e.clientX, y: e.clientY, left }; try { cv.setPointerCapture(e.pointerId); } catch (_) {} if (left) { $('stick').hidden = false; $('stick').style.left = e.clientX + 'px'; $('stick').style.top = e.clientY + 'px'; }

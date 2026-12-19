@@ -91,7 +91,8 @@ function Engine(canvas) {
   const dist = p => {
     if (!w.de) return 1e9; const u = w.unit, x = p.x / u, y = p.y / u, z = p.z / u, a = w.lo, b = w.hi;
     const o = Math.hypot(Math.max(a[0] - x, x - b[0], 0), Math.max(a[1] - y, y - b[1], 0), Math.max(a[2] - z, z - b[2], 0));
-    return (o > .12 ? o : w.de(x, y, z, P)) * u;
+    if (o <= .12 / u) return w.de(x, y, z, P) * u;                 // outside the box: the way to the box, then the way from there to the shape, at a right angle or more
+    return Math.hypot(o, Math.max(0, w.de(clamp(x, a[0], b[0]), clamp(y, a[1], b[1]), clamp(z, a[2], b[2]), P))) * u;
   };
   const foot = () => { const f = w.ground && w.ground.foot; return f > 0 && Math.max(Math.abs(me.x), Math.abs(me.z)) < f * w.unit; };
   const base = () => w.height ? w.height(me.x, me.z) : !w.ground || w.ground.cloud ? -1e9 : foot() ? w.lo[1] * w.unit : w.ground.y * w.unit;
@@ -109,7 +110,7 @@ function Engine(canvas) {
     const run = down('ShiftLeft', 'ShiftRight') || Math.hypot(input.x, input.y) > .95, cp = flying ? Math.cos(look.pitch) : 1;
     dirR.set(Math.cos(look.yaw), 0, -Math.sin(look.yaw)); dirF.set(-Math.sin(look.yaw) * cp, flying ? Math.sin(look.pitch) : 0, -Math.cos(look.yaw) * cp);
     if (flying) {
-      const open = Math.min(dist(me), Math.max(me.y - base(), 1.2)), v = speed * Math.min(run ? 70 : 30, Math.max(open * (run ? 2 : 1.1), .004));   // speed follows the free distance
+      if (zq) zoomBy(dt); const open = Math.min(dist(me), Math.max(me.y - base(), 1.2)), v = speed * Math.min(run ? 70 : 30, Math.max(open * (run ? 2 : 1.1), .004));   // speed follows the free distance
       const want = dirF.multiplyScalar(f).addScaledVector(dirR, r); want.y += down('Space', 'KeyE') - down('KeyQ', 'KeyC') + input.up;
       vel.lerp(want.multiplyScalar(v), 1 - Math.exp(-dt * 7)); const lim = open * .5, l = vel.length() * dt; if (l > lim) vel.multiplyScalar(lim / l);
       tmp.copy(me).addScaledVector(vel, dt); if (open > 0 && dist(tmp) <= 0) vel.set(0, 0, 0); else me.copy(tmp);   // an estimate can be too long: never enter the solid
@@ -127,10 +128,53 @@ function Engine(canvas) {
     }
     const rr = Math.hypot(me.x, me.z), lim = flying ? w.range * 1.6 : w.range; if (rr > lim) { me.x *= lim / rr; me.z *= lim / rr; } me.y = clamp(me.y, -w.range, w.range);
   }
+  /* ---------- on the shape ---------- The visitor stands on any side of the shape: "down" is the way to the surface. The feet stay GAP from it, and the eye is above the feet if there is room. */
+  const GAP = .3, up = new T.Vector3(0, 1, 0), fwd = new T.Vector3(), feet = new T.Vector3(), UP = new T.Vector3(0, 1, 0), nv = new T.Vector3(), pv = new T.Vector3(), turnQ = new T.Quaternion(), camQ = new T.Quaternion(), mat4 = new T.Matrix4();
+  let on = false, hopT = null, lastYaw = 0, tall = 1.4, air = 0, rise = 0, ease = 0;
+  const floorY = p => { if (w.height) return w.height(p.x, p.z); if (!w.ground || w.ground.cloud) return -1e9; const f = w.ground.foot; return f > 0 && Math.max(Math.abs(p.x), Math.abs(p.z)) < f * w.unit ? w.lo[1] * w.unit : w.ground.y * w.unit; };
+  const near = p => Math.min(dist(p), p.y - floorY(p));          // the shape and the ground
+  function normal(p, e, f = near) { const g = (k, v) => { pv.copy(p); pv[k] += v; return f(pv); }; nv.set(g('x', e) - g('x', -e), g('y', e) - g('y', -e), g('z', e) - g('z', -e)); return nv.lengthSq() > 1e-12 ? nv.normalize() : nv.copy(up); }
+  function settle(p, f = near, n = 2) { let d = f(p); for (let i = 0; i < n && Math.abs(d - GAP) > .004; i++) { const n = normal(p, .08, f), m = clamp(GAP - d, -8, .3), o = d; p.addScaledVector(n, m); d = f(p); if (d <= 0 && o > 0) { p.addScaledVector(n, -m); return o; } } return d; }
+  function tilt(n, k) { turnQ.setFromUnitVectors(up, n); camQ.identity().slerp(turnQ, k); up.applyQuaternion(camQ).normalize(); fwd.applyQuaternion(camQ); fwd.addScaledVector(up, -fwd.dot(up)).normalize(); }
+  function stand(dt) {                                            // the eye goes up from the feet until something is in the way
+    let t = 0; const want = 1.4 + air; for (let i = 0; i < 40 && t < want; i++) { const d = near(pv.copy(feet).addScaledVector(up, t)); if (d < .16) { t = Math.max(0, t - .05); break; } t += clamp(d - .12, .03, .4); }
+    const free = Math.min(t, want); tall = Math.min(free, mix(tall, free, 1 - Math.exp(-dt * 9)) + (air > 0 ? 1 : 0)); while (tall > 0 && near(pv.copy(feet).addScaledVector(up, tall)) < .1) tall = Math.max(0, tall - .1); return tall;
+  }
+  function pose(q) { mat4.makeBasis(dirR.crossVectors(fwd, up), up, dirF.copy(fwd).negate()); q.setFromRotationMatrix(mat4); turnQ.setFromAxisAngle(tmp.set(1, 0, 0), look.pitch); return q.multiply(turnQ); }
+  function release() { if (!on && !hopT) return; const d = new T.Vector3(0, 0, -1).applyQuaternion(cam.quaternion); look.yaw = Math.atan2(-d.x, -d.z); look.pitch = Math.asin(clamp(d.y, -.997, .997)); on = false; hopT = null; flying = true; vel.set(0, 0, 0); ease = .6; }
+  function hop() {                                                // land where the visitor looks, else on the nearest part
+    const c = Math.cos(look.pitch), d = [-Math.sin(look.yaw) * c, Math.sin(look.pitch), -Math.cos(look.yaw) * c], h = w.de ? ray(me.toArray(), d, box().R * 4, GAP) : {}, p = new T.Vector3();
+    if (h.hit) p.set(...h.p); else if (w.de) { p.copy(me); let q = dist(p); const rnd = RNG(7), b = new T.Vector3(), o = new T.Vector3();   // try directions, keep the best: far from the shape the distance has flat parts, so a slope is not enough
+      for (let i = 0, miss = 0; i < 160 && miss < 60 && q > GAP + .1; i++) { let m = q; for (let j = 0; j < 40; j++) { o.set(...V.dir(rnd)).multiplyScalar(q * (.4 + (2.2 + miss * .4) * rnd() ** 2)).add(p); const e = dist(o); if (e < m && e > 0) { m = e; b.copy(o); } } if (m < q) { q = m; p.copy(b); miss = 0; } else miss++; } } else { p.copy(me); p.y = floorY(p) + GAP; }
+    if (Math.abs(settle(p, near, 20) - GAP) > .25) return false;
+    lastYaw = look.yaw; up.copy(UP); fwd.set(-Math.sin(look.yaw), 0, -Math.cos(look.yaw)); feet.copy(p); air = rise = 0; tall = 1.4; const n = normal(p, .5).clone(); vel.set(0, 0, 0); flying = true; on = true;
+    hopT = { a: me.clone(), p: look.pitch, n, t: still ? 1 : 0, T: clamp(p.distanceTo(me) / 45, .7, 2.2) }; return true;
+  }
+  function cling(dt) {
+    const dy = look.yaw - lastYaw; lastYaw = look.yaw; fwd.applyAxisAngle(up, dy);
+    if (hopT) {
+      const h = hopT; h.t = Math.min(1, h.t + dt / h.T); const k = smooth(0, 1, h.t); tilt(h.n, h.t === 1 ? 1 : 1 - Math.exp(-dt * 9 * h.t)); look.pitch = mix(h.p, -.15, k); const s = stand(1); me.lerpVectors(h.a, pv.copy(feet).addScaledVector(up, s), k); if (h.t === 1) hopT = null; return;
+    }
+    let f = down('KeyW', 'ArrowUp') - down('KeyS', 'ArrowDown') - input.y, r = down('KeyD', 'ArrowRight') - down('KeyA', 'ArrowLeft') + input.x; const m = Math.hypot(f, r); if (m > 1) { f /= m; r /= m; }
+    const sp = speed * (down('ShiftLeft', 'ShiftRight') || m > .95 && coarse ? 9 : 4); dirR.crossVectors(fwd, up); vel.lerp(dirF.copy(fwd).multiplyScalar(f * sp).addScaledVector(dirR, r * sp), 1 - Math.exp(-dt * 10));
+    if (air <= 0 && (key.Space || input.up > 0)) rise = 8; air += rise * dt; rise -= 18 * dt; if (air <= 0) air = rise = 0;
+    const n = Math.ceil(vel.length() * dt / .15) || 1, x = new T.Vector3();
+    for (let i = 0; i < n; i++) { x.copy(vel).multiplyScalar(dt / n); const l = x.length(), g = normal(feet, .25); x.addScaledVector(g, -x.dot(g)); if (x.lengthSq() > 1e-12) x.setLength(l); feet.add(x); settle(feet); }
+    const rr = Math.hypot(feet.x, feet.z); if (rr > w.range) { feet.x *= w.range / rr; feet.z *= w.range / rr; settle(feet, near, 10); }
+    if (settle(feet) > 1.5 && settle(feet, near, 30) > 1) return release();
+    tilt(normal(feet, .5).clone(), 1 - Math.exp(-dt * 6)); me.copy(feet).addScaledVector(up, stand(dt));
+  }
+  /* Zoom: move along the view. One step changes the distance to the thing in the middle of the view by 15%. Walls stop it. */
+  let zq = 0;
+  function zoomBy(dt) {
+    const dz = still || Math.abs(zq) < .02 ? zq : zq * (1 - Math.exp(-dt * 10)), c = Math.cos(look.pitch), d = [-Math.sin(look.yaw) * c, Math.sin(look.pitch), -Math.cos(look.yaw) * c], B = box(), p = me.toArray(); zq -= dz;
+    const h = ray(p, d, B.R * 5), L = Math.max(h.hit ? h.t : d.reduce((v, x, k) => v + x * (B.c[k] - p[k]), 0), h.hit ? dz < 0 ? 2 : .5 : B.R * .1); let go = L * (1 - .85 ** dz);
+    if (go < 0) go = -ray(p, d.map(v => -v), -go, .1).t; else if (h.hit) go = Math.min(go, h.t); me.add(tmp.set(...d).multiplyScalar(go)); me.y = Math.max(me.y, base() + .6);
+  }
   /* The visitor becomes 3 times smaller or larger. The body keeps its 1.7 m and the world grows or shrinks around it: around the feet when walking, around the eye when flying. */
   function rescale(dt) {
     anim.t = still ? 1 : Math.min(anim.t + dt / 1.1, 1); const n = anim.t === 1 ? anim.b : mix(anim.a, anim.b, smooth(0, 1, anim.t)), k = 3 ** (n - P.n), e = flying ? 0 : EYE;
-    P.n = n; me.set(me.x * k, (me.y - e) * k + e, me.z * k); w.fit(P); sync(); if (anim.t === 1) anim = null;
+    if (on) feet.multiplyScalar(k); P.n = n; me.set(me.x * k, (me.y - e) * k + e, me.z * k); w.fit(P); sync(); if (anim.t === 1) anim = null;
   }
   function size() {
     R.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5) * scale); R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = innerWidth < innerHeight ? 80 : 68; cam.updateProjectionMatrix();
@@ -145,7 +189,9 @@ function Engine(canvas) {
   function frame(ms) {
     requestAnimationFrame(frame); const raw = ms - last; last = ms; if (!w) return; frames++; const dt = Math.min(raw / 1000, .05); if (!still) U.time.value += dt;
     if (raw < 400) { ema = mix(ema, raw, .08); cool -= raw; if (cool < 0) { if (ema > 25 && scale > .25) { scale = Math.max(scale * .84, .25); size(); cool = 900; } else if (ema < 18 && scale < 1) { scale = Math.min(scale * 1.06, 1); size(); cool = 2200; } } }
-    if (anim) rescale(dt); else if (trip) travel(dt); else step(dt); cam.position.copy(me); cam.rotation.set(look.pitch, look.yaw, 0); cam.updateMatrixWorld();
+    if (anim) rescale(dt); else if (trip) travel(dt); else if (on) cling(dt); else step(dt); cam.position.copy(me);
+    if (on) pose(cam.quaternion); else if (ease > 0) { ease -= dt; camQ.copy(cam.quaternion); cam.rotation.set(look.pitch, look.yaw, 0); turnQ.copy(cam.quaternion); cam.quaternion.copy(camQ).slerp(turnQ, still ? 1 : 1 - Math.exp(-dt * 9)); } else cam.rotation.set(look.pitch, look.yaw, 0);
+    cam.updateMatrixWorld();
     if (marchU) {
       const k = Math.tan(cam.fov * Math.PI / 360), e = cam.matrixWorld.elements; marchU.eye.value.set(me.x / w.unit, me.y / w.unit, me.z / w.unit);
       marchU.cx.value.set(e[0], e[1], e[2]).multiplyScalar(k * cam.aspect); marchU.cy.value.set(e[4], e[5], e[6]).multiplyScalar(k); marchU.cz.value.set(-e[8], -e[9], -e[10]);
@@ -189,16 +235,20 @@ function Engine(canvas) {
     const q = trip; q.t += dt; const k = q.cut ? (q.t > .45 ? 1 : 0) : smooth(0, 1, q.t / q.go); me.set(mix(q.a.p[0], q.b.p[0], k), mix(q.a.p[1], q.b.p[1], k), mix(q.a.p[2], q.b.p[2], k)); look.yaw = mix(q.a.l[0], q.b.l[0], k); look.pitch = mix(q.a.l[1], q.b.l[1], k);
     if (!still && q.t > q.go) look.yaw += Math.sin((q.t - q.go) * .25) * .12; if (q.t > q.go + q.hold) { if (q.i + 1 < q.stops.length) go(q.i + 1); else api.tour(null); }
   }
-  function place() { const s = w.start ? w.start(P) : viewStart(); if (K && w.de && s.f !== false) for (let i = 0; i < 60 && at(...s.p) < 1.2; i++) { s.p[0] += Math.sin(s.l[0]) * 2; s.p[2] += Math.cos(s.l[0]) * 2; } me.set(...s.p); if (w.height && !s.f) me.y = w.height(me.x, me.z) + EYE; look.yaw = s.l[0]; look.pitch = s.l[1]; vel.set(0, 0, 0); flying = !!(s.f || w.flyOnly); }
+  function place() { zq = 0; on = false; hopT = null; ease = 0; const s = w.start ? w.start(P) : viewStart(); if (K && w.de && s.f !== false) for (let i = 0; i < 60 && at(...s.p) < 1.2; i++) { s.p[0] += Math.sin(s.l[0]) * 2; s.p[2] += Math.cos(s.l[0]) * 2; } me.set(...s.p); if (w.height && !s.f) me.y = w.height(me.x, me.z) + EYE; look.yaw = s.l[0]; look.pitch = s.l[1]; vel.set(0, 0, 0); flying = !!(s.f || w.flyOnly); }
   function make() { if (K) K.dispose(); K = Kit(scene, api, w, P); w.make(K, P); K.build(); if (P.grow !== undefined && P.grow < 100) K.grow(P.grow / 100); if (!w.ownRange) w.range = w.flyOnly || w.view && !w.view.walk ? box().R * 1.9 : box().R * 1.7; }
   const api = {
     R, get K() { return K; }, get trip() { return trip; }, stop,
     /* say(i, text, cut) shows a caption; say(-1) ends the tour. */
-    tour(say) { if (!say || trip) { const t = trip; trip = null; if (t) { flying = true; vel.set(0, 0, 0); if (t.say) t.say(-1); } return false; } if (!w.tour) return false; anim = null; if (P.n) api.home(); trip = { text: w.tour.map(t => t[1]), stops: w.tour.map(t => stop(t[0])), say }; go(0); return true; },
+    tour(say) { if (!say || trip) { const t = trip; trip = null; if (t) { flying = true; vel.set(0, 0, 0); if (t.say) t.say(-1); } return false; } if (!w.tour) return false; release(); anim = null; if (P.n) api.home(); trip = { text: w.tour.map(t => t[1]), stops: w.tour.map(t => stop(t[0])), say }; go(0); return true; },
     next() { if (trip) trip.i + 1 < trip.stops.length ? go(trip.i + 1) : api.tour(null); },
     me, look, key, input, U, EYE, coarse, dist: () => dist(me), get flying() { return flying; }, get world() { return w; }, get P() { return P; }, get ema() { return ema; }, get scale() { return scale; }, get frames() { return frames; }, quality(v) { scale = v; cool = 1e9; size(); }, auto() { cool = 0; },
+    /* d > 0: nearer, d < 0: farther, in steps. The visitor flies after a zoom. */
+    zoom(d) { if (anim) return; api.tour(null); release(); if (!flying) vel.set(0, 0, 0); flying = true; zq = clamp(zq + d, -12, 12); },
     get speed() { return speed; }, set speed(v) { speed = clamp(v, .5, 6); },
-    set hook(f) { hook = f; }, setFly(v) { flying = v || !!w.flyOnly; vel.set(0, 0, 0); return flying; },
+    set hook(f) { hook = f; }, /* hop on the shape, or let go. Gives true when the visitor is on it. */
+    hop() { if (on) { release(); return false; } api.tour(null); return !anim && hop(); }, get on() { return on; }, get hopping() { return !!hopT; }, up, feet, near: () => near(feet),
+    setFly(v) { release(); flying = v || !!w.flyOnly; vel.set(0, 0, 0); return flying; },
     mat: (fs, o = {}) => new T.ShaderMaterial({ uniforms: { ...U, ...(o.u || {}) }, vertexShader: o.vs || 'varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }', fragmentShader: COMMON + fs, side: o.side ?? T.FrontSide, depthWrite: o.dw ?? true, depthTest: o.dt ?? true }),
     open(def, saved) {
       api.close(); anim = null; w = def; P = { ...(def.P || {}), ...(saved || {}) }; scene = new T.Scene(); const s = def.sky;
@@ -222,8 +272,8 @@ function Engine(canvas) {
       vel.set(0, 0, 0); anim = { a: P.n, b, t: 0 }; return b;
     },
     /* A control changed: update the picture, and move the player out if the new shape closed around the player. */
-    changed(k) { if (w.make) { if (k === 'grow') K.grow(P.grow / 100); else if (!(w.soft && w.soft.includes(k))) make(); } if (w.fit) w.fit(P); sync(); if (w.change) w.change(k, P, api); if (w.jump && w.jump.includes(k)) api.home(); else if (w.de) { for (let i = 0; i < 40 && dist(me) < .3; i++) me.addScaledVector(grad(me, .2), .5); if (dist(me) < .02) api.home(); } },
-    close() { if (trip) api.tour(null); if (K) { K.dispose(); K = null; } if (scene) scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); if (w && w.close) w.close(); scene = marchU = w = null; for (const k in key) key[k] = false; input.x = input.y = input.up = 0; }
+    changed(k) { if (w.make) { if (k === 'grow') K.grow(P.grow / 100); else if (!(w.soft && w.soft.includes(k))) make(); } if (w.fit) w.fit(P); sync(); if (w.change) w.change(k, P, api); if (w.jump && w.jump.includes(k)) api.home(); else if (on) { if (hopT) release(); else if (settle(feet, near, 40) > 1) release(); } else if (w.de) { for (let i = 0; i < 40 && dist(me) < .3; i++) me.addScaledVector(grad(me, .2), .5); if (dist(me) < .02) api.home(); } },
+    close() { on = false; hopT = null; if (trip) api.tour(null); if (K) { K.dispose(); K = null; } if (scene) scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); if (w && w.close) w.close(); scene = marchU = w = null; for (const k in key) key[k] = false; input.x = input.y = input.up = 0; }
   };
   return api;
 }

@@ -18,7 +18,7 @@ Click a picture to enter that world in your browser. You need WebGL 2; there is 
 
 **Guided tour:** press T (or the Tour button) in any world. The camera visits a few places, and short captions explain what you see. Any movement key stops the tour.
 
-**Controls:** move with W A S D, look with the mouse, hold Shift to go faster, and press F to fly. Turn the mouse wheel, or use the Speed slider, to change the speed of all movement. Press M to open or close the menu. In the Menger sponge, press Z to become 3 times smaller and X to become larger again. On a touch screen, drag on the left half to move and on the right half to look.
+**Controls:** move with W A S D, look with the mouse, hold Shift to go faster, and press F to fly. Press G to hop on the shape: you then walk over every side of it, also upside down, and G lets go. Turn the mouse wheel, or press + and −, to zoom in and out. Press 1 to 6, or use the Speed slider, to change the speed of all movement. Press M to open or close the menu. In the Menger sponge, press Z to become 3 times smaller and X to become larger again. On a touch screen, drag on the left half to move and on the right half to look.
 
 <table>
 <tr>
