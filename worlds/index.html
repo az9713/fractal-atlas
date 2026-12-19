@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Fractal worlds</title>
+<title>Step inside a fractal: 73 worlds in 3D</title>
 <meta name="description" content="Walk or fly through 73 fractals and lookalikes in 3D: a Menger sponge, a coral reef, a cave, a lightning storm and more. Free, in the browser.">
 <meta property="og:title" content="Step inside a fractal: 73 worlds in 3D"><meta property="og:description" content="Walk or fly through a Menger sponge, a coral reef, a cave, a lightning storm and more. Free, in the browser."><meta property="og:image" content="https://az9713.github.io/fractal-atlas/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="A gallery of 73 3D fractal worlds, one picture panel for each world, with a search box and groups. Click a panel to walk or fly in first person through a Menger sponge, a coral reef, a cave, a lightning storm, a lettuce leaf, the cosmic web and more. Each world has sliders and a guided tour with captions. Dark page with large pictures; also called a 3D fractal explorer or walkable fractal museum.">
+<meta name="claude:search" content="A gallery of 73 3D fractal worlds, one picture panel for each world, with a search box and groups. Click a panel to walk or fly in first person through a Menger sponge, a coral reef, a cave, a lightning storm, a lettuce leaf, the cosmic web and more. Six guided tours go from world to world, and each world has sliders and its own tour with captions. Dark page with large pictures; also called a 3D fractal explorer or walkable fractal museum.">
 <style>
 :root{--bg:#0f172a;--card:#1e293b;--ink:#e2e8f0;--ink2:#cbd5e1;--mut:#94a3b8;--a:#fb923c;--b:#2dd4bf;--line:#334155}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -17,7 +17,17 @@ a{color:var(--b)}
 :focus-visible{outline:3px solid var(--b);outline-offset:2px}
 #hall{max-width:1400px;margin:0 auto;padding:clamp(20px,4vw,44px) clamp(12px,3vw,32px)}
 #hall h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
-#hall>p{margin:0 0 24px;color:var(--ink2);max-width:62ch}
+#hall h2{font-size:28px;line-height:1.15;letter-spacing:-.01em;margin:36px 0 6px}#hall>p{margin:0 0 18px;color:var(--ink2);max-width:62ch}
+#top{margin:calc(-1*clamp(20px,4vw,44px)) calc(50% - 50vw) 0;min-height:min(72vh,600px);display:grid;align-items:end;background:linear-gradient(to top,#0f172a,#0f172acc 35%,#0f172a00 80%),url(../assets/hero.jpg) 50% 45%/cover}
+#top>div{width:100%;max-width:1400px;margin:0 auto;padding:120px clamp(12px,3vw,32px) 8px}#top h1{font-size:clamp(42px,7.5vw,84px);line-height:1;margin:0 0 12px}#top p{font-size:20px;margin:0 0 18px;max-width:56ch}
+.go{display:flex;flex-wrap:wrap;gap:10px}.big{display:inline-flex;align-items:center;min-height:50px;padding:8px 22px;border-radius:10px;font-size:18px;font-weight:650;text-decoration:none;background:var(--b);color:#06231f}.big:hover{background:#5eead4}.big.two{background:#0f172ae0;color:var(--ink);border:1px solid var(--line)}.big.two:hover{border-color:var(--b)}
+#trails{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}@media(min-width:1000px){#trails{grid-template-columns:repeat(3,1fr)}}
+.panel em{position:absolute;top:10px;right:10px;font-style:normal;font-size:14px;background:#0b1222d9;border-radius:6px;padding:3px 9px}
+#after{position:fixed;inset:0;z-index:2;display:grid;place-items:center;background:#05080fb8;overflow-y:auto;padding:16px}#after>div{width:min(860px,100%);background:#0f172af5;border:1px solid var(--line);border-radius:14px;padding:20px}#after h2{font-size:26px;line-height:1.2;margin:0 0 4px}#after p{margin:0 0 14px;color:var(--ink2)}#picks{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);margin:0 0 16px}#picks b{font-size:18px}
+@media(max-width:640px){#picks{grid-template-columns:1fr}#picks .panel{aspect-ratio:16/6}}
+#cont{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--b);color:#06231f;border-color:var(--b);font-weight:650;max-width:min(70vw,420px);z-index:1}
+#pc{position:fixed;left:26px;bottom:20px;color:#fff;text-shadow:0 1px 10px #000c,0 0 3px #000;pointer-events:none}#pc b{display:block;font-size:clamp(26px,4vw,40px);line-height:1.1}#pc small{font-size:16px}
+#stage.photo>:not(canvas,#pc,#tip,#shut){display:none}#stage.photo #tip{top:20px}#stage:not(.photo) #pc{display:none}#stage.photo canvas{cursor:none}
 #panels{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
 .panel{position:relative;display:block;aspect-ratio:16/11;border-radius:12px;overflow:hidden;color:#fff;text-decoration:none;background:var(--card)}
 .panel img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
@@ -30,8 +40,8 @@ a{color:var(--b)}
 #groups{display:flex;flex-wrap:wrap;gap:8px}#groups button{font-size:15px}
 #count{margin:0 0 14px;color:var(--mut);font-size:15px}
 #cap{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(640px,calc(100vw - 24px));background:#0f172aee;border-radius:12px;padding:14px 18px;font-size:18px;line-height:1.45;z-index:1}
-#cap p{margin:0 0 8px}#cap div{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}#cap i{flex:1;font-style:normal}#cap button{font-size:14px}
-#stage.tour #card,#stage.tour #tip,#stage.tour #dot,#stage.tour #lift{display:none}
+#cap p{margin:0 0 8px}#cap div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mut)}#cap i{flex:1;font-style:normal}#cap button{font-size:14px}
+#stage.tour #cont,#stage.tour #card,#stage.tour #tip,#stage.tour #dot,#stage.tour #lift{display:none}
 #shut{position:fixed;inset:0;background:#05080f;opacity:0;pointer-events:none;transition:opacity .4s}#shut.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.panel img,#shut{transition:none}}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
@@ -57,15 +67,19 @@ button:hover{border-color:var(--b)}button:disabled{opacity:.45;cursor:default}bu
 #stick b{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#ffffff77}
 #lift{position:fixed;right:12px;bottom:12px;display:flex;flex-direction:column;gap:8px}
 #etc{display:none}
-@media(max-width:700px){#tip{top:62%}#etc{display:block}#nav button{padding:6px 12px}#nav:not(.open) .x{display:none}} /* a phone shows one row; More opens the rest */
+@media(max-width:700px){#cap i{flex:1 1 100%}#tip{top:62%}#nav button{padding:6px 12px}}@media(max-width:1230px){#etc{display:block}#nav:not(.open) .x{display:none}} /* a narrow window shows one row; More opens the rest */
 @media(pointer:coarse){#card{bottom:auto;top:var(--bar,66px);font-size:13px;padding:10px 12px}}
 @media(pointer:coarse) and (max-width:560px){#card{max-height:calc(100dvh - var(--bar,118px) - 12px)}}
 </style>
 </head>
 <body>
 <main id="hall">
-  <h1>Fractal worlds</h1>
-  <p>Each panel opens one world made from one plate of the atlas. Walk or fly through it, change it, or press T for a guided tour. Some shapes are fractals, some only look like it, and each world says which. The mathematics is in the <a href="../index.html">fractal atlas</a>.</p>
+  <header id="top"><div><h1>Step inside a fractal</h1><p id="lead"></p><p class="go"><a class="big" id="grand" href="#trail-grand"></a><a class="big two" href="#surprise">Surprise me</a></p></div></header>
+  <h2>Guided tours</h2>
+  <p>Sit back and fly from world to world. Press a movement key or touch the picture to stop and explore, then go on when you like.</p>
+  <div id="trails"></div>
+  <h2 id="all">All worlds</h2>
+  <p>Each panel opens one world made from one plate of the atlas. Walk or fly through it, change it, or press T for its own tour. Some shapes are fractals, some only look like it, and each world says which. The mathematics is in the <a href="../index.html">fractal atlas</a>.</p>
   <div id="find"><label for="q">Search</label><input id="q" type="search" placeholder="coral, sponge, 13.1" autocomplete="off"><div id="groups" role="group" aria-label="Kinds of world"></div></div>
   <p id="count" role="status"></p>
   <div id="panels"></div>
@@ -73,7 +87,7 @@ button:hover{border-color:var(--b)}button:disabled{opacity:.45;cursor:default}bu
 <div id="stage" hidden>
   <canvas id="c" tabindex="0" aria-label="3D fractal world"></canvas>
   <div id="shut"></div><div id="dot"></div>
-  <div id="nav"><button id="back">All worlds</button><i></i><button id="tour" aria-pressed="false">Tour</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="etc" aria-expanded="false">More</button><button class="x" id="less" hidden>Smaller</button><button class="x" id="more" hidden>Larger</button><button class="x" id="hop" aria-pressed="false">Hop on</button><button class="x" id="fly" aria-pressed="false">Fly</button><button class="x" id="measure" aria-pressed="false">Measure</button><button class="x" id="home">Go to start</button><button class="x" id="share">Copy link</button><button class="x" id="info" aria-pressed="true">Info</button></div>
+  <div id="nav"><button id="back">All worlds</button><i></i><button id="tour" aria-pressed="false">Tour</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="etc" aria-expanded="false">More</button><button class="x" id="less" hidden>Smaller</button><button class="x" id="more" hidden>Larger</button><button class="x" id="hop" aria-pressed="false">Hop on</button><button class="x" id="fly" aria-pressed="false">Fly</button><button class="x" id="measure" aria-pressed="false">Measure</button><button class="x" id="home">Go to start</button><button class="x" id="share">Copy link</button><button class="x" id="photo">Photo</button><button class="x" id="lucky">Surprise me</button><button class="x" id="info" aria-pressed="true">Info</button></div>
   <section id="card"><h1 id="ct"></h1><p id="live"></p><div id="ctls"></div><div class="ctl"><label for="speed">Speed</label><input id="speed" type="range" min="0.5" max="6" step="0.5" value="2"><output id="speedv" for="speed">2×</output></div><dl id="keys" aria-label="Controls"></dl><p id="cp"></p><a id="ca"></a></section>
   <section id="meas" hidden aria-label="Box count"><h2>Is it a fractal here?</h2>
     <div class="ctl"><button id="mall">Whole shape</button><button id="mhere">Around me</button></div>
@@ -83,11 +97,15 @@ button:hover{border-color:var(--b)}button:disabled{opacity:.45;cursor:default}bu
   <div id="stick" hidden><b></b></div>
   <div id="lift" hidden><button id="up">Up</button><button id="down">Down</button></div>
   <div id="tip" role="status" hidden></div>
-  <div id="cap" hidden><p id="capt" role="status"></p><div><i id="capn"></i><button id="next">Next</button><button id="stop">End tour</button></div></div>
+  <div id="cap" hidden><p id="capt" role="status"></p><div><i id="capn"></i><button id="next">Next</button><button id="skip">Next world</button><button id="stop">End tour</button></div></div>
+  <button id="cont" hidden></button>
+  <div id="pc"><b></b><small></small></div>
+  <div id="after" role="dialog" aria-labelledby="afterh" hidden><div><h2 id="afterh"></h2><p id="aftert"></p><div id="picks"></div><button id="stay">Stay and explore here</button></div></div>
   <div id="wait" hidden>Building the world…</div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous"></script>
 <script src="link.js"></script>
+<script src="trails.js"></script>
 <script src="kit.js"></script>
 <script src="measure.js"></script>
 <script src="engine.js"></script>
@@ -103,23 +121,47 @@ button:hover{border-color:var(--b)}button:disabled{opacity:.45;cursor:default}bu
 <script>
 {
 const $ = i => document.getElementById(i), cv = $('c'), NAME = document.title; let E = null, tipT = 0, shown = 0, opening = 0;
-const L = Object.values(WORLDS), GROUPS = [...new Set(L.map(w => w.group))]; let pick = '';
+const BEST = ['menger-sponge', 'coral', 'lightning', 'mandelbox', 'cave', 'romanesco', 'nebula', 'baubles', 'vessels', 'gaudi', 'murmuration', 'fractal-island', 'basalt', 'quaternion-julia', 'fern'], rank = w => (BEST.indexOf(w.id) + 100) % 100;   // the first rows of the gallery; the others keep their order
+const L = Object.values(WORLDS).sort((a, b) => rank(a) - rank(b)), GROUPS = [...new Set(L.map(w => w.group))]; let pick = '';
+function tile(href, pic, title, line, tag) {
+  const a = document.createElement('a'), im = document.createElement('img'), s = document.createElement('span'), b = document.createElement('b'), m = document.createElement('small'); a.className = 'panel'; a.href = href; im.src = `posters/${pic}.jpg`; im.alt = ''; im.loading = 'lazy';
+  b.textContent = title; m.textContent = line; s.append(b, m); a.append(im, s); if (tag) { const e = document.createElement('em'); e.textContent = tag; a.append(e); } return a;
+}
+const trailTile = t => tile('#trail-' + t.id, t.pic, t.title, t.line, `${t.w.length} worlds, ${t.min} min`);
+$('lead').textContent = `${L.length} worlds in 3D to walk, fly and explore. Free, in your browser, with nothing to install.`; $('grand').textContent = `Start the grand tour (${TRAILS[0].min} min)`; $('trails').replaceChildren(...TRAILS.map(trailTile));
+/* the worlds this visitor has seen: for the count, and so that a surprise is new */
+const seen = new Set(); try { for (const i of JSON.parse(localStorage.getItem('fractal-worlds-seen') || '[]')) if (WORLDS[i]) seen.add(i); } catch (e) {}
+function saw(id) { if (seen.has(id)) return; seen.add(id); try { localStorage.setItem('fractal-worlds-seen', JSON.stringify([...seen])); } catch (e) {} filter(); }
+const shuffled = a => a.map(v => [Math.random(), v]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+function fresh(n, group) { const o = shuffled(L.filter(w => w.id !== cur)), k = w => (seen.has(w.id) ? 2 : 0) + (group && w.group !== group ? 1 : 0); return o.sort((a, b) => k(a) - k(b)).slice(0, n); }
 $('panels').replaceChildren(...L.map(w => {
-  const a = document.createElement('a'), im = document.createElement('img'), s = document.createElement('span'), b = document.createElement('b'), m = document.createElement('small'); a.className = 'panel'; a.href = '#' + w.id; im.src = `posters/${w.id}.jpg`; im.alt = ''; im.loading = 'lazy';
-  b.textContent = w.title; m.textContent = w.line; s.append(b, m); a.append(im, s); w.panel = a; w.words = [w.title, w.line, w.text, w.group, ...w.plate].join(' ').toLowerCase(); return a;
+  const a = tile('#' + w.id, w.id, w.title, w.line); w.panel = a; w.words = [w.title, w.line, w.text, w.group, ...w.plate].join(' ').toLowerCase(); return a;
 }));
 $('groups').replaceChildren(...['', ...GROUPS].map(g => { const b = document.createElement('button'); b.textContent = g || 'All'; b.value = g; b.onclick = () => { pick = g; filter(); }; return b; }));
 function filter() {
   const q = $('q').value.toLowerCase().split(/\s+/).filter(Boolean); let n = 0; for (const w of L) { const v = (!pick || w.group === pick) && q.every(t => /^\d+\.\d*$/.test(t) ? w.plate[0].startsWith(t) : w.words.includes(t)); w.panel.hidden = !v; n += v; }
-  for (const b of $('groups').children) b.setAttribute('aria-pressed', b.value === pick); $('count').textContent = n === L.length ? `${n} worlds` : n ? `${n} of ${L.length} worlds` : 'No world matches. Try a shorter word, or choose All.';
+  for (const b of $('groups').children) b.setAttribute('aria-pressed', b.value === pick); $('count').textContent = n === L.length ? `${n} worlds` + (seen.size ? `. You have seen ${seen.size}.` : '') : n ? `${n} of ${L.length} worlds` : 'No world matches. Try a shorter word, or choose All.';
 }
 $('q').oninput = filter; filter();
+let trail = null;                                                      // { t, i }: the tour across worlds, and the place in it
+const nextId = () => trail && trail.i + 1 < trail.t.w.length ? trail.t.w[trail.i + 1] : null, onward = () => { location.hash = `trail-${trail.t.id}-${trail.i + 2}`; };
 function say(i, text, cut) {
-  const on = i >= 0; $('stage').classList.toggle('tour', on); $('cap').hidden = !on; $('tour').setAttribute('aria-pressed', on); if (!on) { $('shut').classList.remove('on'); fly(E.flying); return; }
-  if (cut) { $('shut').classList.add('on'); setTimeout(() => $('shut').classList.remove('on'), 480); } $('capt').textContent = text; $('capn').textContent = `Stop ${i + 1} of ${E.world.tour.length}`; $('next').textContent = i + 1 < E.world.tour.length ? 'Next' : 'Finish';
+  const on = i >= 0; $('stage').classList.toggle('tour', on); $('cap').hidden = !on; $('tour').setAttribute('aria-pressed', on); if (!on) { $('shut').classList.remove('on'); fly(E.flying); if (cut && nextId()) { $('shut').classList.add('on'); onward(); } else if (cut) after(); else resume(); return; }
+  const nx = nextId(), end = i + 1 === E.world.tour.length; $('skip').hidden = !nx || end;
+  if (cut) { $('shut').classList.add('on'); setTimeout(() => $('shut').classList.remove('on'), 480); } $('capt').textContent = text; $('capn').textContent = (trail ? `${E.world.title}, world ${trail.i + 1} of ${trail.t.w.length}. ` : '') + `Stop ${i + 1} of ${E.world.tour.length}`; $('next').textContent = !end ? 'Next' : nx ? 'Next world' : 'Finish';
 }
+function resume() { const n = nextId(); $('cont').hidden = !n; if (n) $('cont').textContent = `Go on with the tour: ${WORLDS[n].title}`; }   // the visitor stopped to explore
+function after() {                                                     // the tour is over: offer the next thing to see
+  const w = E.world, t = trail && trail.t; trail = null; document.exitPointerLock && document.exitPointerLock(); $('afterh').textContent = t ? `That was “${t.title}”` : 'Where next?'; $('aftert').textContent = t ? 'Take another tour, or stay in this world.' : 'Three more worlds, or stay in this one.';
+  $('picks').replaceChildren(...(t ? shuffled(TRAILS.filter(x => x !== t)).slice(0, 3).map(trailTile) : fresh(3, w.group).map(x => tile('#' + x.id, x.id, x.title, x.line)))); $('after').hidden = false; $('stay').focus();
+}
+function stay() { if ($('after').hidden) return; $('after').hidden = true; cv.focus(); }
+function photo(v) {                                                    // a clean picture with a caption, for a screenshot
+  if (v && E.trip) E.tour(null); if (v) { $('pc').firstChild.textContent = E.world.title; $('pc').lastChild.textContent = E.world.line; tip(E.coarse ? 'Take your screenshot. Drag to look around, tap to go back.' : 'Take your screenshot. Press P or click to go back.', 2500); } else $('tip').hidden = true; $('stage').classList.toggle('photo', v); cv.focus();
+}
+const isPhoto = () => $('stage').classList.contains('photo');
 function tour() { if (E.trip) E.tour(null); else if (E.tour(say)) { $('fly').setAttribute('aria-pressed', true); } cv.focus(); }
-function tip(s) { $('tip').textContent = s; $('tip').hidden = false; clearTimeout(tipT); tipT = setTimeout(() => $('tip').hidden = true, 6000); }
+function tip(s, ms = 6000) { $('tip').textContent = s; $('tip').hidden = false; clearTimeout(tipT); tipT = setTimeout(() => $('tip').hidden = true, ms); }
 function fly(v) { v = E.setFly(v); $('hop').setAttribute('aria-pressed', false); $('fly').setAttribute('aria-pressed', v); $('lift').hidden = !(v && E.coarse); }
 const solid = w => !!(w.de || w.height);
 function zoom(d) { E.zoom(d); $('hop').setAttribute('aria-pressed', false); $('fly').setAttribute('aria-pressed', true); $('lift').hidden = !E.coarse; }
@@ -184,8 +226,8 @@ function readShare(w, q) {
   const m = g.get('measure'); if (m === 'whole' || m === 'here') d.measure = m; return d;
 }
 function share() {
-  const h = shareText(); if (!h) return tip('Wait until your size stops changing, then copy the link.'); try { history.replaceState(null, '', '#' + h); } catch (e) {}
-  (navigator.clipboard ? navigator.clipboard.writeText(Link.url(h)) : Promise.reject()).then(() => tip('Link copied. It opens this world at this place, with these settings.'), () => tip('The link to this place is now in the address bar. Copy it from there.'));
+  const onTour = trail && E.trip, h = onTour ? `trail-${trail.t.id}-${trail.i + 1}` : shareText(); if (!h) return tip('Wait until your size stops changing, then copy the link.'); try { history.replaceState(null, '', '#' + h); } catch (e) {}
+  (navigator.clipboard ? navigator.clipboard.writeText(Link.url(h)) : Promise.reject()).then(() => onTour ? ($('capn').textContent = 'Link copied. It starts this tour here.') : tip('Link copied. It opens this world at this place, with these settings.'), () => tip('The link to this place is now in the address bar. Copy it from there.'));
 }
 $('share').onclick = () => { share(); cv.focus(); };
 function lock() { if (E && E.coarse) return; try { const p = cv.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
@@ -205,29 +247,33 @@ function controls(w) {
     return d;
   }));
 }
-function enter(id, saved) {
-  const w = WORLDS[id], n = ++opening; document.body.classList.add('in'); $('stage').hidden = false; $('hall').hidden = true; $('wait').textContent = 'Building the world…'; $('wait').hidden = false; $('tip').hidden = true; document.title = w.title;
+function enter(id, saved, auto) {
+  const w = WORLDS[id], n = ++opening; document.body.classList.add('in'); $('stage').hidden = false; $('hall').hidden = true; $('stage').classList.remove('photo'); $('after').hidden = $('cont').hidden = true; etc(false); $('wait').textContent = trail ? `${trail.i + 1} of ${trail.t.w.length}: ${w.title}` : 'Building the world…'; $('wait').hidden = false; $('tip').hidden = true; document.title = w.title;
   setTimeout(() => {                                                  // let the browser draw the waiting message first
     if (n !== opening) return;
     try { if (!window.THREE) throw 0; E = E || Engine(cv); } catch (e) { $('wait').textContent = window.THREE ? 'This browser does not give the page WebGL 2, which the worlds need.' : 'The 3D library did not load. Check the connection, then reload the page.'; $('nav').style.zIndex = 2; return; }
-    E.hook = ms => { if (ms - shown > 150) { shown = ms; $('less').disabled = Math.round(E.P.n) === E.world.shrink; $('more').disabled = !Math.round(E.P.n); const s = E.world.live(E.P, E.dist()); if ($('live').textContent !== s) $('live').textContent = s; if (hint !== cur && solid(E.world) && !E.on && !E.trip && performance.now() - t0 > 8000 && E.dist() < 5) { hint = cur; tip(E.coarse ? (innerWidth <= 700 ? 'Tap More, then Hop on, to stand on the shape.' : 'Tap Hop on to stand on the shape.') : 'Press G to hop on the shape.'); } } };
+    E.hook = ms => { if (ms - shown > 150) { shown = ms; $('less').disabled = Math.round(E.P.n) === E.world.shrink; $('more').disabled = !Math.round(E.P.n); const s = E.world.live(E.P, E.dist()); if ($('live').textContent !== s) $('live').textContent = s; if (hint !== cur && solid(E.world) && !E.on && !E.trip && performance.now() - t0 > 8000 && E.dist() < 5) { hint = cur; tip(E.coarse ? (innerWidth <= 1230 ? 'Tap More, then Hop on, to stand on the shape.' : 'Tap Hop on to stand on the shape.') : 'Press G to hop on the shape.'); } } };
     const t0 = performance.now();
     showM(false); E.open(w, saved && saved.P); if (saved && saved.m) { E.me.set(...saved.m); E.look.yaw = saved.l[0]; E.look.pitch = saved.l[1]; if (!(E.dist() > 0)) { E.home(); saved.f = E.flying; } }
     $('ct').textContent = w.title; $('cp').textContent = w.text; $('ca').textContent = `Plate ${w.plate[0]}: ${w.plate[2]}`; $('ca').href = '../index.html#' + w.plate[1]; controls(w);
-    $('fly').hidden = !!w.flyOnly; $('hop').hidden = !solid(w); $('less').hidden = $('more').hidden = !w.shrink; fly(saved && saved.f !== undefined ? saved.f : E.flying); $('measure').hidden = !solidM(w); $('card').hidden = innerWidth < 700; $('info').setAttribute('aria-pressed', !$('card').hidden); $('wait').hidden = true; cv.focus(); if (saved && saved.measure && solidM(w)) { showM(true); measure(saved.measure === 'here'); }
-    const tap = innerWidth <= 700 ? 'tap More, then ' : 'tap ', keys = E.coarse ? [['Move', 'drag on the left half'], ['Look', 'drag on the right half'], ['Zoom', 'tap + or −'], ...(w.flyOnly ? [] : [['Leave the ground', tap + 'Fly']]), ...(solid(w) ? [['Stand on the shape', tap + 'Hop on']] : []), ['Guided tour', 'tap Tour'], ...(solidM(w) ? [['Count boxes', tap + 'Measure']] : [])]
-      : [['Move', 'W A S D'], ['Look', 'mouse'], ['Fast', 'Shift'], ['Zoom', 'mouse wheel, + and −'], ['Speed', '1 to 6'], ...(w.flyOnly ? [['Up', 'Space'], ['Down', 'Q']] : [['Jump', 'Space'], ['Fly', 'F']]), ...(w.shrink ? [['Smaller', 'Z'], ['Larger', 'X']] : []), ...(solid(w) ? [['Hop on the shape', 'G']] : []), ['Tour', 'T'], ...(solidM(w) ? [['Count boxes', 'B']] : []), ['Copy link', 'L'], ['Menu', 'M'], ['Free the mouse', 'Esc']];
-    tip(keys.map(k => k.join(': ') + '.').join(' ')); if (!$('meas').hidden) $('tip').hidden = true; $('keys').replaceChildren(...keys.map(k => { const d = document.createElement('div'); d.append(...k.map((t, i) => Object.assign(document.createElement(i ? 'dd' : 'dt'), { textContent: t }))); return d; }));
+    $('fly').hidden = !!w.flyOnly; $('hop').hidden = !solid(w); $('less').hidden = $('more').hidden = !w.shrink; fly(saved && saved.f !== undefined ? saved.f : E.flying); $('measure').hidden = !solidM(w); $('card').hidden = innerWidth < 700; $('info').setAttribute('aria-pressed', !$('card').hidden); $('wait').hidden = true; $('shut').classList.remove('on'); saw(id); cv.focus(); if (saved && saved.measure && solidM(w)) { showM(true); measure(saved.measure === 'here'); }
+    const tap = innerWidth <= 1230 ? 'tap More, then ' : 'tap ', keys = E.coarse ? [['Move', 'drag on the left half'], ['Look', 'drag on the right half'], ['Zoom', 'tap + or −'], ...(w.flyOnly ? [] : [['Leave the ground', tap + 'Fly']]), ...(solid(w) ? [['Stand on the shape', tap + 'Hop on']] : []), ['Guided tour', 'tap Tour'], ...(solidM(w) ? [['Count boxes', tap + 'Measure']] : [])]
+      : [['Move', 'W A S D'], ['Look', 'mouse'], ['Fast', 'Shift'], ['Zoom', 'mouse wheel, + and −'], ['Speed', '1 to 6'], ...(w.flyOnly ? [['Up', 'Space'], ['Down', 'Q']] : [['Jump', 'Space'], ['Fly', 'F']]), ...(w.shrink ? [['Smaller', 'Z'], ['Larger', 'X']] : []), ...(solid(w) ? [['Hop on the shape', 'G']] : []), ['Tour', 'T'], ...(solidM(w) ? [['Count boxes', 'B']] : []), ['Copy link', 'L'], ['Photo', 'P'], ['Menu', 'M'], ['Free the mouse', 'Esc']];
+    tip(keys.map(k => k.join(': ') + '.').join(' ')); if (!$('meas').hidden) $('tip').hidden = true; $('keys').replaceChildren(...keys.map(k => { const d = document.createElement('div'); d.append(...k.map((t, i) => Object.assign(document.createElement(i ? 'dd' : 'dt'), { textContent: t }))); return d; })); if (auto) tour();
   }, 60);
 }
-function leave() { opening++; if (document.pointerLockElement) document.exitPointerLock(); if (E) E.close(); $('stage').hidden = true; $('hall').hidden = false; document.body.classList.remove('in'); document.title = NAME; }
+function leave() { opening++; trail = null; if (document.pointerLockElement) document.exitPointerLock(); if (E) E.close(); $('stage').hidden = true; $('hall').hidden = false; document.body.classList.remove('in'); document.title = NAME; }
 let cur = '', hint = '';
-function route(saved) { const [id, q] = Link.unpack(location.hash.slice(1)); if (WORLDS[id]) { saved = saved || readShare(WORLDS[id], q); if (id !== cur || saved) { cur = id; enter(id, saved); } } else if (cur) { const p = document.querySelector(`.panel[href="#${cur}"]`); cur = ''; leave(); if (p) p.focus(); } }
+function route(saved) { const [id, q] = Link.unpack(location.hash.slice(1)), m = /^trail-([a-z]+)(?:-(\d+))?$/.exec(id), t = m && TRAILS.find(x => x.id === m[1]);
+  if (id === 'surprise') { location.replace('#' + fresh(1)[0].id); return; }
+  if (t) { trail = { t, i: clamp((+m[2] || 1) - 1, 0, t.w.length - 1) }; cur = t.w[trail.i]; enter(cur, undefined, true); return; }
+  trail = null; if (WORLDS[id]) { saved = saved || readShare(WORLDS[id], q); if (id !== cur || saved) { cur = id; enter(id, saved); } } else if (cur) { const p = document.querySelector(`#panels .panel[href="#${cur}"]`); cur = ''; leave(); if (p) p.focus(); } }
 addEventListener('hashchange', () => route());
-for (const p of document.querySelectorAll('.panel')) p.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); $('stage').hidden = false; if (!matchMedia('(pointer:coarse)').matches) lock(); location.hash = p.getAttribute('href'); });
+for (const p of document.querySelectorAll('#panels .panel')) p.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); $('stage').hidden = false; if (!matchMedia('(pointer:coarse)').matches) lock(); location.hash = p.getAttribute('href'); });
 $('back').onclick = () => { location.hash = 'gallery'; };
 $('less').onclick = () => { shrink(1); cv.focus(); }; $('more').onclick = () => { shrink(-1); cv.focus(); };
 $('home').onclick = () => { E.home(); fly(E.flying); cv.focus(); };
+$('photo').onclick = () => photo(true); $('lucky').onclick = () => { location.hash = fresh(1)[0].id; }; $('cont').onclick = onward; $('skip').onclick = onward; $('stay').onclick = stay;
 $('tour').onclick = tour; $('next').onclick = () => { E.next(); cv.focus(); }; $('stop').onclick = () => { E.tour(null); cv.focus(); };
 $('zin').onclick = () => { zoom(2); cv.focus(); }; $('zout').onclick = () => { zoom(-2); cv.focus(); }; $('hop').onclick = hop; $('fly').onclick = () => { fly(E.on || !E.flying); cv.focus(); };
 function etc(v) { $('nav').classList.toggle('open', v); $('etc').setAttribute('aria-expanded', v); }
@@ -237,6 +283,7 @@ $('info').onclick = () => card($('card').hidden);
 function menu() { const v = $('card').hidden || document.pointerLockElement === cv; card(v); if (v) document.exitPointerLock(); else { cv.focus(); lock(); } }   // M: free the mouse and show the card, or hide it and take the mouse
 addEventListener('keydown', e => {
   if (!E || !E.world || e.ctrlKey || e.metaKey || e.altKey) return; if (/^(BUTTON|INPUT|A)$/.test(e.target.tagName) && /^(Space|Enter|Arrow|Tab)/.test(e.code)) return;
+  if (!$('after').hidden) { if (/^(Key[WASDQEF]|Escape)$/.test(e.code)) stay(); else return; } if (isPhoto() && /^(KeyP|Escape)$/.test(e.code)) { if (!e.repeat) photo(false); return; } if (e.code === 'KeyP' && !e.repeat) { photo(true); return; }
   E.key[e.code] = true; if (E.trip && /^(Key[WASDQECFZX]|Arrow|Space)/.test(e.code)) E.tour(null); if (e.code === 'KeyT' && !e.repeat) tour(); if (e.code === 'KeyF' && !e.repeat) fly(E.on || !E.flying); if (e.code === 'KeyG' && !e.repeat && solid(E.world)) hop(); if (/^(Equal|NumpadAdd)$/.test(e.code)) zoom(1); if (/^(Minus|NumpadSubtract)$/.test(e.code)) zoom(-1); if (/^Digit[1-6]$/.test(e.code)) { pace(+e.code[5]); tip(`Speed ${E.speed}×`); } if (e.code === 'KeyM' && !e.repeat) menu(); if (e.code === 'KeyL' && !e.repeat) share(); if (e.code === 'KeyB' && !e.repeat && solidM(E.world)) { const v = $('meas').hidden; showM(v); if (v) { document.exitPointerLock(); measure(false); } } if (e.code === 'KeyZ' && !e.repeat) shrink(1); if (e.code === 'KeyX' && !e.repeat) shrink(-1); if (/^(Space|Arrow)/.test(e.code)) e.preventDefault();
 });
 addEventListener('keyup', e => { if (E) E.key[e.code] = false; }); addEventListener('blur', () => { if (E) for (const k in E.key) E.key[k] = false; });
@@ -244,15 +291,15 @@ const turn = (x, y, k) => { E.look.yaw -= x * k; E.look.pitch = clamp(E.look.pit
 addEventListener('mousemove', e => { if (E && !E.trip && document.pointerLockElement === cv) turn(clamp(e.movementX, -200, 200), clamp(e.movementY, -200, 200), .0022); });
 cv.addEventListener('wheel', e => { e.preventDefault(); if (E && E.world && !e.ctrlKey && e.deltaY) { zoom(clamp(-e.deltaY / (e.deltaMode ? 3 : 100), -2, 2)); } }, { passive: false });
 cv.addEventListener('pointerdown', e => {
-  if (!E) return; if (E.trip) E.tour(null); if (e.pointerType === 'mouse' && document.pointerLockElement !== cv) lock(); const left = e.pointerType !== 'mouse' && e.clientX < innerWidth / 2 && !Object.values(pt).some(p => p.left);
-  pt[e.pointerId] = { x: e.clientX, y: e.clientY, left }; try { cv.setPointerCapture(e.pointerId); } catch (_) {} if (left) { $('stick').hidden = false; $('stick').style.left = e.clientX + 'px'; $('stick').style.top = e.clientY + 'px'; }
+  if (!E) return; if (E.trip) E.tour(null); if (e.pointerType === 'mouse' && document.pointerLockElement !== cv && !isPhoto()) lock(); const left = e.pointerType !== 'mouse' && e.clientX < innerWidth / 2 && !Object.values(pt).some(p => p.left);
+  pt[e.pointerId] = { x: e.clientX, y: e.clientY, left, x0: e.clientX, y0: e.clientY, t0: performance.now() }; try { cv.setPointerCapture(e.pointerId); } catch (_) {} if (left) { $('stick').hidden = false; $('stick').style.left = e.clientX + 'px'; $('stick').style.top = e.clientY + 'px'; }
 });
 cv.addEventListener('pointermove', e => {
   const p = pt[e.pointerId]; if (!p || document.pointerLockElement === cv) return; const dx = e.clientX - p.x, dy = e.clientY - p.y;
   if (p.left) { const l = Math.max(Math.hypot(dx, dy) / 50, 1), I = E.input; I.x = dx / 50 / l; I.y = dy / 50 / l; $('stick').firstChild.style.transform = `translate(${I.x * 40}px,${I.y * 40}px)`; } else { turn(dx, dy, .005); p.x = e.clientX; p.y = e.clientY; }
 });
 const end = e => { const p = pt[e.pointerId]; if (p && p.left) { E.input.x = E.input.y = 0; $('stick').hidden = true; $('stick').firstChild.style.transform = ''; } delete pt[e.pointerId]; };
-cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+cv.addEventListener('pointerup', e => { const p = pt[e.pointerId]; if (p && isPhoto() && performance.now() - p.t0 < 350 && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) < 8) photo(false); end(e); }); cv.addEventListener('pointercancel', end);
 for (const [i, v] of [['up', 1], ['down', -1]]) { $(i).onpointerdown = () => { E.input.up = v; }; $(i).onpointerup = $(i).onpointerleave = $(i).onpointercancel = () => { E.input.up = 0; }; }
 Object.defineProperty(window, 'engine', { get: () => E });             // for tests
 const hot = window.claude && window.claude.hot;

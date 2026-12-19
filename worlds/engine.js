@@ -234,7 +234,7 @@ function Engine(canvas) {
   }
   function travel(dt) {
     const q = trip; q.t += dt; const k = q.cut ? (q.t > .45 ? 1 : 0) : smooth(0, 1, q.t / q.go); me.set(mix(q.a.p[0], q.b.p[0], k), mix(q.a.p[1], q.b.p[1], k), mix(q.a.p[2], q.b.p[2], k)); look.yaw = mix(q.a.l[0], q.b.l[0], k); look.pitch = mix(q.a.l[1], q.b.l[1], k);
-    if (!still && q.t > q.go) look.yaw += Math.sin((q.t - q.go) * .25) * .12; if (q.t > q.go + q.hold) { if (q.i + 1 < q.stops.length) go(q.i + 1); else api.tour(null); }
+    if (!still && q.t > q.go) look.yaw += Math.sin((q.t - q.go) * .25) * .12; if (q.t > q.go + q.hold) { if (q.i + 1 < q.stops.length) go(q.i + 1); else { q.done = true; api.tour(null); } }
   }
   function place() { zq = 0; on = false; hopT = null; ease = 0; const s = w.start ? w.start(P) : viewStart(); if (K && w.de && s.f !== false) for (let i = 0; i < 60 && at(...s.p) < 1.2; i++) { s.p[0] += Math.sin(s.l[0]) * 2; s.p[2] += Math.cos(s.l[0]) * 2; } me.set(...s.p); if (w.height && !s.f) me.y = w.height(me.x, me.z) + EYE; look.yaw = s.l[0]; look.pitch = s.l[1]; vel.set(0, 0, 0); flying = !!(s.f || w.flyOnly); }
   function make() { if (K) K.dispose(); K = Kit(scene, api, w, P); w.make(K, P); K.build(); if (P.grow !== undefined && P.grow < 100) K.grow(P.grow / 100); if (!w.ownRange) w.range = w.flyOnly || w.view && !w.view.walk ? box().R * 1.9 : box().R * 1.7; }
@@ -244,9 +244,9 @@ function Engine(canvas) {
     view() { if (anim) return null; let l = [look.yaw, look.pitch]; if (on || hopT) { const d = new T.Vector3(0, 0, -1).applyQuaternion(cam.quaternion); l = [Math.atan2(-d.x, -d.z), Math.asin(clamp(d.y, -.997, .997))]; } return { m: me.toArray(), l, f: flying || !!trip }; },
     /* Show one extra object in the world, or null to remove it. */
     overlay(o) { if (extra) { extra.removeFromParent(); extra.geometry.dispose(); extra.material.dispose(); } extra = o && scene ? o : null; if (extra) { extra.renderOrder = 99; extra.frustumCulled = false; scene.add(extra); } },
-    /* say(i, text, cut) shows a caption; say(-1) ends the tour. */
-    tour(say) { if (!say || trip) { const t = trip; trip = null; if (t) { flying = true; vel.set(0, 0, 0); if (t.say) t.say(-1); } return false; } if (!w.tour) return false; release(); anim = null; if (P.n) api.home(); trip = { text: w.tour.map(t => t[1]), stops: w.tour.map(t => stop(t[0])), say }; go(0); return true; },
-    next() { if (trip) trip.i + 1 < trip.stops.length ? go(trip.i + 1) : api.tour(null); },
+    /* say(i, text, cut) shows a caption; say(-1, '', done) ends the tour; done: the visitor saw all of it. */
+    tour(say) { if (!say || trip) { const t = trip; trip = null; if (t) { flying = true; vel.set(0, 0, 0); if (t.say) t.say(-1, '', !!t.done); } return false; } if (!w.tour) return false; release(); anim = null; if (P.n) api.home(); trip = { text: w.tour.map(t => t[1]), stops: w.tour.map(t => stop(t[0])), say }; go(0); return true; },
+    next() { if (trip) { if (trip.i + 1 < trip.stops.length) go(trip.i + 1); else { trip.done = true; api.tour(null); } } },
     me, look, key, input, U, EYE, coarse, dist: () => dist(me), get flying() { return flying; }, get world() { return w; }, get P() { return P; }, get ema() { return ema; }, get scale() { return scale; }, get frames() { return frames; }, quality(v) { scale = v; cool = 1e9; size(); }, auto() { cool = 0; },
     /* d > 0: nearer, d < 0: farther, in steps. The visitor flies after a zoom. */
     zoom(d) { if (anim) return; api.tour(null); release(); if (!flying) vel.set(0, 0, 0); flying = true; zq = clamp(zq + d, -12, 12); },

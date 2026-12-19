@@ -1,12 +1,12 @@
 # Fractal atlas
 
-**Is it really a fractal? 100 everyday things, tested. 73 worlds to step inside.**
+**Step inside a fractal: 73 worlds in 3D to walk, fly and explore. [Start the grand tour →](https://az9713.github.io/fractal-atlas/worlds/#trail-grand)**
 
 **200 fractals and lookalikes you can play with: 100 research topics and 100 everyday ones, each with a live simulation, the real mathematics, an honest verdict, and what (if anything) it is used for.**
 
 [**Open the atlas →**](https://az9713.github.io/fractal-atlas/) &nbsp;·&nbsp; [Everyday wing](https://az9713.github.io/fractal-atlas/#everyday) &nbsp;·&nbsp; [All 200 plates](https://az9713.github.io/fractal-atlas/#index) &nbsp;·&nbsp; [Dimension ladder](https://az9713.github.io/fractal-atlas/#ladder) &nbsp;·&nbsp; [**3D fractal worlds**](https://az9713.github.io/fractal-atlas/worlds/)
 
-[![The home page: inside a Menger sponge, with the question Is it really a fractal?](assets/screens/home.jpg)](https://az9713.github.io/fractal-atlas/)
+[![The home page: inside a Menger sponge, with the words Step inside a fractal](assets/screens/home.jpg)](https://az9713.github.io/fractal-atlas/)
 
 Is cauliflower a fractal? Is a coastline? Your heartbeat, a crumpled paper ball, a coffee spill, a stock chart, lightning, a drop of ink in water? The atlas answers each question with a measurement you can run in your browser, and says plainly when the answer is "only partly" or "no".
 
@@ -18,9 +18,11 @@ The map on the home page is part of the idea. It is a fractal: ten discs in a ri
 
 Click a picture to enter that world in your browser. You need WebGL 2; there is nothing to install. Each world shows one plate. Some of them are not fractals, and the text in the world says so.
 
-**Guided tour:** press T (or the Tour button) in any world. The camera visits a few places, and short captions explain what you see. Any movement key stops the tour.
+**Tours from world to world:** [The grand tour](https://az9713.github.io/fractal-atlas/worlds/#trail-grand) (10 worlds, 8 minutes) · [Inside your body](https://az9713.github.io/fractal-atlas/worlds/#trail-body) · [From the sea to the stars](https://az9713.github.io/fractal-atlas/worlds/#trail-stars) · [Impossible buildings](https://az9713.github.io/fractal-atlas/worlds/#trail-buildings) · [As small as an ant](https://az9713.github.io/fractal-atlas/worlds/#trail-garden) · [Looks fractal. Is it?](https://az9713.github.io/fractal-atlas/worlds/#trail-myths) Stop at any point to explore, then go on. Or [go somewhere at random](https://az9713.github.io/fractal-atlas/worlds/#surprise).
 
-**Controls:** move with W A S D, look with the mouse, hold Shift to go faster, and press F to fly. Press G to hop on the shape: you then walk over every side of it, also upside down, and G lets go. Turn the mouse wheel, or press + and −, to zoom in and out. Press 1 to 6, or use the Speed slider, to change the speed of all movement. Press M to open or close the menu. Press L to copy a link to the place where you are, and B to count boxes. In the Menger sponge, press Z to become 3 times smaller and X to become larger again. On a touch screen, drag on the left half to move and on the right half to look.
+**Guided tour of one world:** press T (or the Tour button) in any world. The camera visits a few places, and short captions explain what you see. Any movement key stops the tour.
+
+**Controls:** move with W A S D, look with the mouse, hold Shift to go faster, and press F to fly. Press G to hop on the shape: you then walk over every side of it, also upside down, and G lets go. Turn the mouse wheel, or press + and −, to zoom in and out. Press 1 to 6, or use the Speed slider, to change the speed of all movement. Press M to open or close the menu. Press L to copy a link to the place where you are, B to count boxes, and P for a clean picture with a caption. In the Menger sponge, press Z to become 3 times smaller and X to become larger again. On a touch screen, drag on the left half to move and on the right half to look.
 
 ### New: step inside, share, and measure
 
@@ -563,7 +565,7 @@ The status of each everyday plate is its verdict; the status of each research pl
 - QA scripts (Playwright) check every plate for errors and frame rate, check that Play, Pause and every slider visibly change the picture, and walk the site the way a visitor would.
 - The planning, the case for each topic and the development log are in [`docs/`](docs/): [PLAN.md](docs/PLAN.md), [TOPICS.md](docs/TOPICS.md) and [JOURNEY.md](docs/JOURNEY.md).
 
-- `node source/artifact.mjs <new folder> [public address]` collects the 91 files that a Claude artifact needs: the atlas and the 3D worlds, without the standalone plates.
+- `node source/artifact.mjs <new folder> [public address]` collects the 92 files that a Claude artifact needs: the atlas and the 3D worlds, without the standalone plates.
 - Shared links keep their settings as letters, digits and hyphens (see [`worlds/link.js`](worlds/link.js)), because claude.ai passes on only those. Older links with `?` still open.
 
 ## Reading the plates

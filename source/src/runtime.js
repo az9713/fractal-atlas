@@ -367,17 +367,20 @@ function topicView(id, query) {
   const sim = mountSim(def, $('#simhost'), query); cleanup.push(() => sim.stop());
   window.scrollTo(0, 0);
 }
-const REPO = 'https://github.com/az9713/fractal-atlas', HOMEVIEW = '100,10,-6,1.5,0.06,1';   // the place in the sponge that assets/hero.jpg shows
+const REPO = 'https://github.com/az9713/fractal-atlas';
 function tally() { const n = k => Object.values(A.topics).filter(t => t.verdict && t.verdict.answer === k).length; return `Only ${n('yes')} get a plain yes: ${n('partly')} are partly fractal, ${n('no')} are not, and ${n('model')} are fractal only as a model.`; }
 function homeView() {
-  document.title = 'Is it really a fractal? | Fractal atlas';
+  document.title = 'Step inside a fractal | Fractal atlas'; const nw = Object.keys(A.WORLDS).length;
   app().innerHTML = `<main>
   <section class="open"><div>
-    <h1>Is it really a fractal?</h1>
-    <p>${NEVERY()} everyday things, tested: cauliflower, coastlines, crumpled paper, your own heartbeat. ${tally()}</p>
-    <p class="start"><a class="btn on" href="worlds/index.html#${Link.pack('menger-sponge', 'at=' + HOMEVIEW)}">Step inside a fractal</a> <a class="btn" href="#everyday">See the ${NEVERY()} verdicts</a></p>
+    <h1>Step inside a fractal</h1>
+    <p>${nw} worlds in 3D to walk, fly and explore. Free, in your browser, with nothing to install.</p>
+    <p class="start"><a class="btn on" href="worlds/index.html#trail-grand">Start the grand tour (${TRAILS[0].min} min)</a> <a class="btn" href="worlds/index.html">See all ${nw} worlds</a> <a class="btn" href="worlds/index.html#surprise">Surprise me</a></p>
   </div></section>
-  <h2 style="margin:28px 0 8px">Everyday things, in ${NWING()} rooms</h2>
+  <h2 style="margin:28px 0 12px">Guided tours in 3D</h2>
+  <div class="tours">${TRAILS.map(t => `<a href="worlds/index.html#trail-${t.id}"><img src="worlds/posters/${t.pic}.jpg" alt="" loading="lazy"><span><b>${esc(t.title)}</b>${esc(t.line)}</span><em>${t.w.length} worlds, ${t.min} min</em></a>`).join('')}</div>
+  <h2 style="margin:40px 0 8px">Is it really a fractal?</h2>
+  <p class="lede">${NEVERY()} everyday things, tested: cauliflower, coastlines, crumpled paper, your own heartbeat. ${tally()} <a href="#everyday">See the ${NEVERY()} verdicts</a></p>
   <div class="dgrid ten">${A.roster.filter(r => WING(r.d)).map(r => `<a class="dcell" href="#d${r.d}"><b><span class="dot" style="background:${hue(r.d)}"></span>${esc(r.name)}</b><span>${esc(r.blurb)}</span></a>`).join('')}</div>
   <section class="hero"><div class="fig" id="hero"></div><div>
     <h2 style="margin-top:0">${NALL()} fractals and lookalikes, on a map that is itself a fractal</h2>
@@ -527,7 +530,7 @@ function route() {
   cleanup.forEach(f => f()); cleanup = [];
   const raw = location.hash.slice(1), [h, query] = Link.unpack(raw);
   if (STAND) { topicView(STAND, query); return; }
-  if (h === 'worlds' || h === 'gallery' || Object.values(A.WORLDS).some(w => w[0] === h)) { location.replace('worlds/index.html#' + (h === 'worlds' ? '' : raw)); return; }   // one address for plates and worlds
+  if (h === 'worlds' || h === 'gallery' || h === 'surprise' || h.startsWith('trail-') || Object.values(A.WORLDS).some(w => w[0] === h)) { location.replace('worlds/index.html#' + (h === 'worlds' ? '' : raw)); return; }   // one address for plates and worlds
   let m;
   if (!h) homeView();
   else if ((m = h.match(/^d(\d+)$/))) domainView(+m[1]);
@@ -542,7 +545,7 @@ function route() {
 A.start = () => {
   const top = document.createElement('header'); top.className = 'top';
   top.innerHTML = STAND ? `<a class="brand" href="../index.html">Fractal atlas</a><a href="../index.html#everyday">Everyday</a><a href="../index.html#index">All plates</a>`
-    : `<a class="brand" href="#">Fractal atlas</a><button class="btn menu" aria-expanded="false" aria-controls="links">Menu</button><nav id="links"><a href="#everyday">Everyday</a><a href="worlds/index.html">3D worlds</a><a href="#index">All plates</a><a href="#ladder">Dimension ladder</a><a href="#about">About</a></nav>`;
+    : `<a class="brand" href="#">Fractal atlas</a><button class="btn menu" aria-expanded="false" aria-controls="links">Menu</button><nav id="links"><a href="worlds/index.html">3D worlds</a><a href="#everyday">Is it a fractal?</a><a href="#index">All plates</a><a href="#ladder">Dimension ladder</a><a href="#about">About</a></nav>`;
   const mb = top.querySelector('.menu'), open = v => { top.classList.toggle('open', v); mb.setAttribute('aria-expanded', v); }; if (mb) { mb.onclick = () => open(!top.classList.contains('open')); top.querySelector('nav').onclick = () => open(false); }
   document.body.prepend(top);
   window.addEventListener('hashchange', route); route();

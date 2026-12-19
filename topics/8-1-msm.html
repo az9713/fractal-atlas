@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Markov-switching multifractal volatility | Fractal atlas</title>
 <meta name="claude:search" content="Volatility as a product of many independent two-state switches whose switching rates form a geometric ladder, from minutes to years. Eight to ten components with only four parameters give fat tails, volatility clustering at every horizon and multifractal moment scaling, and the likelihood is exact. Plate 8.1 of an interactive fractal atlas, with a live simulation and sources."><meta name="description" content="Volatility as a product of many independent two-state switches whose switching rates form a geometric ladder, from minutes to years. Eight to ten components with only four parameters give fat tails, volatility clustering at every horizon and multifractal moment scaling, and the likelihood is exact. Plate 8.1 of an interactive fractal atlas, with a live simulation and sources."><link rel="artifact-thumbnail" href="../assets/share.jpg"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-16%20-16%2032%2032%22%3E%3Ccircle%20cx%3D%220.0%22%20cy%3D%22-11.6%22%20r%3D%223.6%22%20fill%3D%22hsl(0%2070%25%2050%25)%22%2F%3E%3Ccircle%20cx%3D%226.8%22%20cy%3D%22-9.4%22%20r%3D%223.6%22%20fill%3D%22hsl(36%2070%25%2050%25)%22%2F%3E%3Ccircle%20cx%3D%2211.0%22%20cy%3D%22-3.6%22%20r%3D%223.6%22%20fill%3D%22hsl(72%2070%25%2050%25)%22%2F%3E%3Ccircle%20cx%3D%2211.0%22%20cy%3D%223.6%22%20r%3D%223.6%22%20fill%3D%22hsl(108%2070%25%2050%25)%22%2F%3E%3Ccircle%20cx%3D%226.8%22%20cy%3D%229.4%22%20r%3D%223.6%22%20fill%3D%22hsl(144%2070%25%2050%25)%22%2F%3E%3Ccircle%20cx%3D%220.0%22%20cy%3D%2211.6%22%20r%3D%223.6%22%20fill%3D%22hsl(180%2070%25%2050%25)%22%2F%3E%3Ccircle%20cx%3D%22-6.8%22%20cy%3D%229.4%22%20r%3D%223.6%22%20fill%3D%22hsl(216%2070%25%2050%25)%22%2F%3E%3Ccircle%20cx%3D%22-11.0%22%20cy%3D%223.6%22%20r%3D%223.6%22%20fill%3D%22hsl(252%2070%25%2050%25)%22%2F%3E%3Ccircle%20cx%3D%22-11.0%22%20cy%3D%22-3.6%22%20r%3D%223.6%22%20fill%3D%22hsl(288%2070%25%2050%25)%22%2F%3E%3Ccircle%20cx%3D%22-6.8%22%20cy%3D%22-9.4%22%20r%3D%223.6%22%20fill%3D%22hsl(324%2070%25%2050%25)%22%2F%3E%3C%2Fsvg%3E">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Fractal atlas"><meta property="og:title" content="Markov-switching multifractal volatility | Fractal atlas"><meta property="og:description" content="Volatility as a product of many independent two-state switches whose switching rates form a geometric ladder, from minutes to years. Eight to ten components with only four parameters give fat tails, volatility clustering at every horizon and multifractal moment scaling, and the likelihood is exact. Plate 8.1 of an interactive fractal atlas, with a live simulation and sources."><meta property="og:url" content="https://az9713.github.io/fractal-atlas/topics/8-1-msm.html"><meta property="og:image" content="https://az9713.github.io/fractal-atlas/assets/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Inside a Menger sponge, with the words: Is it really a fractal?"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Fractal atlas"><meta property="og:title" content="Markov-switching multifractal volatility | Fractal atlas"><meta property="og:description" content="Volatility as a product of many independent two-state switches whose switching rates form a geometric ladder, from minutes to years. Eight to ten components with only four parameters give fat tails, volatility clustering at every horizon and multifractal moment scaling, and the likelihood is exact. Plate 8.1 of an interactive fractal atlas, with a live simulation and sources."><meta property="og:url" content="https://az9713.github.io/fractal-atlas/topics/8-1-msm.html"><meta property="og:image" content="https://az9713.github.io/fractal-atlas/assets/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Inside a Menger sponge, with the words: Step inside a fractal"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet"><style>/* VOICE: a scientific atlas plate, exact and quiet; the text is for a mathematician.
    IDEA: an engraved atlas whose own table of contents is an iterated function system.
    PICTURE: the decagonal necklace attractor (ratio sqrt5-2) that is the navigation itself; live simulations on every plate.
@@ -42,7 +42,7 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px) 80px}
 .fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .lede{font-size:19px;color:var(--ink)}
 .small{font-size:14px;color:var(--mute)}
-.start{margin:16px 0}
+.start{margin:16px 0;display:flex;flex-wrap:wrap;gap:10px}
 .lenses{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);font:600 15px var(--sans);text-decoration:none;cursor:pointer}
 .btn:hover,.btn:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
@@ -125,6 +125,9 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 .btn.menu{display:none}@media(max-width:760px){.btn.menu{display:inline-flex}}
 @media(min-width:1000px){.dgrid.ten{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(min-width:520px) and (max-width:999px){.dgrid.ten{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tours{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}@media(min-width:1000px){.tours{grid-template-columns:repeat(3,1fr)}}
+.tours a{position:relative;display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;color:#fff;text-decoration:none;background:#1e293b}.tours img{width:100%;height:100%;object-fit:cover;display:block}.tours a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tours span{position:absolute;inset:auto 0 0;padding:60px 16px 13px;font-size:16px;line-height:1.35;background:linear-gradient(to top,#0b1222f2 25%,#0b122299 65%,transparent)}.tours b{display:block;font:700 21px/1.2 var(--sans);margin-bottom:3px}.tours em{position:absolute;top:10px;right:10px;font:600 13px/1.3 var(--sans);background:#0b1222d9;border-radius:6px;padding:4px 9px}
 </style></head><body><div id="app"></div><script>window.ATLAS_WORLDS={"15.3":["gaudi","Stone trees that hold a roof"],"4.9":["lichtenberg","Spark frozen in plastic"],"17.1":["lightning","Lightning"],"16.1":["coral","Coral garden"],"16.2":["roots","Below a plant"],"6.2":["lung","Tree of air"],"10.5":["distributor","Pipes that reach everywhere"],"11.2":["trees","Leonardo's wood"],"11.3":["fern","Under a fern"],"11.7":["mycelium","The web under a mushroom"],"13.1":["neurons","Three nerve cells"],"20.4":["ink","A drop of ink"],"5.1":["colloids","Colloid clusters"],"5.2":["soot","Soot"],"7.6":["space-dust","Dust that makes planets"],"3.2":["dla","Grown by random walkers"],"5.3":["metal-trees","Forest of metal"],"20.8":["dust-bunny","Under the bed"],"18.10":["biofilm","City of bacteria"],"5.8":["gel","The moment of a gel"],"2.2":["mandelbox","Mandelbox"],"2.1":["quaternion-julia","Quaternion Julia set"],"10.7":["tetrabrot","Tetrabrot"],"15.1":["fractal-island","Fractal island"],"11.1":["cauliflower","Cauliflower mountain"],"6.7":["romanesco","Spiral of spirals"],"11.5":["lettuce","Waves on waves"],"11.8":["sunflower","Order that is not a fractal"],"11.9":["coneshell","Shell that computes"],"16.7":["ammonite","Frills of an ammonite"],"16.9":["nautilus","Rooms of a nautilus"],"6.8":["brain","Folds of a brain"],"13.3":["bone","Inside a bone"],"13.4":["tumour","Smooth or ragged"],"13.9":["gut","Canyon with fingers"],"13.2":["vessels","Inside an artery"],"14.1":["crumpled","Crumpled paper"],"14.5":["shatter","One second after the crash"],"14.7":["foam","Soap foam"],"5.9":["snowflake","Snow crystal"],"3.3":["percolation","The moment it connects"],"3.8":["ising","Magnet at its critical point"],"3.7":["identity","City of the sandpile"],"3.10":["kigami","Heat on a fractal"],"4.5":["fracton","Error with four corners"],"17.6":["soil","Water in soil"],"15.2":["temple","Tower of towers"],"15.10":["diffusers","Wall that scatters sound"],"17.10":["basalt","Columns by the sea"],"17.5":["cave","Cave with a lamp"],"11.6":["bread","Inside a loaf"],"16.6":["canopy","Gaps in the forest"],"7.3":["cloud","Fly through a cloud"],"7.5":["nebula","Where stars begin"],"12.8":["sandpile","Sand that falls by itself"],"16.4":["murmuration","Inside a flock"],"20.1":["baubles","Four mirror balls"],"20.2":["mirror-room","Between two mirrors"],"2.3":["cubic","Two critical points"],"5.6":["polymer","One long molecule"],"6.5":["globule","How DNA could fold"],"9.7":["hilbert","One road through every room"],"3.5":["walk-stairs","The walk that never returns"],"3.9":["levy","Flight with rare long jumps"],"1.4":["sphere-packing","Balls in every gap"],"1.5":["kleinian","Balls on a plane of symmetry"],"4.6":["anderson","An electron that cannot decide"],"4.8":["cascade","Storm of energy"],"7.2":["earthquakes","Under an earthquake zone"],"7.4":["cosmic-web","Map of the galaxies"],"12.10":["night-sky","Why the night is dark"],"14.8":["menger-sponge","Menger sponge"],"10.6":["hypersponge","Sponge from four dimensions"]};</script><script>window.ATLAS_STANDALONE="8.1";</script><script>/* The roster: 10 domains x 10 topics. Address d.t is literally an IFS address:
    topic t of domain d lives in disc f_d(f_t(D)) of the atlas's own attractor.
    "why" = the one-line justification for including the topic (see TOPICS.md). */
@@ -498,6 +501,17 @@ const Link = {
   url: h => (window.ATLAS_LINK || location.href.split('#')[0]) + '#' + h      // ATLAS_LINK: the public address, set by source/artifact.mjs, because a page inside claude.ai sees only the address of its frame
 };
 if (typeof module !== 'undefined') module.exports = Link;
+// Guided tours that go from world to world. #trail-body starts one, #trail-body-3 starts it at the third world.
+// min: minutes, from the captions of the worlds (test-trails.cjs checks it). pic: the world whose picture stands for the tour.
+const TRAILS = [
+  { id: 'grand', title: 'The grand tour', line: 'Ten worlds, from the inside of a sponge to the place where stars begin.', min: 8, pic: 'menger-sponge', w: ['menger-sponge', 'coral', 'cave', 'vessels', 'romanesco', 'murmuration', 'lightning', 'mandelbox', 'baubles', 'nebula'] },
+  { id: 'body', title: 'Inside your body', line: 'Breathe in, then follow the blood to nerves, bone and brain.', min: 5, pic: 'neurons', w: ['lung', 'vessels', 'neurons', 'bone', 'gut', 'brain'] },
+  { id: 'stars', title: 'From the sea to the stars', line: 'Start between corals and end among the galaxies.', min: 5, pic: 'nebula', w: ['coral', 'fractal-island', 'cloud', 'lightning', 'nebula', 'cosmic-web'] },
+  { id: 'buildings', title: 'Impossible buildings', line: 'Towers, halls and a house that needs a fourth dimension.', min: 5, pic: 'mandelbox', w: ['temple', 'gaudi', 'hypersponge', 'tetrabrot', 'mandelbox', 'mirror-room'] },
+  { id: 'garden', title: 'As small as an ant', line: 'Go under the soil, below a fern and up into the trees.', min: 5, pic: 'fern', w: ['roots', 'mycelium', 'fern', 'sunflower', 'trees', 'canopy'] },
+  { id: 'myths', title: 'Looks fractal. Is it?', line: 'Five famous shapes that are not fractals, and one that partly is.', min: 5, pic: 'nautilus', w: ['nautilus', 'sunflower', 'snowflake', 'basalt', 'mirror-room', 'cauliflower'] }
+];
+if (typeof module !== 'undefined') module.exports = TRAILS;
 /* Fractal Atlas runtime: registry, simulation engine, the self-similar navigation, lenses and docs.
    No external dependencies. Works as one file (index.html) or per topic (topics/d-t-slug.html). */
 (function(){
@@ -867,17 +881,20 @@ function topicView(id, query) {
   const sim = mountSim(def, $('#simhost'), query); cleanup.push(() => sim.stop());
   window.scrollTo(0, 0);
 }
-const REPO = 'https://github.com/az9713/fractal-atlas', HOMEVIEW = '100,10,-6,1.5,0.06,1';   // the place in the sponge that assets/hero.jpg shows
+const REPO = 'https://github.com/az9713/fractal-atlas';
 function tally() { const n = k => Object.values(A.topics).filter(t => t.verdict && t.verdict.answer === k).length; return `Only ${n('yes')} get a plain yes: ${n('partly')} are partly fractal, ${n('no')} are not, and ${n('model')} are fractal only as a model.`; }
 function homeView() {
-  document.title = 'Is it really a fractal? | Fractal atlas';
+  document.title = 'Step inside a fractal | Fractal atlas'; const nw = Object.keys(A.WORLDS).length;
   app().innerHTML = `<main>
   <section class="open"><div>
-    <h1>Is it really a fractal?</h1>
-    <p>${NEVERY()} everyday things, tested: cauliflower, coastlines, crumpled paper, your own heartbeat. ${tally()}</p>
-    <p class="start"><a class="btn on" href="worlds/index.html#${Link.pack('menger-sponge', 'at=' + HOMEVIEW)}">Step inside a fractal</a> <a class="btn" href="#everyday">See the ${NEVERY()} verdicts</a></p>
+    <h1>Step inside a fractal</h1>
+    <p>${nw} worlds in 3D to walk, fly and explore. Free, in your browser, with nothing to install.</p>
+    <p class="start"><a class="btn on" href="worlds/index.html#trail-grand">Start the grand tour (${TRAILS[0].min} min)</a> <a class="btn" href="worlds/index.html">See all ${nw} worlds</a> <a class="btn" href="worlds/index.html#surprise">Surprise me</a></p>
   </div></section>
-  <h2 style="margin:28px 0 8px">Everyday things, in ${NWING()} rooms</h2>
+  <h2 style="margin:28px 0 12px">Guided tours in 3D</h2>
+  <div class="tours">${TRAILS.map(t => `<a href="worlds/index.html#trail-${t.id}"><img src="worlds/posters/${t.pic}.jpg" alt="" loading="lazy"><span><b>${esc(t.title)}</b>${esc(t.line)}</span><em>${t.w.length} worlds, ${t.min} min</em></a>`).join('')}</div>
+  <h2 style="margin:40px 0 8px">Is it really a fractal?</h2>
+  <p class="lede">${NEVERY()} everyday things, tested: cauliflower, coastlines, crumpled paper, your own heartbeat. ${tally()} <a href="#everyday">See the ${NEVERY()} verdicts</a></p>
   <div class="dgrid ten">${A.roster.filter(r => WING(r.d)).map(r => `<a class="dcell" href="#d${r.d}"><b><span class="dot" style="background:${hue(r.d)}"></span>${esc(r.name)}</b><span>${esc(r.blurb)}</span></a>`).join('')}</div>
   <section class="hero"><div class="fig" id="hero"></div><div>
     <h2 style="margin-top:0">${NALL()} fractals and lookalikes, on a map that is itself a fractal</h2>
@@ -1027,7 +1044,7 @@ function route() {
   cleanup.forEach(f => f()); cleanup = [];
   const raw = location.hash.slice(1), [h, query] = Link.unpack(raw);
   if (STAND) { topicView(STAND, query); return; }
-  if (h === 'worlds' || h === 'gallery' || Object.values(A.WORLDS).some(w => w[0] === h)) { location.replace('worlds/index.html#' + (h === 'worlds' ? '' : raw)); return; }   // one address for plates and worlds
+  if (h === 'worlds' || h === 'gallery' || h === 'surprise' || h.startsWith('trail-') || Object.values(A.WORLDS).some(w => w[0] === h)) { location.replace('worlds/index.html#' + (h === 'worlds' ? '' : raw)); return; }   // one address for plates and worlds
   let m;
   if (!h) homeView();
   else if ((m = h.match(/^d(\d+)$/))) domainView(+m[1]);
@@ -1042,7 +1059,7 @@ function route() {
 A.start = () => {
   const top = document.createElement('header'); top.className = 'top';
   top.innerHTML = STAND ? `<a class="brand" href="../index.html">Fractal atlas</a><a href="../index.html#everyday">Everyday</a><a href="../index.html#index">All plates</a>`
-    : `<a class="brand" href="#">Fractal atlas</a><button class="btn menu" aria-expanded="false" aria-controls="links">Menu</button><nav id="links"><a href="#everyday">Everyday</a><a href="worlds/index.html">3D worlds</a><a href="#index">All plates</a><a href="#ladder">Dimension ladder</a><a href="#about">About</a></nav>`;
+    : `<a class="brand" href="#">Fractal atlas</a><button class="btn menu" aria-expanded="false" aria-controls="links">Menu</button><nav id="links"><a href="worlds/index.html">3D worlds</a><a href="#everyday">Is it a fractal?</a><a href="#index">All plates</a><a href="#ladder">Dimension ladder</a><a href="#about">About</a></nav>`;
   const mb = top.querySelector('.menu'), open = v => { top.classList.toggle('open', v); mb.setAttribute('aria-expanded', v); }; if (mb) { mb.onclick = () => open(!top.classList.contains('open')); top.querySelector('nav').onclick = () => open(false); }
   document.body.prepend(top);
   window.addEventListener('hashchange', route); route();
