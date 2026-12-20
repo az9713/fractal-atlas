@@ -140,7 +140,7 @@ WORLD({
 });
 
 WORLD({
-  id: 'earthquakes', title: 'Under an earthquake zone', plate: ['7.2', 't7-2', 'Earthquakes: Gutenberg–Richter and fractal clustering'], group: 'Earth and sky',
+  id: 'earthquakes', glide: true, title: 'Under an earthquake zone', plate: ['7.2', 't7-2', 'Earthquakes: Gutenberg–Richter and fractal clustering'], group: 'Earth and sky',
   line: 'Fly below the ground through years of earthquakes.',
   text: 'Each ball is the place where an earthquake started. A quake starts others near it, and each of those can start more. For each step up in magnitude there are about ten times fewer quakes. The places cluster: measured dimension about 2.2 for shallow quakes. The two fault planes here are my choice, not a real map.',
   P: { a: .85, seed: 11 }, controls: [{ n: 'Aftershock strength', k: 'a', min: 0, max: .95, st: .05, slow: true }, { b: 'New history', ...NEW }],

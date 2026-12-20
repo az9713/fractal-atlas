@@ -1,10 +1,74 @@
-/* A path through any world. planWalk finds a way with steps that a visitor can walk: from the front of the shape to its middle, out on the far side, and up to a lookout.
-   walks.js keeps the ways of all worlds as they open. A world that the visitor changed gets a new way from here. Metres; the points are at the feet. */
+/* The walk through a world. If the world has a surface, the way goes on the shape itself; nothing is added to it. The walker has the size that suits the shape: a small one for a coral branch, a person for a stair.
+   planWalk finds a way, layWalk gives the engine places on it. walks.js keeps the ways of all worlds as they open; a world that the visitor changed gets a new way from here. Metres. */
+const WALKER = {                                                  // height of the walker in each world, from the thickness of its parts. Others: 1.7 m
+  trees: .25, lichtenberg: .25, lightning: .25, coral: .4, roots: .2, lung: 1, distributor: .9, fern: .3, mycelium: .15, neurons: .12, ink: 1.4, colloids: .6, soot: .7, 'space-dust': .7, dla: .5, 'metal-trees': .5, 'dust-bunny': .8, biofilm: .4, gel: .6,
+  cauliflower: 1.2, romanesco: .6, lettuce: .6, sunflower: .5, coneshell: 1.2, ammonite: 1, nautilus: 1.2, brain: .8, bone: .8, tumour: .8, gut: .8, vessels: 1.2, crumpled: .8, shatter: .5, foam: .35, snowflake: .6, percolation: 1.2, ising: 1.2, kigami: .5, fracton: 1, soil: 1,
+  diffusers: 1, cave: 1, bread: 1, canopy: .6, cubic: 1.2, polymer: .45, globule: 1, hilbert: 1, levy: .15, 'sphere-packing': 1.2, kleinian: 1.2, hypersponge: 1.2, mandelbox: 1, anderson: 1, 'quaternion-julia': 1, tetrabrot: .8
+};
+const WALK_ON = { mycelium: p => p[1] < 5, bread: (p, w) => Math.abs(p[2]) < 31 && Math.abs(p[0]) < 64 && p[1] < 52 && p[1] > -58 };   // the part of the shape to walk on: the web and not the cap, the holes and not the crust
+const walkTall = w => WALKER[w.id] || 1.7, walkPace = tall => 3.2 * (tall / 1.7) ** .75;   // metres in one second
+/* kind: 's' on the shape, 'g' on the ground of a landscape, 'a' through a world that has no surface to stand on (points, clouds, separate parts) */
+function planWalk(E) {
+  const w = E.world; if (w.height || w.floor) { const p = w.floor ? w.floor(E.P) : planAir(E); return p && { k: 'g', p }; } const s = w.glide ? null : planSkin(E, walkTall(w)); if (s) return { k: 's', p: s }; const p = planAir(E); return p && { k: 'a', p };
+}
+/* ---------- on the shape ---------- The way goes on the surface itself: along a branch, over a block, across a fold. Nothing is added to the shape. */
+function skin(E, k) {                                                // tools for points on the surface
+  const GAP = .3 * k, at = (p, n, k) => n ? E.at(p[0] + n[0] * k, p[1] + n[1] * k, p[2] + n[2] * k) : E.at(p[0], p[1], p[2]), unit = v => { const l = Math.hypot(...v); return l > 1e-9 ? v.map(x => x / l) : null; };
+  const normal = (p, e) => unit([E.at(p[0] + e, p[1], p[2]) - E.at(p[0] - e, p[1], p[2]), E.at(p[0], p[1] + e, p[2]) - E.at(p[0], p[1] - e, p[2]), E.at(p[0], p[1], p[2] + e) - E.at(p[0], p[1], p[2] - e)]);
+  const land = (p, n = 3) => { let m = null; for (let i = 0; i < n; i++) { const d = at(p); if (m && Math.abs(d - GAP) < .04 * k) return m; m = normal(p, Math.max(.12 * k, .02)); if (!m) return null; const g = Math.max(-.5 * k, Math.min(.5 * k, GAP - d)); for (let j = 0; j < 3; j++) p[j] += m[j] * g; } return Math.abs(at(p) - GAP) < .09 * k ? m : null; };   // moves p to the surface; gives its normal
+  return { GAP, at, unit, normal, land };
+}
+function planSkin(E, tall, max = 7000) {
+  const w = E.world; if (!w.de || w.height) return null; const k1 = tall / 1.7, { GAP, at, unit, land, normal } = skin(E, k1), pace = walkPace(tall), small = w.shrink && E.P.n > .5, B = E.box(), me = small ? E.me.toArray() : E.home0, R = Math.min(B.R, small ? 70 : 150), S = Math.min(Math.max(R / 45, .9), 2.8) * Math.min(1, k1 ** .4), sub = Math.max(1, Math.round(S / (.6 * k1 ** .7))), cell = S * .62;
+  const ok = p => (!part || part(p, w)) && Math.hypot(p[0], p[2]) < w.range * .97 && p[1] - E.floorAt(p[0], p[2]) > .3 + .6 * k1 && (!small || Math.hypot(p[0] - me[0], p[1] - me[1], p[2] - me[2]) < R) && !(w.inside && p.some((x, k) => x < w.lo[k] + .5 || x > w.hi[k] - .5));
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], key = (p, n) => { const a = n.map(Math.abs), k = a[0] > a[1] && a[0] > a[2] ? 0 : a[1] > a[2] ? 1 : 2; return Math.round(p[0] / cell) + ',' + Math.round(p[1] / cell) + ',' + Math.round(p[2] / cell) + ',' + (2 * k + (n[k] > 0)); };
+  const free = (p, n) => { const u = unit([n[0], n[1] + .6, n[2]]) || n; return at(p, u, 5 * k1) > 2.6 * k1 && at(p, u, 12 * k1) > 4 * k1; }, sky = (p, n) => { if (!free(p, n)) return false; const u = unit([n[0], n[1] + .6, n[2]]) || n; for (let t = 1.4 * k1, i = 0; t < R * .8 && i < 60; i++) { const d = at(p, u, t); if (d < .3 * k1) return false; t += Math.max(d, .2 * k1); } return true; }, part = WALK_ON[w.id];   // open space above the walker
+  const toll = (p, n) => { const u = unit([n[0], n[1] + .6, n[2]]) || n, r = at(p, u, 1.4 * k1) / k1; return (w.inside || free(p, n) ? 1 : 1.7) + (n[1] > .55 ? 0 : (.55 - n[1]) * 2.6) + (r < .25 ? 5 : r < .6 ? 1.5 : 0); };   // the top side is cheap, below and narrow places are not
+  const line = (a, b) => { const z = Math.ceil(Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) / (.08 * k1)); for (let j = 1; j < z; j++) { const t = j / z; if (E.at(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t) < .12 * k1) return false; } return true; };
+  const pass = (a, m, b, n) => line(a, b) || [1, .5].some(h => { const c = a.map((x, j) => x + m[j] * k1 * h), d = b.map((x, j) => x + n[j] * k1 * h); return line(a, c) && line(c, d) && line(d, b); });   // feet or body get from a to b: not through a thin sheet
+  const heap = () => { const H = []; return { get n() { return H.length; }, put(x) { let i = H.push(x) - 1; while (i) { const p = (i - 1) >> 1; if (H[p][0] <= x[0]) break; H[i] = H[p]; i = p; } H[i] = x; }, take() { const r = H[0], x = H.pop(); if (H.length) { let i = 0; for (;;) { let k = 2 * i + 1; if (k >= H.length) break; if (k + 1 < H.length && H[k + 1][0] < H[k][0]) k++; if (H[k][0] >= x[0]) break; H[i] = H[k]; i = k; } H[i] = x; } return r; } }; };
+  function grow(p0, n0) {                                         // all places that feet can reach from p0
+    const V = [], add = (p, n) => { const i = V.length; V.push({ p, n, c: toll(p, n), e: [], d: 1e9, f: null }); return i; }, map = new Map(), H = heap(); const i0 = add(p0, n0); map.set(key(p0, n0), i0); V[i0].d = 0; H.put([0, i0]);
+    while (H.n && V.length < max) {
+      const [g, i] = H.take(), v = V[i]; if (v.f || g > v.d) continue; v.f = true; const a = unit(cross(v.n, Math.abs(v.n[1]) < .9 ? [0, 1, 0] : [1, 0, 0])), b = cross(v.n, a);
+      for (let k = 0; k < 8; k++) {
+        const t = k * Math.PI / 4; let q = v.p.slice(), n = v.n, mid = [], u = a.map((x, j) => x * Math.cos(t) + b[j] * Math.sin(t)), good = true;
+        for (let s = 0; s < sub && good; s++) { const o = q.slice(), n0 = n; for (let j = 0; j < 3; j++) q[j] += u[j] * S / sub; n = land(q); if (!n || !pass(o, n0, q, n)) { good = false; break; } const m = q.map((x, j) => x - o[j]), l = Math.hypot(...m); if (l < .25 * S / sub || l > 1.8 * S / sub) { good = false; break; } const z = u.reduce((x, y, j) => x + y * n[j], 0), y = unit(u.map((x, j) => x - n[j] * z)); if (!y) good = false; else u = y; mid.push(q.slice()); }
+        if (!good || !ok(q)) continue; const c = key(q, n); let j = map.get(c); if (j === undefined) { j = add(q, n); map.set(c, j); } if (j === i || V[j].n.reduce((x, y, k) => x + y * n[k], 0) < .2 || V[j].p !== q && !pass(q, n, V[j].p, V[j].n)) continue; if (V[j].p === q) mid.pop();
+        const l = Math.hypot(...V[j].p.map((x, k) => x - v.p[k])), m = l * (v.c + V[j].c) / 2; v.e.push([j, m, mid]); V[j].e.push([i, m, mid.slice().reverse()]); if (g + m < V[j].d) { V[j].d = g + m; H.put([g + m, j]); }
+      }
+    }
+    return V;
+  }
+  function reach(V, s, used) { const D = new Float64Array(V.length).fill(1e9), P = new Int32Array(V.length).fill(-1), H = heap(); D[s] = 0; H.put([0, s]); while (H.n) { const [g, i] = H.take(); if (g > D[i]) continue; for (const [j, m] of V[i].e) { const d = g + m * (used && used[j] ? 3.5 : 1); if (d < D[j]) { D[j] = d; P[j] = i; H.put([d, j]); } } } return { D, to: j => { const l = []; for (; j >= 0; j = P[j]) l.push(j); return l.reverse(); } }; }
+  /* places to begin: what a visitor sees from the front and from above */
+  const seeds = [], shoot = (o, d) => { let t = 0; for (let i = 0; i < 160 && t < R * 5; i++) { const p = o.map((x, k) => x + d[k] * t), e = at(p); if (e < GAP + .05 * k1) { const n = land(p, 8); if (n && ok(p)) seeds.push([p, n]); return; } t += Math.max(e - GAP, .04 * k1); } };
+  if (small || w.inside) for (let i = 0; i < 24; i++) { const y = i < 6 ? -1 : 1 - 2 * (i + .5) / 24, r = Math.sqrt(1 - y * y), a = i * 2.4; shoot(me, i < 6 ? unit([Math.cos(i) * .4 * (i > 0), -1, Math.sin(i) * .4 * (i > 0)]) : [r * Math.cos(a), y, r * Math.sin(a)]); }
+  else { for (let i = 0; i < 40; i++) { const r = Math.sqrt((i + .3) / 40) * .85, a = i * 2.4; shoot([B.c[0] + B.e[0] * r * Math.cos(a), B.c[1] + B.e[1] + 5, B.c[2] + B.e[2] * r * Math.sin(a)], [0, -1, 0]); } for (let i = 0; i < 12; i++) { const a = i * 2.4, r = Math.sqrt(i / 12) * .6, t = [B.c[0] + B.e[0] * r * Math.cos(a), B.c[1] + B.e[1] * r * Math.sin(a), B.c[2]]; shoot(me, unit(t.map((x, k) => x - me[k]))); } }
+  let V = null, tries = 0; const inside = (U, p) => U.some(v => Math.hypot(v.p[0] - p[0], v.p[1] - p[1], v.p[2] - p[2]) < S * 1.2);
+  const seen = []; for (const [p, n] of seeds) { if (tries >= 16 || V && V.length >= max * .6) break; if (seen.some(U => inside(U, p))) continue; tries++; const U = grow(p, n); seen.push(U); if (!V || U.length > V.length) V = U; }
+  if (!V || V.length < 25) return null;
+  /* the way: from a far part, over another far part, to the highest place */
+  const want = Math.min(pace * 130, 3.4 * R), high = (b => { V.forEach((v, i) => { const s = v.p[1] - v.c * R * .12 + (v.n[1] > .5 ? 0 : -R) - (w.inside || sky(v.p, v.n) ? 0 : R * .35); if (s > b[0]) b = [s, i]; }); return b[1]; })([-1e9, 0]), T = reach(V, high);
+  let s = high, m = -1; for (const open of [true, false]) { if (m > Math.min(want * .5, pace * 25)) break; V.forEach((v, i) => { const d = T.D[i], z = d < want * 1.4 ? d : want * 2.8 - d; if (d < 1e9 && v.n[1] > .3 && z > m && (!open || w.inside || sky(v.p, v.n))) { m = z; s = i; } }); if (m < 0) V.forEach((v, i) => { if (T.D[i] < 1e9 && T.D[i] < want * 1.5 && T.D[i] > m) { m = T.D[i]; s = i; } }); } const A = reach(V, s), len = l => { let x = 0; for (let i = 1; i < l.length; i++) x += Math.hypot(...V[l[i]].p.map((y, k) => y - V[l[i - 1]].p[k])); return x; };
+  let best = T.to(s).reverse(), top = Math.min(len(best), want); const r = RNG(5); for (let i = 0; i < 160; i++) { const v = r() * V.length | 0; if (!(A.D[v] < 1e9)) continue; const a = A.to(v), b = T.to(v).reverse(), q = new Set(a); let twice = 0; for (const x of b) if (q.has(x)) twice++; const l = len(a) + len(b), z = Math.min(l, want) - Math.max(0, l - want) * .6 - twice * S * 3; if (z > top) { top = z; best = [...a, ...b.slice(1)]; } }
+  let P = []; best.forEach((i, x) => { const e = x && V[best[x - 1]].e.filter(e => e[0] === i).sort((a, b) => a[1] - b[1])[0]; if (e) P.push(...e[2].map(q => q.slice())); P.push(V[i].p.slice()); });   // with the places between: a straight line could go through the shape
+  /* pull it straight, but stay on the surface */
+  const nose = p => normal(p, Math.max(.12 * k1, .02)) || [0, 1, 0], to = (a, b) => line(a, b) || pass(a, nose(a), b, nose(b));
+  const gap = .7 * k1 ** .7, fine = L => { const o = [L[0]]; for (let i = 1; i < L.length; i++) { const a = L[i - 1], b = L[i], n = Math.max(1, Math.round(Math.hypot(...a.map((x, k) => x - b[k])) / gap)); for (let j = 1; j <= n; j++) { const q = a.map((x, k) => x + (b[k] - x) * j / n); if (j === n || land(q, 6) && to(o[o.length - 1], q) && to(q, b)) o.push(q); } } return o; };
+  P = fine(P); for (let n = 0; n < 60; n++) for (let i = 1; i < P.length - 1; i++) { const a = P[i - 1], b = P[i + 1], q = P[i].map((x, k) => x * .3 + (a[k] + b[k]) * .35), o = P[i]; if (Math.hypot(...a.map((x, k) => x - b[k])) < .7 * gap && P.length > 60 && to(a, b)) { P.splice(i, 1); i--; continue; } if (land(q, 2) && Math.hypot(...q.map((x, k) => x - o[k])) < .85 * gap && (to(a, q) && to(q, b) || !(to(a, o) && to(o, b)))) P[i] = q; }
+  P = fine(P); if (!w.inside) {                                    // end where the view is wide: the best place of the last part
+    const wide = p => { const n = nose(p), u = unit([n[0], n[1] + .45, n[2]]) || n, e = p.map((x, j) => x + u[j] * 1.2 * k1), a = unit(cross(u, Math.abs(u[1]) < .9 ? [0, 1, 0] : [1, 0, 0])), b = cross(u, a), far = R * .4; let s = 0; for (let i = 0; i < 16; i++) { const c = Math.cos(i * Math.PI / 8), z = Math.sin(i * Math.PI / 8), d = a.map((x, j) => x * c + b[j] * z - u[j] * .1); let l = 0; for (let t = 0; t < 60 && l < far; t++) { const h = E.at(e[0] + d[0] * l, e[1] + d[1] * l, e[2] + d[2] * l); if (h < .08 * k1) break; l += h; } s += Math.min(l, far) / far; } return s; };
+    const from = Math.floor(P.length * .86), st = Math.max(1, Math.round((P.length - from) / 24)); let m = wide(P[P.length - 1]) + 1, z = P.length - 1; for (let i = P.length - 1 - st; i >= from; i -= st) { const s = wide(P[i]); if (s > m) { m = s; z = i; } } P.length = z + 1;
+  }
+  return Object.assign(P, { nodes: V.length, tries, S });
+}
+/* ---------- through a world without a surface, or on a landscape ---------- */
 const WALK_EYE = 1.7;
 function walkRoom(E, c) {                                          // is there room for a visitor whose feet are at x, y, z?
   const low = Math.min(c, 1) * .6; return (x, y, z) => E.at(x, y + WALK_EYE, z) >= c && E.at(x, y + .4, z) >= low;
 }
-function planWalk(E) {
+function planAir(E) {
   const w = E.world, small = w.shrink && E.P.n > .5, B = small ? { c: E.box().c.map((x, k) => { const e = E.box().e[k], m = E.me.toArray()[k]; return Math.min(Math.max(m, x - e), x + e); }), e: [75, 50, 75], R: 95 } : E.box(), me = small ? E.me.toArray() : E.home0, R = Math.min(B.R, 150), ground = !w.flyOnly && !w.climb && !!(w.height || w.ground && !w.ground.cloud), h = w.inside ? w.inside : ground ? Math.min(Math.max(R / 48, .4), 3) : Math.min(Math.max(R / (w.de ? 26 : 17), .5), w.de ? 5 : 8), v = h * .35, c = B.c.slice(), e = B.e.map(x => Math.min(x, 160)), M = R * .22 + 4;
   const inBox = me.every((x, k) => Math.abs(x - c[k]) <= e[k] + (k === 1 ? 4 : 0)), top = ground ? 1 : Math.ceil((2 * e[1] + M * 1.4) / v), x0 = c[0] - e[0] - M, z0 = c[2] - e[2] - M, y0 = c[1] - e[1] - M * .5, nx = Math.ceil((2 * e[0] + 2 * M) / h) + 1, nz = Math.ceil((2 * e[2] + 2 * M) / h) + 1, N = nx * nz * top;
   const pos = i => { const a = i % nx, b = Math.floor(i / nx) % nz, x = x0 + a * h, z = z0 + b * h; return [x, ground ? E.floorAt(x, z) : y0 + Math.floor(i / nx / nz) * v, z]; };
@@ -62,9 +126,35 @@ function thin(P, e) {                                              // drop the p
   const a = P[0], b = P[P.length - 1], l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) || 1; let m = 0, n = 0; for (let i = 1; i < P.length - 1; i++) { const t = Math.min(1, Math.max(0, ((P[i][0] - a[0]) * (b[0] - a[0]) + (P[i][1] - a[1]) * (b[1] - a[1]) + (P[i][2] - a[2]) * (b[2] - a[2])) / l / l)), d = Math.hypot(...P[i].map((x, k) => x - a[k] - (b[k] - a[k]) * t)); if (d > m) { m = d; n = i; } }
   return m > e ? [...thin(P.slice(0, n + 1), e), ...thin(P.slice(n), e).slice(1)] : [a, b];
 }
-/* Steps of equal length along the line: what engine.js needs to walk. Null if the shape is in the way. */
-function layWalk(E, line) {
-  if (!line || line.length < 2) return null; const w = E.world, S = Math.min(Math.max(Math.min(E.box().R, 150) / 45, .7), w.inside ? 1.4 : 2.6), L = [0]; for (let i = 1; i < line.length; i++) L.push(L[i - 1] + Math.hypot(line[i][0] - line[i - 1][0], line[i][2] - line[i - 1][2]));
-  const n = Math.max(8, Math.round(L[L.length - 1] / S)), size = L[L.length - 1] / n, p = []; for (let i = 0, k = 0; i <= n; i++) { const l = i * size; while (k < L.length - 2 && L[k + 1] < l) k++; const t = (l - L[k]) / (L[k + 1] - L[k] || 1), q = line[k].map((x, j) => x + (line[k + 1][j] - x) * t); if (w.height) q[1] = E.floorAt(q[0], q[2]); p.push(q); }
-  const free = p.every(q => E.at(q[0], q[1] + WALK_EYE, q[2]) > (w.inside ? .3 : .5)); return { n, size, flat: size * .12, at: i => p[i], free, laid: true };
+/* Places at equal distances along a way: the feet, and the direction that is "up" there. Null if the way is not on the shape any more. */
+function layWalk(E, way) {
+  if (!way || way.p.length < 2) return null; const w = E.world, tall = way.k === 'a' ? 1.7 : walkTall(w), k = tall / 1.7, on = way.k === 's',  step = .4 * k ** .7 * (on ? 1 : 2), { GAP, unit, normal, land } = skin(E, k); let p = [], bad = 0;
+  const bend = (a, b, n) => { if (n > 4 || Math.hypot(...a.map((x, j) => x - b[j])) < step * 1.3) return; const m = a.map((x, j) => (x + b[j]) / 2), o = m.slice(); if (!land(m, 8) || Math.hypot(...m.map((x, j) => x - o[j])) > 2.5 * step || Math.min(...[a, b].map(q => Math.hypot(...q.map((x, j) => x - m[j])))) < step * .2) return; bend(a, m, n + 1); p.push(m); bend(m, b, n + 1); };   // a corner: more places, so that the way goes around it
+  for (let i = 0; i < way.p.length; i++) { const a = way.p[Math.max(i - 1, 0)], b = way.p[i], n = i ? Math.max(1, Math.round(Math.hypot(...a.map((x, j) => x - b[j])) / step)) : 1; for (let j = 1; j <= n; j++) { const q = a.map((x, c) => x + (b[c] - x) * j / n); if (on && !land(q, 5)) { bad++; continue; } if (way.k === 'g') q[1] = E.floorAt(q[0], q[2]) + GAP; if (on && p.length) bend(p[p.length - 1], q, 0); p.push(q); } }
+  if (bad > p.length * .05 || p.length < 8) return null; const L = [0]; for (let i = 1; i < p.length; i++) L.push(L[i - 1] + Math.hypot(...p[i].map((x, j) => x - p[i - 1][j])));
+  const m = p.length - 1; let length = L[m], n = on ? Math.ceil(length / step * 1.6) : m; const hops = new Set(), pace = way.k === 'a' ? Math.min(8, Math.max(2.5, length / 75)) : Math.min(walkPace(tall), length / (way.k === 'g' ? 12 : 30)), r = Math.max(1, Math.round(pace * 1.6 / (length / n))); { const e = []; for (let i = 0, j = 0; i <= n; i++) { const l = length * i / n; while (j < m - 1 && L[j + 1] < l) j++; const t = (l - L[j]) / (L[j + 1] - L[j] || 1); const q = p[j].map((x, c) => x + (p[j + 1][c] - x) * t); if (on) { const o = q.slice(); if (!land(q, 8) || Math.hypot(...q.map((x, c) => x - o[c])) > step) { const b = p[t < .5 ? j : j + 1]; for (let c = 0; c < 3; c++) q[c] = b[c]; } } e.push(q); } p = e; }   // equal distances: an even pace
+  const clear = (a, b) => { const z = Math.ceil(Math.hypot(...a.map((x, c) => x - b[c])) / (.08 * k)); for (let j = 1; j < z; j++) if (E.at(...a.map((x, c) => x + (b[c] - x) * j / z)) < .12 * k) return false; return true; };
+  const around = (a, b) => {                                       // the shape is between two places: a short way around its edge, through free space (A*)
+    if (clear(a, b)) return [a, b]; const h = .22 * k, l = Math.hypot(...a.map((x, c) => x - b[c])), lim = l + 6 * k, pos = q => q.map((x, c) => a[c] + x * h), left = q => Math.hypot(...pos(q).map((x, c) => x - b[c])) / h, G = new Map([['0,0,0', [0, null, [0, 0, 0]]]]), Q = [[left([0, 0, 0]), '0,0,0']];
+    for (let n = 0; Q.length && n < 3000; n++) {
+      let m = 0; const r = Q[0], x = Q.pop(); if (Q.length) { for (;;) { let c = 2 * m + 1; if (c >= Q.length) break; if (c + 1 < Q.length && Q[c + 1][0] < Q[c][0]) c++; if (Q[c][0] >= x[0]) break; Q[m] = Q[c]; m = c; } Q[m] = x; }
+      const v = G.get(r[1]); if (v[3]) continue; v[3] = true; if (left(v[2]) < 2.5 && clear(pos(v[2]), b)) { let o = [b]; for (let u = v; u; u = u[1]) o.push(pos(u[2])); o.reverse(); const w = [o[0]]; for (let i = 0; i < o.length - 1;) { let j = o.length - 1; while (j > i + 1 && !clear(o[i], o[j])) j--; w.push(o[j]); i = j; } return w; }
+      for (let i = 0; i < 27; i++) { if (i === 13) continue; const d = [i % 3 - 1, (i / 3 | 0) % 3 - 1, (i / 9 | 0) - 1], q = v[2].map((x, c) => x + d[c]), y = q.join(), f = G.get(y); if (f && f[3]) continue; const p = pos(q); if (!f && (E.at(...p) < .17 * k || Math.hypot(...p.map((x, c) => x - a[c])) > lim)) continue; const g = v[0] + Math.hypot(...d); if (f && f[0] <= g) continue; G.set(y, [g, v, q]); let t = Q.push([g + left(q), y]) - 1; while (t) { const u = (t - 1) >> 1; if (Q[u][0] <= Q[t][0]) break; [Q[u], Q[t]] = [Q[t], Q[u]]; t = u; } }
+    }
+    const na = normal(a, .12 * k), nb = normal(b, .12 * k); if (na && nb) for (const t of [1, .5, 2]) { const w = [a, a.map((x, c) => x + na[c] * k * t), b.map((x, c) => x + nb[c] * k * t), b]; if (clear(w[0], w[1]) && clear(w[1], w[2]) && clear(w[2], b)) return w; }   // up, across and down
+    return null;
+  };
+  if (on) {                                                       // a ledge or a narrow gap: one stride over it, which takes its time. A place on the wrong side of a thin sheet is left out
+    const g = length / n, e = [p[0]]; length = 0;
+    for (let i = 1, a = p[0]; i <= n; i++) {
+      let w = [a, p[i]]; if (Math.hypot(...a.map((x, c) => x - p[i][c])) > 1.5 * g && !clear(a, p[i])) {
+        let t = i + 1; while (t <= Math.min(n, i + 16) && !clear(a, p[t])) t++; if (t <= Math.min(n, i + 16)) { i = t; w = [a, p[i]]; } else { let o = null; for (const t of [0, 3, 8, 16]) if (i + t <= n && (o = around(a, p[i + t]))) { i += t; break; } if (o) w = o; else if (i > n * .85) break; }
+      }
+      for (let t = 1; t < w.length; t++) { const u = w[t - 1], v = w[t], l = Math.hypot(...u.map((x, c) => x - v[c])), z = l > 1.5 * g ? Math.round(l / g) : 1; length += l; for (let j = 1; j <= z; j++) { if (t < w.length - 1 || j < z) hops.add(e.length); e.push(u.map((x, c) => x + (v[c] - x) * j / z)); } } a = p[i];
+    }
+    p = e; n = p.length - 1;
+  }
+
+  const raw = p.map(q => on && normal(q, Math.max(.25 * k, .03)) || [0, 1, 0]), up = p.map((_, i) => { const s = [0, .45, 0]; let m = 0; for (let j = -2 * r; j <= 2 * r; j++) { const c = raw[Math.min(n, Math.max(0, i + j))], f = Math.exp(-((j / r) ** 2)); m += f; for (let x = 0; x < 3; x++) s[x] += c[x] * f; } s[1] += .45 * (m - 1); return unit(s) || [0, 1, 0]; });   // the mean over about one second, a little nearer to the real "up": a calm view
+  return { n, hops, size: length / n, length, pace, tall, kind: way.k, laid: true, at: i => p[i], up: i => up[i] };
 }

@@ -62,7 +62,6 @@ vec3 plain(vec3 p,vec3 d,float t,float unit){                       // the groun
   return c;
 }
 float glass(vec2 p,float a,float u){ vec2 m=p*u, g=abs(fract(m/3.)-.5); float w=px*a/3.+.008; return smoothstep(.5-w*1.5,.5-w*.5,max(g.x,g.y))*(1.-smoothstep(10.,120.,a)); }
-void put(float m){ gl_FragDepthEXT=m>1e8?1.:clamp(1.00002-.100002*length(vD)/max(m,.1),0.,1.); }   // real depth for a distance m in metres along the ray, so that stones behind a wall stay hidden
 ${w.main || `void main(){
   vec3 d=normalize(vD), o=eye, c; float u=unit, zk=fract(zoom), ua=u/pow(3.,zk), tg=1e9, tGlass=1e9, st; vec4 tr; bool cloud=gFoot<-.5;
   if(gY>-1e5&&d.y<-1e-5){ tg=(gY-o.y)/d.y; if(tg<0.) tg=1e9; else { vec2 f=abs((o+d*tg).xz); if(max(f.x,f.y)<gFoot){ tGlass=tg; tg=1e9; } } }
@@ -73,7 +72,7 @@ ${w.main || `void main(){
     else { c=plain(p,d,tg,ua); if(zk>0.) c=mix(c,plain(p,d,tg,ua*3.),zk); c=fin(c,tg*u,d); } }   // while the size changes, blend the two textures
   else if(d.y<0.&&gFoot>0.) c=fin(skyC*.06,20.,d); else c=fin(skyFull(d),0.,d);
   if(tGlass<1e8&&(t<0.||tGlass<t)){ vec2 m=(o+d*tGlass).xz; float a=tGlass*u, l=mix(glass(m,a,ua),glass(m,a,ua*3.),zk), f=pow(1.+d.y,4.); c=mix(c,vec3(.72,.95,.92),.05+.28*l+.2*f); }
-  gl_FragColor=vec4(c,1.); put(t>0.?t*u:tg<1e8&&!cloud?tg*u:1e9);
+  gl_FragColor=vec4(c,1.);
 }`}`;
 
 const filmTime = text => Math.max(6, 2.4 + text.split(' ').length * .36);   // seconds for one shot of a film: time to read its caption
@@ -110,29 +109,22 @@ function Engine(canvas) {
   const down = (...k) => k.some(c => key[c]) ? 1 : 0;
   /* ---------- on a path ---------- A world with w.path = { n, at(i), flat, size } is walked from place to place: the visitor cannot fall, one short press is one step, and the view turns with the path.
      flat: half the length of the flat part of a step; size: from one step to the next. Between two steps the way follows a curve, so a corner is round. The steps that were visited glow. */
-  let rail = null, Q = null, pend = null;                          // Q: the path in use. w.path belongs to the world; another world gets one from walks.js or walk.js when the visitor asks for it (Q.laid), and then rail.live tells if the visitor is on it
+  let rail = null, Q = null, pend = null;                          // Q: the way in use. w.path, with steps, belongs to the world; another world gets a way on its surface from walks.js or walk.js when the visitor asks for it (Q.laid), and then rail.live tells if the visitor is on it
   const placeAt = s => {
-    const q = Q, i = clamp(Math.round(s), 0, q.n), t = s - i, c = q.at(i), m = j => { const o = q.at(clamp(j, 0, q.n)); return [(o[0] + c[0]) / 2, (o[2] + c[2]) / 2]; }, a = m(i - 1), b = m(i + 1), u = t + .5, f = k => { const ck = c[k * 2]; return i === 0 || i === q.n ? mix(ck, (t < 0 ? a : b)[k], Math.abs(t) * 2) : (1 - u) ** 2 * a[k] + 2 * u * (1 - u) * ck + u * u * b[k]; };
+    const q = Q; if (q.laid) { const i = Math.min(Math.floor(s), q.n - 1), a = q.at(i), b = q.at(i + 1); return a.map((x, k) => mix(x, b[k], s - i)); } const i = clamp(Math.round(s), 0, q.n), t = s - i, c = q.at(i), m = j => { const o = q.at(clamp(j, 0, q.n)); return [(o[0] + c[0]) / 2, (o[2] + c[2]) / 2]; }, a = m(i - 1), b = m(i + 1), u = t + .5, f = k => { const ck = c[k * 2]; return i === 0 || i === q.n ? mix(ck, (t < 0 ? a : b)[k], Math.abs(t) * 2) : (1 - u) ** 2 * a[k] + 2 * u * (1 - u) * ck + u * u * b[k]; };
     const l = Math.floor(clamp(s, 0, q.n - 1e-6)), e = q.flat / q.size; return [f(0), mix(q.at(l)[1], q.at(l + 1)[1], smooth(e, 1 - e, s - l)), f(1)];
   };
   function laid() {                                               // the plates that mark the visited steps
-    const n = Q.n + 1, k = Q.size / 2.6, g = Q.laid ? new T.BoxGeometry(1.2 * k, .05, .68 * Q.size) : new T.BoxGeometry(Q.flat * 1.5, .06, Q.flat * 1.5), m = new T.InstancedMesh(g, new T.MeshBasicMaterial({ color: 0xffc247, transparent: true, opacity: .62, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), n);
+    const n = Q.n + 1, m = new T.InstancedMesh(new T.BoxGeometry(Q.flat * 1.5, .06, Q.flat * 1.5), new T.MeshBasicMaterial({ color: 0xffc247, transparent: true, opacity: .62, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), n);
     m.frustumCulled = false; mat4.makeScale(0, 0, 0); for (let i = 0; i < n; i++) m.setMatrixAt(i, mat4); scene.add(m); return m;
   }
-  const spot = (i, dy) => { const p = Q.at(i); mat4.identity(); if (Q.laid) { const a = Q.at(Math.max(i - 1, 0)), b = Q.at(Math.min(i + 1, Q.n)); mat4.makeRotationY(Math.atan2(b[0] - a[0], b[2] - a[2])); } return mat4.setPosition(p[0], p[1] + dy, p[2]); };
-  function stones() {                                             // the steps of a path that was laid: on the ground they are flat stones, in the air they float
-    const k = Q.size / 2.6, air = w.flyOnly || w.climb, hi = air ? .3 * k : .5, m = new T.InstancedMesh(new T.BoxGeometry(1.7 * k, hi, .8 * Q.size), api.mat(`varying vec3 vW,vN; void main(){ vec3 n=normalize(vN),d=vW-cameraPosition; float t=length(d); vec3 c=vec3(.62,.60,.56)*(.86+.2*noise(vW.xz*5.)+.1*noise(vW.xz*17.)); c*=light*max(dot(n,sun),0.)*.8+amb*(.7+.3*n.y)+.16+.1*max(n.y,0.); gl_FragColor=vec4(fin(c,t,d/t),1.); }`, { vs: 'varying vec3 vW,vN; void main(){ vec4 w=instanceMatrix*vec4(position,1.); vW=w.xyz; vN=mat3(instanceMatrix)*normal; gl_Position=projectionMatrix*viewMatrix*w; }' }), Q.n + 1);
-    m.frustumCulled = false; for (let i = 0; i <= Q.n; i++) m.setMatrixAt(i, spot(i, (air ? 0 : .07) - hi / 2)); scene.add(m); return m;
+  function track(q) { untrack(); if (!q) return; Q = q; size1 = 1; rail = { s: null, goal: 0, dir: 1, off: [0, 0, 0], auto: false, live: !q.laid, seen: new Set(), mesh: q.laid ? null : laid(), say: (i, side) => api.onstep && api.onstep(i, side) }; }
+  function untrack() { if (rail && rail.mesh) { const m = rail.mesh; m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); m.dispose(); } rail = Q = pend = null; }
+  function ahead(s, dir) {                                        // where to look on step s: along the next steps
+    const p = placeAt(s); let x = 0, z = 0; for (let j = 1; j <= 5; j++) { const e = placeAt(clamp(s + j * dir, 0, Q.n)), k = Math.hypot(e[0] - p[0], e[2] - p[2]); if (k > .2 * Q.size) { x += (e[0] - p[0]) / k; z += (e[2] - p[2]) / k; } }
+    return { yaw: Math.atan2(-x, -z), pitch: -.2, ok: Math.hypot(x, z) > .6 };
   }
-  function track(q) { untrack(); if (!q) return; Q = q; rail = { s: null, goal: 0, dir: 1, off: [0, 0, 0], auto: false, live: !q.laid, seen: new Set(), mesh: laid(), say: (i, side) => api.onstep && api.onstep(i, side) }; if (q.laid) rail.stones = stones(); }
-  function untrack() { if (rail) for (const m of [rail.mesh, rail.stones]) if (m) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); m.dispose(); } rail = Q = pend = null; }
-  /* Where to look on step s: along the next steps, and on a path that was laid also a little to the shape. */
-  function ahead(s, dir) {
-    const p = placeAt(s); let x = 0, z = 0, pitch = -.2; for (let j = 1; j <= 5; j++) { const e = placeAt(clamp(s + j * dir, 0, Q.n)), k = Math.hypot(e[0] - p[0], e[2] - p[2]); if (k > .2 * Q.size) { x += (e[0] - p[0]) / k; z += (e[2] - p[2]) / k; } }
-    if (Q.laid && !w.inside) { const B = box(), a = B.c[0] - p[0], b = B.c[2] - p[2], l = Math.hypot(a, b) || 1, k = smooth(.15, .6, l / B.R); if (Math.hypot(x, z) > .6) { const h = Math.hypot(x, z), t = Math.atan2(x, z), e = Math.atan2(a, b) - t, o = t + clamp(Math.atan2(Math.sin(e), Math.cos(e)) * .6, -.75, .75) * k; x = Math.sin(o) * h; z = Math.cos(o) * h; } if (w.flyOnly) pitch = mix(-.2, clamp(Math.atan2(B.c[1] - p[1] - EYE, l), -.6, .35), .5 * k); }
-    return { yaw: Math.atan2(-x, -z), pitch, ok: Math.hypot(x, z) > .6 };
-  }
-  function mark(i) { if (rail.seen.has(i)) return; rail.seen.add(i); rail.mesh.setMatrixAt(i, spot(i, Q.laid ? .1 : .04)); rail.mesh.instanceMatrix.needsUpdate = true; }
+  function mark(i) { if (rail.seen.has(i)) return; rail.seen.add(i); const p = Q.at(i); rail.mesh.setMatrixAt(i, mat4.identity().setPosition(p[0], p[1] + .04, p[2])); rail.mesh.instanceMatrix.needsUpdate = true; }
   function walk(dt) {
     const q = Q, r = rail;
     if (r.s === null) { let b = 1e9; for (let i = 0; i <= q.n; i++) { const p = q.at(i), d = Math.hypot(p[0] - me.x, p[1] + EYE - me.y, p[2] - me.z); if (d < b) { b = d; r.s = r.goal = i; } } if (r.from >= 0) r.s = r.goal = r.from; r.from = -1; const p = placeAt(r.s); r.off = [me.x - p[0], me.y - p[1] - EYE, me.z - p[2]]; r.yaw = look.yaw; r.v = r.air = r.up = 0; r.idle = 9; r.own = 0; r.moved = false; mark(r.s); if (r.say) r.say(r.s, 0); }
@@ -148,13 +140,41 @@ function Engine(canvas) {
       const g = ahead(r.s, r.dir); if (g.ok) { const e = g.yaw - look.yaw, t = Math.atan2(Math.sin(e), Math.cos(e)), m = Math.min(1.25, .7 * speed * run) * dt; look.yaw += clamp(t * (1 - Math.exp(-dt * 2.2)), -m, m); look.pitch = mix(look.pitch, g.pitch, 1 - Math.exp(-dt * .9)); }
     }
     if (r.s >= q.n && r.moved && r.idle > .9) {                   // the end: turn around and see the whole way
-      const a = q.at(0), b = q.at(q.n), m = q.at(q.n >> 1), B = w.inside ? q.at(q.n - 6) : q.laid && box().c, x = (B ? B[0] : (a[0] + m[0]) / 2) - b[0], z = (B ? B[2] : (a[2] + m[2]) / 2) - b[2], e = Math.atan2(-x, -z) - look.yaw, t = Math.atan2(Math.sin(e), Math.cos(e)); look.yaw += clamp(t * (1 - Math.exp(-dt * 1.4)), -1.1 * dt, 1.1 * dt); look.pitch = mix(look.pitch, B ? clamp(Math.atan2(B[1] - b[1] - EYE, Math.hypot(x, z)), -.7, .5) : -.3, 1 - Math.exp(-dt * 1.2));
+      const a = q.at(0), b = q.at(q.n), m = q.at(q.n >> 1), x = (a[0] + m[0]) / 2 - b[0], z = (a[2] + m[2]) / 2 - b[2], e = Math.atan2(-x, -z) - look.yaw, t = Math.atan2(Math.sin(e), Math.cos(e)); look.yaw += clamp(t * (1 - Math.exp(-dt * 1.4)), -1.1 * dt, 1.1 * dt); look.pitch = mix(look.pitch, -.3, 1 - Math.exp(-dt * 1.2));
     }
     r.yaw = look.yaw; if (key.Space && r.air <= 0) r.up = 5; r.air += r.up * dt; r.up -= 18 * dt; if (r.air <= 0) r.air = r.up = 0;
     const k = still ? 0 : Math.exp(-dt * 4.5), p = placeAt(r.s), bob = still || r.air > 0 ? 0 : Math.abs(Math.sin(r.s * 3 * Math.PI)) * .06 * Math.min(1, Math.abs(r.v)); r.off = r.off.map(v => Math.abs(v) < .004 ? 0 : v * k); me.set(p[0] + r.off[0], p[1] + EYE + r.off[1] + bob + r.air, p[2] + r.off[2]); vel.set(0, 0, 0); onFloor = true;
   }
+  /* ---------- a walk on the shape itself ---------- Q.laid: nothing is added to the world. The feet follow the surface, "up" turns with it, and the eye is as high as the walker of this world is tall (Q.tall; size1: the visitor's change of it). */
+  let size1 = 1, near1 = .1; const right1 = new T.Vector3(), aim1 = new T.Vector3(), riding = () => !!(rail && Q.laid && rail.live && !flying && !trip && rail.s !== null);
+  const upAt = s => { const i = Math.min(Math.floor(s), Q.n - 1), a = Q.up(i), b = Q.up(i + 1); return a.map((x, k) => mix(x, b[k], s - i)); };
+  const along = (s, dir) => { const p = placeAt(s), e = placeAt(clamp(s + dir * Math.max(2, Q.pace * 1.3 / Q.size), 0, Q.n)); aim1.set(e[0] - p[0], e[1] - p[1], e[2] - p[2]); if (Q.kind === 'a') { const c = w.heart || box().c, l = Math.hypot(c[0] - p[0], c[1] - p[1], c[2] - p[2]); aim1.normalize(); if (l > 1) aim1.addScaledVector(right1.set(c[0] - p[0], c[1] - p[1], c[2] - p[2]), 3 * smooth(.12, .5, l / box().R) / l); } return aim1; };   // a glide looks also to the shape
+  const offAxis = v => { v.addScaledVector(up, -v.dot(up)); return v.lengthSq() < 1e-10 ? 0 : Math.atan2(up.dot(right1.crossVectors(fwd, v)), fwd.dot(v)); };   // the angle to turn around "up"
+  function outlook() {                                            // at the end: the direction with the widest view of the shape
+    const c = w.inside ? Q.at(Math.max(0, Q.n - 30)) : w.heart || box().c, to = new T.Vector3(c[0] - me.x, c[1] - me.y, c[2] - me.z).normalize(), side = fwd.clone(), best = to.clone(), far = box().R * .4, v = new T.Vector3(); let m = -1;
+    for (let i = 0; i < 16; i++) for (const e of [-.35, -.1]) { v.copy(side).applyAxisAngle(up, i * Math.PI / 8).addScaledVector(up, e).normalize(); const h = w.de ? ray(me.toArray(), v.toArray(), far * 4, .05) : {}, z = (h.hit ? Math.min(h.t / far, 1) : .45) + .5 * v.dot(to); if (z > m) { m = z; best.copy(v); } }
+    return w.de ? best : to;
+  }
+  function stroll(dt) {
+    const q = Q, r = rail, k = q.tall / EYE * size1;
+    if (r.s === null) {
+      r.s = Math.max(r.from, 0); r.from = -1; r.v = r.air = r.up = r.f = r.trod = 0; r.view = null; r.idle = 9; r.moved = false; const p = placeAt(r.s); up.set(...upAt(r.s)).normalize(); tall = 1.4 * k; r.off = r.cut ? [0, 0, 0] : [me.x - p[0] - up.x * tall, me.y - p[1] - up.y * tall, me.z - p[2] - up.z * tall];
+      fwd.set(-Math.sin(look.yaw), 0, -Math.cos(look.yaw)); if (r.cut || Math.abs(fwd.dot(up)) > .9) { fwd.copy(along(r.s, r.dir)); look.pitch = Q.kind === 'a' ? 0 : -.22; } fwd.addScaledVector(up, -fwd.dot(up)).normalize(); r.cut = false; lastYaw = look.yaw; if (r.say) r.say(r.s, 0);
+    }
+    const A = Math.abs(input.y) > .3 ? -Math.sign(input.y) : 0, B = Math.abs(input.x) > .45 && !A ? input.x : 0, turn = down('KeyD', 'ArrowRight') - down('KeyA', 'ArrowLeft') + B; let f = down('KeyW', 'ArrowUp') - down('KeyS', 'ArrowDown') + A; if (f) r.auto = false; else if (r.auto) f = 1;
+    look.yaw -= turn * 1.9 * dt; const dy = look.yaw - lastYaw; lastYaw = look.yaw; if (Math.abs(dy) > 1e-5 || look.pitch !== r.pitch) r.idle = 0; else r.idle += dt; fwd.applyAxisAngle(up, dy);
+    if (f > 0 && !r.f) { if (r.s >= q.n || r.s <= 0) r.dir = r.s <= 0 ? 1 : -1; else if (!r.auto) { const a = offAxis(along(r.s, r.dir)); if (Math.abs(a) > 1.9) r.dir = -r.dir; } } r.f = f;   // from rest, W goes the way that the visitor looks
+    const run = down('ShiftLeft', 'ShiftRight') ? 2.5 : 1, go = Math.sign(f) * r.dir; r.v = mix(r.v, go * q.pace * speed / 2 * run * Math.max(.5, size1 ** .75), 1 - Math.exp(-dt * 7)); if (!go && Math.abs(r.v) < .01 * k) r.v = 0;
+    const s0 = r.s, i0 = Math.min(Math.floor(r.s), q.n - 1), p0 = q.at(i0), p1 = q.at(i0 + 1), gap = Math.hypot(p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]); r.s = clamp(r.s + r.v * dt / Math.max(q.size, gap), 0, q.n); if (r.s !== s0) r.moved = true; r.trod += Math.abs(r.s - s0) * q.size; if (r.trod > q.pace * .55 || r.s !== s0 && (r.s === 0 || r.s === q.n)) { r.trod = 0; const g = along(r.s, 1); if (r.say) r.say(r.s, Math.round((Math.atan2(g.x, g.z) / Math.PI * 2 + 4) % 4)); }
+    if (r.auto && (r.dir > 0 ? r.s >= q.n : r.s <= 0)) r.auto = false;
+    tilt(nrm.set(...upAt(r.s)).normalize(), 1 - Math.exp(-dt * 6)); const end = r.s >= q.n && r.moved;
+    if (r.idle > .9 && (end || f > 0)) { let a, p1 = -.26; if (q.kind === 'a' && !end) { const c = w.heart || box().c; p1 = clamp(Math.atan2(c[1] - me.y, Math.hypot(c[0] - me.x, c[2] - me.z)), -.5, .4) * .8; } if (end) { if (!r.view) r.view = outlook(); aim1.copy(r.view); p1 = clamp(Math.asin(clamp(aim1.dot(up), -1, 1)), -.6, .3); a = offAxis(aim1); } else a = offAxis(along(r.s, r.dir)); const m = .9 * run * dt; a = clamp(a * (1 - Math.exp(-dt * 2.4)), -m, m); fwd.applyAxisAngle(up, a); look.pitch = mix(look.pitch, p1, 1 - Math.exp(-dt)); } r.pitch = look.pitch;
+    if (key.Space && r.air <= 0) r.up = 5 * Math.sqrt(k); r.air += r.up * dt; r.up -= 18 * dt; if (r.air <= 0) r.air = r.up = 0;
+    const c = still ? 0 : Math.exp(-dt * 4.5), p = placeAt(r.s), bob = still || q.kind === 'a' ? 0 : Math.abs(Math.sin(r.s * q.size / q.pace * 5.5)) * .05 * k * Math.min(1, Math.abs(r.v) / q.pace); r.off = r.off.map(v => Math.abs(v) < .002 ? 0 : v * c); feet.set(...p); const h = stand(dt, k, r.air) + bob; me.copy(feet).addScaledVector(up, h); me.x += r.off[0]; me.y += r.off[1]; me.z += r.off[2]; vel.set(0, 0, 0); onFloor = true;
+  }
+  function lens(v) { if (v === near1) return; near1 = cam.near = v; cam.updateProjectionMatrix(); }   // a small walker is near to everything
   function step(dt) {
-    if (rail && Q.laid && flying) rail.live = rail.auto = false; if (rail && rail.live && !flying) return walk(dt);
+    if (rail && Q.laid && flying) rail.live = rail.auto = false; if (rail && rail.live && !flying) return Q.laid ? stroll(dt) : walk(dt);
     let f = down('KeyW', 'ArrowUp') - down('KeyS', 'ArrowDown') - input.y, r = down('KeyD', 'ArrowRight') - down('KeyA', 'ArrowLeft') + input.x; const m = Math.hypot(f, r); if (m > 1) { f /= m; r /= m; }
     const run = down('ShiftLeft', 'ShiftRight') || Math.hypot(input.x, input.y) > .95, cp = flying ? Math.cos(look.pitch) : 1;
     dirR.set(Math.cos(look.yaw), 0, -Math.sin(look.yaw)); dirF.set(-Math.sin(look.yaw) * cp, flying ? Math.sin(look.pitch) : 0, -Math.cos(look.yaw) * cp);
@@ -185,13 +205,14 @@ function Engine(canvas) {
   function normal(p, e, f = near) { const g = (k, v) => { pv.copy(p); pv[k] += v; return f(pv); }; nv.set(g('x', e) - g('x', -e), g('y', e) - g('y', -e), g('z', e) - g('z', -e)); return nv.lengthSq() > 1e-12 ? nv.normalize() : nv.copy(up); }
   function settle(p, f = near, n = 2) { let d = f(p); for (let i = 0; i < n && Math.abs(d - GAP) > .004; i++) { const n = normal(p, .08, f), m = clamp(GAP - d, -8, .3), o = d; p.addScaledVector(n, m); d = f(p); if (d <= 0 && o > 0) { p.addScaledVector(n, -m); return o; } } return d; }
   function tilt(n, k) { turnQ.setFromUnitVectors(up, n); camQ.identity().slerp(turnQ, k); up.applyQuaternion(camQ).normalize(); fwd.applyQuaternion(camQ); fwd.addScaledVector(up, -fwd.dot(up)).normalize(); }
-  function stand(dt) {                                            // the eye goes up from the feet until something is in the way
-    let t = 0; const want = 1.4 + air; for (let i = 0; i < 40 && t < want; i++) { const d = near(pv.copy(feet).addScaledVector(up, t)); if (d < .16) { t = Math.max(0, t - .05); break; } t += clamp(d - .12, .03, .4); }
-    const free = Math.min(t, want); tall = Math.min(free, mix(tall, free, 1 - Math.exp(-dt * 9)) + (air > 0 ? 1 : 0)); while (tall > 0 && near(pv.copy(feet).addScaledVector(up, tall)) < .1) tall = Math.max(0, tall - .1); return tall;
+  function stand(dt, k = 1, hi = air) {                           // the eye goes up from the feet until something is in the way; k: the size of the walker
+    let t = 0; const want = 1.4 * k + hi; for (let i = 0; i < 40 && t < want; i++) { const d = near(pv.copy(feet).addScaledVector(up, t)); if (d < .16 * k) { t = Math.max(0, t - .05 * k); break; } t += clamp(d - .12 * k, .03 * k, .4 * k); }
+    const free = Math.min(t, want); tall = Math.min(free, mix(tall, free, 1 - Math.exp(-dt * 9)) + (hi > 0 ? 1 : 0)); while (tall > 0 && near(pv.copy(feet).addScaledVector(up, tall)) < .1 * k) tall = Math.max(0, tall - .1 * k); return tall;
   }
   function pose(q) { mat4.makeBasis(dirR.crossVectors(fwd, up), up, dirF.copy(fwd).negate()); q.setFromRotationMatrix(mat4); turnQ.setFromAxisAngle(tmp.set(1, 0, 0), look.pitch); return q.multiply(turnQ); }
-  function release() { if (!on && !hopT) return; const d = new T.Vector3(0, 0, -1).applyQuaternion(cam.quaternion); look.yaw = Math.atan2(-d.x, -d.z); look.pitch = Math.asin(clamp(d.y, -.997, .997)); on = false; hopT = null; flying = true; vel.set(0, 0, 0); ease = .6; }
+  function release() { const r = riding(); if (r) rail.live = rail.auto = false; if (!on && !hopT && !r) return; const d = new T.Vector3(0, 0, -1).applyQuaternion(cam.quaternion); look.yaw = Math.atan2(-d.x, -d.z); look.pitch = Math.asin(clamp(d.y, -.997, .997)); on = false; hopT = null; flying = true; vel.set(0, 0, 0); ease = .6; }
   function hop() {                                                // land where the visitor looks, else on the nearest part
+    release();
     const c = Math.cos(look.pitch), d = [-Math.sin(look.yaw) * c, Math.sin(look.pitch), -Math.cos(look.yaw) * c], h = w.de ? ray(me.toArray(), d, box().R * 4, GAP) : {}, p = new T.Vector3();
     if (h.hit) p.set(...h.p); else if (w.de) { p.copy(me); let q = dist(p); const rnd = RNG(7), b = new T.Vector3(), o = new T.Vector3();   // try directions, keep the best: far from the shape the distance has flat parts, so a slope is not enough
       for (let i = 0, miss = 0; i < 160 && miss < 60 && q > GAP + .1; i++) { let m = q; for (let j = 0; j < 40; j++) { o.set(...V.dir(rnd)).multiplyScalar(q * (.4 + (2.2 + miss * .4) * rnd() ** 2)).add(p); const e = dist(o); if (e < m && e > 0) { m = e; b.copy(o); } } if (m < q) { q = m; p.copy(b); miss = 0; } else miss++; } } else { p.copy(me); p.y = floorY(p) + GAP; }
@@ -240,14 +261,13 @@ function Engine(canvas) {
     requestAnimationFrame(frame); const raw = ms - last; last = ms; if (!w) return; frames++; const dt = Math.min(raw / 1000, .05); if (!still) U.time.value += dt;
     if (raw < 400) { ema = mix(ema, raw, .08); cool -= raw; if (cool < 0) { if (ema > 25 && scale > .25) { scale = Math.max(scale * .84, .25); size(); cool = 900; } else if (ema < 18 && scale < 1) { scale = Math.min(scale * 1.06, 1); size(); cool = 2200; } } }
     if (anim) rescale(dt); else if (trip) film(dt); else if (on) cling(dt); else step(dt); cam.position.copy(me);
-    if (on) pose(cam.quaternion); else if (ease > 0) { ease -= dt; camQ.copy(cam.quaternion); cam.rotation.set(look.pitch, look.yaw, 0); turnQ.copy(cam.quaternion); cam.quaternion.copy(camQ).slerp(turnQ, still ? 1 : 1 - Math.exp(-dt * 9)); } else cam.rotation.set(look.pitch, look.yaw, 0);
+    const ride = riding(); lens(ride ? clamp(.07 * Q.tall / EYE * size1, .004, .1) : .1); if (on || ride) pose(cam.quaternion); else if (ease > 0) { ease -= dt; camQ.copy(cam.quaternion); cam.rotation.set(look.pitch, look.yaw, 0); turnQ.copy(cam.quaternion); cam.quaternion.copy(camQ).slerp(turnQ, still ? 1 : 1 - Math.exp(-dt * 9)); } else cam.rotation.set(look.pitch, look.yaw, 0);
     cam.updateMatrixWorld();
     if (marchU) {
       const k = Math.tan(cam.fov * Math.PI / 360), e = cam.matrixWorld.elements; marchU.eye.value.set(me.x / w.unit, me.y / w.unit, me.z / w.unit);
       marchU.cx.value.set(e[0], e[1], e[2]).multiplyScalar(k * cam.aspect); marchU.cy.value.set(e[4], e[5], e[6]).multiplyScalar(k); marchU.cz.value.set(-e[8], -e[9], -e[10]);
       marchU.lamp.value = (w.lamp ?? .6) * (1 - smooth(1, 25, dist(me)));
     }
-    if (rail && Q.laid) rail.mesh.visible = rail.stones.visible = !trip;
     if (K) K.tick(me, dt); if (w.tick) w.tick(me, P); R.render(scene, cam); if (trip && trip.cut) cut(); if (pend) { const f = pend; pend = null; f(); } hook(ms);
   }
   requestAnimationFrame(t => { last = t; frame(t); });
@@ -289,12 +309,12 @@ function Engine(canvas) {
   function make() { if (K) K.dispose(); K = Kit(scene, api, w, P); w.make(K, P); K.build(); track(w.path); if (P.grow !== undefined && P.grow < 100) K.grow(P.grow / 100); if (!w.ownRange) w.range = w.flyOnly || w.view && !w.view.walk ? box().R * 1.9 : box().R * 1.7; }
   const fresh = () => { const D = w.P || {}; return !Object.keys(P).some(k => k === 'n' ? P.n !== (D.n || 0) : P[k] !== D[k]); };   // the world as it opens
   const api = {
-    R, get K() { return K; }, get trip() { return trip; }, at, camAt,
+    R, get K() { return K; }, get objects() { return scene ? scene.children.length : 0; }, get trip() { return trip; }, at, camAt,
     box, floorAt: (x, z) => w.height ? w.height(x, z) : w.ground && !w.ground.cloud ? w.ground.y * w.unit : -1e9, home0: [0, 0, 0],
     /* Where the visitor is and looks, for a shared link; null while the size changes. On the shape, the link keeps the view but not the hold. */
-    view() { if (anim) return null; let l = [look.yaw, look.pitch]; if (on || hopT) { const d = new T.Vector3(0, 0, -1).applyQuaternion(cam.quaternion); l = [Math.atan2(-d.x, -d.z), Math.asin(clamp(d.y, -.997, .997))]; } return { m: me.toArray(), l, f: flying || !!trip }; },
+    view() { if (anim) return null; let l = [look.yaw, look.pitch]; if (on || hopT || riding()) { const d = new T.Vector3(0, 0, -1).applyQuaternion(cam.quaternion); l = [Math.atan2(-d.x, -d.z), Math.asin(clamp(d.y, -.997, .997))]; } return { m: me.toArray(), l, f: flying || !!trip || riding() }; },
     /* Show one extra object in the world, or null to remove it. */
-    overlay(o) { if (extra) { extra.removeFromParent(); extra.geometry.dispose(); extra.material.dispose(); } extra = o && scene ? o : null; if (extra) { extra.renderOrder = 99; if (marchU) extra.material.depthTest = false; extra.frustumCulled = false; scene.add(extra); } },
+    overlay(o) { if (extra) { extra.removeFromParent(); extra.geometry.dispose(); extra.material.dispose(); } extra = o && scene ? o : null; if (extra) { extra.renderOrder = 99; extra.frustumCulled = false; scene.add(extra); } },
     /* say(i, text, seconds) tells which shot starts; say(-1, '', done) ends the film; done: the visitor saw all of it. snap(canvas) gets the last picture of a shot. The film needs the shape that it was made with, so a changed world is built again first. */
     tour(say, snap) {
       if (!say || trip) { const t = trip; if (t) { calm(); trip = null; flying = true; vel.set(0, 0, 0); if (rail) rail.s = null; if (t.say) t.say(-1, '', !!t.done); } return false; } const F = window.FILMS && window.FILMS[w.id]; if (!F || !F.length) return false;
@@ -308,19 +328,20 @@ function Engine(canvas) {
     set hook(f) { hook = f; }, /* hop on the shape, or let go. Gives true when the visitor is on it. */
     hop() { if (on) { release(); return false; } api.tour(null); return !anim && hop(); }, get on() { return on; }, get hopping() { return !!hopT; }, up, feet, near: () => near(feet),
     /* The walk along a path: null in other worlds and while the visitor flies. onstep(i, side) is called on each step. */
-    get path() { return rail && rail.live && !flying && !trip && rail.s !== null ? { s: rail.s, n: Q.n, laid: !!Q.laid, size: Q.size, seen: rail.seen.size, auto: rail.auto, moved: rail.moved } : null; }, autowalk(v) { if (rail) { rail.auto = v; if (v) rail.dir = rail.s >= Q.n ? -1 : 1; } }, onstep: null, get way() { return Q; }, placeAt,
+    get path() { return rail && rail.live && !flying && !trip && rail.s !== null ? { s: rail.s, n: Q.n, laid: !!Q.laid, size: Q.size, seen: rail.seen.size, auto: rail.auto, moved: rail.moved, dir: rail.dir } : null; }, autowalk(v) { if (rail) { rail.auto = v; if (v) rail.dir = rail.s >= Q.n ? -1 : 1; } }, onstep: null, /* The walker on the shape: its height in metres (null for a path of steps), and whether this world has a surface. */
+    get tall() { return w.path ? null : (Q && Q.laid ? Q.tall : walkTall(w)) * size1; }, set tall(v) { const t = Q && Q.laid ? Q.tall : walkTall(w); size1 = clamp(v, t / 8, Math.max(t * 4, 1.7)) / t; }, get kind() { return Q && Q.laid ? Q.kind : w.path ? 'p' : fresh() && window.WALKS && WALKS[w.id] ? WALKS[w.id].k : w.height || w.floor ? 'g' : w.de && !w.glide ? 's' : 'a'; }, get way() { return Q; }, placeAt,
     /* Go to the path: the nearest step, or the first one if the visitor never walked here. A long way is a dissolve, with snap(canvas) as in a film. auto: walk without a key. False: there is no room for a path. */
     get laid() { return !!Q || fresh() && !!(window.WALKS && WALKS[w.id]); },
     walk(auto, snap) {
-      if (anim) return false; if (trip) api.tour(null); release(); if (!Q) { let q = fresh() && window.WALKS ? layWalk(api, WALKS[w.id]) : null; if (!q || !q.free) q = layWalk(api, planWalk(api)); if (!q) return false; track(q); }
+      if (anim) return false; if (trip) api.tour(null); if (riding()) { if (auto) api.autowalk(true); return true; } release(); if (!Q) { let q = fresh() && window.WALKS ? layWalk(api, WALKS[w.id]) : null; if (!q) q = layWalk(api, planWalk(api)); if (!q) return false; track(q); }
       const r = rail; if (r.live && !flying && r.s !== null) { if (auto) api.autowalk(true); return true; }
       pend = () => {
-        let i = 0, b = 1e9; if (r.seen.size || !Q.laid) for (let k = 0; k <= Q.n; k++) { const p = Q.at(k), d = Math.hypot(p[0] - me.x, p[1] + EYE - me.y, p[2] - me.z); if (d < b) { b = d; i = k; } } if (i === Q.n) r.dir = -1; else if (r.dir < 0 && !i) r.dir = 1;
-        const p = Q.at(i), far = Math.hypot(p[0] - me.x, p[1] + EYE - me.y, p[2] - me.z) > 12; if (far) { if (snap) snap(canvas); me.set(p[0], p[1] + EYE, p[2]); const g = ahead(i, r.dir); look.yaw = g.yaw; look.pitch = g.pitch; } vel.set(0, 0, 0); zq = 0; flying = false; r.live = true; r.s = null; r.from = i; walk(0); if (auto) api.autowalk(true);
+        let i = 0, b = 1e9; if (r.been || !Q.laid) for (let k = 0; k <= Q.n; k++) { const p = Q.at(k), d = Math.hypot(p[0] - me.x, p[1] + EYE - me.y, p[2] - me.z); if (d < b) { b = d; i = k; } } if (i === Q.n) r.dir = -1; else if (r.dir < 0 && !i) r.dir = 1;
+        const p = Q.at(i), far = Math.hypot(p[0] - me.x, p[1] + EYE - me.y, p[2] - me.z) > 12; if (far || Q.laid && !r.been) { if (snap) snap(canvas); r.cut = true; if (!Q.laid) { me.set(p[0], p[1] + EYE, p[2]); const g = ahead(i, r.dir); look.yaw = g.yaw; look.pitch = g.pitch; } } r.been = true; vel.set(0, 0, 0); zq = 0; flying = false; r.live = true; r.s = null; r.from = i; Q.laid ? stroll(0) : walk(0); if (auto) api.autowalk(true);
       }; return true;
     },
     /* For tests: stand on step i. */
-    stand(i) { const r = rail; r.s = r.goal = i; r.v = 0; r.off = [0, 0, 0]; r.auto = false; const g = ahead(i, 1); look.yaw = r.yaw = g.yaw; look.pitch = g.pitch; r.idle = 0; },
+    stand(i) { const r = rail; if (Q.laid) { r.s = null; r.from = i; r.dir = 1; r.cut = true; r.auto = false; stroll(0); return; } r.s = r.goal = i; r.v = 0; r.off = [0, 0, 0]; r.auto = false; const g = ahead(i, 1); look.yaw = r.yaw = g.yaw; look.pitch = g.pitch; r.idle = 0; },
     setFly(v) { release(); if (rail) { if (!flying === !v) rail.auto = false; else { rail.s = null; rail.auto = false; } } flying = v || !!w.flyOnly; vel.set(0, 0, 0); return flying; },
     mat: (fs, o = {}) => new T.ShaderMaterial({ uniforms: { ...U, ...(o.u || {}) }, vertexShader: o.vs || 'varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }', fragmentShader: COMMON + fs, side: o.side ?? T.FrontSide, depthWrite: o.dw ?? true, depthTest: o.dt ?? true }),
     open(def, saved) {
@@ -331,8 +352,8 @@ function Engine(canvas) {
         const g = def.ground || {}, v = x => ({ value: x }), V = (a = [0, 0, 0]) => v(new T.Vector3(...a));
         marchU = { ...U, eye: V(), cx: V(), cy: V(), cz: V(), lo: V(), hi: V(), unit: v(1), zoom: v(0), gY: v(g.y ?? -1e6), gFoot: v(g.cloud ? -1 : g.foot || 0), gCol: V(g.col), wet: v(g.wet || 0), lamp: v(0), aoA: v(def.ao ? def.ao[0] : .02), aoB: v(def.ao ? def.ao[1] : .002) };
         for (const k in def.uniforms) marchU[k] = v(def.uniforms[k](P));
-        const m = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ uniforms: marchU, vertexShader: 'varying vec3 vD; uniform vec3 cx,cy,cz; void main(){ vD=cz+cx*position.x+cy*position.y; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: MARCH(def), depthFunc: T.AlwaysDepth }));
-        m.frustumCulled = false; m.renderOrder = -9; scene.add(m); sync();
+        const m = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ uniforms: marchU, vertexShader: 'varying vec3 vD; uniform vec3 cx,cy,cz; void main(){ vD=cz+cx*position.x+cy*position.y; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: MARCH(def), depthTest: false, depthWrite: false }));
+        m.frustumCulled = false; scene.add(m); sync();
       }
       if (def.build) def.build(scene, api, P); if (def.make) make();
       place();
@@ -342,10 +363,10 @@ function Engine(canvas) {
     shrink(d) {
       if (!w.shrink || anim) return null; const b = Math.round(P.n) + d; if (b < 0 || b > w.shrink) return null;
       if (d < 0 && !flying) for (let h = EYE; h < EYE * 3; h += .3) if (dist(tmp.set(me.x, me.y - EYE + h, me.z)) < RAD) { flying = true; break; }   // no room to stand up: grow around the eye
-      if (Q && Q.laid) { untrack(); if (w.flyOnly) flying = true; } vel.set(0, 0, 0); anim = { a: P.n, b, t: 0 }; return b;
+      if (Q && Q.laid) { release(); untrack(); if (w.flyOnly) flying = true; } vel.set(0, 0, 0); anim = { a: P.n, b, t: 0 }; return b;
     },
     /* A control changed: update the picture, and move the player out if the new shape closed around the player. */
-    changed(k) { if (Q && Q.laid) { untrack(); if (w.flyOnly) flying = true; } if (w.make) { if (k === 'grow') K.grow(P.grow / 100); else if (!(w.soft && w.soft.includes(k))) make(); } if (w.fit) w.fit(P); sync(); if (w.change) w.change(k, P, api); if (w.jump && w.jump.includes(k)) api.home(); else if (on) { if (hopT) release(); else if (settle(feet, near, 40) > 1) release(); } else if (w.de) { for (let i = 0; i < 40 && dist(me) < .3; i++) me.addScaledVector(grad(me, .2), .5); if (dist(me) < .02) api.home(); } },
+    changed(k) { if (Q && Q.laid) { release(); untrack(); if (w.flyOnly) flying = true; } if (w.make) { if (k === 'grow') K.grow(P.grow / 100); else if (!(w.soft && w.soft.includes(k))) make(); } if (w.fit) w.fit(P); sync(); if (w.change) w.change(k, P, api); if (w.jump && w.jump.includes(k)) api.home(); else if (on) { if (hopT) release(); else if (settle(feet, near, 40) > 1) release(); } else if (w.de) { for (let i = 0; i < 40 && dist(me) < .3; i++) me.addScaledVector(grad(me, .2), .5); if (dist(me) < .02) api.home(); } },
     close() { api.overlay(null); on = false; hopT = null; if (trip) api.tour(null); if (K) { K.dispose(); K = null; } rail = Q = pend = null; if (scene) scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); if (w && w.close) w.close(); scene = marchU = w = null; for (const k in key) key[k] = false; input.x = input.y = input.up = 0; }
   };
   return api;

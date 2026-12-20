@@ -3,7 +3,7 @@
 const NEW = { k: 'seed', set: () => Math.random() * 1e9 | 0 };
 
 WORLD({
-  id: 'basalt', climb: true, title: 'Columns by the sea', plate: ['17.10', 't17-10', 'Basalt columns: cracks with one length'], group: 'Earth and sky',
+  id: 'basalt', title: 'Columns by the sea', plate: ['17.10', 't17-10', 'Basalt columns: cracks with one length'], group: 'Earth and sky',
   line: 'Step down stone columns that cooled from lava.',
   text: 'When thick lava cools, it shrinks and cracks. The cracks move down and arrange themselves into columns, most of them with six sides. The plate keeps this example for a reason: all columns have nearly the same width. One main length means that it is not a fractal. This coast comes from a model, not from a map.',
   P: { n: .25, seed: 4 }, controls: [{ n: 'Disorder', k: 'n', min: 0, max: 1, st: .05, slow: true }, { b: 'New coast', ...NEW }],
@@ -118,7 +118,7 @@ WORLD({
     const bd = new Float64Array(16), bi = new Int32Array(16); let turn = 0, tm = 0; K.live(dt => {
       if (!K.rodObj) return; dt = Math.min(dt, .034); tm += dt; turn ^= 1; const aim = [C[0] + 58 * Math.sin(tm * .21), C[1] + 14 * Math.sin(tm * .33), C[2] + 46 * Math.sin(tm * .27 + 1)]; let sx = 0, sy = 0, sz = 0;
       for (let i = 0; i < n; i++) { const o = 3 * i; if ((i & 1) === turn) { const k = P.k; let m = 0; bd.fill(1e9); for (let j = 0; j < n; j++) { if (j === i) continue; const a = 3 * j, d = (p[a] - p[o]) ** 2 + (p[a + 1] - p[o + 1]) ** 2 + (p[a + 2] - p[o + 2]) ** 2; if (d >= bd[k - 1]) continue; let t = k - 1; while (t > 0 && bd[t - 1] > d) { bd[t] = bd[t - 1]; bi[t] = bi[t - 1]; t--; } bd[t] = d; bi[t] = j; } const A = [0, 0, 0], S = [0, 0, 0], M = [0, 0, 0]; for (let t = 0; t < k; t++) { const a = 3 * bi[t], d = Math.sqrt(bd[t]) + .01; for (let c = 0; c < 3; c++) { A[c] += v[a + c] / k; M[c] += (p[a + c] - p[o + c]) / k; if (d < 3.4) S[c] -= (p[a + c] - p[o + c]) / d * (3.4 - d); } } const e = Math.min(dt * 2, .07); for (let c = 0; c < 3; c++) v[o + c] += e * ((A[c] - v[o + c]) * 2.6 + M[c] * .35 + S[c] * 4.5 + (aim[c] - p[o + c]) * (c === 1 ? .16 : .085) + P.noise * 26 * (r() - .5)); if (p[o + 1] < 18) v[o + 1] += e * 12; const l = Math.hypot(v[o], v[o + 1], v[o + 2]) || 1, f = mix(l, 17, .5) / l; v[o] *= f; v[o + 1] *= f; v[o + 2] *= f; } for (let c = 0; c < 3; c++) p[o + c] += v[o + c] * dt; const l = Math.hypot(v[o], v[o + 1], v[o + 2]) || 1; sx += v[o] / l; sy += v[o + 1] / l; sz += v[o + 2] / l; }
-      w.order = Math.hypot(sx, sy, sz) / n; const a = K.rodObj.ib.array; for (let i = 0; i < n; i++) { const o = 3 * i, l = Math.hypot(v[o], v[o + 1], v[o + 2]) || 1, f = [v[o] / l, v[o + 1] / l, v[o + 2] / l], g = Math.hypot(f[0], f[2]) || 1, s = [-f[2] / g, 0, f[0] / g], b = [p[o], p[o + 1], p[o + 2]], u = Math.sin(tm * 14 + i * 1.7) * .75 + .15, z = i * 36; const set = (q, A, B, ra, rb) => { for (let c = 0; c < 3; c++) { a[q + c] = A[c]; a[q + 4 + c] = B[c]; } a[q + 3] = ra; a[q + 7] = rb; }; set(z, V.add(b, f, .62), V.add(b, f, -.75), .17, .06); for (const [k, e] of [[1, 1], [2, -1]]) { const t = V.add(V.add(b, s, e * 1.15), f, -.28); t[1] += u * .8; set(z + 12 * k, b, t, .12, .03); } } K.rodObj.ib.needsUpdate = true;
+      w.order = Math.hypot(sx, sy, sz) / n; { const h = [0, 0, 0]; for (let i = 0; i < 3 * n; i++) h[i % 3] += p[i] / n; w.heart = h; } const a = K.rodObj.ib.array; for (let i = 0; i < n; i++) { const o = 3 * i, l = Math.hypot(v[o], v[o + 1], v[o + 2]) || 1, f = [v[o] / l, v[o + 1] / l, v[o + 2] / l], g = Math.hypot(f[0], f[2]) || 1, s = [-f[2] / g, 0, f[0] / g], b = [p[o], p[o + 1], p[o + 2]], u = Math.sin(tm * 14 + i * 1.7) * .75 + .15, z = i * 36; const set = (q, A, B, ra, rb) => { for (let c = 0; c < 3; c++) { a[q + c] = A[c]; a[q + 4 + c] = B[c]; } a[q + 3] = ra; a[q + 7] = rb; }; set(z, V.add(b, f, .62), V.add(b, f, -.75), .17, .06); for (const [k, e] of [[1, 1], [2, -1]]) { const t = V.add(V.add(b, s, e * 1.15), f, -.28); t[1] += u * .8; set(z + 12 * k, b, t, .12, .03); } } K.rodObj.ib.needsUpdate = true;
     });
   },
   after() { this.de = null; this.lo = [-60, 22, -45]; this.hi = [60, 92, 45]; }
@@ -137,7 +137,7 @@ WORLD({
   uniforms: { nb: P => P.b, br: P => P.r }, glsl: STUB + ' uniform float nb, br;',
   main: `const vec3 C0=vec3(${TET[0].map(v => v.toFixed(6))}),C1=vec3(${TET[1].map(v => v.toFixed(6))}),C2=vec3(${TET[2].map(v => v.toFixed(6))}),C3=vec3(${TET[3].map(v => v.toFixed(6))});
 void hit(vec3 o,vec3 d,vec3 c,inout float t,inout vec3 n){ vec3 m=o-c; float b=dot(m,d), q=dot(m,m)-br*br, h=b*b-q; if(h<0.) return; h=-b-sqrt(h); if(h>1e-4&&h<t){ t=h; n=(m+d*h)/br; } }
-void main(){ vec3 d=normalize(vD), o=eye; float k=0.; vec3 c=vec3(1.); for(int i=0;i<25;i++){ if(float(i)>nb) break; float t=1e9; vec3 n=vec3(0.); hit(o,d,C0,t,n); hit(o,d,C1,t,n); hit(o,d,C2,t,n); hit(o,d,C3,t,n); if(i==0) put(t*unit); if(t>1e8) break; o+=d*t; d=reflect(d,n); o+=n*1e-4; k+=1.; }
+void main(){ vec3 d=normalize(vD), o=eye; float k=0.; vec3 c=vec3(1.); for(int i=0;i<25;i++){ if(float(i)>nb) break; float t=1e9; vec3 n=vec3(0.); hit(o,d,C0,t,n); hit(o,d,C1,t,n); hit(o,d,C2,t,n); hit(o,d,C3,t,n); if(t>1e8) break; o+=d*t; d=reflect(d,n); o+=n*1e-4; k+=1.; }
   vec4 s=-vec4(dot(d,C0),dot(d,C1),dot(d,C2),dot(d,C3)); float m=max(max(s.x,s.y),max(s.z,s.w)); vec3 a=m==s.x?vec3(.95,.22,.12):m==s.y?vec3(.98,.72,.16):m==s.z?vec3(.08,.62,.60):vec3(.22,.28,.85);
   if(k<.5) c=sky(d)*1.2+.02*noise(d.xy*300.); else c=a*(.55+.6*pow(max(m/1.2247,0.),3.))*pow(.93,k)+light*.5*pow(max(dot(d,sun),0.),60.);
   if(k>nb-.5) c*=.06; gl_FragColor=vec4(fin(c,0.,d),1.); }`,
@@ -145,7 +145,7 @@ void main(){ vec3 d=normalize(vD), o=eye; float k=0.; vec3 c=vec3(1.); for(int i
 });
 
 WORLD({
-  id: 'mirror-room', title: 'Between two mirrors', plate: ['20.2', 't20-2', 'Two mirrors facing each other'], group: 'Physics and matter',
+  id: 'mirror-room', floor: P => { const z = Math.max(P.g / 2 - 1.3, .2); return [[-3, 0, z], [.6, 0, z], [1, 0, z - .4], [1, 0, .4 - z], [.6, 0, -z], [-3, 0, -z]]; }, title: 'Between two mirrors', plate: ['20.2', 't20-2', 'Two mirrors facing each other'], group: 'Physics and matter',
   line: 'Stand between two mirrors and look down the endless corridor.',
   text: 'Between two mirrors you see a room, in it a room, and so on. Each image looks smaller, but not by a fixed factor: the sizes go like 1, 1/2, 1/3, 1/4. A fractal needs the same factor at each step. So this famous picture of endlessness is not self-similar. The copies become darker, because each mirror keeps some light.',
   P: { g: 6, r: .92 }, controls: [{ n: 'Distance m', k: 'g', min: 3, max: 14, st: .5 }, { n: 'Mirror quality', k: 'r', min: .5, max: .99, st: .01 }], jump: ['g'],
@@ -159,8 +159,8 @@ void main(){ vec3 d=normalize(vD), o=eye, T=vec3(1.), c=vec3(0.); float z=gap*.5
   for(int i=0;i<60;i++){ float t=1e9; vec3 n=vec3(0.,1.,0.); vec4 a=vec4(0.);
     if(d.y<0.){ float q=-o.y/d.y; if(q>1e-4){ t=q; vec2 m=(o+d*q).xz; float k=mod(floor(m.x)+floor(m.y+.5),2.); a=vec4(mix(vec3(.50,.20,.12),vec3(.88,.80,.66),k),0.); if(box2(m,vec2(4.,z+.2))>0.) a.rgb=vec3(.10,.10,.13); } }
     ball(o,d,vec3(-1.3,.55,0.),.55,vec3(.10,.46,.46),0.,t,n,a); ball(o,d,vec3(-.35,.28,.7),.28,vec3(.95,.60,.14),0.,t,n,a); ball(o,d,vec3(0.,3.5,0.),.22,vec3(1.,.82,.52),5.,t,n,a); ball(o,d,vec3(-2.6,3.1,0.),.14,vec3(1.,.50,.32),5.,t,n,a); ball(o,d,vec3(2.6,3.1,0.),.14,vec3(.50,.75,1.),5.,t,n,a); brick(o,d,vec3(-2.6,.5,-.1),vec3(.4,.5,.4),vec3(.72,.16,.14),t,n,a); brick(o,d,vec3(2.5,1.1,0.),vec3(.25,1.1,.25),vec3(.16,.22,.48),t,n,a);
-    float q=((d.z>0.?z:-z)-o.z)/d.z; if(q>1e-3&&q<t){ vec3 p=o+d*q; float b=box2(p.xy-vec2(0.,2.2),vec2(3.4,2.15)); if(b<0.){ if(i==0) put(q); T*=rho*vec3(.97,1.,.985); far+=q; o=p; d.z=-d.z; o.z+=d.z>0.?1e-3:-1e-3; if(max(T.r,T.g)<.004) break; continue; } if(b<.14){ t=q; n=vec3(0.,0.,d.z>0.?-1.:1.); a=vec4(.92,.66,.26,0.); } }
-    if(i==0) put(t); if(t>1e8){ c+=T*skyFull(d); break; }
+    float q=((d.z>0.?z:-z)-o.z)/d.z; if(q>1e-3&&q<t){ vec3 p=o+d*q; float b=box2(p.xy-vec2(0.,2.2),vec2(3.4,2.15)); if(b<0.){ T*=rho*vec3(.97,1.,.985); far+=q; o=p; d.z=-d.z; o.z+=d.z>0.?1e-3:-1e-3; if(max(T.r,T.g)<.004) break; continue; } if(b<.14){ t=q; n=vec3(0.,0.,d.z>0.?-1.:1.); a=vec4(.92,.66,.26,0.); } }
+    if(t>1e8){ c+=T*skyFull(d); break; }
     vec3 p=o+d*t; far+=t; if(a.w>0.){ c+=T*a.rgb*a.w; break; } vec3 L=vec3(0.,3.5,0.)-p, M=vec3(-2.6,3.1,0.)-p, N=vec3(2.6,3.1,0.)-p; float l=length(L), m1=length(M), m2=length(N), s=1., ao=1.; vec3 u=L/l; for(int j=0;j<2;j++){ vec3 C=j==0?vec3(-1.3,.55,0.):vec3(-.35,.28,.7); float R=j==0?.55:.28, w=dot(C-p,u); if(w>0.&&length(p-C)>R+.01){ float e=length(C-p-u*w); s*=smoothstep(R*.8,R*1.1,e); } if(n.y>.9) ao*=1.-.6*smoothstep(R*1.6,0.,length(p.xz-C.xz)); }
     vec3 I=vec3(1.,.82,.56)*9.*s*max(dot(n,u),0.)/(1.+l*l)+vec3(1.,.5,.32)*2.6*max(dot(n,M/m1),0.)/(1.+m1*m1)+vec3(.5,.75,1.)*2.6*max(dot(n,N/m2),0.)/(1.+m2*m2)+amb*.35*ao; vec3 r=reflect(d,n); c+=T*(a.rgb*I+vec3(1.,.85,.6)*s*pow(max(dot(r,u),0.),60.)*.8); break; }
   gl_FragColor=vec4(fin(c,0.,d),1.); }`,
