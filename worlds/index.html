@@ -7,7 +7,7 @@
 <title>Step inside a fractal: 73 worlds in 3D</title>
 <meta name="description" content="Walk or fly through 73 fractals and lookalikes in 3D: a Menger sponge, a coral reef, a cave, a lightning storm and more. Free, in the browser.">
 <meta property="og:title" content="Step inside a fractal: 73 worlds in 3D"><meta property="og:description" content="Walk or fly through a Menger sponge, a coral reef, a cave, a lightning storm and more. Free, in the browser."><meta property="og:image" content="https://az9713.github.io/fractal-atlas/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="A gallery of 73 3D fractal worlds, one picture panel for each world, with a search box and groups. Click a panel to walk or fly in first person through a Menger sponge, a coral reef, a cave, a lightning storm, a lettuce leaf, the cosmic web and more. Six guided tours go from world to world, and each world has sliders and its own short film with captions. Dark page with large pictures; also called a 3D fractal explorer or walkable fractal museum.">
+<meta name="claude:search" content="A gallery of 73 3D fractal worlds, one picture panel for each world, with a search box and groups. Click a panel to walk or fly in first person through a Menger sponge, a coral reef, a cave, a lightning storm, a lettuce leaf, the cosmic web and more. Six guided tours go from world to world, and each world has sliders and its own guided tour with captions, pause and speed controls. Dark page with large pictures; also called a 3D fractal explorer or walkable fractal museum.">
 <style>
 :root{--bg:#0f172a;--card:#1e293b;--ink:#e2e8f0;--ink2:#cbd5e1;--mut:#94a3b8;--a:#fb923c;--b:#2dd4bf;--line:#334155}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -40,11 +40,11 @@ a{color:var(--b)}
 #q{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px 12px;width:min(100%,260px)}#q::placeholder{color:var(--mut)}
 #groups{display:flex;flex-wrap:wrap;gap:8px}#groups button{font-size:15px}
 #count{margin:0 0 14px;color:var(--mut);font-size:15px}
-/* the film: a caption on the picture, a thin line for each shot, and controls that go away while nobody touches anything */
+/* the guided tour: a caption on the picture, a thin line for each scene, and controls that go away while nobody touches anything */
 #cap{position:fixed;inset:auto 0 0;padding:90px max(20px,env(safe-area-inset-left)) calc(16px + env(safe-area-inset-bottom));background:linear-gradient(to top,#05080fe6,#05080f99 55%,transparent);text-align:center;z-index:1;pointer-events:none}
 #capt{margin:0 auto 14px;max-width:34em;min-height:2.7em;display:grid;align-items:end;font-size:clamp(18px,2.1vw,25px);line-height:1.35;text-wrap:balance;text-shadow:0 1px 8px #000;transition:opacity .35s}#capt.off{opacity:0}
-#bars{display:flex;gap:6px;max-width:560px;margin:0 auto 12px}#bars i{flex:1;height:3px;border-radius:2px;background:#ffffff40;overflow:hidden}#bars b{display:block;height:100%;background:var(--b);transform:scaleX(0);transform-origin:0 0}
-#fb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;transition:opacity .5s}#fb button{pointer-events:auto;font-size:15px}#capn{flex:1 1 100%;font-size:14px;color:var(--ink2)}#capn:empty{display:none}
+#bars{display:flex;gap:6px;max-width:560px;margin:0 auto 2px}#bars button{flex:1;min-width:0;min-height:28px;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer}#bars i{display:block;height:4px;border-radius:2px;background:#ffffff40;overflow:hidden}#bars button:hover i{height:8px;background:#ffffff70}#bars b{display:block;height:100%;background:var(--b);transform:scaleX(0);transform-origin:0 0}
+#fb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;transition:opacity .5s}#fb button{pointer-events:auto;font-size:15px}#rate{min-width:3.2em;font-size:15px;font-variant-numeric:tabular-nums}#fb button:disabled{opacity:.45}#capn{flex:1 1 100%;font-size:14px;color:var(--ink2)}#capn:empty{display:none}
 #stop{background:var(--b);border-color:var(--b);color:#06231f;font-weight:650}#stop:hover{background:#5eead4}
 #ttl{position:fixed;left:0;right:0;top:34%;padding:0 20px;text-align:center;font-size:clamp(34px,6.4vw,76px);font-weight:700;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;text-shadow:0 2px 24px #000b,0 0 4px #000a;pointer-events:none;opacity:0;transition:opacity .9s}#ttl.on{opacity:1}
 #mix{pointer-events:none;opacity:0}
@@ -75,7 +75,7 @@ button:hover{border-color:var(--b)}button:disabled{opacity:.45;cursor:default}bu
 #stick b{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#ffffff77}
 #lift{position:fixed;right:12px;bottom:12px;display:flex;flex-direction:column;gap:8px}
 #etc{display:none}
-@media(max-width:1420px){#nav button{padding:6px 10px}}@media(max-width:700px){#tip{top:62%}#nav button{padding:6px 12px}}@media(max-width:1230px){#etc{display:block}#nav:not(.open) .x{display:none}} /* a narrow window shows one row; More opens the rest */
+@media(max-width:1420px){#nav button{padding:6px 10px}}@media(max-width:700px){#tip{top:62%}#nav button{padding:6px 12px}}@media(max-width:430px){#nav{gap:5px}#nav button{padding:6px 8px;font-size:15px}}@media(max-width:1230px){#etc{display:block}#nav:not(.open) .x{display:none}} /* a narrow window shows one row; More opens the rest */
 @media(pointer:coarse){#card{bottom:auto;top:var(--bar,66px);font-size:13px;padding:10px 12px}}
 @media(pointer:coarse) and (max-width:560px){#card{max-height:calc(100dvh - var(--bar,118px) - 12px)}}
 </style>
@@ -84,10 +84,10 @@ button:hover{border-color:var(--b)}button:disabled{opacity:.45;cursor:default}bu
 <main id="hall">
   <header id="top"><div><h1>Step inside a fractal</h1><p id="lead"></p><p class="go"><a class="big" id="grand" href="#trail-grand"></a><a class="big two" href="#surprise">Surprise me</a></p></div></header>
   <h2>Guided tours</h2>
-  <p>Sit back and watch. The camera flies through the best places of each world and goes on to the next by itself. When you see a world that you like, choose “Step inside”.</p>
+  <p>Sit back and watch, or pause, slow down and speed up as you like. The camera flies through the best places of each world and goes on to the next by itself. When you see a world that you like, choose “Step inside”.</p>
   <div id="trails"></div>
   <h2 id="all">All worlds</h2>
-  <p>Each panel opens one world made from one plate of the atlas. Walk or fly through it and change it, or use the play button to watch its short film first. Some shapes are fractals, some only look like it, and each world says which. The mathematics is in the <a href="../index.html">fractal atlas</a>.</p>
+  <p>Each panel opens one world made from one plate of the atlas. Walk or fly through it and change it, or use the play button to watch its guided tour first. Some shapes are fractals, some only look like it, and each world says which. The mathematics is in the <a href="../index.html">fractal atlas</a>.</p>
   <div id="find"><label for="q">Search</label><input id="q" type="search" placeholder="coral, sponge, 13.1" autocomplete="off"><div id="groups" role="group" aria-label="Kinds of world"></div></div>
   <p id="count" role="status"></p>
   <div id="panels"></div>
@@ -95,7 +95,7 @@ button:hover{border-color:var(--b)}button:disabled{opacity:.45;cursor:default}bu
 <div id="stage" hidden>
   <canvas id="c" tabindex="0" aria-label="3D fractal world"></canvas>
   <canvas id="mix" aria-hidden="true"></canvas><div id="shut"></div><div id="dot"></div>
-  <div id="nav"><button id="back">All worlds</button><i></i><button id="tour" aria-pressed="false">Film</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="etc" aria-expanded="false">More</button><button class="x" id="less" hidden>Smaller</button><button class="x" id="more" hidden>Larger</button><button class="x" id="hop" aria-pressed="false">Hop on</button><button class="x" id="fly" aria-pressed="false">Fly</button><button class="x" id="measure" aria-pressed="false">Measure</button><button class="x" id="home">Go to start</button><button class="x" id="share">Copy link</button><button class="x" id="photo">Photo</button><button class="x" id="sound" aria-pressed="false">Sound</button><button class="x" id="lucky">Surprise me</button><button class="x" id="info" aria-pressed="true">Info</button></div>
+  <div id="nav"><button id="back">All worlds</button><i></i><button id="tour" aria-pressed="false">Guided Tour</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="etc" aria-expanded="false">More</button><button class="x" id="less" hidden>Smaller</button><button class="x" id="more" hidden>Larger</button><button class="x" id="hop" aria-pressed="false">Hop on</button><button class="x" id="fly" aria-pressed="false">Fly</button><button class="x" id="measure" aria-pressed="false">Measure</button><button class="x" id="home">Go to start</button><button class="x" id="share">Copy link</button><button class="x" id="photo">Photo</button><button class="x" id="sound" aria-pressed="false">Sound</button><button class="x" id="lucky">Surprise me</button><button class="x" id="info" aria-pressed="true">Info</button></div>
   <section id="card"><h1 id="ct"></h1><p id="live"></p><div id="ctls"></div><div class="ctl"><label for="speed">Speed</label><input id="speed" type="range" min="0.5" max="6" step="0.5" value="2"><output id="speedv" for="speed">2×</output></div><dl id="keys" aria-label="Controls"></dl><p id="cp"></p><a id="ca"></a></section>
   <section id="meas" hidden aria-label="Box count"><h2>Is it a fractal here?</h2>
     <div class="ctl"><button id="mall">Whole shape</button><button id="mhere">Around me</button></div>
@@ -106,7 +106,7 @@ button:hover{border-color:var(--b)}button:disabled{opacity:.45;cursor:default}bu
   <div id="lift" hidden><button id="up">Up</button><button id="down">Down</button></div>
   <div id="tip" role="status" hidden></div>
   <div id="ttl" aria-hidden="true"></div>
-  <div id="cap" hidden><p id="capt" role="status"></p><div id="bars" aria-hidden="true"></div><div id="fb"><span id="capn"></span><button id="hold" aria-pressed="false">Pause</button><button id="skip">Next world</button><button id="stop">Step inside</button></div></div>
+  <div id="cap" hidden><p id="capt" role="status"></p><div id="bars" role="group" aria-label="Scenes"></div><div id="fb"><span id="capn"></span><button id="slow">Slower</button><button id="hold">Pause</button><button id="fast">Faster</button><span id="rate" role="status"></span><button id="skip">Next world</button><button id="stop">Step inside</button></div></div>
   <button id="watch" hidden></button>
   <button id="cont" hidden></button>
   <div id="pc"><b></b><small></small></div>
@@ -148,7 +148,7 @@ function saw(id) { if (seen.has(id)) return; seen.add(id); try { localStorage.se
 const shuffled = a => a.map(v => [Math.random(), v]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
 function fresh(n, group) { const o = shuffled(L.filter(w => w.id !== cur)), k = w => (seen.has(w.id) ? 2 : 0) + (group && w.group !== group ? 1 : 0); return o.sort((a, b) => k(a) - k(b)).slice(0, n); }
 $('panels').replaceChildren(...L.map(w => {
-  const a = tile('#' + w.id, w.id, w.title, w.line), p = document.createElement('a'), d = document.createElement('div'); p.className = 'play'; p.href = '#tour-' + w.id; p.textContent = secs(w.id) + ' s'; p.setAttribute('aria-label', `Watch the film of ${w.title}, ${secs(w.id)} seconds`); d.className = 'cell'; d.append(a, p); w.panel = d; w.words = [w.title, w.line, w.text, w.group, ...w.plate].join(' ').toLowerCase(); return d;
+  const a = tile('#' + w.id, w.id, w.title, w.line), p = document.createElement('a'), d = document.createElement('div'); p.className = 'play'; p.href = '#tour-' + w.id; p.textContent = `Guided Tour, ${secs(w.id)} s`; p.setAttribute('aria-label', `Guided Tour of ${w.title}, ${secs(w.id)} seconds`); d.className = 'cell'; d.append(a, p); w.panel = d; w.words = [w.title, w.line, w.text, w.group, ...w.plate].join(' ').toLowerCase(); return d;
 }));
 $('groups').replaceChildren(...['', ...GROUPS].map(g => { const b = document.createElement('button'); b.textContent = g || 'All'; b.value = g; b.onclick = () => { pick = g; filter(); }; return b; }));
 function filter() {
@@ -158,21 +158,24 @@ function filter() {
 $('q').oninput = filter; filter();
 let trail = null;                                                      // { t, i }: the tour across worlds, and the place in it
 const nextId = () => trail && trail.i + 1 < trail.t.w.length ? trail.t.w[trail.i + 1] : null, onward = () => { location.hash = `trail-${trail.t.id}-${trail.i + 2}`; };
-function say(i, text, done) {                                          // the film: shot i starts with this text; -1: it is over
+function say(i, text, done) {                                          // the guided tour: shot i starts with this text; -1: it is over
   const on = i >= 0, w = E.world, nx = nextId(); $('stage').classList.toggle('tour', on); $('cap').hidden = !on; $('tour').setAttribute('aria-pressed', on);
   if (!on) { awake(); fly(E.flying); if (done && nx) { $('shut').classList.add('on'); onward(); } else if (done) after(); else resume(); return; }
-  if (!i) { $('tip').hidden = true; $('capt').textContent = ''; $('bars').replaceChildren(...E.trip.shots.map(() => { const e = document.createElement('i'); e.append(document.createElement('b')); return e; })); $('ttl').textContent = w.title; $('ttl').classList.add('on'); clearTimeout(ttlT); ttlT = setTimeout(() => $('ttl').classList.remove('on'), 3200); hold(false); awake(); }
-  [...$('bars').children].forEach((e, k) => { e.firstChild.style.transform = `scaleX(${k < i ? 1 : 0})`; }); $('capt').classList.add('off'); clearTimeout(capT); capT = setTimeout(() => { $('capt').textContent = text; $('capt').classList.remove('off'); }, i ? 350 : 900);
+  if (!i) { $('tip').hidden = true; $('capt').textContent = ''; $('bars').replaceChildren(...E.trip.shots.map((_, k, a) => { const e = document.createElement('button'), j = document.createElement('i'); j.append(document.createElement('b')); e.append(j); e.title = `Scene ${k + 1} of ${a.length}`; e.setAttribute('aria-label', e.title); e.onclick = v => { E.seek(k); back(v); }; return e; })); $('ttl').textContent = w.title; $('ttl').classList.add('on'); clearTimeout(ttlT); ttlT = setTimeout(() => $('ttl').classList.remove('on'), 3200); hold(false); rate(0); awake(); }
+  [...$('bars').children].forEach((e, k) => { e.querySelector('b').style.transform = `scaleX(${k < i ? 1 : 0})`; e.toggleAttribute('aria-current', k === i); }); $('capt').classList.add('off'); clearTimeout(capT); capT = setTimeout(() => { $('capt').textContent = text; $('capt').classList.remove('off'); }, i ? 350 : 900);
   $('capn').textContent = trail ? `${w.title}, world ${trail.i + 1} of ${trail.t.w.length}` : ''; $('skip').hidden = !nx; if (i === E.trip.shots.length - 1) awake();   // the last shot invites: show the buttons
 }
 let ttlT = 0, capT = 0, idleT = 0;
 function awake() { $('stage').classList.remove('idle'); clearTimeout(idleT); if (E && E.trip && !E.trip.hold) idleT = setTimeout(() => $('stage').classList.add('idle'), 3500); }
-function hold(v) { if (!E.trip) return; E.hold(v); $('hold').setAttribute('aria-pressed', v); $('hold').textContent = v ? 'Go on' : 'Pause'; awake(); }
+const RATES = [.5, .75, 1, 1.5, 2, 3], back = e => { if (e.detail) cv.focus(); };   // back: after a click with the mouse or a finger, the keys work on the tour again
+function rate(d) { const i = clamp(RATES.indexOf(E.rate) + d, 0, RATES.length - 1); E.rate = RATES[i]; $('rate').textContent = E.rate + '×'; $('slow').disabled = !i; $('fast').disabled = i === RATES.length - 1; awake(); }
+function scene(d) { const q = E.trip; E.seek(d < 0 && q.t > 2 * E.rate ? q.i : q.i + d); awake(); }       // left: the start of this scene, then the one before
+function hold(v) { if (!E.trip) return; E.hold(v); $('hold').textContent = v ? 'Go on' : 'Pause'; awake(); }
 function snap(c) { const m = $('mix'); m.width = c.width; m.height = c.height; m.getContext('2d').drawImage(c, 0, 0); m.style.transition = 'none'; m.style.opacity = 1; m.offsetWidth; m.style.transition = 'opacity .9s'; m.style.opacity = 0; }   // the last picture of a shot fades over the next one
 function resume() { const n = nextId(); $('cont').hidden = !n; if (n) $('cont').textContent = `Go on with the tour: ${WORLDS[n].title}`; }   // the visitor stopped to explore
-function after() {                                                     // the film is over: invite the visitor in, or offer another film
+function after() {                                                     // the tour is over: invite the visitor in, or offer another tour
   const w = E.world, t = trail && trail.t; trail = null; document.exitPointerLock && document.exitPointerLock(); $('afterh').textContent = t ? `That was “${t.title}”` : 'Now it is your turn'; $('aftert').textContent = `You saw ${secs(w.id)} seconds of “${w.title}”. ${solid(w) ? 'Inside you can walk on it, fly through it and change it.' : 'Inside you can fly anywhere and change it.'}`; $('stay').textContent = 'Step inside';
-  $('pickh').textContent = t ? 'Or take another tour' : 'Or watch another film'; $('picks').replaceChildren(...(t ? shuffled(TRAILS.filter(x => x !== t)).slice(0, 3).map(trailTile) : fresh(3, w.group).map(x => tile('#tour-' + x.id, x.id, x.title, x.line, secs(x.id) + ' s')))); $('after').hidden = false; $('stay').focus();
+  $('pickh').textContent = 'Or take another guided tour'; $('picks').replaceChildren(...(t ? shuffled(TRAILS.filter(x => x !== t)).slice(0, 3).map(trailTile) : fresh(3, w.group).map(x => tile('#tour-' + x.id, x.id, x.title, x.line, secs(x.id) + ' s')))); $('after').hidden = false; $('stay').focus();
 }
 function stay() { if ($('after').hidden) return; $('after').hidden = true; cv.focus(); inside(); }
 function inside() { tip(E.coarse ? 'You are in. Drag on the left to move, on the right to look.' : 'You are in. Move with W A S D and look with the mouse. Click to start.'); }
@@ -249,7 +252,7 @@ function readShare(w, q) {
 }
 function share() {
   const onTour = !!E.trip, h = !onTour ? shareText() : trail ? `trail-${trail.t.id}-${trail.i + 1}` : 'tour-' + cur; if (!h) return tip('Wait until your size stops changing, then copy the link.'); try { history.replaceState(null, '', '#' + h); } catch (e) {}
-  (navigator.clipboard ? navigator.clipboard.writeText(Link.url(h)) : Promise.reject()).then(() => onTour ? ($('capn').textContent = 'Link copied. It starts this film.') : tip('Link copied. It opens this world at this place, with these settings.'), () => tip('The link to this place is now in the address bar. Copy it from there.'));
+  (navigator.clipboard ? navigator.clipboard.writeText(Link.url(h)) : Promise.reject()).then(() => onTour ? ($('capn').textContent = 'Link copied. It starts this guided tour.') : tip('Link copied. It opens this world at this place, with these settings.'), () => tip('The link to this place is now in the address bar. Copy it from there.'));
 }
 $('share').onclick = () => { share(); cv.focus(); };
 function lock() { if (E && E.coarse) return; try { const p = cv.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
@@ -274,14 +277,14 @@ function enter(id, saved, auto) {
   setTimeout(() => {                                                  // let the browser draw the waiting message first
     if (n !== opening) return;
     try { if (!window.THREE) throw 0; E = E || Engine(cv); } catch (e) { $('wait').textContent = window.THREE ? 'This browser does not give the page WebGL 2, which the worlds need.' : 'The 3D library did not load. Check the connection, then reload the page.'; $('nav').style.zIndex = 2; return; }
-    E.hook = ms => { const q = E.trip; if (q) { const b = $('bars').children[q.i]; if (b) b.firstChild.style.transform = `scaleX(${Math.min(1, q.t / q.T)})`; } if (ms - shown > 150) { shown = ms; $('less').disabled = Math.round(E.P.n) === E.world.shrink; $('more').disabled = !Math.round(E.P.n); const s = E.world.live(E.P, E.dist()); if ($('live').textContent !== s) $('live').textContent = s; if (hint !== cur && solid(E.world) && !E.on && !E.trip && performance.now() - t0 > 8000 && E.dist() < 5) { hint = cur; tip(E.coarse ? (innerWidth <= 1230 ? 'Tap More, then Hop on, to stand on the shape.' : 'Tap Hop on to stand on the shape.') : 'Press G to hop on the shape.'); } } };
+    E.hook = ms => { const q = E.trip; if (q) { const b = $('bars').children[q.i]; if (b) b.querySelector('b').style.transform = `scaleX(${Math.min(1, q.t / q.T)})`; } if (ms - shown > 150) { shown = ms; $('less').disabled = Math.round(E.P.n) === E.world.shrink; $('more').disabled = !Math.round(E.P.n); const s = E.world.live(E.P, E.dist()); if ($('live').textContent !== s) $('live').textContent = s; if (hint !== cur && solid(E.world) && !E.on && !E.trip && performance.now() - t0 > 8000 && E.dist() < 5) { hint = cur; tip(E.coarse ? (innerWidth <= 1230 ? 'Tap More, then Hop on, to stand on the shape.' : 'Tap Hop on to stand on the shape.') : 'Press G to hop on the shape.'); } } };
     const t0 = performance.now();
     showM(false); E.open(w, saved && saved.P); if (saved && saved.m) { E.me.set(...saved.m); E.look.yaw = saved.l[0]; E.look.pitch = saved.l[1]; if (!(E.dist() > 0)) { E.home(); saved.f = E.flying; } }
     $('ct').textContent = w.title; $('cp').textContent = w.text; $('ca').textContent = `Plate ${w.plate[0]}: ${w.plate[2]}`; $('ca').href = '../index.html#' + w.plate[1]; controls(w);
     $('fly').hidden = !!w.flyOnly; $('hop').hidden = !solid(w); $('less').hidden = $('more').hidden = !w.shrink; fly(saved && saved.f !== undefined ? saved.f : E.flying); $('measure').hidden = !solidM(w); $('card').hidden = innerWidth < 700; $('info').setAttribute('aria-pressed', !$('card').hidden); $('wait').hidden = true; $('shut').classList.remove('on'); saw(id); Sound.world(id); cv.focus(); if (saved && saved.measure && solidM(w)) { showM(true); measure(saved.measure === 'here'); }
-    const tap = innerWidth <= 1230 ? 'tap More, then ' : 'tap ', keys = E.coarse ? [['Move', 'drag on the left half'], ['Look', 'drag on the right half'], ['Zoom', 'tap + or −'], ...(w.flyOnly ? [] : [['Leave the ground', tap + 'Fly']]), ...(solid(w) ? [['Stand on the shape', tap + 'Hop on']] : []), ['Watch the film', 'tap Film'], ...(solidM(w) ? [['Count boxes', tap + 'Measure']] : [])]
-      : [['Move', 'W A S D'], ['Look', 'mouse'], ['Fast', 'Shift'], ['Zoom', 'mouse wheel, + and −'], ['Speed', '1 to 6'], ...(w.flyOnly ? [['Up', 'Space'], ['Down', 'Q']] : [['Jump', 'Space'], ['Fly', 'F']]), ...(w.shrink ? [['Smaller', 'Z'], ['Larger', 'X']] : []), ...(solid(w) ? [['Hop on the shape', 'G']] : []), ['Film', 'T'], ...(solidM(w) ? [['Count boxes', 'B']] : []), ['Copy link', 'L'], ['Photo', 'P'], ['Sound', 'N'], ['Menu', 'M'], ['Free the mouse', 'Esc']];
-    tip(keys.map(k => k.join(': ') + '.').join(' ')); if (!$('meas').hidden) $('tip').hidden = true; $('keys').replaceChildren(...keys.map(k => { const d = document.createElement('div'); d.append(...k.map((t, i) => Object.assign(document.createElement(i ? 'dd' : 'dt'), { textContent: t }))); return d; })); if (auto) tour(); else if (!saved) { $('watch').textContent = `Watch the film (${secs(id)} s)`; $('watch').hidden = false; clearTimeout(watchT); watchT = setTimeout(() => $('watch').hidden = true, 20000); }
+    const tap = innerWidth <= 1230 ? 'tap More, then ' : 'tap ', keys = E.coarse ? [['Move', 'drag on the left half'], ['Look', 'drag on the right half'], ['Zoom', 'tap + or −'], ...(w.flyOnly ? [] : [['Leave the ground', tap + 'Fly']]), ...(solid(w) ? [['Stand on the shape', tap + 'Hop on']] : []), ['Guided Tour', 'tap Guided Tour'], ...(solidM(w) ? [['Count boxes', tap + 'Measure']] : [])]
+      : [['Move', 'W A S D'], ['Look', 'mouse'], ['Fast', 'Shift'], ['Zoom', 'mouse wheel, + and −'], ['Speed', '1 to 6'], ...(w.flyOnly ? [['Up', 'Space'], ['Down', 'Q']] : [['Jump', 'Space'], ['Fly', 'F']]), ...(w.shrink ? [['Smaller', 'Z'], ['Larger', 'X']] : []), ...(solid(w) ? [['Hop on the shape', 'G']] : []), ['Guided Tour', 'T'], ...(solidM(w) ? [['Count boxes', 'B']] : []), ['Copy link', 'L'], ['Photo', 'P'], ['Sound', 'N'], ['Menu', 'M'], ['Free the mouse', 'Esc']];
+    tip(keys.map(k => k.join(': ') + '.').join(' ')); if (!$('meas').hidden) $('tip').hidden = true; $('keys').replaceChildren(...keys.map(k => { const d = document.createElement('div'); d.append(...k.map((t, i) => Object.assign(document.createElement(i ? 'dd' : 'dt'), { textContent: t }))); return d; })); if (auto) tour(); else if (!saved) { $('watch').textContent = `Guided Tour (${secs(id)} s)`; $('watch').hidden = false; clearTimeout(watchT); watchT = setTimeout(() => $('watch').hidden = true, 20000); }
   }, 60);
 }
 function leave() { opening++; trail = null; Sound.world(null); if (document.pointerLockElement) document.exitPointerLock(); if (E) E.close(); $('stage').hidden = true; $('hall').hidden = false; document.body.classList.remove('in'); document.title = NAME; }
@@ -297,7 +300,7 @@ $('less').onclick = () => { shrink(1); cv.focus(); }; $('more').onclick = () => 
 $('home').onclick = () => { E.home(); fly(E.flying); cv.focus(); };
 function sound() { $('sound').setAttribute('aria-pressed', Sound.set(!Sound.on)); cv.focus(); }
 $('sound').onclick = sound; $('photo').onclick = () => photo(true); $('lucky').onclick = () => { location.hash = fresh(1)[0].id; }; $('cont').onclick = onward; $('skip').onclick = onward; $('stay').onclick = stay;
-$('tour').onclick = $('watch').onclick = $('again').onclick = tour; $('hold').onclick = () => { hold(!E.trip.hold); }; $('stop').onclick = () => { E.tour(null); cv.focus(); inside(); };
+$('tour').onclick = $('watch').onclick = $('again').onclick = tour; $('hold').onclick = e => { hold(!E.trip.hold); back(e); }; $('slow').onclick = e => { rate(-1); back(e); }; $('fast').onclick = e => { rate(1); back(e); }; $('stop').onclick = () => { E.tour(null); cv.focus(); inside(); };
 for (const e of ['pointermove', 'pointerdown', 'keydown']) $('stage').addEventListener(e, () => { if (E && E.trip) awake(); });
 $('zin').onclick = () => { zoom(2); cv.focus(); }; $('zout').onclick = () => { zoom(-2); cv.focus(); }; $('hop').onclick = hop; $('fly').onclick = () => { fly(E.on || !E.flying); cv.focus(); };
 function etc(v) { $('nav').classList.toggle('open', v); $('etc').setAttribute('aria-expanded', v); }
@@ -308,7 +311,7 @@ function menu() { const v = $('card').hidden || document.pointerLockElement === 
 addEventListener('keydown', e => {
   if (!E || !E.world || e.ctrlKey || e.metaKey || e.altKey) return; if (/^(BUTTON|INPUT|A)$/.test(e.target.tagName) && /^(Space|Enter|Arrow|Tab)/.test(e.code)) return;
   if (!$('after').hidden) { if (/^(Key[WASDQEF]|Escape)$/.test(e.code)) stay(); else return; } if (isPhoto() && /^(KeyP|Escape)$/.test(e.code)) { if (!e.repeat) photo(false); return; } if (e.code === 'KeyP' && !e.repeat) { photo(true); return; } if (e.code === 'KeyN' && !e.repeat) sound();
-  E.key[e.code] = true; if (E.trip && e.code === 'Space') { if (!e.repeat) hold(!E.trip.hold); e.preventDefault(); return; } if (E.trip && /^(Key[WASDQECFZX]|Arrow|Escape)/.test(e.code)) { E.tour(null); inside(); } if (e.code === 'KeyT' && !e.repeat) tour(); if (e.code === 'KeyF' && !e.repeat) fly(E.on || !E.flying); if (e.code === 'KeyG' && !e.repeat && solid(E.world)) hop(); if (/^(Equal|NumpadAdd)$/.test(e.code)) zoom(1); if (/^(Minus|NumpadSubtract)$/.test(e.code)) zoom(-1); if (/^Digit[1-6]$/.test(e.code)) { pace(+e.code[5]); tip(`Speed ${E.speed}×`); } if (e.code === 'KeyM' && !e.repeat) menu(); if (e.code === 'KeyL' && !e.repeat) share(); if (e.code === 'KeyB' && !e.repeat && solidM(E.world)) { const v = $('meas').hidden; showM(v); if (v) { document.exitPointerLock(); measure(false); } } if (e.code === 'KeyZ' && !e.repeat) shrink(1); if (e.code === 'KeyX' && !e.repeat) shrink(-1); if (/^(Space|Arrow)/.test(e.code)) e.preventDefault();
+  E.key[e.code] = true; if (E.trip && e.code === 'Space') { if (!e.repeat) hold(!E.trip.hold); e.preventDefault(); return; } if (E.trip && /^(Arrow|Equal|Minus|NumpadAdd|NumpadSubtract|Digit)/.test(e.code)) { E.key[e.code] = false; e.preventDefault(); if (/Left|Right/.test(e.code)) { if (!e.repeat) scene(/Left/.test(e.code) ? -1 : 1); } else if (!/Digit/.test(e.code)) rate(/Up|Equal|Add/.test(e.code) ? 1 : -1); return; } if (E.trip && /^(Key[WASDQECFZX]|Escape)/.test(e.code)) { E.tour(null); inside(); } if (e.code === 'KeyT' && !e.repeat) tour(); if (e.code === 'KeyF' && !e.repeat) fly(E.on || !E.flying); if (e.code === 'KeyG' && !e.repeat && solid(E.world)) hop(); if (/^(Equal|NumpadAdd)$/.test(e.code)) zoom(1); if (/^(Minus|NumpadSubtract)$/.test(e.code)) zoom(-1); if (/^Digit[1-6]$/.test(e.code)) { pace(+e.code[5]); tip(`Speed ${E.speed}×`); } if (e.code === 'KeyM' && !e.repeat) menu(); if (e.code === 'KeyL' && !e.repeat) share(); if (e.code === 'KeyB' && !e.repeat && solidM(E.world)) { const v = $('meas').hidden; showM(v); if (v) { document.exitPointerLock(); measure(false); } } if (e.code === 'KeyZ' && !e.repeat) shrink(1); if (e.code === 'KeyX' && !e.repeat) shrink(-1); if (/^(Space|Arrow)/.test(e.code)) e.preventDefault();
 });
 addEventListener('keyup', e => { if (E) E.key[e.code] = false; }); addEventListener('blur', () => { if (E) for (const k in E.key) E.key[k] = false; });
 const turn = (x, y, k) => { E.look.yaw -= x * k; E.look.pitch = clamp(E.look.pitch - y * k, -1.5, 1.5); }, pt = {};

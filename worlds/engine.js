@@ -227,13 +227,14 @@ function Engine(canvas) {
   }
   function calm() { const x = trip && trip.x; if (!x) return; if (x.grow && K) K.reveal(1, true); if (x.k) { P[x.k] = (w.P || {})[x.k]; if (w.fit) w.fit(P); sync(); } trip.x = null; }
   function film(dt) {
-    const q = trip, x = q.x; if (!q.hold) q.t += dt; const t = Math.min(q.t / q.T, 1), u = still ? .7 : t - Math.sin(t * 2 * Math.PI) / (2 * Math.PI) * .6, v = camAt(q.shots[q.i][1], u, x.wide); me.set(...v.p); look.yaw = v.l[0]; look.pitch = v.l[1];
+    const q = trip, x = q.x; if (!q.hold) q.t += dt * rate; const t = Math.min(q.t / q.T, 1), u = still ? .7 : t - Math.sin(t * 2 * Math.PI) / (2 * Math.PI) * .6, v = camAt(q.shots[q.i][1], u, x.wide); me.set(...v.p); look.yaw = v.l[0]; look.pitch = v.l[1];
     const g = still ? 1 : clamp(t / .8, 0, 1); if (x.grow && K) { q.due -= dt; K.reveal(mix(x.grow[0], x.grow[1], g), q.due <= 0); if (q.due <= 0) q.due = .3; }
     if (x.k) { const c = (w.controls || []).find(c => c.k === x.k), n = mix(x.v[0], x.v[1], g); P[x.k] = c && c.st >= 1 ? Math.round(n) : n; if (w.fit) w.fit(P); sync(); }
     if (q.t >= q.T) q.cut = true;
   }
+  let rate = 1;                                                   // speed of the tour, kept from world to world
   function cut() {                                                // after the last picture of a shot: the page keeps it for the dissolve
-    const q = trip; q.cut = false; if (q.i + 1 < q.shots.length) { if (q.snap) q.snap(canvas); shot(q.i + 1); } else { q.done = true; api.tour(null); }
+    const q = trip; const to = q.to ?? q.i + 1; q.cut = false; q.to = undefined; if (to < q.shots.length) { if (q.snap) q.snap(canvas); shot(to); } else { q.done = true; api.tour(null); }
   }
   function ray(p, d, far, gap = .5) { let t = 0; for (let i = 0; i < 200 && t < far; i++) { const q = [p[0] + d[0] * t, p[1] + d[1] * t, p[2] + d[2] * t], e = at(...q); if (e < gap + .02) return { t, p: q, hit: true }; t += Math.max(e - gap, .03); } return { t: far }; }
   function place() { zq = 0; on = false; hopT = null; ease = 0; const s = w.start ? w.start(P) : viewStart(); if (K && w.de && s.f !== false) for (let i = 0; i < 60 && at(...s.p) < 1.2; i++) { s.p[0] += Math.sin(s.l[0]) * 2; s.p[2] += Math.cos(s.l[0]) * 2; } me.set(...s.p); if (w.height && !s.f) me.y = w.height(me.x, me.z) + EYE; look.yaw = s.l[0]; look.pitch = s.l[1]; vel.set(0, 0, 0); flying = !!(s.f || w.flyOnly); }
@@ -249,7 +250,7 @@ function Engine(canvas) {
       if (!say || trip) { const t = trip; if (t) { calm(); trip = null; flying = true; vel.set(0, 0, 0); if (t.say) t.say(-1, '', !!t.done); } return false; } const F = window.FILMS && window.FILMS[w.id]; if (!F || !F.length) return false;
       release(); anim = null; const D = w.P || {}; if (Object.keys(P).some(k => k === 'n' ? P.n !== (D.n || 0) : P[k] !== D[k])) api.open(w); trip = { shots: F, say, snap }; shot(0); return true;
     },
-    next() { if (trip) cut(); }, hold(v) { if (trip) trip.hold = v; },
+    next() { if (trip) cut(); }, hold(v) { if (trip) trip.hold = v; }, seek(i) { if (trip) { trip.to = clamp(i, 0, trip.shots.length - 1); trip.cut = true; } }, get rate() { return rate; }, set rate(v) { rate = clamp(v, .5, 3); },
     me, look, key, input, U, EYE, coarse, dist: () => dist(me), get flying() { return flying; }, get world() { return w; }, get P() { return P; }, get ema() { return ema; }, get scale() { return scale; }, get frames() { return frames; }, quality(v) { scale = v; cool = 1e9; size(); }, auto() { cool = 0; },
     /* d > 0: nearer, d < 0: farther, in steps. The visitor flies after a zoom. */
     zoom(d) { if (anim) return; api.tour(null); release(); if (!flying) vel.set(0, 0, 0); flying = true; zq = clamp(zq + d, -12, 12); },
