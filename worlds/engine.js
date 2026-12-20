@@ -151,6 +151,7 @@ function Engine(canvas) {
   const along = (s, dir) => { const p = placeAt(s), e = placeAt(clamp(s + dir * Math.max(2, Q.pace * 1.3 / Q.size), 0, Q.n)); aim1.set(e[0] - p[0], e[1] - p[1], e[2] - p[2]); if (Q.kind === 'a') { const c = w.heart || box().c, l = Math.hypot(c[0] - p[0], c[1] - p[1], c[2] - p[2]); aim1.normalize(); if (l > 1) aim1.addScaledVector(right1.set(c[0] - p[0], c[1] - p[1], c[2] - p[2]), 3 * smooth(.12, .5, l / box().R) / l); } return aim1; };   // a glide looks also to the shape
   const offAxis = v => { v.addScaledVector(up, -v.dot(up)); return v.lengthSq() < 1e-10 ? 0 : Math.atan2(up.dot(right1.crossVectors(fwd, v)), fwd.dot(v)); };   // the angle to turn around "up"
   function outlook() {                                            // at the end: the direction with the widest view of the shape
+    if (Q.wide) return new T.Vector3(...Q.wide(me.toArray(), up.toArray(), fwd.toArray()));
     const c = w.inside ? Q.at(Math.max(0, Q.n - 30)) : w.heart || box().c, to = new T.Vector3(c[0] - me.x, c[1] - me.y, c[2] - me.z).normalize(), side = fwd.clone(), best = to.clone(), far = box().R * .4, v = new T.Vector3(); let m = -1;
     for (let i = 0; i < 16; i++) for (const e of [-.35, -.1]) { v.copy(side).applyAxisAngle(up, i * Math.PI / 8).addScaledVector(up, e).normalize(); const h = w.de ? ray(me.toArray(), v.toArray(), far * 4, .05) : {}, z = (h.hit ? Math.min(h.t / far, 1) : .45) + .5 * v.dot(to); if (z > m) { m = z; best.copy(v); } }
     return w.de ? best : to;
@@ -159,7 +160,7 @@ function Engine(canvas) {
     const q = Q, r = rail, k = q.tall / EYE * size1;
     if (r.s === null) {
       r.s = Math.max(r.from, 0); r.from = -1; r.v = r.air = r.up = r.f = r.trod = 0; r.view = null; r.idle = 9; r.moved = false; const p = placeAt(r.s); up.set(...upAt(r.s)).normalize(); tall = 1.4 * k; r.off = r.cut ? [0, 0, 0] : [me.x - p[0] - up.x * tall, me.y - p[1] - up.y * tall, me.z - p[2] - up.z * tall];
-      fwd.set(-Math.sin(look.yaw), 0, -Math.cos(look.yaw)); if (r.cut || Math.abs(fwd.dot(up)) > .9) { fwd.copy(along(r.s, r.dir)); look.pitch = Q.kind === 'a' ? 0 : -.22; } fwd.addScaledVector(up, -fwd.dot(up)).normalize(); r.cut = false; lastYaw = look.yaw; if (r.say) r.say(r.s, 0);
+      fwd.set(-Math.sin(look.yaw), 0, -Math.cos(look.yaw)); if (r.cut || Math.abs(fwd.dot(up)) > .9) { const g = Q.see && Q.see(r.s, r.dir); if (g) { aim1.set(...g).normalize(); look.pitch = clamp(Math.asin(clamp(aim1.dot(up), -1, 1)), -.6, .4); fwd.copy(aim1); } else { fwd.copy(along(r.s, r.dir)); look.pitch = Q.kind === 'a' ? 0 : -.22; } } fwd.addScaledVector(up, -fwd.dot(up)).normalize(); r.cut = false; lastYaw = look.yaw; if (r.say) r.say(r.s, 0);
     }
     const A = Math.abs(input.y) > .3 ? -Math.sign(input.y) : 0, B = Math.abs(input.x) > .45 && !A ? input.x : 0, turn = down('KeyD', 'ArrowRight') - down('KeyA', 'ArrowLeft') + B; let f = down('KeyW', 'ArrowUp') - down('KeyS', 'ArrowDown') + A; if (f) r.auto = false; else if (r.auto) f = 1;
     look.yaw -= turn * 1.9 * dt; const dy = look.yaw - lastYaw; lastYaw = look.yaw; if (Math.abs(dy) > 1e-5 || look.pitch !== r.pitch) r.idle = 0; else r.idle += dt; fwd.applyAxisAngle(up, dy);
@@ -168,7 +169,7 @@ function Engine(canvas) {
     const s0 = r.s, i0 = Math.min(Math.floor(r.s), q.n - 1), p0 = q.at(i0), p1 = q.at(i0 + 1), gap = Math.hypot(p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]); r.s = clamp(r.s + r.v * dt / Math.max(q.size, gap), 0, q.n); if (r.s !== s0) r.moved = true; r.trod += Math.abs(r.s - s0) * q.size; if (r.trod > q.pace * .55 || r.s !== s0 && (r.s === 0 || r.s === q.n)) { r.trod = 0; const g = along(r.s, 1); if (r.say) r.say(r.s, Math.round((Math.atan2(g.x, g.z) / Math.PI * 2 + 4) % 4)); }
     if (r.auto && (r.dir > 0 ? r.s >= q.n : r.s <= 0)) r.auto = false;
     tilt(nrm.set(...upAt(r.s)).normalize(), 1 - Math.exp(-dt * 6)); const end = r.s >= q.n && r.moved;
-    if (r.idle > .9 && (end || f > 0)) { let a, p1 = -.26; if (q.kind === 'a' && !end) { const c = w.heart || box().c; p1 = clamp(Math.atan2(c[1] - me.y, Math.hypot(c[0] - me.x, c[2] - me.z)), -.5, .4) * .8; } if (end) { if (!r.view) r.view = outlook(); aim1.copy(r.view); p1 = clamp(Math.asin(clamp(aim1.dot(up), -1, 1)), -.6, .3); a = offAxis(aim1); } else a = offAxis(along(r.s, r.dir)); const m = .9 * run * dt; a = clamp(a * (1 - Math.exp(-dt * 2.4)), -m, m); fwd.applyAxisAngle(up, a); look.pitch = mix(look.pitch, p1, 1 - Math.exp(-dt)); } r.pitch = look.pitch;
+    if (r.idle > .9 && (end || f > 0)) { let a, p1 = -.26; if (q.kind === 'a' && !end) { const c = w.heart || box().c; p1 = clamp(Math.atan2(c[1] - me.y, Math.hypot(c[0] - me.x, c[2] - me.z)), -.5, .4) * .8; } if (end) { if (!r.view) r.view = outlook(); aim1.copy(r.view); p1 = clamp(Math.asin(clamp(aim1.dot(up), -1, 1)), -.6, .3); a = offAxis(aim1); } else if (q.see) { aim1.set(...q.see(clamp(r.s + r.dir * q.pace * .5 / q.size, 0, q.n), r.dir)).normalize(); p1 = clamp(Math.asin(clamp(aim1.dot(up), -1, 1)), -.6, .4); a = offAxis(aim1); } else a = offAxis(along(r.s, r.dir)); const m = .9 * run * dt; a = clamp(a * (1 - Math.exp(-dt * 2.4)), -m, m); fwd.applyAxisAngle(up, a); look.pitch = mix(look.pitch, p1, 1 - Math.exp(-dt)); } r.pitch = look.pitch;
     if (key.Space && r.air <= 0) r.up = 5 * Math.sqrt(k); r.air += r.up * dt; r.up -= 18 * dt; if (r.air <= 0) r.air = r.up = 0;
     const c = still ? 0 : Math.exp(-dt * 4.5), p = placeAt(r.s), bob = still || q.kind === 'a' ? 0 : Math.abs(Math.sin(r.s * q.size / q.pace * 5.5)) * .05 * k * Math.min(1, Math.abs(r.v) / q.pace); r.off = r.off.map(v => Math.abs(v) < .002 ? 0 : v * c); feet.set(...p); const h = stand(dt, k, r.air) + bob; me.copy(feet).addScaledVector(up, h); me.x += r.off[0]; me.y += r.off[1]; me.z += r.off[2]; vel.set(0, 0, 0); onFloor = true;
   }
@@ -210,6 +211,9 @@ function Engine(canvas) {
     const free = Math.min(t, want); tall = Math.min(free, mix(tall, free, 1 - Math.exp(-dt * 9)) + (hi > 0 ? 1 : 0)); while (tall > 0 && near(pv.copy(feet).addScaledVector(up, tall)) < .1 * k) tall = Math.max(0, tall - .1 * k); return tall;
   }
   function pose(q) { mat4.makeBasis(dirR.crossVectors(fwd, up), up, dirF.copy(fwd).negate()); q.setFromRotationMatrix(mat4); turnQ.setFromAxisAngle(tmp.set(1, 0, 0), look.pitch); return q.multiply(turnQ); }
+  function level(q) {                                              // on the side of a shape the horizon would stand upright: keep it nearly level, except upside down and when the visitor looks straight up or down
+    const x = tmp.set(1, 0, 0).applyQuaternion(q).y, y = tmp.set(0, 1, 0).applyQuaternion(q).y, a = Math.atan2(x, y); turnQ.setFromAxisAngle(tmp.set(0, 0, 1), -a * .72 * (1 - smooth(1.3, 2.8, Math.abs(a))) * smooth(.25, .7, Math.hypot(x, y))); return q.multiply(turnQ);
+  }
   function release() { const r = riding(); if (r) rail.live = rail.auto = false; if (!on && !hopT && !r) return; const d = new T.Vector3(0, 0, -1).applyQuaternion(cam.quaternion); look.yaw = Math.atan2(-d.x, -d.z); look.pitch = Math.asin(clamp(d.y, -.997, .997)); on = false; hopT = null; flying = true; vel.set(0, 0, 0); ease = .6; }
   function hop() {                                                // land where the visitor looks, else on the nearest part
     release();
@@ -261,7 +265,7 @@ function Engine(canvas) {
     requestAnimationFrame(frame); const raw = ms - last; last = ms; if (!w) return; frames++; const dt = Math.min(raw / 1000, .05); if (!still) U.time.value += dt;
     if (raw < 400) { ema = mix(ema, raw, .08); cool -= raw; if (cool < 0) { if (ema > 25 && scale > .25) { scale = Math.max(scale * .84, .25); size(); cool = 900; } else if (ema < 18 && scale < 1) { scale = Math.min(scale * 1.06, 1); size(); cool = 2200; } } }
     if (anim) rescale(dt); else if (trip) film(dt); else if (on) cling(dt); else step(dt); cam.position.copy(me);
-    const ride = riding(); lens(ride ? clamp(.07 * Q.tall / EYE * size1, .004, .1) : .1); if (on || ride) pose(cam.quaternion); else if (ease > 0) { ease -= dt; camQ.copy(cam.quaternion); cam.rotation.set(look.pitch, look.yaw, 0); turnQ.copy(cam.quaternion); cam.quaternion.copy(camQ).slerp(turnQ, still ? 1 : 1 - Math.exp(-dt * 9)); } else cam.rotation.set(look.pitch, look.yaw, 0);
+    const ride = riding(); lens(ride ? clamp(.07 * Q.tall / EYE * size1, .004, .1) : .1); if (on || ride) { pose(cam.quaternion); if (ride) level(cam.quaternion); } else if (ease > 0) { ease -= dt; camQ.copy(cam.quaternion); cam.rotation.set(look.pitch, look.yaw, 0); turnQ.copy(cam.quaternion); cam.quaternion.copy(camQ).slerp(turnQ, still ? 1 : 1 - Math.exp(-dt * 9)); } else cam.rotation.set(look.pitch, look.yaw, 0);
     cam.updateMatrixWorld();
     if (marchU) {
       const k = Math.tan(cam.fov * Math.PI / 360), e = cam.matrixWorld.elements; marchU.eye.value.set(me.x / w.unit, me.y / w.unit, me.z / w.unit);

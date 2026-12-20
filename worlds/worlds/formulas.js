@@ -44,11 +44,11 @@ WORLD({
   glsl: `uniform vec4 jc; uniform float w0;
 float map(vec3 p,float foot,out vec4 tr){
   vec4 q=vec4(p,w0); float dr=1., r=length(q); tr=vec4(9.);
-  for(int i=0;i<10;i++){ if(r>16.) break; dr*=2.*r; q=vec4(q.x*q.x-dot(q.yzw,q.yzw),2.*q.x*q.yzw)+jc; r=length(q); tr=min(tr,vec4(abs(q.x),abs(q.y),length(q.zw),r)); }
+  for(int i=0;i<24;i++){ if(r>64.) break; dr*=2.*r; q=vec4(q.x*q.x-dot(q.yzw,q.yzw),2.*q.x*q.yzw)+jc; r=length(q); if(i<10) tr=min(tr,vec4(abs(q.x),abs(q.y),length(q.zw),r)); }
   return r<2.?0.:min(.5*r*log(r)/dr,.5)*.8;
 }
 vec3 tint(vec4 t,vec3 n,vec3 q){ return mix(mix(vec3(.90,.74,.50),vec3(.82,.34,.20),smoothstep(.05,.5,t.w)),vec3(.10,.40,.44),smoothstep(.45,.95,t.w)); }`,
-  de(a, b, c, P) { const k = JC[P.c]; let d = P.w, dr = 1, r = Math.hypot(a, b, c, d); for (let i = 0; i < 10; i++) { if (r > 16) break; dr *= 2 * r; const n = a * a - b * b - c * c - d * d; b = 2 * a * b + k[1]; c = 2 * a * c + k[2]; d = 2 * a * d + k[3]; a = n + k[0]; r = Math.hypot(a, b, c, d); } return r < 2 ? 0 : Math.min(.5 * r * Math.log(r) / dr, .5) * .8; }
+  de(a, b, c, P) { const k = JC[P.c]; let d = P.w, dr = 1, r = Math.hypot(a, b, c, d); for (let i = 0; i < 24; i++) { if (r > 64) break; dr *= 2 * r; const n = a * a - b * b - c * c - d * d; b = 2 * a * b + k[1]; c = 2 * a * c + k[2]; d = 2 * a * d + k[3]; a = n + k[0]; r = Math.hypot(a, b, c, d); } return r < 2 ? 0 : Math.min(.5 * r * Math.log(r) / dr, .5) * .8; }
 });
 
 /* Tetrabrot: (a, b, c) is in the set exactly when a + (b - c)i and a + (b + c)i are both in the Mandelbrot set. Here a points down, so the needle is a tower. */

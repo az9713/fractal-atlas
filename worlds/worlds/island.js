@@ -54,6 +54,7 @@ void main(){
   float big=noise(vW.xz*.02)+.5*noise(vW.xz*.07), y=vW.y+big*9.;
   vec3 sand=vec3(.62,.49,.32), grass=mix(vec3(.10,.145,.05),vec3(.30,.27,.11),clamp(b0*.45+big*.35-.45,0.,1.)), rock=mix(vec3(.23,.18,.155),vec3(.42,.34,.28),clamp(b0*.5-.2,0.,1.));
   vec3 c=mix(sand,grass,smoothstep(6.,11.,y)); c=mix(rock,c,smoothstep(.70,.86,flatn+.05*(b0-1.2))); c=mix(c,rock,smoothstep(85.,125.,y)); c=mix(c,vec3(.86,.88,.92),smoothstep(135.,158.,y+8.*b0)*smoothstep(.6,.8,flatn)); c*=.75+.28*b0; c*=mix(.55,1.,smoothstep(-.2,.7,vW.y));
+  float close=1.-smoothstep(3.,45.,t); c*=1.+close*(.75*(noise(vW.xz*9.)*.5+noise(vW.xz*21.+vW.y*7.)*.5)-.375)+(1.-smoothstep(1.,14.,t))*(.5*noise(vW.xz*55.)-.25);   // blades and grains near the feet
   vec3 l=light*max(dot(n,sun),0.)*vL+amb*(.5+.5*n.y)+vec3(.16,.11,.07)*max(dot(n,-sun),0.); gl_FragColor=vec4(fin(c*l,t,d),1.);
 }`, { u: { bandH: uH }, vs: 'attribute float lit; varying float vL; varying vec3 vW,vN; void main(){ vW=position; vN=normal; vL=lit; gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.); }' }), 1);
     add(new T.PlaneGeometry(9000, 9000).rotateX(-Math.PI / 2), api.mat(`varying vec3 vW; uniform sampler2D hm;

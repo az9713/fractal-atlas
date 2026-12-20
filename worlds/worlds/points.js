@@ -135,7 +135,7 @@ WORLD({
   look: { shine: .2, grain: 0 }, sky: { ...SKY.night, a: [.10, .05, .06], b: [.05, .03, .06], stars: 0, light: [.6, .5, .5], fog: .0012 },
   make(K, P) {
     const r = RNG(P.seed), E = []; const cut = (o, h, e, k) => { if (k === 15) { E.push([o, h, e]); return; } const a = k % 3, f = r() < .5 ? P.p : 1 - P.p, H = h.slice(); H[a] /= 2; for (const s of [-1, 1]) { const q = o.slice(); q[a] += s * H[a]; cut(q, H, e * 2 * (s < 0 ? f : 1 - f), k + 1); } }; cut([0, 0, 0], [1, 1, 1], 1, 0); E.sort((a, b) => b[2] - a[2]); const n = E.length; this.top = E.slice(0, n / 100 | 0).reduce((s, e) => s + e[2], 0) / n * 100;
-    const c = pal([.25, .06, .10], [.80, .16, .08], [1, .52, .10], [1, .92, .60]), m = Math.max(E[60][2], 1.01); for (const [o, h, e] of E.slice(0, 9000)) { const v = clamp(Math.cbrt(e / m), .02, 1); K.box(o, h.map(x => x * .94 * v), c(v * v), 2.2 * v * v * v); } K.fit(170, 'centre');
+    const c = pal([.25, .06, .10], [.80, .16, .08], [1, .52, .10], [1, .92, .60]), m = Math.max(E[60][2], 1.01); for (const [o, h, e] of E.slice(0, 9000)) { const v = clamp(Math.cbrt(e / m), .02, 1); K.box(o, h.map(x => x * .94 * v), c(v * v), .8 * v * v * v); } K.fit(170, 'centre');
   }
 });
 

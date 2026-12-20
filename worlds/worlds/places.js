@@ -110,7 +110,7 @@ WORLD({
   line: 'Fly with 600 birds that follow only their neighbours.',
   text: 'Each starling watches about six or seven neighbours, near or far. This was measured over Rome. With this rule alone the flock turns together, and a change of direction travels through all of it. The larger the flock, the farther it travels. This is a scaling law about behaviour. The shape of the flock is not a fractal.',
   P: { k: 7, noise: .25 }, controls: [{ n: 'Neighbours', k: 'k', min: 1, max: 12, st: 1 }, { n: 'Own ideas', k: 'noise', min: 0, max: 1, st: .05 }], soft: ['k', 'noise'],
-  live() { return `600 birds. Common direction: ${Math.round(this.order * 100)}%.`; }, flyOnly: true, noShadow: true, start: () => ({ p: [0, 34, 112], l: [0, .16], f: true }), ownRange: true, range: 320, 
+  movesRods: true, live() { return `600 birds. Common direction: ${Math.round(this.order * 100)}%.`; }, flyOnly: true, noShadow: true, start: () => ({ p: [0, 34, 112], l: [0, .16], f: true }), ownRange: true, range: 320, 
   look: { shine: 0, grain: 0 }, ground: { y: 0, col: [.16, .13, .10] }, sky: { ...SKY.dusk, sun: [-.3, .10, -.9], a: [1.0, .50, .26], b: [.52, .36, .46], c: [.12, .16, .34], light: [1.7, .85, .45], amb: [.34, .30, .36], stars: 0, fog: .0013 },
   make(K, P) {
     const n = 600, r = RNG(6), p = new Float32Array(n * 3), v = new Float32Array(n * 3), w = this, C = [0, 58, 0]; this.order = 1; for (let i = 0; i < n; i++) { const a = V.ball(r), d = V.norm([1 + .4 * (r() - .5), .2 * (r() - .5), .5 * (r() - .5)]); for (let k = 0; k < 3; k++) { p[3 * i + k] = C[k] + a[k] * [36, 16, 24][k]; v[3 * i + k] = d[k] * 17; } for (let k = 0; k < 3; k++) K.rod([0, 60, 0], [0, 60, 1], .2, .1, [.06, .05, .07]); }
@@ -121,7 +121,8 @@ WORLD({
       w.order = Math.hypot(sx, sy, sz) / n; { const h = [0, 0, 0]; for (let i = 0; i < 3 * n; i++) h[i % 3] += p[i] / n; w.heart = h; } const a = K.rodObj.ib.array; for (let i = 0; i < n; i++) { const o = 3 * i, l = Math.hypot(v[o], v[o + 1], v[o + 2]) || 1, f = [v[o] / l, v[o + 1] / l, v[o + 2] / l], g = Math.hypot(f[0], f[2]) || 1, s = [-f[2] / g, 0, f[0] / g], b = [p[o], p[o + 1], p[o + 2]], u = Math.sin(tm * 14 + i * 1.7) * .75 + .15, z = i * 36; const set = (q, A, B, ra, rb) => { for (let c = 0; c < 3; c++) { a[q + c] = A[c]; a[q + 4 + c] = B[c]; } a[q + 3] = ra; a[q + 7] = rb; }; set(z, V.add(b, f, .62), V.add(b, f, -.75), .17, .06); for (const [k, e] of [[1, 1], [2, -1]]) { const t = V.add(V.add(b, s, e * 1.15), f, -.28); t[1] += u * .8; set(z + 12 * k, b, t, .12, .03); } } K.rodObj.ib.needsUpdate = true;
     });
   },
-  after() { this.de = null; this.lo = [-60, 22, -45]; this.hi = [60, 92, 45]; }
+  after() { this.de = null; this.lo = [-60, 22, -45]; this.hi = [60, 92, 45]; this.route = { by: [[0, 50, 20], [35, 52, 0], [0, 60, -30], [-35, 50, 0], [0, 48, 25], [30, 56, -15], [-15, 52, -10], [0, 50, 8]] };   // a way that stays where the birds fly
+     }
 });
 
 /* ---------- worlds with their own ray tracer ---------- */
@@ -139,7 +140,7 @@ WORLD({
 void hit(vec3 o,vec3 d,vec3 c,inout float t,inout vec3 n){ vec3 m=o-c; float b=dot(m,d), q=dot(m,m)-br*br, h=b*b-q; if(h<0.) return; h=-b-sqrt(h); if(h>1e-4&&h<t){ t=h; n=(m+d*h)/br; } }
 void main(){ vec3 d=normalize(vD), o=eye; float k=0.; vec3 c=vec3(1.); for(int i=0;i<25;i++){ if(float(i)>nb) break; float t=1e9; vec3 n=vec3(0.); hit(o,d,C0,t,n); hit(o,d,C1,t,n); hit(o,d,C2,t,n); hit(o,d,C3,t,n); if(t>1e8) break; o+=d*t; d=reflect(d,n); o+=n*1e-4; k+=1.; }
   vec4 s=-vec4(dot(d,C0),dot(d,C1),dot(d,C2),dot(d,C3)); float m=max(max(s.x,s.y),max(s.z,s.w)); vec3 a=m==s.x?vec3(.95,.22,.12):m==s.y?vec3(.98,.72,.16):m==s.z?vec3(.08,.62,.60):vec3(.22,.28,.85);
-  if(k<.5) c=sky(d)*1.2+.02*noise(d.xy*300.); else c=a*(.55+.6*pow(max(m/1.2247,0.),3.))*pow(.93,k)+light*.5*pow(max(dot(d,sun),0.),60.);
+  if(k<.5) c=sky(d)*1.2+.006*(hash(gl_FragCoord.xy)-.5); else c=a*(.55+.6*pow(max(m/1.2247,0.),3.))*pow(.93,k)+light*.5*pow(max(dot(d,sun),0.),60.);
   if(k>nb-.5) c*=.06; gl_FragColor=vec4(fin(c,0.,d),1.); }`,
   de(x, y, z, P) { let m = 1e9; for (const c of TET) m = Math.min(m, Math.hypot(x - c[0], y - c[1], z - c[2])); return m - P.r; }
 });
