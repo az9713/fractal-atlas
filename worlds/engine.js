@@ -107,7 +107,41 @@ function Engine(canvas) {
     if (n.y > .5) { onFloor = true; vel.y = Math.max(vel.y, 0); } else if (n.y < -.5) vel.y = Math.min(vel.y, 0);
   }
   const down = (...k) => k.some(c => key[c]) ? 1 : 0;
+  /* ---------- on a path ---------- A world with w.path = { n, at(i), flat, size } is walked from place to place: the visitor cannot fall, one short press is one step, and the view turns with the path.
+     flat: half the length of the flat part of a step; size: from one step to the next. Between two steps the way follows a curve, so a corner is round. The steps that were visited glow. */
+  let rail = null;
+  const placeAt = s => {
+    const q = w.path, i = clamp(Math.round(s), 0, q.n), t = s - i, c = q.at(i), m = j => { const o = q.at(clamp(j, 0, q.n)); return [(o[0] + c[0]) / 2, (o[2] + c[2]) / 2]; }, a = m(i - 1), b = m(i + 1), u = t + .5, f = k => { const ck = c[k * 2]; return i === 0 || i === q.n ? mix(ck, (t < 0 ? a : b)[k], Math.abs(t) * 2) : (1 - u) ** 2 * a[k] + 2 * u * (1 - u) * ck + u * u * b[k]; };
+    const l = Math.floor(clamp(s, 0, q.n - 1e-6)), e = q.flat / q.size; return [f(0), mix(q.at(l)[1], q.at(l + 1)[1], smooth(e, 1 - e, s - l)), f(1)];
+  };
+  function laid() {                                               // the plates that mark the visited steps
+    const n = w.path.n + 1, g = new T.BoxGeometry(w.path.flat * 1.5, .06, w.path.flat * 1.5), m = new T.InstancedMesh(g, new T.MeshBasicMaterial({ color: 0xffc247, transparent: true, opacity: .62, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), n);
+    m.frustumCulled = false; mat4.makeScale(0, 0, 0); for (let i = 0; i < n; i++) m.setMatrixAt(i, mat4); scene.add(m); return m;
+  }
+  function mark(i) { if (rail.seen.has(i)) return; rail.seen.add(i); const p = w.path.at(i); rail.mesh.setMatrixAt(i, mat4.makeTranslation(p[0], p[1] + .04, p[2])); rail.mesh.instanceMatrix.needsUpdate = true; }
+  function walk(dt) {
+    const q = w.path, r = rail;
+    if (r.s === null) { let b = 1e9; for (let i = 0; i <= q.n; i++) { const p = q.at(i), d = Math.hypot(p[0] - me.x, p[1] + EYE - me.y, p[2] - me.z); if (d < b) { b = d; r.s = r.goal = i; } } const p = placeAt(r.s); r.off = [me.x - p[0], me.y - p[1] - EYE, me.z - p[2]]; r.yaw = look.yaw; r.v = r.air = r.up = 0; r.idle = 9; r.own = 0; r.moved = false; mark(r.s); if (r.say) r.say(r.s, 0); }
+    const A = Math.abs(input.y) > .3 ? -Math.sign(input.y) : 0, B = Math.abs(input.x) > .45 && !A ? input.x : 0, turn = down('KeyD', 'ArrowRight') - down('KeyA', 'ArrowLeft') + B; let f = down('KeyW', 'ArrowUp') - down('KeyS', 'ArrowDown') + A; if (f) r.auto = false; else if (r.auto) f = 1;
+    if (turn) look.yaw -= turn * 1.9 * dt; const own = look.yaw - r.yaw; if (Math.abs(own) > 1e-5) { r.idle = 0; r.own += own; } else r.idle += dt;   // own: how far the visitor turned the head; idle: time since then
+    if (f > 0 && !r.f && !r.auto && Math.abs(r.own) > 1) { const i = clamp(Math.round(r.s), 0, q.n), c = q.at(i), to = j => { if (j < 0 || j > q.n) return -2; const o = q.at(j); return (-Math.sin(look.yaw) * (o[0] - c[0]) - Math.cos(look.yaw) * (o[2] - c[2])) / q.size; }; if (to(i - r.dir) > to(i + r.dir) + .6) { r.dir = -r.dir; r.own = 0; } }   // from rest, W goes the way that the visitor looks
+    if (f > 0 && !r.f && (r.s >= q.n || r.s <= 0)) r.dir = r.s <= 0 ? 1 : -1;   // at an end there is only one way
+    r.f = f; const go = Math.sign(f) * r.dir, run = down('ShiftLeft', 'ShiftRight') ? 2 : 1, top = .6 * speed * run;
+    if (go && Math.abs(r.goal - r.s) < .3 || go && Math.sign(r.goal - r.s) === -go) r.goal = clamp((go > 0 ? Math.floor(r.s + .3) : Math.ceil(r.s - .3)) + go, 0, q.n);
+    const left = r.goal - r.s, want = Math.sign(left) * Math.min(top, go && r.goal > 0 && r.goal < q.n ? top : Math.abs(left) * 3.2 + .05); r.v = mix(r.v, want, 1 - Math.exp(-dt * 9)); const o = Math.round(r.s), d = r.v * dt; r.s = Math.abs(left) <= Math.max(Math.abs(d), .004) ? r.goal : clamp(r.s + d, 0, q.n); if (r.s === r.goal) r.v = 0;
+    const i = Math.round(r.s); if (i !== o) { mark(i); r.moved = true; const a = q.at(o), b = q.at(i); if (r.say) r.say(i, Math.round((Math.atan2(b[0] - a[0], b[2] - a[2]) / Math.PI * 2 + 4) % 4)); } if (r.auto && (r.dir > 0 ? r.s >= q.n : r.s <= 0)) r.auto = false;
+    if (f >= 0 && (f || Math.abs(r.v) > .05) && r.idle > .9) { r.own *= Math.exp(-dt);                                       // look along the next steps, slowly, so that a corner does not throw the view around
+      const p = placeAt(r.s); let x = 0, z = 0; for (let j = 1; j <= 5; j++) { const e = placeAt(clamp(r.s + j * r.dir, 0, q.n)), k = Math.hypot(e[0] - p[0], e[2] - p[2]); if (k > .5) { x += (e[0] - p[0]) / k; z += (e[2] - p[2]) / k; } }
+      if (Math.hypot(x, z) > .6) { const e = Math.atan2(-x, -z) - look.yaw, t = Math.atan2(Math.sin(e), Math.cos(e)), m = Math.min(1.25, .7 * speed * run) * dt; look.yaw += clamp(t * (1 - Math.exp(-dt * 2.2)), -m, m); look.pitch = mix(look.pitch, -.2, 1 - Math.exp(-dt * .9)); }
+    }
+    if (r.s >= q.n && r.moved && r.idle > .9) {                   // the end: turn around and see the whole way
+      const a = q.at(0), b = q.at(q.n), m = q.at(q.n >> 1), x = (a[0] + m[0]) / 2 - b[0], z = (a[2] + m[2]) / 2 - b[2], e = Math.atan2(-x, -z) - look.yaw, t = Math.atan2(Math.sin(e), Math.cos(e)); look.yaw += clamp(t * (1 - Math.exp(-dt * 1.4)), -1.1 * dt, 1.1 * dt); look.pitch = mix(look.pitch, -.3, 1 - Math.exp(-dt * 1.2));
+    }
+    r.yaw = look.yaw; if (key.Space && r.air <= 0) r.up = 5; r.air += r.up * dt; r.up -= 18 * dt; if (r.air <= 0) r.air = r.up = 0;
+    const k = still ? 0 : Math.exp(-dt * 4.5), p = placeAt(r.s), bob = still || r.air > 0 ? 0 : Math.abs(Math.sin(r.s * 3 * Math.PI)) * .06 * Math.min(1, Math.abs(r.v)); r.off = r.off.map(v => Math.abs(v) < .004 ? 0 : v * k); me.set(p[0] + r.off[0], p[1] + EYE + r.off[1] + bob + r.air, p[2] + r.off[2]); vel.set(0, 0, 0); onFloor = true;
+  }
   function step(dt) {
+    if (rail && !flying) return walk(dt);
     let f = down('KeyW', 'ArrowUp') - down('KeyS', 'ArrowDown') - input.y, r = down('KeyD', 'ArrowRight') - down('KeyA', 'ArrowLeft') + input.x; const m = Math.hypot(f, r); if (m > 1) { f /= m; r /= m; }
     const run = down('ShiftLeft', 'ShiftRight') || Math.hypot(input.x, input.y) > .95, cp = flying ? Math.cos(look.pitch) : 1;
     dirR.set(Math.cos(look.yaw), 0, -Math.sin(look.yaw)); dirF.set(-Math.sin(look.yaw) * cp, flying ? Math.sin(look.pitch) : 0, -Math.cos(look.yaw) * cp);
@@ -237,8 +271,8 @@ function Engine(canvas) {
     const q = trip; const to = q.to ?? q.i + 1; q.cut = false; q.to = undefined; if (to < q.shots.length) { if (q.snap) q.snap(canvas); shot(to); } else { q.done = true; api.tour(null); }
   }
   function ray(p, d, far, gap = .5) { let t = 0; for (let i = 0; i < 200 && t < far; i++) { const q = [p[0] + d[0] * t, p[1] + d[1] * t, p[2] + d[2] * t], e = at(...q); if (e < gap + .02) return { t, p: q, hit: true }; t += Math.max(e - gap, .03); } return { t: far }; }
-  function place() { zq = 0; on = false; hopT = null; ease = 0; const s = w.start ? w.start(P) : viewStart(); if (K && w.de && s.f !== false) for (let i = 0; i < 60 && at(...s.p) < 1.2; i++) { s.p[0] += Math.sin(s.l[0]) * 2; s.p[2] += Math.cos(s.l[0]) * 2; } me.set(...s.p); if (w.height && !s.f) me.y = w.height(me.x, me.z) + EYE; look.yaw = s.l[0]; look.pitch = s.l[1]; vel.set(0, 0, 0); flying = !!(s.f || w.flyOnly); }
-  function make() { if (K) K.dispose(); K = Kit(scene, api, w, P); w.make(K, P); K.build(); if (P.grow !== undefined && P.grow < 100) K.grow(P.grow / 100); if (!w.ownRange) w.range = w.flyOnly || w.view && !w.view.walk ? box().R * 1.9 : box().R * 1.7; }
+  function place() { zq = 0; if (rail) { rail.s = null; rail.auto = false; rail.dir = 1; } on = false; hopT = null; ease = 0; const s = w.start ? w.start(P) : viewStart(); if (K && w.de && s.f !== false) for (let i = 0; i < 60 && at(...s.p) < 1.2; i++) { s.p[0] += Math.sin(s.l[0]) * 2; s.p[2] += Math.cos(s.l[0]) * 2; } me.set(...s.p); if (w.height && !s.f) me.y = w.height(me.x, me.z) + EYE; look.yaw = s.l[0]; look.pitch = s.l[1]; vel.set(0, 0, 0); flying = !!(s.f || w.flyOnly); }
+  function make() { if (K) K.dispose(); K = Kit(scene, api, w, P); w.make(K, P); K.build(); if (rail) { rail.mesh.removeFromParent(); rail.mesh.geometry.dispose(); rail.mesh.material.dispose(); rail = null; } if (w.path) rail = { s: null, goal: 0, dir: 1, off: [0, 0, 0], auto: false, seen: new Set(), mesh: laid(), say: (i, side) => api.onstep && api.onstep(i, side) }; if (P.grow !== undefined && P.grow < 100) K.grow(P.grow / 100); if (!w.ownRange) w.range = w.flyOnly || w.view && !w.view.walk ? box().R * 1.9 : box().R * 1.7; }
   const api = {
     R, get K() { return K; }, get trip() { return trip; }, at, camAt,
     /* Where the visitor is and looks, for a shared link; null while the size changes. On the shape, the link keeps the view but not the hold. */
@@ -247,7 +281,7 @@ function Engine(canvas) {
     overlay(o) { if (extra) { extra.removeFromParent(); extra.geometry.dispose(); extra.material.dispose(); } extra = o && scene ? o : null; if (extra) { extra.renderOrder = 99; extra.frustumCulled = false; scene.add(extra); } },
     /* say(i, text, seconds) tells which shot starts; say(-1, '', done) ends the film; done: the visitor saw all of it. snap(canvas) gets the last picture of a shot. The film needs the shape that it was made with, so a changed world is built again first. */
     tour(say, snap) {
-      if (!say || trip) { const t = trip; if (t) { calm(); trip = null; flying = true; vel.set(0, 0, 0); if (t.say) t.say(-1, '', !!t.done); } return false; } const F = window.FILMS && window.FILMS[w.id]; if (!F || !F.length) return false;
+      if (!say || trip) { const t = trip; if (t) { calm(); trip = null; flying = true; vel.set(0, 0, 0); if (rail) rail.s = null; if (t.say) t.say(-1, '', !!t.done); } return false; } const F = window.FILMS && window.FILMS[w.id]; if (!F || !F.length) return false;
       release(); anim = null; const D = w.P || {}; if (Object.keys(P).some(k => k === 'n' ? P.n !== (D.n || 0) : P[k] !== D[k])) api.open(w); trip = { shots: F, say, snap }; shot(0); return true;
     },
     next() { if (trip) cut(); }, hold(v) { if (trip) trip.hold = v; }, seek(i) { if (trip) { trip.to = clamp(i, 0, trip.shots.length - 1); trip.cut = true; } }, get rate() { return rate; }, set rate(v) { rate = clamp(v, .5, 3); },
@@ -257,7 +291,9 @@ function Engine(canvas) {
     get speed() { return speed; }, set speed(v) { speed = clamp(v, .5, 6); },
     set hook(f) { hook = f; }, /* hop on the shape, or let go. Gives true when the visitor is on it. */
     hop() { if (on) { release(); return false; } api.tour(null); return !anim && hop(); }, get on() { return on; }, get hopping() { return !!hopT; }, up, feet, near: () => near(feet),
-    setFly(v) { release(); flying = v || !!w.flyOnly; vel.set(0, 0, 0); return flying; },
+    /* The walk along a path: null in other worlds and while the visitor flies. onstep(i, side) is called on each step. */
+    get path() { return rail && !flying && !trip && rail.s !== null ? { s: rail.s, n: w.path.n, seen: rail.seen.size, auto: rail.auto, moved: rail.moved } : null; }, autowalk(v) { if (rail) { rail.auto = v; if (v) rail.dir = rail.s >= w.path.n ? -1 : 1; } }, onstep: null,
+    setFly(v) { release(); if (rail) { if (!flying === !v) rail.auto = false; else { rail.s = null; rail.auto = false; } } flying = v || !!w.flyOnly; vel.set(0, 0, 0); return flying; },
     mat: (fs, o = {}) => new T.ShaderMaterial({ uniforms: { ...U, ...(o.u || {}) }, vertexShader: o.vs || 'varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }', fragmentShader: COMMON + fs, side: o.side ?? T.FrontSide, depthWrite: o.dw ?? true, depthTest: o.dt ?? true }),
     open(def, saved) {
       api.close(); anim = null; w = def; P = { ...(def.P || {}), ...(saved || {}) }; scene = new T.Scene(); const s = def.sky;
@@ -282,7 +318,7 @@ function Engine(canvas) {
     },
     /* A control changed: update the picture, and move the player out if the new shape closed around the player. */
     changed(k) { if (w.make) { if (k === 'grow') K.grow(P.grow / 100); else if (!(w.soft && w.soft.includes(k))) make(); } if (w.fit) w.fit(P); sync(); if (w.change) w.change(k, P, api); if (w.jump && w.jump.includes(k)) api.home(); else if (on) { if (hopT) release(); else if (settle(feet, near, 40) > 1) release(); } else if (w.de) { for (let i = 0; i < 40 && dist(me) < .3; i++) me.addScaledVector(grad(me, .2), .5); if (dist(me) < .02) api.home(); } },
-    close() { api.overlay(null); on = false; hopT = null; if (trip) api.tour(null); if (K) { K.dispose(); K = null; } if (scene) scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); if (w && w.close) w.close(); scene = marchU = w = null; for (const k in key) key[k] = false; input.x = input.y = input.up = 0; }
+    close() { api.overlay(null); on = false; hopT = null; if (trip) api.tour(null); if (K) { K.dispose(); K = null; } rail = null; if (scene) scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); if (w && w.close) w.close(); scene = marchU = w = null; for (const k in key) key[k] = false; input.x = input.y = input.up = 0; }
   };
   return api;
 }

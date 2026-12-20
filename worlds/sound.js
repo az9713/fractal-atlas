@@ -33,6 +33,10 @@ const Sound = (() => {
   return {
     kind, bed, get on() { return on; }, get playing() { return now && now.k; },
     set(v) { try { if (v && !ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (navigator.audioSession) navigator.audioSession.type = v ? 'playback' : 'auto'; if (v) ctx.resume(); } catch (e) { return on = false; } on = v; if (v) start(); else end(); return on; },   // call it from a click or a key. playback: an iPhone on silent then plays it too
+    /* One soft note for a step on a path. The side of the step (0 to 3) chooses the note, so each path plays its own tune. */
+    step(side, i) {
+      if (!on || !ctx || !now) return; const t = ctx.currentTime, f = [261.6, 329.6, 392, 440][side & 3] * (i % 8 === 0 ? 2 : 1); for (const [k, v, l] of [[1, .16, .9], [2.76, .05, .3], [.5, .1, .35]]) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f * k; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + l); o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + l + .05); }
+    },
     world(w) { id = w; if (w) start(); else end(); }
   };
 })();

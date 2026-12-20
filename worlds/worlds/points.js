@@ -55,14 +55,14 @@ WORLD({
   id: 'walk-stairs', title: 'The walk that never returns', plate: ['3.5', 't3-5', 'Self-avoiding walks'], group: 'Grown by chance',
   line: 'Climb a path that never visits the same place twice.',
   text: 'This path makes random turns on a flat grid but never visits a place twice. Here each step also goes up a little, so you can walk along its history. Such walks should have a dimension of 4/3 on the plane. Physicists trust this number, but nobody has proved it.',
-  P: { seed: 6 }, controls: [{ b: 'New path', ...NEW }],
+  P: { seed: 6 }, controls: [{ b: 'New path', ...NEW }], jump: ['seed'],
   live(P) { return `400 steps. The end is ${this.R.toFixed(0)} steps away in a straight line. 400 to the power 3/4 is 89.`; }, look: { shine: .25, grain: .2, size: 1.5 },
   ground: { y: 0, col: [.05, .16, .19], wet: 1, water: true }, sky: { ...SKY.warm, fog: .0005 }, start() { return { p: this.s0, l: this.l0, f: false }; },
   make(K, P) {
     const X = pivot(400, 2, 8000, P.seed), S = 4.6, w = 1.7, c = pal([.93, .80, .62], [.86, .46, .28], [.45, .22, .38], [.20, .24, .46]), cx = X.reduce((s, p) => s + p[0], 0) / 401, cz = X.reduce((s, p) => s + p[1], 0) / 401, at = i => [(X[i][0] - cx) * S, 2 + i * .34, (X[i][1] - cz) * S]; this.R = V.len(V.sub(X[400], X[0])); this.step = at; const pos = [], ix = [], col = [];
     const quad = (a, b, d, e, k) => { const o = pos.length / 3; pos.push(...a, ...b, ...d, ...e); for (let i = 0; i < 4; i++) col.push(...k); ix.push(o, o + 1, o + 2, o, o + 2, o + 3); };
     for (let i = 0; i <= 400; i++) { const p = at(i), k = c(i / 400); K.box([p[0], p[1] - .3, p[2]], [w, .3, w], k); if (i % 12 === 0 && p[1] > 3) K.rod([p[0], -1, p[2]], [p[0], p[1] - .7, p[2]], .35, .35, [.75, .70, .64]); if (i === 400) break; const q = at(i + 1), d = V.norm([q[0] - p[0], 0, q[2] - p[2]]), n = [d[2] * w, 0, -d[0] * w], a = V.add(p, d, w), b = V.add(q, d, -w); quad(V.sub(a, n), V.add(a, n), V.add(b, n), V.sub(b, n), k); const u = [0, -.6, 0]; quad(V.sub(V.add(a, u), n), V.sub(a, n), V.sub(b, n), V.sub(V.add(b, u), n), k); quad(V.add(V.add(a, u), n), V.add(a, n), V.add(b, n), V.add(V.add(b, u), n), k); }
-    K.mesh(pos, ix, col, { flat: true }); const e = at(400); K.ball([e[0], e[1] + 4, e[2]], 1.6, [1, .85, .4], .9); const a = at(0), b = at(1); this.s0 = [a[0], a[1] + 1.75, a[2]]; this.l0 = [Math.atan2(a[0] - b[0], a[2] - b[2]), .08]; this.mid = at(200);
+    K.mesh(pos, ix, col, { flat: true }); const e = at(400); K.ball([e[0], e[1] + 4, e[2]], 1.6, [1, .85, .4], .9); const a = at(0), b = at(1); this.s0 = [a[0], a[1] + 1.75, a[2]]; this.l0 = [Math.atan2(a[0] - b[0], a[2] - b[2]), -.2]; this.path = { n: 400, at, flat: w, size: S, away: i => Math.hypot(X[i][0] - X[0][0], X[i][1] - X[0][1]) }; this.mid = at(200);
   }
 });
 
