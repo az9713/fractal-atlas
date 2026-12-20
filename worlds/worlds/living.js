@@ -16,8 +16,7 @@ WORLD({
     rec([0, 1.05, 0], [0, 1, 0], 1, 0); this.n = n; K.rod([0, -.4, 0], [0, .6, 0], .55, .8, [.72, .78, .50]);
     for (let j = 0; j < 9; j++) { const a = j * .698 + .1 * K.r(), w = .42, h = 1.0 + .3 * K.r(); K.sheet(26, 18, (u, v) => { const x = (u * 2 - 1) * w * Math.sin(Math.PI * Math.min(v * .8 + .16, 1)), r = .72 + .95 * Math.sin(v * 1.7) + .10 * Math.sin(u * 19 + j) * v * v, A = a + x / r * 1.5; return { p: [r * Math.cos(A), h * Math.pow(v, 1.5) + .05 * Math.sin(u * 23) * v, r * Math.sin(A)], c: Math.abs(u - .5) < .05 ? [.78, .86, .60] : [.20 + .12 * v, .42 + .12 * v, .16] }; }); }
     K.fit(180, 'ground', 2);
-  },
-  tour: [['start', 'This hill is one cauliflower. You are smaller than its smallest bud.'], ['near', 'Each round part carries smaller round parts, and those carry smaller ones again.'], ['top', 'Break off one piece, and it looks like a small cauliflower. That is the test for self-similarity.'], ['side', 'After a few levels the real plant stops. So the rule is true for some sizes, not for all.']]
+  }
 });
 
 WORLD({
@@ -31,8 +30,7 @@ WORLD({
     const G = P.a * Math.PI / 180, c = pal([.36, .56, .16], [.68, .84, .30], [.93, .97, .58]), al = .62, N = [84, 34, 9], kk = [.034, .075, .22]; let n = 0;
     const cone = (tip, d, L, k, sp) => { const f = V.side(d), g = V.cross(d, f); for (let i = 0; i < N[k]; i++) { const t = Math.exp(-(N[k] - 1 - i) * kk[k]), a = sp * i * G, o = V.add(V.mul(f, Math.cos(a)), g, Math.sin(a)), p = V.add(V.add(tip, d, -L * t * Math.cos(al)), o, L * t * Math.sin(al)), nrm = V.norm(V.add(V.mul(o, Math.cos(al)), d, Math.sin(al))), ax = V.norm(V.add(nrm, d, .55)), s = L * t * Math.sqrt(2 * Math.PI * Math.sin(al) * kk[k]) * .62; if (k === 2 || s < .004) { K.rod(V.add(p, ax, -s * .3), V.add(p, ax, s * 1.1), s * .78, s * .12, c(.25 + .5 * (1 - t) + .25 * K.r())); n++; } else { K.rod(V.add(p, ax, -s * .8), V.add(p, ax, s * .75), s * .95, s * .2, c(.08)); cone(V.add(p, ax, s * 1.25), ax, s * 1.7, k + 1, sp); } } };
     cone([0, 1.6, 0], [0, 1, 0], 1.9, 0, 1); K.rod([0, .25, 0], [0, 1.45, 0], 1.0, .05, c(0)); this.n = n; K.fit(190, 'ground', 2);
-  },
-  tour: [['start', 'One Romanesco, as high as a tower. Count the spirals from the top to the edge.'], ['near', 'Each bud on it is a complete small Romanesco, with its own spirals.'], ['top', 'Seen from above, spirals turn in both directions. Their numbers are neighbours in the Fibonacci series.'], ['side', 'Change the angle by half a degree after the tour. The close packing falls apart into separate arms.']]
+  }
 });
 
 WORLD({
@@ -46,8 +44,7 @@ WORLD({
     const c0 = pal([.86, .90, .62], [.50, .72, .22], [.28, .56, .14], [.52, .16, .24]); let sum = 0, sum0 = 0;
     for (let j = 0; j < 10; j++) { const ring = j < 4 ? 0 : 1, a0 = j * GOLD * 1.0 + ring, L = ring ? 66 : 46, e0 = ring ? .38 : 1.0, wd = ring ? .82 : .70; let pr = null, p0 = null; const at = (u, v, on) => { const s = (u * 2 - 1), th = a0 + s * wd * (.4 + .6 * v), el = e0 + .75 * v * (ring ? .6 : .35) - .55 * v * v * (ring ? 1 : .5) + .28 * s * s, r = 5 + L * v * (1 - .22 * s * s); let h = 0; if (on) for (let g = 0; g < P.g; g++) { const k = 3 ** g, w = 18 / k; h += P.a * w * .42 * Math.pow(v, 2.2 + g * 1.6) * Math.sin(2 * Math.PI * s * wd * L * 1.15 / w + g * 1.9 + j * 2.3); } const d = [Math.cos(th) * Math.cos(el), Math.sin(el), Math.sin(th) * Math.cos(el)], n = [-Math.cos(th) * Math.sin(el), Math.cos(el), -Math.sin(th) * Math.sin(el)]; return [d[0] * r + n[0] * h, Math.max(d[1] * r + n[1] * h + 3, .1), d[2] * r + n[2] * h]; };
       K.sheet(760, 22, (u, v) => { const p = at(u, v, true), rib = Math.abs(u - .5) < .018 * (1.4 - v) ? 0 : 1; if (v === 1) { const q = at(u, v, false); if (pr) { sum += V.len(V.sub(p, pr)); sum0 += V.len(V.sub(q, p0)); } pr = p; p0 = q; } return { p, c: rib ? c0(clamp(v * .72 + .04 * Math.sin(u * 60) + (v > .93 ? .24 : 0), 0, 1)) : [.88, .92, .72] }; }); } this.e = sum / sum0;
-  },
-  tour: [['start', 'You stand below a lettuce. Look at the edges of the leaves.'], ['near', 'A large wave has smaller waves on it, and those have still smaller ones.'], ['top', 'Nobody told the plant to make this pattern. Too much growth at the edge is enough.'], ['side', 'Set the generations to 0 after the tour. The edge becomes smooth and short.']]
+  }
 });
 
 WORLD({
@@ -62,8 +59,7 @@ WORLD({
     for (let i = 1; i <= N; i++) { const r = C * Math.sqrt(i), a = i * G, x = r * Math.cos(a), z = r * Math.sin(a), t = r / rad, h = 1.1 + 1.5 * t, y = dome(r), k = c(1 - t + (i % 34 < 2 ? -.3 : 0)); K.rod([x, y - .6, z], [x * (1 + .012 * h), y + h, z * (1 + .012 * h)], .98, .42, i % 55 === 0 ? [.98, .80, .30] : i % 34 === 0 ? [.40, .75, .70] : k); }
     for (let j = 0; j < 55; j++) { const a = j * GOLD, L = 44 + 8 * q(), lift = .25 + .3 * (j % 3), w = 5.2; K.sheet(6, 16, (u, v) => { const s = (u * 2 - 1), b = w * Math.pow(Math.sin(Math.PI * Math.min(v * .86 + .1, 1)), .7), r = rad * .97 + L * v, y = dome(rad) - .8 + lift * 22 * v - 16 * v * v + 1.2 * s * s * (1 - v); return { p: [r * Math.cos(a) - s * b * Math.sin(a), y, r * Math.sin(a) + s * b * Math.cos(a)], c: [1, mix(.52, .78, v), .08] }; }); }
     for (let j = 0; j < 10; j++) K.rod([j * .3 - 1.5, H * j / 10 - 1, 0], [(j + 1) * .3 - 1.5, H * (j + 1) / 10 - 1, 0], 4.2, 4.4, [.36, .52, .18]);
-  },
-  tour: [['start', 'The seeds of one sunflower. No seed was placed by hand: each one only turns by the same angle.'], ['top', 'Follow the marked seeds. The yellow line is one of 55 spirals, the blue line is one of 34.'], ['near', 'Come closer, and you see only seeds of about the same size. There are no smaller sunflowers inside.'], ['side', 'So this plate has a clear answer: beautiful, mathematical, and not a fractal.']]
+  }
 });
 
 WORLD({
@@ -79,8 +75,7 @@ WORLD({
     const g = 1.24, turns = 7, lip = q => q < .14 ? [mix(1 / g, 1, q / .14), mix(-.36 / g, -.36, q / .14) + .05 * Math.sin(Math.PI * q / .14)] : (q = (q - .14) / .86, [mix(1, .10, q) + .16 * Math.sin(Math.PI * q) * (1 - q * .4), -.36 - 2.05 * q]), ca = Math.cos(1.28), sa = Math.sin(1.28);
     K.sheet(70, 620, (u, v) => { const th = v * turns * 2 * Math.PI, s = g ** ((v - 1) * turns), [rr, h] = lip(u), p = [s * rr * Math.cos(th), s * h, s * rr * Math.sin(th)]; return { p: [p[0], p[1] * ca - p[2] * sa, p[1] * sa + p[2] * ca], c: [u, (v * turns * 560 % 2048) / 2048 + Math.floor(v * turns * 560 / 2048), v] }; }, { u: { tx: { value: tx } }, fs: 'uniform sampler2D tx; vec3 paint(vec3 c,vec3 p){ float k=texture2D(tx,c.xy).r; float band=.5+.5*sin(c.x*19.); return mix(vec3(.96,.88,.74),mix(vec3(.42,.16,.06),vec3(.66,.34,.12),band),k); }' }); K.drop = tx;
     K.fit(170, 'ground', 2); const q = K.r; for (let i = 0; i < 120; i++) { const A = q() * 6.28, d = 60 + 130 * q(), s = .4 + 2.4 * q() ** 3; K.ball([Math.cos(A) * d, s * .2, Math.sin(A) * d], s, [.70 - .2 * q(), .60 - .2 * q(), .48]); }
-  },
-  tour: [['start', 'A sea shell, as large as a house. Its pattern grew line by line.'], ['near', 'Each line depends only on the line before. Still, triangles of many sizes appear.'], ['top', 'The shell keeps its whole history: the oldest lines are at the small end of the spiral.'], ['side', 'Choose Rule 90 or 110 after the tour. One digit of the rule changes the whole pattern.']]
+  }
 });
 
 /* Frames of a flat spiral tube: centre, outward direction and forward direction at the angle th; W = growth for each turn. */
@@ -98,8 +93,7 @@ WORLD({
     let L = Array.from({ length: 11 }, (_, i) => [i / 10, (i % 2 ? 1 : -1) * (.55 + .35 * r())]); L[0][1] = 0; for (let g = 0; g < P.f; g++) { const M = []; for (let i = 0; i < L.length - 1; i++) { const [x0, y0] = L[i], [x1, y1] = L[i + 1], dx = x1 - x0, dy = (y1 - y0) * .12, l = Math.hypot(dx, dy), h = P.a * .36 * l * ((i + g) % 2 ? 1 : -1) * (.8 + .4 * r()); M.push([x0, y0], [(x0 + x1) / 2 - dy / l * h, (y0 + y1) / 2 + dx / l * h / .12]); } M.push(L[L.length - 1]); L = M; }
     const flat = []; for (let i = 0; i < L.length - 1; i++) for (let j = 0; j < 12; j++) flat.push([mix(L[i][0], L[i + 1][0], j / 12), mix(L[i][1], L[i + 1][1], j / 12) * .12]); this.d = ruler(flat, [.01, .014, .02, .028, .04, .056, .08]);
     for (let s = 0; s < 42; s++) { const th = top - .75 - s * .30, R = spiral(W, th, top).r; for (const m of [1, -1]) { let a = null; for (const [x, y] of L) { const ph = m * x * Math.PI * .98, p = tube(th + y * .125, ph), o = spiral(W, th, top).o, b = V.add(p, V.norm(V.sub(p, o)), R * .012); if (a) K.rod(a, b, R * .017, R * .017, [.16, .07, .05]); a = b; } } } K.fit(150, 'ground', 4);
-  },
-  tour: [['start', 'An ammonite. These animals lived in the sea and died out together with the large dinosaurs.'], ['near', 'The dark seams show where the inner walls touched the shell. Each wave has smaller waves on it.'], ['side', 'The animal lived only in the last, open part. The rooms behind it held gas, so the shell could float.'], ['top', 'Set the fold orders to 0 after the tour: that is how the seams of the oldest relatives look.']]
+  }
 });
 
 WORLD({
@@ -114,8 +108,7 @@ WORLD({
     K.sheet(420, 26, (u, v) => { const th = u * top, k = Math.sin(th * 9 + Math.cos(v * 6) * 1.5) > .35 && v > .15; return { p: pt(th, v * Math.PI), c: k ? [.86, .46, .26] : pearl(v) }; });
     for (let i = 0; i < 44; i++) { const th = top - 2.1 - i * .34; if (th < .3) break; const q = spiral(W, th, top), al = q.r * .62; K.sheet(18, 12, (u, v) => { const ph = u * Math.PI, b = al * (1 - v * v), p = pt(th, ph, v); return { p: [p[0] - q.f[0] * b, p[1] - q.f[1] * b, p[2]], c: pearl(1 - v) }; }); if (i) { const q2 = spiral(W, th + .34, top); K.rod(V.add([q.o[0], q.o[1], -q.r * .18], q.f, -al), V.add([q2.o[0], q2.o[1], -q2.r * .18], q2.f, -q2.r * .62), q.r * .045, q2.r * .045, [.90, .62, .40]); } }
     K.fit(190, 'centre');
-  },
-  tour: [['start', 'Half of a nautilus shell. The animal lived in the large open part at the end.'], ['near', 'When it grew, it moved forward and closed a wall behind it. Each room is a scaled copy of the last.'], ['in', 'A thin tube goes through all walls. With it the animal pumps water out of the rooms, so it can float.'], ['side', 'Set the growth to 6.85 after the tour, and you see the golden spiral. It does not look like this shell.']]
+  }
 });
 
 /* Surface area of the part f < 0 from the number of grid edges that cross it. */
@@ -131,8 +124,7 @@ WORLD({
     const N = [104, 84, 124], h = 1.5, org = N.map(v => -(v - 1) * h / 2), w = wrap3(spectral3(64, k => Math.exp(-(((k - P.k) / 1.3) ** 2)), P.seed), 64), base = (x, y, z) => { const s = Math.abs(x) - 4, e = Math.hypot(s < 0 ? 0 : s / 60, (y + (y < 0 ? y * .25 : 0)) / 54, z / 82) || 1e-3, g = (e - 1) * 58; return Math.max(g, 2.2 - Math.abs(x) + Math.max(0, -y - 18) * -.4); };
     const f0 = grid3(N, h, org, base), f = grid3(N, h, org, (x, y, z) => { const b = base(x, y, z), n = w(x * .42 + 31, y * .42, z * .42); return b > 8 || b < -26 ? b : b + P.d * 14 * Math.exp(-((n / .36) ** 2)); }); this.q = area(f, N, h) / area(f0, N, h); K.field(N, h, org, f, (x, y, z) => { const b = base(x, y, z), t = clamp(1 + b / 13, 0, 1); return [mix(.40, .90, t), mix(.12, .55, t), mix(.14, .52, t)]; });
     let p = [0, -38, -14]; for (let i = 0; i < 12; i++) { const q = [0, p[1] - 4, p[2] - 1.2]; K.rod(p, q, 9 - i * .35, 8.7 - i * .35, [.90, .74, .64]); p = q; } K.core = [[-62, -60, -82], [62, 56, 82]];
-  },
-  tour: [['start', 'A brain with two halves. The surface is the part that thinks: a layer of only a few millimetres.'], ['near', 'The dark valleys hide most of this layer. In a human about two thirds of it is inside the folds.'], ['top', 'Small animals such as mice have smooth brains. Large animals need folds.'], ['side', 'Set the fold depth to 0 after the tour, and read how much surface is lost.']]
+  }
 });
 
 WORLD({
@@ -145,8 +137,7 @@ WORLD({
   make(K, P) {
     const n = 96, h = 1.7, N = [n, n, n], o = [0, 1, 2].map(() => -(n - 1) * h / 2), w = wrap3(spectral3(64, k => Math.exp(-(((k - P.k) / 1.1) ** 2)) , P.seed), 64), w2 = wrap3(spectral3(64, k => Math.exp(-(((k - P.k) / 1.1) ** 2)), P.seed + 99), 64), s = 64 / (n * h), g = grid3(N, h, o, (x, y, z) => { const a = w(x * s, y * s * .8, z * s), b = w2(x * s, y * s * .8, z * s); return Math.abs(a) + .55 * Math.max(b, -.4); }), q = Float32Array.from(g).sort()[Math.floor(n ** 3 * P.f / 100)];
     const H = n * h / 2 - 3, f = grid3(N, h, o, (x, y, z, i) => Math.max(g[i] - q, (Math.max(Math.abs(x), Math.abs(y), Math.abs(z)) - H) * .3)); this.q = area(f, N, h) / (24 * H * H); K.field(N, h, o, f, () => [.95, .87, .72]);
-  },
-  tour: [['start', 'A small block of hip bone, about a centimetre wide in life.'], ['in', 'You are in the space between the beams. In a living bone it is full of soft marrow.'], ['near', 'The beams follow the forces. They are thick where the weight goes through.'], ['side', 'Reduce the bone to 12% after the tour. Beams break, and the net loses its strength much faster than its weight.']]
+  }
 });
 
 WORLD({
@@ -160,8 +151,7 @@ WORLD({
     const w = wrap3(spectral3(64, k => Math.pow(k, -(1.5 + 1.8 * P.s)), P.seed), 64), R = d => 60 * Math.exp(P.a * .32 * w(d[0] * 28 + 32, d[1] * 28 + 32, d[2] * 28 + 32)), c = pal([.34, .07, .10], [.74, .26, .26], [.94, .62, .52]); K.sheet(380, 190, (u, v) => { const a = u * 2 * Math.PI, b = v * Math.PI, d = [Math.sin(b) * Math.cos(a), Math.cos(b), Math.sin(b) * Math.sin(a)], r = R(d); return { p: V.mul(d, r), c: c(.5 + (r - 60) / 60) }; });
     const L = []; for (let i = 0; i < 4000; i++) { const a = i / 4000 * 2 * Math.PI, d = [Math.cos(a), 0, Math.sin(a)], r = R(d); L.push([d[0] * r, d[2] * r]); } this.d = ruler(L, [2.5, 4, 6, 9, 13]);
     const q = K.r; for (let i = 0; i < 16; i++) { let d = V.dir(q), p = V.mul(d, 125); const rd = .9 + q(); for (let j = 0; j < 30; j++) { const to = V.norm(V.mul(p, -1)), s = V.norm(V.add(V.add(to, V.dir(q), .9), V.cross(to, d), .5)), e = V.add(p, s, 3.5); if (V.len(e) < R(V.norm(e)) - 1) break; K.rod(p, e, rd, rd * .97, [.72, .10, .12]); p = e; } } K.core = [[-72, -72, -72], [72, 72, 72]];
-  },
-  tour: [['start', 'A lump made by a formula. Red lines stand for blood vessels.'], ['near', 'Near the border you see bumps on bumps. Each ruler length gives another length for the same edge.'], ['side', 'The dimension says how fast the length grows when the ruler gets shorter.'], ['top', 'Set "Irregular" to 0 after the tour. The border becomes a smooth ball, and the number falls to 1.']]
+  }
 });
 
 WORLD({
@@ -175,8 +165,7 @@ WORLD({
     const S = 130, per = 62, H = (x, z) => P.f * Math.pow(Math.abs(Math.sin(Math.PI * (x + 7 * Math.sin(z * .045)) / per)), 1.5) + 1.5 * Math.sin(x * .11 + z * .07), q = K.r, c = pal([.80, .34, .30], [.95, .58, .48], [1, .78, .66]); K.sheet(130, 130, (u, v) => { const x = (2 * u - 1) * S, z = (2 * v - 1) * S; return { p: [x, H(x, z), z], c: [.66, .24, .22] }; }); let A = 0, n = 0; const r = 1.15, sp = 3.3;
     for (let a = -S; a < S; a += sp) for (let b = -S; b < S; b += sp) { const x = a + sp * .8 * q(), z = b + sp * .8 * q(), e = .4, gx = (H(x + e, z) - H(x - e, z)) / .8, gz = (H(x, z + e) - H(x, z - e)) / .8, N = V.norm([-gx, 1, -gz]), k = Math.hypot(1, gx, gz), y = H(x, z); A += k; n++; for (let j = 0; j < Math.min(3, Math.round(k)); j++) { const t = j / Math.round(k) - .3 * (j > 0), p = [x + sp * t, 0, z + sp * (q() - .5) * (j > 0)]; p[1] = H(p[0], p[2]); const L = P.v * (.75 + .5 * q()), m = V.add(V.add(p, N, L * .55), V.ball(q), .5), tip = V.add(V.add(m, N, L * .45), V.ball(q), .9), kc = c(q()); K.rod(p, m, r, r * .95, kc); K.rod(m, tip, r * .95, r * .72, kc); } }
     this.q = A / n * (1 + 2 * Math.PI * r * P.v / (sp * sp)); K.core = [[-S, 0, -S], [S, Math.max(P.f, 8), S]];
-  },
-  tour: [['start', 'The inner wall of a small intestine. The long hills are folds of the wall.'], ['near', 'Each finger is one villus. Food goes through its skin into the blood.'], ['in', 'Between the folds there is nothing of middle size. A fractal would have something at every size.'], ['top', 'Three steps are enough to make the surface many times larger. Nature did not need an endless pattern.']]
+  }
 });
 
 WORLD({
@@ -192,7 +181,6 @@ WORLD({
     K.field(N, h, org, f, (x, y, z) => { const v = .5 + .5 * Math.sin(x * .9 + 2 * Math.sin(z * .5)) * Math.sin(y * .8 + z * .6); return [mix(.62, .88, v), mix(.14, .30, v), mix(.13, .25, v)]; }); this.S = S;
     const q = K.r, pos = [], ix = [], col = [], cell = (o, s) => { const M = V.rot(q), b = pos.length / 3, n = 14, m = 7; for (let j = 0; j <= m * 2; j++) for (let i = 0; i < n; i++) { const t = j / m, rr = t <= 1 ? t : 2 - t, hh = (.10 + .95 * rr * rr) * Math.sqrt(Math.max(1 - rr * rr, 0)) * .55 * (t <= 1 ? 1 : -1), a = i / n * 6.2832; pos.push(...V.add(o, M([rr * Math.cos(a), hh, rr * Math.sin(a)]), s)); col.push(.86, .06, .06); } for (let j = 0; j < m * 2; j++) for (let i = 0; i < n; i++) { const a = b + j * n + i, c = b + j * n + (i + 1) % n; ix.push(a, c, a + n, c, c + n, a + n); } };
     for (const [a, b, r] of S) { const c = Math.max(1, Math.round(r * r * .10)); for (let i = 0; i < c; i++) { const d = V.norm(V.sub(b, a)), t = i / c * .9 + .08, w = V.side(d), v = V.cross(d, w), A = q() * 6.28, R = r * (.35 + .4 * q()); cell(V.add(V.add(V.add(a, V.sub(b, a), t), w, R * Math.cos(A)), v, R * Math.sin(A)), 1.15); } } K.mesh(pos, ix, col, {}); K.core = [[-80, -60, -100], [80, 60, 100]];
-  },
-  tour: [['start', 'You are inside an artery. Time has stopped, so the blood does not move. The red discs are blood cells.'], [(P, K) => { const s = engine.world.S[0]; return [0, 0, s[1][2] + 12, 0, 0, s[1][2] - 30]; }, 'Here the vessel splits in two. Each branch is narrower, but together they are wider than the parent.'], [(P, K) => { const s = engine.world.S[2], a = s[0], b = s[1], m = V.add(a, V.sub(b, a), .55); return [...m, ...b]; }, 'The cube law keeps the rubbing force of the blood on the wall equal in all vessels.'], [(P, K) => { const s = engine.world.S[3], a = s[0], b = s[1], m = V.add(a, V.sub(b, a), .5); return [...m, ...b]; }, 'After many more splits, a real vessel is as narrow as one blood cell. There the tree ends.']]
+  }
 });
 }

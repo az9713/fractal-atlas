@@ -28,7 +28,7 @@ function fill(P, api) {
 const uH = { value: .6 };
 WORLD({
   id: 'fractal-island', group: 'Earth and sky',
-  tour: [['start', 'Everything that you see grew from random waves. No hill was placed by hand.'], [[-150, 95, 470, 60, 20, -100], 'Long waves make the mountains. Short waves make the rocks. Each size of wave gets a height from one rule.'], [[-250, 150, 60, -60, 60, -250], 'The number H sets that rule. A small H gives a rough land, a large H gives soft hills.'], [[0, 420, 420, 0, 0, -60], 'An ideal surface of this kind has dimension 3 minus H. Film makers used this recipe in 1982 for a whole planet.']], title: 'Fractal island', plate: ['15.1', 't15-1', 'Movie and game landscapes'],
+  title: 'Fractal island', plate: ['15.1', 't15-1', 'Movie and game landscapes'],
   line: 'Walk from a green shore to mountains made of random waves.',
   text: 'The hills are a sum of random waves at many scales, with the recipe from the atlas. The edge is then shaped into a coast, the far side is raised into mountains, and the start point is levelled. A larger H makes smoother hills.',
   P: { H: .7, seed: 11 }, controls: [{ n: 'Roughness H', k: 'H', min: .2, max: .9, st: .1, slow: true }, { b: 'New island', k: 'seed', set: () => Math.random() * 1e9 | 0 }],

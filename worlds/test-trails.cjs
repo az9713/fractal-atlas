@@ -5,18 +5,18 @@ const { chromium } = require(process.env.PW || 'playwright'), assert = require('
   const open = async (u, o = {}) => { const p = await (await b.newContext({ viewport: { width: 1280, height: 800 }, ...o })).newPage(); p.on('pageerror', e => bad.push(u + ': ' + e.message)); await p.goto(root + u); return p; };
   const ready = (p, id) => p.waitForFunction(id => window.engine && engine.world && engine.world.id === id && document.getElementById('wait').hidden, id, { timeout: 60000 }), vis = (p, s) => p.isVisible(s), shot = (p, n) => out && p.screenshot({ path: out + '/' + n + '.jpg', type: 'jpeg', quality: 72 });
   const p = await open('worlds/index.html'); await p.waitForSelector('#trails .panel');
-  const t = await p.evaluate(() => Object.fromEntries(Object.values(WORLDS).map(w => [w.id, w.tour.reduce((a, x) => a + 5.5 + x[1].split(' ').length * .34, 0)])));
+  const t = await p.evaluate(() => Object.fromEntries(Object.values(WORLDS).map(w => [w.id, FILMS[w.id].reduce((a, x) => a + filmTime(x[0]), 0)])));
   for (const r of TRAILS) { const s = r.w.reduce((a, i) => { assert(t[i], r.id + ' has no world ' + i); return a + t[i]; }, 0) / 60; assert(Math.abs(s - r.min) < .6, `${r.id}: ${s.toFixed(1)} min, not ${r.min}`); assert(t[r.pic]); }
   await shot(p, 't-hall');
-  /* from world to world: by itself, with Next world, and after a stop to explore */
-  await p.click('#grand'); await ready(p, 'menger-sponge'); assert(await p.evaluate(() => !!engine.trip)); assert.match(await p.textContent('#capn'), /world 1 of 10\. Stop 1 of 5/); await shot(p, 't-tour');
-  await p.evaluate(() => { for (let i = 0; i < 4; i++) engine.next(); }); assert.equal(await p.textContent('#next'), 'Next world'); assert(!await vis(p, '#skip'));
+  /* from world to world: by itself, with Next world, and after a look inside */
+  await p.click('#grand'); await ready(p, 'menger-sponge'); assert(await p.evaluate(() => !!engine.trip)); assert.match(await p.textContent('#capn'), /world 1 of 10/); await shot(p, 't-tour');
+  await p.evaluate(() => { for (let i = 0; i < 4; i++) engine.next(); }); assert(await vis(p, '#skip')); assert(await vis(p, '#stop'));
   await p.evaluate(() => { engine.trip.t = 1e6; }); await ready(p, 'coral'); assert(await p.evaluate(() => !!engine.trip));
   await p.click('#skip'); await ready(p, 'cave'); await p.keyboard.press('KeyW'); await p.waitForSelector('#cont:visible'); assert(!await p.evaluate(() => !!engine.trip)); await shot(p, 't-cont');
   await p.click('#cont'); await ready(p, 'vessels'); await p.goBack(); await ready(p, 'cave');
   /* the end of a tour */
-  await p.goto(root + 'worlds/index.html#trail-body-6'); await ready(p, 'brain'); await p.evaluate(() => { for (let i = 0; i < 4; i++) engine.next(); }); await p.waitForSelector('#after:visible'); assert.match(await p.textContent('#afterh'), /Inside your body/); assert.equal(await p.locator('#picks .panel').count(), 3); await shot(p, 't-after');
-  await p.keyboard.press('KeyW'); assert(!await vis(p, '#after')); await p.keyboard.press('KeyT'); await p.evaluate(() => { for (let i = 0; i < 4; i++) engine.next(); }); await p.waitForSelector('#after:visible'); const to = (await p.locator('#picks .panel').first().getAttribute('href')).slice(1); await p.locator('#picks .panel').first().click(); await ready(p, to);
+  await p.goto(root + 'worlds/index.html#trail-body-6'); await ready(p, 'brain'); await p.evaluate(() => { for (let i = 0; i < 5; i++) engine.next(); }); await p.waitForSelector('#after:visible'); assert.match(await p.textContent('#afterh'), /Inside your body/); assert.equal(await p.locator('#picks .panel').count(), 3); await shot(p, 't-after');
+  await p.keyboard.press('KeyW'); assert(!await vis(p, '#after')); await p.keyboard.press('KeyT'); await p.evaluate(() => { for (let i = 0; i < 5; i++) engine.next(); }); await p.waitForSelector('#after:visible'); const to = (await p.locator('#picks .panel').first().getAttribute('href')).replace('#tour-', ''); await p.locator('#picks .panel').first().click(); await ready(p, to); await p.keyboard.press('Escape');
   /* photo, surprise, the count */
   await p.keyboard.press('KeyP'); assert(await vis(p, '#pc')); assert(!await vis(p, '#nav')); await p.waitForSelector('#tip', { state: 'hidden' }); await shot(p, 't-photo'); await p.mouse.click(640, 400); assert(await vis(p, '#nav')); assert(!await vis(p, '#pc'));
   await p.keyboard.press('KeyP'); await p.keyboard.press('KeyP'); assert(await vis(p, '#nav'));

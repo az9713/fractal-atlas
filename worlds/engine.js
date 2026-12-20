@@ -75,6 +75,8 @@ ${w.main || `void main(){
   gl_FragColor=vec4(c,1.);
 }`}`;
 
+const filmTime = text => Math.max(6, 2.4 + text.split(' ').length * .36);   // seconds for one shot of a film: time to read its caption
+
 /* ---------- engine ---------- */
 function Engine(canvas) {
   const R = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -190,7 +192,7 @@ function Engine(canvas) {
   function frame(ms) {
     requestAnimationFrame(frame); const raw = ms - last; last = ms; if (!w) return; frames++; const dt = Math.min(raw / 1000, .05); if (!still) U.time.value += dt;
     if (raw < 400) { ema = mix(ema, raw, .08); cool -= raw; if (cool < 0) { if (ema > 25 && scale > .25) { scale = Math.max(scale * .84, .25); size(); cool = 900; } else if (ema < 18 && scale < 1) { scale = Math.min(scale * 1.06, 1); size(); cool = 2200; } } }
-    if (anim) rescale(dt); else if (trip) travel(dt); else if (on) cling(dt); else step(dt); cam.position.copy(me);
+    if (anim) rescale(dt); else if (trip) film(dt); else if (on) cling(dt); else step(dt); cam.position.copy(me);
     if (on) pose(cam.quaternion); else if (ease > 0) { ease -= dt; camQ.copy(cam.quaternion); cam.rotation.set(look.pitch, look.yaw, 0); turnQ.copy(cam.quaternion); cam.quaternion.copy(camQ).slerp(turnQ, still ? 1 : 1 - Math.exp(-dt * 9)); } else cam.rotation.set(look.pitch, look.yaw, 0);
     cam.updateMatrixWorld();
     if (marchU) {
@@ -198,7 +200,7 @@ function Engine(canvas) {
       marchU.cx.value.set(e[0], e[1], e[2]).multiplyScalar(k * cam.aspect); marchU.cy.value.set(e[4], e[5], e[6]).multiplyScalar(k); marchU.cz.value.set(-e[8], -e[9], -e[10]);
       marchU.lamp.value = (w.lamp ?? .6) * (1 - smooth(1, 25, dist(me)));
     }
-    if (K) K.tick(me, dt); if (w.tick) w.tick(me, P); R.render(scene, cam); hook(ms);
+    if (K) K.tick(me, dt); if (w.tick) w.tick(me, P); R.render(scene, cam); if (trip && trip.cut) cut(); hook(ms);
   }
   requestAnimationFrame(t => { last = t; frame(t); });
 
@@ -211,42 +213,43 @@ function Engine(canvas) {
   const aim = (p, t) => [Math.atan2(p[0] - t[0], p[2] - t[2]), Math.atan2(t[1] - p[1], Math.hypot(t[0] - p[0], t[2] - p[2]))];
   const at = (x, y, z) => dist(tmp.set(x, y, z)), low = p => { if (w.height) p[1] = Math.max(p[1], w.height(p[0], p[2]) + 3); else if (w.ground && !w.ground.cloud && !foot()) p[1] = Math.max(p[1], w.ground.y * (w.unit || 1) + EYE); return p; };
 
-  /* ---------- guided tour ---------- A world gives tour: [[place, caption], ...]. A place is a name below, or [x, y, z, look x, y, z] in metres, or a function that gives one. */
-  function stop(kind) {
-    if (typeof kind === 'function') kind = kind(P, K); if (Array.isArray(kind)) return { p: kind.slice(0, 3), l: aim(kind, kind.slice(3)) };
-    const s = w.start ? w.start(P) : viewStart(), B = box(), yaw = Math.atan2(s.p[0] - B.c[0], s.p[2] - B.c[2]); if (kind === 'start') { const p = s.p.slice(); if (w.height && !s.f) p[1] = w.height(p[0], p[2]) + EYE; return { p, l: s.l }; }
-    const from = (a, e, k) => low([B.c[0] + Math.sin(yaw + a) * Math.cos(e) * B.R * k, B.c[1] + Math.sin(e) * B.R * k, B.c[2] + Math.cos(yaw + a) * Math.cos(e) * B.R * k]);
-    if (kind === 'side') { const p = from(1.9, .25, 1.2); return { p, l: aim(p, B.c) }; }
-    if (kind === 'top') { const p = from(.5, 1.12, 1.15); return { p, l: aim(p, B.c) }; }
-    if (kind === 'in') {                                          // the widest free place near the middle, with the longest view
-      let b = null, bs = -1; const r = RNG(5); for (let i = 0; i < 900; i++) { const p = low([0, 1, 2].map(k => B.c[k] + (2 * r() - 1) * B.e[k] * .62)), d = at(...p); if (d < .8) continue; const s = Math.min(d, B.R * .1) - .03 * Math.hypot(p[0] - B.c[0], p[1] - B.c[1], p[2] - B.c[2]); if (s > bs || !b) { bs = s; b = p; } }
-      if (b) { let bl = -1, l = [0, 0]; for (let i = 0; i < 24; i++) { const a = i * Math.PI / 6, e = i < 12 ? 0 : .3, d = [-Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)], h = ray(b, d, B.R); if (h.t < B.R * .95 && h.t > bl) { bl = h.t; l = [a, e]; } } return { p: b, l }; } kind = 'near';
-    }
-    const gap = clamp(B.R * .05, 1.6, 9), base = kind === 'near2' ? from(2.6, .35, 1.1) : s.p.slice(), r = RNG(kind === 'near2' ? 9 : 3); let best = null;     // near, near2: go toward the shape until it is close
-    for (let i = 0; i < 60; i++) { const t = [0, 1, 2].map(k => B.c[k] + (2 * r() - 1) * B.e[k] * .55), d = [t[0] - base[0], t[1] - base[1], t[2] - base[2]], l = Math.hypot(...d), u = d.map(v => v / l), h = ray(base, u, l * 1.3, gap); if (h.hit && (!best || h.t < best.t)) best = { t: h.t, p: h.p, u }; }
-    return best ? { p: low(best.p), l: [Math.atan2(-best.u[0], -best.u[2]), Math.asin(best.u[1])] } : { p: base, l: aim(base, B.c) };
+  /* ---------- film ---------- The guided tour of a world is a short film: FILMS[id] (films.js) = [[caption, camera, extra], ...]. The camera never stops; the page dissolves from shot to shot.
+     camera { o: [[target x, y, z, side angle, height angle, distance], ...] } moves around a target; { f: [[x, y, z], ...] } flies along points and looks ahead, or at `at`. Metres and degrees.
+     extra { wide: 1 } stays farther away on a narrow screen; { grow: [a, b] } builds the shape; { k, v: [a, b] } moves a control. */
+  const cat = (P, u) => { const n = P.length - 1, i = Math.min(Math.floor(u * n), n - 1), t = u * n - i, g = k => P[clamp(k, 0, n)], [a, b, c, d] = [g(i - 1), g(i), g(i + 1), g(i + 2)]; return b.map((v, k) => v + .5 * t * (c[k] - a[k] + t * (2 * a[k] - 5 * v + 4 * c[k] - d[k] + t * (3 * (v - c[k]) + d[k] - a[k])))); };
+  function camAt(c, u, wide) {
+    if (c.f) { const p = cat(c.f, u), q = c.at || cat(c.f, Math.min(1, u + .12)); if (!c.at && u > .88) { const e = cat(c.f, .88), z = c.f[c.f.length - 1]; for (let k = 0; k < 3; k++) q[k] = z[k] + (z[k] - e[k]) * (u - .88) / .12; } return { p, l: aim(p, [q[0], q[1] + (c.dip || 0), q[2]]) }; }
+    const q = c.o.length > 1 ? cat(c.o.map(v => [...v.slice(0, 5), Math.log(v[5])]), u) : [...c.o[0].slice(0, 5), Math.log(c.o[0][5])], a = q[3] * Math.PI / 180, e = q[4] * Math.PI / 180, D = Math.exp(q[5]) * (wide ? clamp(.72 / (Math.tan(cam.fov * Math.PI / 360) * cam.aspect), 1, 1.75) : 1), t = q.slice(0, 3);
+    const p = [t[0] + Math.sin(a) * Math.cos(e) * D, t[1] + Math.sin(e) * D, t[2] + Math.cos(a) * Math.cos(e) * D]; return { p, l: [a, -e] };
+  }
+  function shot(i) {                                              // i: the shot that starts now
+    const q = trip, o = q.shots[i], x = o[2] || {}; calm(); q.i = i; q.t = 0; q.T = filmTime(o[0]); q.x = x; q.due = 0; film(0); if (q.say) q.say(i, o[0], q.T);
+  }
+  function calm() { const x = trip && trip.x; if (!x) return; if (x.grow && K) K.reveal(1, true); if (x.k) { P[x.k] = (w.P || {})[x.k]; if (w.fit) w.fit(P); sync(); } trip.x = null; }
+  function film(dt) {
+    const q = trip, x = q.x; if (!q.hold) q.t += dt; const t = Math.min(q.t / q.T, 1), u = still ? .7 : t - Math.sin(t * 2 * Math.PI) / (2 * Math.PI) * .6, v = camAt(q.shots[q.i][1], u, x.wide); me.set(...v.p); look.yaw = v.l[0]; look.pitch = v.l[1];
+    const g = still ? 1 : clamp(t / .8, 0, 1); if (x.grow && K) { q.due -= dt; K.reveal(mix(x.grow[0], x.grow[1], g), q.due <= 0); if (q.due <= 0) q.due = .3; }
+    if (x.k) { const c = (w.controls || []).find(c => c.k === x.k), n = mix(x.v[0], x.v[1], g); P[x.k] = c && c.st >= 1 ? Math.round(n) : n; if (w.fit) w.fit(P); sync(); }
+    if (q.t >= q.T) q.cut = true;
+  }
+  function cut() {                                                // after the last picture of a shot: the page keeps it for the dissolve
+    const q = trip; q.cut = false; if (q.i + 1 < q.shots.length) { if (q.snap) q.snap(canvas); shot(q.i + 1); } else { q.done = true; api.tour(null); }
   }
   function ray(p, d, far, gap = .5) { let t = 0; for (let i = 0; i < 200 && t < far; i++) { const q = [p[0] + d[0] * t, p[1] + d[1] * t, p[2] + d[2] * t], e = at(...q); if (e < gap + .02) return { t, p: q, hit: true }; t += Math.max(e - gap, .03); } return { t: far }; }
-  const clear = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.ceil(l / 2) + 1; for (let i = 1; i < n; i++) { const t = i / n, p = [0, 1, 2].map(k => mix(a[k], b[k], t)); if (at(...p) < .7 || (w.height && p[1] < w.height(p[0], p[2]) + 1)) return false; } return true; };
-  function go(i) {                                                // glide if the straight way is free, else jump behind a dark screen
-    const s = trip.stops[i]; trip.i = i; trip.t = 0; trip.a = { p: me.toArray(), l: [look.yaw, look.pitch] }; trip.b = s; const d = s.l[0] - look.yaw; s.l[0] = look.yaw + Math.atan2(Math.sin(d), Math.cos(d)); trip.cut = still || !clear(trip.a.p, s.p);
-    trip.go = trip.cut ? .9 : clamp(Math.hypot(...s.p.map((v, k) => v - trip.a.p[k])) / 45, 1.5, 5); trip.hold = 3 + trip.text[i].split(' ').length * .34; if (trip.say) trip.say(i, trip.text[i], trip.cut);
-  }
-  function travel(dt) {
-    const q = trip; q.t += dt; const k = q.cut ? (q.t > .45 ? 1 : 0) : smooth(0, 1, q.t / q.go); me.set(mix(q.a.p[0], q.b.p[0], k), mix(q.a.p[1], q.b.p[1], k), mix(q.a.p[2], q.b.p[2], k)); look.yaw = mix(q.a.l[0], q.b.l[0], k); look.pitch = mix(q.a.l[1], q.b.l[1], k);
-    if (!still && q.t > q.go) look.yaw += Math.sin((q.t - q.go) * .25) * .12; if (q.t > q.go + q.hold) { if (q.i + 1 < q.stops.length) go(q.i + 1); else { q.done = true; api.tour(null); } }
-  }
   function place() { zq = 0; on = false; hopT = null; ease = 0; const s = w.start ? w.start(P) : viewStart(); if (K && w.de && s.f !== false) for (let i = 0; i < 60 && at(...s.p) < 1.2; i++) { s.p[0] += Math.sin(s.l[0]) * 2; s.p[2] += Math.cos(s.l[0]) * 2; } me.set(...s.p); if (w.height && !s.f) me.y = w.height(me.x, me.z) + EYE; look.yaw = s.l[0]; look.pitch = s.l[1]; vel.set(0, 0, 0); flying = !!(s.f || w.flyOnly); }
   function make() { if (K) K.dispose(); K = Kit(scene, api, w, P); w.make(K, P); K.build(); if (P.grow !== undefined && P.grow < 100) K.grow(P.grow / 100); if (!w.ownRange) w.range = w.flyOnly || w.view && !w.view.walk ? box().R * 1.9 : box().R * 1.7; }
   const api = {
-    R, get K() { return K; }, get trip() { return trip; }, stop, at,
+    R, get K() { return K; }, get trip() { return trip; }, at, camAt,
     /* Where the visitor is and looks, for a shared link; null while the size changes. On the shape, the link keeps the view but not the hold. */
     view() { if (anim) return null; let l = [look.yaw, look.pitch]; if (on || hopT) { const d = new T.Vector3(0, 0, -1).applyQuaternion(cam.quaternion); l = [Math.atan2(-d.x, -d.z), Math.asin(clamp(d.y, -.997, .997))]; } return { m: me.toArray(), l, f: flying || !!trip }; },
     /* Show one extra object in the world, or null to remove it. */
     overlay(o) { if (extra) { extra.removeFromParent(); extra.geometry.dispose(); extra.material.dispose(); } extra = o && scene ? o : null; if (extra) { extra.renderOrder = 99; extra.frustumCulled = false; scene.add(extra); } },
-    /* say(i, text, cut) shows a caption; say(-1, '', done) ends the tour; done: the visitor saw all of it. */
-    tour(say) { if (!say || trip) { const t = trip; trip = null; if (t) { flying = true; vel.set(0, 0, 0); if (t.say) t.say(-1, '', !!t.done); } return false; } if (!w.tour) return false; release(); anim = null; if (P.n) api.home(); trip = { text: w.tour.map(t => t[1]), stops: w.tour.map(t => stop(t[0])), say }; go(0); return true; },
-    next() { if (trip) { if (trip.i + 1 < trip.stops.length) go(trip.i + 1); else { trip.done = true; api.tour(null); } } },
+    /* say(i, text, seconds) tells which shot starts; say(-1, '', done) ends the film; done: the visitor saw all of it. snap(canvas) gets the last picture of a shot. The film needs the shape that it was made with, so a changed world is built again first. */
+    tour(say, snap) {
+      if (!say || trip) { const t = trip; if (t) { calm(); trip = null; flying = true; vel.set(0, 0, 0); if (t.say) t.say(-1, '', !!t.done); } return false; } const F = window.FILMS && window.FILMS[w.id]; if (!F || !F.length) return false;
+      release(); anim = null; const D = w.P || {}; if (Object.keys(P).some(k => k === 'n' ? P.n !== (D.n || 0) : P[k] !== D[k])) api.open(w); trip = { shots: F, say, snap }; shot(0); return true;
+    },
+    next() { if (trip) cut(); }, hold(v) { if (trip) trip.hold = v; },
     me, look, key, input, U, EYE, coarse, dist: () => dist(me), get flying() { return flying; }, get world() { return w; }, get P() { return P; }, get ema() { return ema; }, get scale() { return scale; }, get frames() { return frames; }, quality(v) { scale = v; cool = 1e9; size(); }, auto() { cool = 0; },
     /* d > 0: nearer, d < 0: farther, in steps. The visitor flies after a zoom. */
     zoom(d) { if (anim) return; api.tour(null); release(); if (!flying) vel.set(0, 0, 0); flying = true; zq = clamp(zq + d, -12, 12); },

@@ -1,0 +1,514 @@
+# One block for each world: its id, then one line for each shot: kind | caption | extra
+# kinds: wide, top = circle the shape; dive, macro = go in to a detail; skim = low flight over it; fly = flight through it; out = from a detail back to the whole shape; a JSON list = a camera by hand.
+# kind#2 takes the second best camera that the finder knows. make-films.mjs turns this file into worlds/films.js.
+
+fractal-island
+[{"f":[[60,60,520],[-20,70,380],[-120,85,260],[-190,110,140]],"at":[-40,70,-120]}] | Nobody drew this island. Every bay and every ridge grew from random numbers and one rule.
+skim | Fly low, and the rule shows itself: big hills carry small hills, and those carry rocks.
+skim#2 | Long waves make the mountains, short waves make the rocks. Each size gets its height from the same law.
+[{"o":[[0,20,-40,200,32,520],[0,20,-40,245,26,430]]}] | Film makers used this recipe in 1982 to build a whole planet. An ideal surface of this kind has dimension 3 minus H.
+[{"f":[[-330,60,330],[-260,45,200],[-190,70,70],[-120,120,-60]],"at":[40,90,-160]}] | There is a path to the snow, and one button makes a new island that nobody has seen before. Go and walk on it.
+
+menger-sponge
+[{"o":[[0,10,0,-32,10,400],[0,0,0,-14,6,300]]}] | Start with a solid cube. Cut holes through it, then cut smaller holes around them, and never stop. | {"wide":1,"k":"level","v":[1,5]}
+[{"f":[[-6,4,210],[-3,2,130],[0,0,60],[6,-4,0]],"at":[-34,16,-60]}] | This is the main tunnel, 81 metres wide. The tunnels beside it are 27, then 9, then 3 metres wide.
+dive | Come closer to one wall. The same pattern waits there, 3 times smaller, and then 3 times smaller again.
+[{"o":[[40,50,40,40,42,230],[40,60,40,75,55,120]]}] | Each step removes 7 of 27 blocks. Go on for ever, and the volume is zero while the surface is endless.
+[{"f":[[64,-30,205],[40,-31,150],[18,-30,100],[10,-26,56]],"at":[-58,4,-30]}] | Inside, you can shrink yourself 3 times and find the same building again. And again. Go in and try it.
+
+hypersponge
+[{"o":[[0,0,0,10,6,270],[0,0,0,-28,16,225]]}] | You are looking at something that lives in four dimensions. This building is only one slice of it. | {"wide":1}
+wide#2 | Watch it change. Nothing is moving here. We slide through the fourth dimension, and each slice is another building. | {"wide":1,"k":"w","v":[0.58,-0.2]}
+fly | The rule is simple: cut a 4D cube into 81 small ones, keep 48, and repeat inside each of them.
+dive | So every wall is full of windows, and every window frame is full of smaller windows.
+out | One slider moves you through the fourth dimension. Find a slice where the roof opens above you.
+
+mandelbox
+wide | This city has no architect. One short rule made it: fold space like a box, fold it like a ball, repeat. | {"wide":1}
+dive | Come closer, and towers grow out of the walls. Closer still, and the towers have towers.
+fly | Nobody drew these halls. Each corner is a place where the rule folded space one more time.
+macro | The colours show how near each point came to the centre on its way through the folds.
+out | After 15 rounds of folding there are more rooms than anyone can visit. Pick one. Nobody may have stood there before.
+
+quaternion-julia
+wide | Square a number, add a constant, repeat. Here the numbers have four parts, and this is what stays. | {"wide":1}
+dive | Its layers look like turned wood. The reason is a symmetry: the whole shape turns around one axis.
+[{"o":[[0,0,0,15,12,125],[0,0,0,58,18,108]]}] | The real object has four dimensions. Slide the cut through it, and the shape opens, splits and closes. | {"wide":1,"k":"w","v":[0,0.55]}
+macro | Go near, and each ribbon is made of thinner ribbons. The formula never runs out of detail.
+out | Four constants give four worlds: some solid, some in pieces. Fly between the rings and choose yours.
+
+tetrabrot
+wide | This temple was never built. It is the Mandelbrot set, the most famous fractal, taken into three dimensions. | {"wide":1}
+near | Each small knob is a small copy of the whole, changed a little. No two are the same.
+[{"o":[[0,92,0,40,12,78],[0,94,0,78,5,44]]}] | Look at the ornaments. A point is solid only when two partner points are both in the Mandelbrot set.
+[{"o":[[0,120,0,30,-8,130],[0,135,0,80,6,60]]}] | The thin needle is a straight line of numbers. Along it stand endless small copies of the temple.
+out | Cut it through the middle and you get the exact Mandelbrot outline. Fly up the needle and look for the copies.
+
+colloids
+wide | Each ball is a tiny grain in water. They drift, they meet, they stick. This is all it takes. | {"wide":1,"grow":[0.12,1]}
+dive | New grains reach the outer arms first, so the middle stays empty. That is why the cluster is so open.
+fly | Two open clusters meet and become one larger cluster, which is even more open.
+macro | Look at one arm: it has side arms, and these have side arms. Chance alone made this order.
+out | Change one number, the chance to stick, and these lace trees become dense lumps. Go in and try it.
+
+soot
+wide | One speck of soot from a candle. More than a thousand of them fit side by side on one millimetre. | {"wide":1}
+dive | It is made of nearly equal balls. Each one was born in the flame, then they met and stuck.
+wide#2 | Its arms are so thin that sunlight reaches almost every ball. This is why soot warms the air so well. | {"wide":1,"grow":[0.25,1]}
+macro | Twice the width does not mean eight times the balls, only about three and a half times: 2 to the power 1.8.
+out | Fly between the arms. From the inside, a speck of dirt looks like a forest.
+
+space-dust
+wide | This is how a planet begins: grains finer than smoke meet near a young star and stay together. | {"wide":1,"grow":[0.1,1]}
+dive | They touch only at points. Almost everything inside this cluster is empty space.
+fly | Because it is so open, gas carries it along gently. Two clusters then meet slowly, and stick again.
+macro | Add grains one by one and you get a compact ball instead. The way of growing decides the shape.
+out | The Earth may have started like this. Go in and stand on the first metre of a planet.
+
+dla
+[{"o":[[0,0,0,20,14,250],[0,0,0,75,20,215]]}] | One grain in the middle. Then nine thousand walkers wander in at random, and each one freezes where it touches. | {"wide":1,"grow":[0.03,1]}
+dive | Pale grains came first, blue ones last. The late ones sit at the tips, because the tips catch them first.
+fly | Deep inside it is empty. A walker always meets a branch before it gets this far.
+macro | A branch carries branches, and those carry branches. Nobody planned it. Chance did it.
+out | Sparks, frost-like metal and mineral stains grow by the same law. Fly in and look for the first grain.
+
+metal-trees
+skim | A forest of metal. Every tree here was dissolved in salt water before it grew. | {"grow":[0.15,1]}
+dive | An ion drifts in and sticks to the first metal that it meets. High tips meet the most ions, so they win.
+skim#2 | The tall trees leave the small ones in an electric shadow. That is why the forest has gaps of all sizes.
+top | From above you see who won. A few large crowns took most of the metal. | {"wide":1}
+dive#2 | Walk between the trunks and look up. Then raise the voltage and watch a thicker forest grow.
+
+dust-bunny
+wide | Under your bed, a monster is growing. It is made of hair, dust and nothing else. | {"wide":1}
+near | No glue holds it. The fibres are bent, so they hook into each other when they touch.
+slide | Small balls of fluff meet and join. The holes between them stay, so it gets looser as it grows.
+macro | Grains in a flame make soot in the same way, and dust near a young star makes planets.
+wide#2 | Here you are as small as a grain of dust. The dark towers are the legs of the bed. Come and look up.
+
+biofilm
+top | Three bacteria were put on a jelly with little food. Watch what their children build. | {"wide":1,"grow":[0.06,1]}
+dive | Each capsule is one living cell. It divides, and pushes its neighbours out of the way.
+skim | A finger that reaches new food grows faster and takes the food from the fingers beside it.
+dive#2 | So the colony branches like a river delta, although no cell knows the plan.
+top#2 | Give them more food and the branches close into a smooth disc. One slider decides. Try it from inside the city. | {"wide":1}
+
+gel
+wide | When does a liquid become a jelly? At one exact moment. This is that moment, frozen. | {"wide":1,"grow":[0.6,1]}
+dive | All the orange parts belong to one piece. You could climb from any orange rod to any other.
+fly | One bond less, and the pieces would be islands. One bond more, and a bridge crosses the whole room.
+macro | The great piece has holes of every size, and most of its paths are dead ends.
+out | The slider adds bonds. Move it slowly past 25, and watch the orange piece take the room.
+
+polymer
+wide | One molecule. One single chain of 1,200 links, from red to violet. Follow it with your eyes. | {"wide":1,"grow":[0.06,1]}
+dive | Each step goes in a random direction. But the chain must never touch itself.
+fly | This one rule pushes it apart, so it fills more room than a free random walk.
+wide#2 | Plastic, rubber and egg white are made of threads like this, all tangled up. | {"wide":1}
+out | Two white balls mark the ends. Can you fly from one to the other along the chain?
+
+globule
+wide | Two metres of DNA fit into one cell nucleus without a knot. This may be the trick. | {"wide":1,"grow":[0.02,1]}
+dive | One thread visits every point of the block once. Each colour keeps its own place.
+skim | So any part can open without pulling a knot tight. A normal tangle cannot do that.
+macro | Follow the thread: small loops make larger loops, and these make larger ones again.
+out | Real DNA may or may not do this. The question is open. Pull the thread out yourself and see how it folds.
+
+hilbert
+wide | One road goes through all 512 rooms of this cube. It never crosses itself and misses none. | {"wide":1,"grow":[0.05,1]}
+fly | The road is made of eight small copies of itself, turned so that their ends meet.
+dive | Stay on the road and you stay in the same part of the cube for a long time. Colours show it.
+macro | Databases use this. The bright cells are one search, and the road enters that box only a few times.
+out | Set the order higher and the road gets finer. In the limit it fills the whole cube. Take a ride on it.
+
+walk-stairs
+[{"f":[[262,9,86],[225,11,62],[185,14,50],[140,20,30],[95,30,10]],"at":[40,30,0]}] | Take one step, choose a direction, and never go where you have been. This stair is such a walk. | {"grow":[0.15,1]}
+wide | 400 steps, and it never meets itself. The height only shows the time, so you can see the whole history. | {"wide":1}
+js:(() => { const s = engine.world.step, m = (i, up) => { let p = [0, 0, 0]; for (let j = -16; j <= 16; j++) p = p.map((v, k) => v + s(clamp(i + j, 0, 400))[k] / 33); return [p[0], p[1] + up, p[2]]; }; return { f: [0, 1, 2, 3, 4, 5].map(i => m(60 + (150 - 60) * i / 5, 15)), dip: -11 }; }) | Here it nearly trapped itself. Most walks with this rule run into a dead end.
+top | Its size grows with the length to the power 3/4. Every computer agrees, but nobody has proved it. | {"wide":1}
+js:(() => { const s = engine.world.step, m = (i, up) => { let p = [0, 0, 0]; for (let j = -16; j <= 16; j++) p = p.map((v, k) => v + s(clamp(i + j, 0, 400))[k] / 33); return [p[0], p[1] + up, p[2]]; }; return { f: [0, 1, 2, 3, 4, 5].map(i => m(230 + (335 - 230) * i / 5, 15)), dip: -11 }; }) | You can walk all 400 steps, high above the sea, from the first to the last. Do you dare?
+
+levy
+wide | An animal looks for food. It searches one small place, then suddenly travels far away. | {"wide":1,"grow":[0.7,1]}
+dive | Inside an island the steps are short. The walker looks under every stone.
+fly | Then comes one long jump. There is no typical length: longer jumps are only more rare.
+dive#2 | So there are islands of islands of islands. Come closer to any one, and it looks like the whole map.
+out | Albatrosses were said to fly like this. Scientists still argue. Follow the thread and look for the longest jump.
+
+sphere-packing
+wide | Put balls in a ball. Fill every gap with the largest ball that fits. Then fill the new gaps. | {"wide":1,"grow":[0.12,1]}
+dive | Each ball touches its neighbours and never cuts them. In every gap there is exactly one that fits.
+slide | Go deeper into a gap. There is always a smaller ball. And around it, smaller gaps.
+wide#2 | Now a surprise: in the right unit, 1 divided by the radius is a whole number for every ball. | {"wide":1}
+out | Between the balls there are dark paths to the inside. They get narrower for ever. How deep can you go?
+
+kleinian
+wide | Two short rules decide where every one of these balls stands, and how large it is. | {"wide":1,"grow":[0.25,1]}
+dive | They touch, but they never cut each other. The rules leave exactly enough room.
+skim | Between large balls stand smaller ones, and between those, smaller ones again.
+top | From above you see the secret: the balls stand on the points of a fractal. | {"wide":1}
+out | Change one number and the balls form a thin line, or cover the whole plane. Walk among the giants and try it.
+
+anderson
+wide | An electron is somewhere in this crystal. A large ball means: it is probably here. | {"wide":1,"grow":[0.35,1]}
+dive | It cannot decide. Strong places stand next to empty ones, and this is true at every scale.
+slide | A little less disorder, and it would run free: a metal. A little more, and it would be trapped.
+macro | Right at the border, one fractal dimension is not enough. Scientists need a whole family of them.
+out | The slider changes the disorder. Set it to 5, then to 40, and watch a metal stop conducting.
+
+cascade
+wide | This is the inside of a storm. Bright cubes are places where the air loses the most energy. | {"wide":1}
+dive | A strong place has strong and weak parts inside. And each of these has strong and weak parts.
+fly | Most of the space is nearly quiet. A few small cells do most of the work.
+macro | Wind is like this too: calm for a long time, and then a sudden hard gust.
+out | In 1941 people thought that storms were even. Set p to 0.5 to see their idea, then come back to the real one.
+
+earthquakes
+wide | You are under the ground. Each ball is the start of an earthquake, and large balls were strong. | {"wide":1,"grow":[0.1,1]}
+dive | Small balls crowd around a large one. These are its aftershocks.
+slide | And each aftershock can have aftershocks of its own. So there are clusters inside clusters.
+dive#2 | Blue came first, red came last. The colour lets you read the story of the fault.
+out | Turn the aftershocks off and only a few lonely quakes stay. Go in and find the strongest one.
+
+cosmic-web
+[{"f":[[160,60,330],[110,40,230],[60,15,130],[20,0,40]],"at":[-40,-10,-120]}] | Each point of light is a galaxy with billions of stars. And you are flying between them.
+[{"f":[[60,30,120],[20,10,60],[-20,0,0],[-60,-10,-70]],"at":[-120,-30,-190]}] | They are not spread evenly. They sit in clusters, and the clusters sit in larger clusters.
+[{"o":[[40,20,30,200,10,150],[40,20,30,245,18,70]]}] | Between them are great empty regions. Light needs millions of years to cross one.
+[{"o":[[0,0,0,30,30,260],[0,0,0,70,42,560]]}] | From very far away it becomes smooth. So the universe is fractal up to a size, and then it is not.
+[{"f":[[-200,60,180],[-120,40,90],[-50,10,20],[10,0,-50]],"at":[90,-10,-170]}] | Somewhere in a map like this, one point of light is our home. Choose a cluster and fly to it.
+
+night-sky
+[{"f":[[8,4,14],[2,2,4],[-6,0,-8],[-16,-4,-22]],"at":[-90,-30,-120]}] | Why is the night dark? If there were stars in every direction without end, the sky should shine.
+[{"o":[[-40,-20,-50,60,10,120],[-40,-20,-50,100,18,60]]}] | One old answer: put the stars in groups, the groups in larger groups, and so on.
+[{"f":[[30,20,30],[-20,-5,-20],[-70,-30,-70],[-120,-50,-120]],"at":[-200,-90,-190]}] | Then near stars hide little, and between the groups there are always dark gaps.
+[{"o":[[-128,-60,-130,30,20,240],[-128,-60,-130,75,28,420]]}] | It is a clever idea, and wrong. The night is dark because the universe has a beginning.
+[{"o":[[-40,-20,-50,200,-8,150],[-40,-20,-50,235,6,60]]}] | A universe that could have been. Float in it, and look for a piece of sky that is completely black.
+
+gaudi
+[{"f":[[10,3,84],[7,3.4,60],[3,4.5,34],[-2,6,8]],"at":[0,20,-40]}] | Gaudí wanted a church that feels like a forest. So he made the columns grow like trees.
+[{"o":[[0,34,0,20,-56,26],[0,34,0,65,-60,24]]}] | Look up. Each trunk splits, and each branch splits again, until hundreds of twigs hold the roof.
+near | Where a trunk divides, the load divides too. So the branches can be thinner, and no stone is wasted.
+[{"o":[[0,22,0,50,10,132],[0,22,0,100,18,112]]}] | Four levels are enough for a building. An endless version would be a fractal. | {"wide":1}
+[{"f":[[-60,4,-70],[-40,5,-46],[-18,7,-20],[4,9,4]],"at":[40,26,30]}] | Stand in the middle and look straight up. That view is the reason why he built it this way.
+
+lichtenberg
+wide | Lightning was caught in a block of plastic. It took less than a millionth of a second. | {"wide":1,"grow":[0.05,1]}
+dive | A spark grows at its tips, because the electric field is strongest there.
+fly | Thick branches carried the charge of all the thin ones behind them, as a river carries its streams.
+macro | Each tip tried many ways. Where it won, it split, and split again.
+out | One number decides how greedy the tips are. At 0 you get a lump, at 5 a thin thread. Make your own spark.
+
+lightning
+wide | Time has stopped. This bolt is about to reach the ground. | {"wide":1,"grow":[0.05,1]}
+dive | It did not know the way. It grew in steps, and at each step it tried several directions.
+slide | Nearly all branches end in the air. Only one finds the ground, and through it flows almost all the current.
+top | From inside the cloud you see what nobody can see in life: the tree spreads to all sides. | {"wide":1}
+out | You can climb this bolt from the ground to the cloud. No one has ever done that. Be the first.
+
+coral
+wide | Each colour is one colony, and each colony began as a single point. Watch the reef grow. | {"wide":1,"grow":[0.06,1]}
+dive | New skeleton forms at the tips. They reach into the open water and catch the food first.
+fly | Between the branches little food arrives, so the space stays open. Fish hide here.
+slide | Every arm splits like the arm that carries it. This gives the coral a huge surface in a small place.
+out | You can swim through all of it. Lower the food, and the thin arms turn into heavy round heads.
+
+roots
+wide | The soil is gone, and you see the hidden half of a plant. | {"wide":1,"grow":[0.4,1]}
+[{"o":[[0,-50,0,110,-6,88],[3,-44,3,140,-3,32]]}] | Each root sends out thinner roots, and these send out thinner ones. The thinnest do the drinking.
+[{"f":[[34,-110,40],[26,-84,30],[18,-56,22],[12,-30,14]],"at":[0,-12,0]}] | Climb up beside the main root. Every branch here searched for water in the dark.
+macro | After about four levels the branching stops. Nature repeats an idea only as often as it helps.
+[{"o":[[0,-26,0,30,-12,46],[0,-58,0,75,0,120]]}] | Some plants go deep, others go wide. Build both with one slider, then look up at the ground above you.
+
+lung
+wide | This is how you breathe. One tube splits into two, again and again, until it reaches everywhere. | {"wide":1,"grow":[0.12,1]}
+[{"o":[[0,40,0,20,10,80],[0,10,0,55,4,52]]}] | Each split makes the tubes narrower by about a fifth. This is nearly the best ratio that mathematics can find.
+fly | The ends are what counts. In a real lung their surface is many times larger than your skin, folded into your chest.
+macro | After about 23 splits the pattern stops. So the lung is a tree with limits, not an endless fractal.
+out | Take a breath. Then fly down the windpipe and choose: left or right, twelve times.
+
+distributor
+wide | One pipe becomes 4,096 pipes. And every drop travels exactly the same distance. | {"wide":1,"grow":[0.15,1]}
+fly | Each split is perfectly equal. So all ends get the same share at the same moment.
+dive | Engineers build such parts for chemical plants. An even flow needs no stirring.
+macro | Your blood vessels follow nearly the same rule for their widths. Evolution found it first.
+out | Pick one blue end and trace its way back to the wide pipe. It is always the same length.
+
+trees
+[{"f":[[34,4,112],[24,5,84],[12,7,58],[0,9,36]],"at":[-20,16,-10]}] | Every tree in this wood follows one sentence that Leonardo da Vinci wrote 500 years ago.
+near | Put all the branches at one height together, and you get the trunk again.
+slide | No tree was drawn by hand. They only share the rule, and each looks different. | {"wide":1}
+near#2 | The rule spreads the push of the wind, so no branch is much weaker than the others.
+skim | Break the rule with one slider: the twigs become clubs or threads. Then walk under the crowns.
+
+fern
+[{"f":[[20,3,100],[16,4,78],[12,6,58],[7,8,40]],"at":[0,22,0]}] | You are as small as an ant, and this fern is your jungle.
+near | A leaf is made of small leaves with the same shape. And those are made of smaller ones.
+slide | Glide along it. Big shape, small shape, smaller shape: the plant uses one plan three times.
+[{"o":[[0,15,0,30,48,150],[0,15,0,75,56,108]]}] | A computer can draw this fern with four short rules, and repeat them without end. The real plant stops. | {"wide":1}
+near#2 | So it is a fractal for three steps, then a smooth blade. Walk below the leaves and see the light come through.
+
+mycelium
+top | The soil is gone. This is one living being: the threads under a mushroom. | {"wide":1,"grow":[0.12,1]}
+skim | The mushrooms are only its fruit. The real body is this net, and it can be older than a tree.
+dive | Each thread grows only at its tip. Tips spread apart, and so they search a large area with little material.
+dive#2 | Where two ways are possible, it takes both. Branch by branch, the net covers the ground.
+out | Give it more food, and the open net becomes a thick carpet. Walk under the mushrooms and see.
+
+neurons
+wide | Three nerve cells. You have about 86 billion of them, and you use them to read this. | {"wide":1,"grow":[0.5,1]}
+dive | The bright dots are contacts. A real cell can have thousands, and each one brings a message.
+near | The cells grow through each other without getting mixed up, like wires in one wall.
+dive#2 | Each tree is a deal: use little wire, but let no signal travel too far.
+out | The slider changes the deal. At 0 the cell saves wire, at 1 it saves time. Which would you build?
+
+ink
+wide | One drop of ink falls into water. It opens into a ring, and then it does something strange. | {"wide":1,"grow":[0.3,1]}
+dive | The ring breaks into drops, and each drop opens into a smaller ring.
+[{"f":[[60,60,70],[44,20,50],[28,-20,34],[14,-55,20]],"at":[0,-80,0]}] | And the smaller rings break into drops again. Fall down with them.
+top | After a few rounds the rings are so small that the ink just spreads out. A short cascade, not an endless one. | {"wide":1}
+out | You can see this in a glass of water at home. Here it waits for you, frozen, as high as a tower.
+
+cauliflower
+wide | A mountain? It is a cauliflower, and you are smaller than its smallest bud. | {"wide":1,"grow":[0.2,1]}
+dive | Every round part carries smaller round parts. And those carry smaller ones.
+slide | Break off one piece, and you hold a small cauliflower. This is what self-similar means.
+macro | After a few levels the real plant stops. So the rule is true for some sizes, not for all.
+out | The next time you cook one, look twice. But first, climb this one to the top.
+
+romanesco
+wide | Mathematics that you can eat. Every point on this Romanesco is a small Romanesco. | {"wide":1,"grow":[0.12,1]}
+dive | Come closer. The small one has points too, and each of them is a complete Romanesco.
+slide | The points stand in spirals, and the spirals are made of spirals.
+top | Count them from above: the numbers in the two directions are neighbours in the Fibonacci series. | {"wide":1}
+out | Change the angle by half a degree, and all this order falls apart. It is worth seeing. Try it.
+
+lettuce
+[{"f":[[26,6,96],[20,8,74],[12,10,54],[2,12,42]],"at":[0,34,0]}] | Why does a lettuce leaf curl? Stand below one and look at its edge.
+near | A large wave carries smaller waves, and those carry smaller ones.
+top | No gene draws these waves. The edge only grows faster than the middle, and has to go somewhere. | {"wide":1}
+macro | Tear a plastic bag and look at the edge. You will find the same waves, for the same reason.
+out | Take the waves away, one size after another, with a slider. Then walk around under the leaves.
+
+sunflower
+wide | Each seed only turns by the same angle, 137.5 degrees. Nobody planned the spirals. | {"wide":1}
+top | Yet here they are: 34 one way and 55 the other, marked blue and yellow. | {"wide":1}
+slide | Come closer, and there are only seeds. You find no smaller sunflower inside.
+macro | So this is order without a fractal. It looks like one, and that is why it is here.
+[{"o":[[0,48,0,30,48,26],[0,44,0,75,42,80],[0,30,0,110,24,185]]}] | Change the angle by one degree, and the perfect disc breaks into arms. Stand in the middle when you do it.
+
+coneshell
+wide | A sea shell, as large as a house. And its pattern is a computer program. | {"wide":1}
+dive | Each line looks only at the line before it. One small rule, and triangles of all sizes appear.
+slide | Nobody can say what line 1,000 looks like without drawing the 999 before it.
+macro | The snail does something similar: cells at the edge switch colour on and off as the shell grows.
+out | Change one digit of the rule and you get another animal. Walk around the shell and choose.
+
+ammonite
+wide | This animal swam in the sea with the dinosaurs, and it died out with them. | {"wide":1}
+dive | The dark lines are seams where inner walls meet the shell. Each wave has smaller waves on it.
+slide | Over millions of years the waves got finer and finer. The oldest relatives had almost none.
+macro | Why? Perhaps for strength, perhaps for something else. Nobody knows for sure.
+out | Build your own species: choose how often the seams fold. Then look into the mouth of the shell.
+
+nautilus
+wide | People say that this shell is a golden spiral. It is not. | {"wide":1}
+dive | The animal grows, moves forward and closes a wall behind it. Each room is a larger copy of the last.
+[{"o":[[0,0,0,0,10,120],[-5,12,0,-18,14,34]]}] | Turn and zoom, and the picture repeats itself. That part of the story is true.
+slide | A thin tube runs through all the walls. With it the animal empties its rooms, and floats.
+out | Set the growth to 6.85 and see the golden spiral beside the real one. Then you can end the next argument.
+
+brain
+wide | The part that thinks is a thin sheet, only a few millimetres thick. It is larger than your skull allows. | {"wide":1}
+dive | So it folds. About two thirds of it is hidden in valleys like this one.
+slide | Fly along the valleys. A mouse brain is smooth. A large brain must fold.
+macro | Crumpled paper balls follow a very similar law: size and thickness decide how much it folds.
+out | Take the folds away and read how much surface is lost. Then walk along a thought.
+
+bone
+wide | Your bones are not solid. Inside, they look like this. | {"wide":1}
+fly | Beams and holes, light and strong. In life, soft marrow fills the space around you.
+dive | The beams follow the forces. Where weight goes through, they are thick.
+slide | Astronauts lose these beams, and so do old people. The net then loses its strength much faster than its weight.
+out | Remove bone with the slider and see which beams go first. Then find a way through to the other side.
+
+tumour
+wide | Doctors look at the edge of a lump. Is it smooth or ragged? Here you can see the difference. | {"wide":1}
+dive | Bumps carry bumps. With a shorter ruler you find a longer edge.
+slide | The fractal dimension says how fast the length grows. It turns a look into a number.
+macro | This lump comes from a formula, not from a patient. It shows the idea, and it is not a test.
+out | Make it smooth, then ragged, and watch the number change. Seeing it explains more than any text.
+
+gut
+skim | A landscape from inside you. This is the wall of the small intestine.
+dive | Each finger takes food into the blood. It is about one millimetre high in life.
+fly | Between the long hills and the fingers there is nothing of middle size. A fractal would have every size.
+top | Three steps are enough to make the surface many times larger. Nature did not need more. | {"wide":1}
+out | Go down between the fingers. You have more than a million of these, and you have never seen them.
+
+vessels
+[{"f":[[0,0,98],[0.5,0,88],[0.3,0.4,77],[0,0,66]],"at":[0,0,20]}] | You are inside an artery. Time has stopped, and the red blood cells hang in the stream.
+js:(S => ({ f: [[0, 0, S[0][1][2] + 26], [0, 0, S[0][1][2] + 12], mid(S[1], .15), mid(S[1], .5)] })) | The vessel splits. Each branch is narrower, but together they are wider than the parent.
+js:(S => ({ f: [mid(S[2], .1), mid(S[2], .35), mid(S[2], .6), mid(S[2], .85)] })) | Every split follows one law from 1926: the cubes of the widths must add up.
+js:(S => ({ f: [mid(S[3], .1), mid(S[3], .35), mid(S[3], .6), mid(S[3], .85)] })) | Then the heart uses the least work, and the blood rubs equally on every wall.
+[{"f":[[0,1,100],[-1,0.5,88],[1,0,76],[2,0,64]],"at":[-3,0,20]}] | In your body this goes on until a vessel is as narrow as one cell. Left or right? Now you steer.
+
+crumpled
+wide | Take a sheet of paper and press it into a ball. You made something that science does not fully understand. | {"wide":1}
+dive | The paper cannot stretch, so it breaks into ridges and flat parts. The ridges carry the force.
+slide | Large folds were broken into small folds, and these into smaller ones.
+dive#2 | Even a hard ball is mostly air. Its dimension is between a sheet, 2, and a solid, 3.
+out | Crumple it again with one button. It never comes out the same. Then find the lines of the writing paper.
+
+shatter
+[{"o":[[0,-12,0,30,32,255],[0,-14,0,80,24,200]]}] | One second ago this was a plate. | {"wide":1}
+dive | Each crack cut a piece in two. Then the pieces broke, and the pieces of the pieces.
+skim | So there are a few large parts and thousands of small ones. No size is the normal size.
+macro | Look at the crumbs alone, and you cannot tell how large they are. This is the mark of a fractal law.
+out | Time stands still, so you can fly between the pieces. Or turn it back, and the plate is whole again.
+
+foam
+wide | Soap foam. You see only the edges where three films meet. The films are invisible. | {"wide":1}
+fly | Four edges meet at each corner, always at the same angle. Soap finds this shape by itself.
+dive | Every film tries to be as small as possible. Together they solve a problem that is hard for mathematicians.
+fly#2 | All bubbles have nearly the same size. So this is not a fractal, although it looks endless.
+out | Let the foam get older: small bubbles vanish and large ones grow. Find a bubble and sit in it.
+
+snowflake
+wide | One snow crystal, grown one step at a time from water in the air. | {"wide":1}
+dive | Its six arms never talk to each other. They are alike because they fall through the same cold air.
+skim | Fly along an arm. Side arms reach out, and they hardly have side arms of their own.
+top | So it is branched, but it is not a true fractal. Nature stopped after two steps. | {"wide":1}
+out | Change the cold and the damp, and get another crystal. This one is as wide as a football field. Walk it.
+
+percolation
+wide | Throw blocks into a grid at random. At one exact chance, 31.2%, a way opens from side to side. | {"wide":1}
+dive | All the orange blocks are one piece. The blue ones are near it, but alone.
+fly | It is full of holes of every size. That is the sign of the critical point.
+fly#2 | Coffee through powder, oil through rock, a fire through a forest: all ask if there is a way through.
+out | Change the chance by a few percent and the way is gone. Can you find it here, from one side to the other?
+
+ising
+wide | Heat a magnet. At one temperature it cannot decide what to be. This is that temperature. | {"wide":1}
+fly | Solid means up, empty means down. Large regions have small holes, and large holes have small regions.
+dive | There is no typical size here, from the largest lump down to a single atom.
+slide | So far parts feel each other, although each atom only knows its neighbours.
+out | One step hotter and it falls into noise. One step colder and it fills up. Explore it while it hesitates.
+
+identity
+top | A city that nobody planned. Grains of sand fell over each other until all was still. | {"wide":1}
+skim | Each tower is one to three grains high. One rule made all of this: four grains are too many.
+near | Triangles stand beside triangles, with lines as sharp as streets.
+top#2 | Add this pattern to itself, let it fall, and you get exactly the same pattern back. | {"wide":1}
+near#2 | A larger grid shows finer triangles. Nobody can yet explain all of them. Walk through the streets and see.
+
+kigami
+wide | The top of this pyramid is hot. How does heat travel through a fractal? | {"wide":1}
+dive | Slowly. It can pass only through single points between the small pyramids.
+fly | The sparks started at the top. At each crossing they choose a way at random.
+macro | Each pyramid is made of four smaller ones, with nothing in the middle. And each of those, too.
+out | Mathematicians can solve this exactly, although there is no smooth place on it. Follow a spark and see where it goes.
+
+fracton
+wide | Four glowing corners. Everything between them is hidden, and this may be good for a quantum memory. | {"wide":1}
+dive | Each block is a flipped cell. In the middle they cancel out, and nobody notices.
+fly | To move one corner, you must build the next larger pattern. So an error travels very slowly.
+wide#2 | The pattern is a pyramid made of four pyramids, made of four pyramids. | {"wide":1}
+out | Build it step by step with the slider, and watch the corners run away from each other.
+
+soil
+wide | A block of earth under your shoe. Brown is solid, blue is water, and the holes hold air. | {"wide":1}
+dive | Large holes dry first. Small ones hold the water, and plants must pull hard to get it.
+near | Worms and roots use the large holes. There are holes in the walls of the holes, too.
+wide#2 | A few handfuls of good soil can have the inner surface of a football field. | {"wide":1}
+out | Raise the suction, and the water leaves one size of hole after the other. Find the last blue corner.
+
+temple
+[{"f":[[70,5,130],[58,8,104],[46,14,82],[34,22,66]],"at":[0,48,0]}] | A tower made of towers. Builders in India had this idea a thousand years ago.
+[{"o":[[0,70,30,35,-10,95],[0,74,34,10,4,46]]}] | Small copies grow out of its sides, with the same curve and the same crown.
+wide | Each copy stands on the shoulder of a larger one, so the eye climbs up and up. | {"wide":1}
+top | It may stand for a world that holds worlds. A mathematician calls it self-similar. | {"wide":1}
+out | The builders stopped after three or four levels. You can add one. Then go and stand at the foot of it.
+
+diffusers
+[{"f":[[0,3,30],[-4,4,14],[-8,5,-2],[-12,6,-16]],"at":[-18,10,-54]}] | Why does a concert hall sound so rich? Part of the answer can be a wall like this.
+slide | Each slot has its own depth. The depths look random, but they come from square numbers.
+near | Sound comes back from each slot at another moment. So there is no hard echo, only richness.
+macro | Inside the slots are small copies of the wall. They catch the high tones that the large ones miss.
+[{"o":[[0,8,0,200,34,150],[0,8,0,245,26,120]]}] | Number theory that you can hear. Go in and stand between the two walls. | {"wide":1}
+
+basalt
+skim | These columns were liquid rock. It cooled slowly, and the cracks made this order.
+dive | Most of them have six sides. Three cracks meet at each corner, and that leaves almost no choice.
+wide | People said that giants built it. The truth is stranger: nobody did. | {"wide":1}
+skim#2 | All columns are about equally wide. A fractal would have every width, so this is not one.
+out | Walk down the steps to the sea. Then take the disorder away and see a perfect honeycomb.
+
+cave
+tunnel | It is dark, and you have one lamp. Water needed thousands of years to make this cave.
+tunnel#2 | Every drop leaves a little stone behind. Cones grow down from the roof and up from the floor.
+tunnel#3 | Small rooms are much more common than large ones. Each size leads to the next.
+tunnel#4 | A map shows only where people fit. The smallest passages are missing, so the cave is longer than its map.
+tunnel#5 | Behind each opening there is another room. Take the lamp. Nobody has drawn a map of this one.
+
+bread
+wide | One slice of bread, as high as a large building. Look at the holes. | {"wide":1}
+dive | Each one was a bubble of gas, blown up by yeast. Small holes open in the walls of large ones.
+slide | Small holes open into large ones, and those open into others. The thin walls became hard in the oven.
+macro | Holes in holes in holes. But is it a fractal? In real bread the sizes stop too soon to prove it.
+out | You will never look at your breakfast in the same way. Fly in, and find a tunnel to the other side.
+
+canopy
+[{"f":[[4,2.4,30],[3,3.4,18],[2,5,8],[1,8,0]],"at":[-10,20,-34]}] | Here old trees fell, and after many dark years the sun reaches the ground.
+[{"f":[[3,16,4],[3,28,6],[4,42,12],[8,60,26]],"at":[0,18,-30]}] | Rise through the gap. Below a closed roof, young trees wait in the dark for a chance like this.
+skim | One falling tree makes a small gap. Sometimes it pulls others down, and the gap is large.
+top | So there are many small gaps, few large ones, and no normal size. | {"wide":1}
+near | Dive back under the leaves. Somewhere in this forest is a gap with your light in it.
+
+cloud
+[{"o":[[0,15,0,35,6,235],[0,18,0,75,12,185]]}] | How large is this cloud? You cannot tell, and that is the point. | {"wide":1}
+[{"o":[[40,30,20,20,16,120],[0,35,0,55,20,105]]}] | Large bumps carry small bumps, so it looks the same from near and from far.
+[{"f":[[170,64,150],[145,66,95],[125,66,40],[112,70,-15]],"at":[-10,36,-20]}] | It has no hard surface. So let us fly through it.
+[{"o":[[0,10,0,215,35,215],[0,10,0,255,28,175]]}] | Measure the edge against the area, and one law holds from 1 to 1,000 kilometres. | {"wide":1}
+[{"o":[[0,10,0,140,-24,235],[0,15,0,105,-13,205]]}] | People have dreamed of this for ever. Here you can go into a cloud and stay as long as you like. | {"wide":1}
+
+nebula
+[{"o":[[0,0,0,20,8,270],[0,0,0,60,14,200]]}] | This cloud is so large that light needs years to cross it. | {"wide":1}
+[{"f":[[130,40,160],[105,32,130],[84,24,104],[66,18,84]],"at":[-10,0,-20]}] | Fly in. Young stars light the gas around them. They were born here.
+[{"f":[[-190,-20,90],[-165,-22,60],[-140,-22,30],[-118,-20,4]],"at":[10,0,-40]}] | In the dense parts gravity wins. Gas falls together, and a new star begins to shine.
+[{"o":[[0,0,0,200,30,250],[0,0,0,240,20,185]]}] | Clouds in clouds in clouds. It repeats over many sizes, but the numbers do not fully agree. | {"wide":1}
+[{"f":[[-90,110,190],[-70,86,150],[-50,64,118],[-34,46,94]],"at":[10,-5,-20]}] | Our own sun came from a place like this. Go in and see where you come from.
+
+sandpile
+[{"o":[[0,5,0,30,38,210],[0,5,0,70,30,170]]}] | Sand falls, one grain at a time. Nearly always, nothing happens. | {"wide":1}
+skim | Then one grain is too many. It falls, the next place falls, and an avalanche runs.
+[{"o":[[0,4,0,160,20,120],[0,4,0,200,16,90]]}] | One grain can move one neighbour or thousands. Nobody can say before which it will be.
+[{"o":[[0,0,0,20,72,220],[0,0,0,60,62,180]]}] | The sizes follow a power law: many small avalanches, few giants, and no typical one. Earthquakes do the same. | {"wide":1}
+[{"o":[[0,3,0,250,26,170],[0,3,0,290,18,105]]}] | It keeps falling while you watch. Drop the grains in the centre, and wait for the big one.
+
+murmuration
+[{"f":[[-26,30,120],[-12,36,98],[2,42,78],[12,48,60]],"at":[0,57,0]}] | Evening. Six hundred birds fly as one.
+[{"f":[[20,52,60],[10,56,36],[0,58,12],[-10,60,-14]],"at":[-26,62,-80]}] | Fly with them. No bird is the leader. Each one only watches a few neighbours.
+[{"o":[[0,58,0,0,-60,58],[0,58,0,70,-50,66]]}] | When one bird turns, its neighbours turn too, and the turn runs through the whole flock.
+[{"o":[[0,57,0,120,4,98],[0,57,0,165,12,80]]}] | How far does one bird feel another? In real flocks the distance grows with the flock itself. | {"wide":1}
+[{"f":[[-70,44,60],[-44,50,36],[-18,56,14],[4,58,-6]],"at":[40,60,-50]}] | Take your place among them. Then let each bird watch only one other, and see the flock fall apart.
+
+baubles
+[{"o":[[0,0,0,12,-10,78],[0,0,0,-6,-12,56]]}] | Four shiny Christmas balls, and four coloured lights. That is all there is.
+[{"f":[[0,-12,52],[0,-9,42],[0,-7,33],[0,-5,26]],"at":[0,-1,0]}] | Look into the gap between them. A ball sees a ball that sees a ball.
+[{"f":[[0,-30,10],[1,-26,6],[0,-24,2],[-1,-21,1]],"at":[0,10,0]}] | Light jumps from one to the next, and the colour tells by which door it left.
+[{"f":[[2,-20,6],[1,-18,4],[0,-16,2],[0,-15,1]],"at":[0,10,0]}] | Move your eye by a hair, and the light takes another way. This is chaos, and you can see it.
+[{"o":[[0,0,0,45,30,120],[0,0,0,5,-8,58]]}] | You can build it at home with four balls and a lamp. But here you can float inside it.
+
+mirror-room
+[{"f":[[1.4,1.7,2.6],[0.9,1.7,1.9],[0.4,1.7,1.1],[0,1.7,0.4]],"at":[0,1.6,-6]}] | Two mirrors face each other. Where does this corridor end?
+[{"f":[[-1.2,1.3,2.4],[-0.8,1.4,1.6],[-0.3,1.5,0.8],[0.2,1.6,0]],"at":[0.3,1.3,-6]}] | Nowhere. Each mirror shows the other mirror, which shows the other mirror.
+[{"f":[[0,3.4,-2.6],[0.3,3,-1.8],[0.5,2.6,-0.9],[0.4,2.2,0]],"at":[0,0.6,6]}] | Each copy is smaller: a half, a third, a quarter. A fractal would shrink by the same factor each time.
+[{"o":[[0,1.5,0,52,18,14],[0,1.5,0,30,14,10.5]]}] | From outside you see the truth. There is one room, and the rest is light.
+[{"f":[[0.6,1.7,2.6],[0.3,1.7,1.6],[0,1.7,0.6],[-0.3,1.7,-0.6]],"at":[-0.2,1.6,-6]}] | Even good mirrors lose a little light, so the corridor goes dark. Make them perfect, and see how far you can look.
+
+cubic
+[{"o":[[0,0,0,-12,12,190],[0,0,0,38,16,150]]}] | Every point of this solid is a formula. Those inside behave well. Those outside run away. | {"wide":1}
+dive | Blue cliffs end where one part of the formula escapes, orange ones where the other does.
+[{"o":[[0,0,0,5,14,170],[0,0,0,50,10,145]]}] | The whole object has four dimensions. Slide through them, and the mountain changes its form. | {"wide":1,"k":"w","v":[0,0.45]}
+macro | Cut it anywhere, and small Mandelbrot sets appear in the cut. It is full of them.
+out | Few people have ever seen this shape. Fly along its cliffs, and turn the dimension that you cannot see.

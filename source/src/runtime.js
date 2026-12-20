@@ -530,7 +530,7 @@ function route() {
   cleanup.forEach(f => f()); cleanup = [];
   const raw = location.hash.slice(1), [h, query] = Link.unpack(raw);
   if (STAND) { topicView(STAND, query); return; }
-  if (h === 'worlds' || h === 'gallery' || h === 'surprise' || h.startsWith('trail-') || Object.values(A.WORLDS).some(w => w[0] === h)) { location.replace('worlds/index.html#' + (h === 'worlds' ? '' : raw)); return; }   // one address for plates and worlds
+  if (h === 'worlds' || h === 'gallery' || h === 'surprise' || h.startsWith('trail-') || h.startsWith('tour-') || Object.values(A.WORLDS).some(w => w[0] === h)) { location.replace('worlds/index.html#' + (h === 'worlds' ? '' : raw)); return; }   // one address for plates and worlds
   let m;
   if (!h) homeView();
   else if ((m = h.match(/^d(\d+)$/))) domainView(+m[1]);

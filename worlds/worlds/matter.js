@@ -23,8 +23,7 @@ WORLD({
     }
     const m = [0, 0, 0]; for (let i = 0; i < 3 * N; i++) m[i % 3] += X[i] / N; const D = Array.from({ length: N }, (_, i) => Math.hypot(X[3 * i] - m[0], X[3 * i + 1] - m[1], X[3 * i + 2] - m[2])).sort((a, b) => a - b), lx = [], ly = []; for (let q = .25; q < .86; q += .06) { const R = q * P.R; lx.push(Math.log(R)); ly.push(Math.log(D.filter(d => d < R).length + 1)); } this.d = slopeFit(lx, ly);
     const ix = []; for (let j = 0; j < n - 1; j++) for (let k = 0; k < n - 1; k++) { const a = j * n + k; ix.push(a, a + 1, a + n, a + 1, a + n + 1, a + n); } const col = []; for (let i = 0; i < N; i++) { const j = i / n | 0, k = i % n, e = j % 7 === 3 || k === 6; col.push(...(k === 6 ? [.90, .40, .36] : e ? [.52, .64, .84] : [.96, .94, .88])); } K.mesh(X, ix, col, { flat: true }); K.fit(200, 'centre');
-  },
-  tour: [['start', 'This was a flat sheet with lines. A shrinking ball-shaped wall pressed it together.'], ['near', 'The paper makes sharp ridges and flat parts. The ridges carry most of the force.'], ['in', 'Inside there is still a lot of air. Even a hard paper ball is mostly empty.'], ['side', 'That is why its dimension is between 2 and 3. The number depends on the paper and on how hard you press.']]
+  }
 });
 
 WORLD({
@@ -41,8 +40,7 @@ WORLD({
     this.n = out.length; this.big = Math.max(...out.map(o => o[1])) / full * 100;
     for (const [f, A] of out) { const m = mid(f), d = Math.hypot(m[0], m[2]) / 96, l = P.gap * (.5 + 1.3 * r()) / Math.pow(A, .14), an = P.gap * (r() * 2.4) / Math.pow(A, .18), ax = V.dir(r), ca = Math.cos(an), sa = Math.sin(an), mv = v => { const q = V.sub(v, m), k = V.dot(ax, q) * (1 - ca), c = V.cross(ax, q); return [m[0] * (1 + l * .9) + q[0] * ca + c[0] * sa + ax[0] * k, m[1] + l * 62 * (1.1 - d) * (.4 + r.h) + q[1] * ca + c[1] * sa + ax[1] * k, m[2] * (1 + l * .9) + q[2] * ca + c[2] * sa + ax[2] * k]; }; r.h = r(); for (const q of f) { const up = q.every(v => Math.abs(v[1] - q[0][1]) < 1e-6), R = Math.max(...q.map(v => Math.hypot(v[0], v[2]))); s.face(q.map(mv), up ? (Math.hypot(m[0], m[2]) > 72 ? [.16, .34, .58] : Math.hypot(m[0], m[2]) < 22 ? [.80, .36, .22] : [.95, .93, .87]) : R > 95.9 && q.every(v => Math.hypot(v[0], v[2]) > 94) ? [.16, .34, .58] : [.72, .52, .38]); } }
     K.mesh(s.p, s.x, s.c, { flat: true });
-  },
-  tour: [['start', 'A plate hit the floor one moment ago. Time has stopped.'], ['near', 'Between the large pieces fly many small ones. There is no normal size for a piece.'], ['top', 'Each crack divided a piece in two. The pieces broke again and again, so the pattern has no favourite scale.'], ['side', 'Set the distance to 0 after the tour, and the plate is whole again.']]
+  }
 });
 
 WORLD({
@@ -56,8 +54,7 @@ WORLD({
     const n = Math.round(460 / 2.1 ** P.age), r = RNG(P.seed), B = 80; let X = Array.from({ length: n }, () => [0, 1, 2].map(() => (2 * r() - 1) * B)), cells; const build = () => X.map((p, i) => { let f = Grow.cubeFaces([B, B, B]); const q = X.map((o, j) => [V.len(V.sub(o, p)), j]).sort((a, b) => a[0] - b[0]).slice(1, 46); let R = 1e9; for (const [d, j] of q) { if (d / 2 > R) break; const m = V.sub(X[j], p), u = V.mul(m, 1 / d); f = Grow.cut(f, u, V.dot(u, p) + d / 2); R = 0; for (const g of f) for (const v of g) R = Math.max(R, V.len(V.sub(v, p))); } return f; });
     for (let t = 0; t < 4; t++) { cells = build(); if (t < 3) X = cells.map(f => { const m = [0, 0, 0]; let c = 0; for (const g of f) for (const v of g) { for (let k = 0; k < 3; k++) m[k] += v[k]; c++; } return V.mul(m, 1 / c); }); }
     const seen = new Set(), w = .42 * 2.1 ** (P.age / 3); let nf = 0; const c = pal([.30, .72, 1], [1, .45, .80], [.45, .95, .65], [1, .82, .35]); cells.forEach((f, i) => { nf += f.length; for (const g of f) for (let k = 0; k < g.length; k++) { const a = g[k], b = g[(k + 1) % g.length]; if (V.len(V.sub(a, b)) < .15) continue; const m = V.add(a, b).map(v => Math.round(v * 8)).join(); if (seen.has(m)) continue; seen.add(m); const q = V.add(V.mul(a, .5), b, .5), kc = c((q[1] + B) / (2 * B) + .2 * Math.sin(q[0] * .06)); K.rod(a, q, w * 1.35, w * .85, kc, .08); K.rod(q, b, w * .85, w * 1.35, kc, .08); } }); this.n = n; this.f = nf / n;
-  },
-  tour: [['start', 'You see only the edges where three soap films meet. The films between them are invisible.'], ['near', 'Four edges meet at each corner. Soap always finds this arrangement, because it makes the films as small as possible.'], ['in', 'You are inside one bubble. All bubbles around you have nearly the same size.'], ['side', 'Increase the age after the tour. The foam becomes coarser but keeps its look.']]
+  }
 });
 
 WORLD({
@@ -73,8 +70,7 @@ WORLD({
     const S = solid(), hx = Array.from({ length: 6 }, (_, k) => [Math.cos((k + .5) * Math.PI / 3) * .5774, Math.sin((k + .5) * Math.PI / 3) * .5774]), dir = [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]], H = o => s[o] >= 1 ? .55 + 1.5 * Math.min(s[o] - 1, 1.6) : 0, cl = pal([.42, .66, .95], [.78, .90, 1], [1, 1, 1]); let q = 0;
     for (let o = 0; o < N; o++) { const h = ok[o] ? H(o) : 0; if (!h) continue; q++; const i = o % n - c, j = (o / n | 0) - c, x = i + j / 2, z = j * .866, k = cl(h / 2.4), p = hx.map(v => [x + v[0], h, z + v[1]]); S.face(p, k); S.face(p.map(v => [v[0], -h, v[2]]), k); for (let e = 0; e < 6; e++) { const g = H(o + dir[e][0] + n * dir[e][1]); if (g >= h) continue; const a = p[(e + 5) % 6], b = p[e]; S.face([a, b, [b[0], g, b[2]], [a[0], g, a[2]]], k); S.face([[a[0], -g, a[2]], [b[0], -g, b[2]], [b[0], -h, b[2]], [a[0], -h, a[2]]], k); } }
     this.n = q; this.t = t; K.mesh(S.p, S.x, S.c, { flat: true }); K.fit(200, 'centre');
-  },
-  tour: [['start', 'One snow crystal, as wide as a football field is long.'], ['near', 'The six arms grow alike because the air around them is the same for all.'], ['top', 'Look at the side arms. They are not small copies of the large arms: all arms have nearly the same width.'], ['side', 'So a snow crystal is branched, but it is not a fractal. The atlas keeps it to show the difference.']]
+  }
 });
 
 /* Labels of touching cells in an L x L x L block. Gives the label of each cell and the sizes. */
@@ -86,8 +82,7 @@ WORLD({
   P: { p: .312, seed: 18 }, controls: [{ n: 'Chance p', k: 'p', min: .15, max: .5, st: .002, slow: true }, { b: 'New blocks', ...NEW }],
   live(P) { return `The largest piece has ${this.q.toFixed(0)}% of all blocks. It ${this.span ? 'reaches' : 'does not reach'} from bottom to top.`; }, flyOnly: true, view: { yaw: 32, up: 18, far: 1.3 },
   look: { shine: .4, mirror: .06, grain: .10 }, sky: { ...SKY.lab, a: [.13, .15, .24], fog: .0009 },
-  make(K, P) { const L = 32, r = RNG(P.seed), on = Uint8Array.from({ length: L ** 3 }, () => r() < P.p ? 1 : 0), { id, size } = label(on, L), b = size.indexOf(Math.max(...size)), c = pal([.96, .42, .16], [.99, .72, .28], [.98, .92, .66]); let lo = L, hi = 0, t = 0; for (let o = 0; o < on.length; o++) { if (!on[o]) continue; t++; const p = [o % L, (o / L | 0) % L, o / L / L | 0]; if (id[o] === b) { lo = Math.min(lo, p[1]); hi = Math.max(hi, p[1]); K.box(p, [.5, .5, .5], c(p[1] / L)); } else K.box(p, [.09, .09, .09], hue(.52 + .2 * ((id[o] * .618) % 1), .5, .6)); } this.q = size[b] / t * 100; this.span = lo === 0 && hi === L - 1; K.fit(180, 'centre'); },
-  tour: [['start', 'Each place in this grid got a block by chance. The large orange piece is one connected cluster.'], ['near', 'The small blue blocks belong to other clusters. They do not touch the large one.'], ['in', 'The large piece has holes of every size. That is the sign of the critical point.'], ['side', 'Move the chance from 0.28 to 0.34 after the tour. The crossing appears suddenly.']]
+  make(K, P) { const L = 32, r = RNG(P.seed), on = Uint8Array.from({ length: L ** 3 }, () => r() < P.p ? 1 : 0), { id, size } = label(on, L), b = size.indexOf(Math.max(...size)), c = pal([.96, .42, .16], [.99, .72, .28], [.98, .92, .66]); let lo = L, hi = 0, t = 0; for (let o = 0; o < on.length; o++) { if (!on[o]) continue; t++; const p = [o % L, (o / L | 0) % L, o / L / L | 0]; if (id[o] === b) { lo = Math.min(lo, p[1]); hi = Math.max(hi, p[1]); K.box(p, [.5, .5, .5], c(p[1] / L)); } else K.box(p, [.09, .09, .09], hue(.52 + .2 * ((id[o] * .618) % 1), .5, .6)); } this.q = size[b] / t * 100; this.span = lo === 0 && hi === L - 1; K.fit(180, 'centre'); }
 });
 
 WORLD({
@@ -102,8 +97,7 @@ WORLD({
     const M = P.T > .97 && P.T < 1.1 ? 260 : 120; let w = P.seed | 1; for (let t = 0; t < M; t++) for (let z = 0, o = 0; z < L; z++) for (let y = 0; y < L; y++) for (let x = 0; x < L; x++, o++) { const k = s[x ? o - 1 : o + L - 1] + s[x < L - 1 ? o + 1 : o - L + 1] + s[y ? o - L : o + L * (L - 1)] + s[y < L - 1 ? o + L : o - L * (L - 1)] + s[z ? o - L * L : o + L * L * (L - 1)] + s[z < L - 1 ? o + L * L : o - L * L * (L - 1)]; w ^= w << 13; w ^= w >>> 17; w ^= w << 5; s[o] = (w >>> 0) / 4294967296 < pr[k] ? 1 : 0; }
     let m = 0; for (let i = 0; i < N; i++) m += s[i]; this.m = m / N; const at = (x, y, z) => x < 0 || y < 0 || z < 0 || x >= L || y >= L || z >= L ? -1 : s[x + L * (y + L * z)] * 2 - 1, n = L + 2, f = new Float32Array(n ** 3); for (let z = 0, o = 0; z < n; z++) for (let y = 0; y < n; y++) for (let x = 0; x < n; x++, o++) { const a = x - 1, b = y - 1, c = z - 1; let v = 0; for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (let k = -1; k < 2; k++) v += at(a + i, b + j, c + k) * [4, 2, 1, .5][Math.abs(i) + Math.abs(j) + Math.abs(k)]; f[o] = -v / 24; }
     const c = pal([.10, .40, .48], [.30, .72, .70], [.95, .80, .48], [.96, .46, .24]); K.field([n, n, n], 3.4, [0, 1, 2].map(() => -(n - 1) * 1.7), f, (x, y, z) => c(.5 + y / 170 + .12 * Math.sin(x * .05)));
-  },
-  tour: [['start', 'The solid parts are places where the arrows point up. In the empty parts they point down.'], ['near', 'Large groups have small holes, and large holes have small groups inside.'], ['in', 'At the critical temperature there is no typical size. Far parts influence each other.'], ['side', 'Set the temperature to 1.8 after the tour, and you see only fine noise. At 0.6 almost all arrows point the same way.']]
+  }
 });
 
 WORLD({
@@ -111,13 +105,12 @@ WORLD({
   line: 'Walk through a city that one sand rule builds.',
   text: 'Each place on a grid can hold 3 grains. With 4 it falls over and gives one grain to each neighbour. All stable piles together form a group, as numbers do with addition. This pattern is its zero: add it to itself, let it fall, and the same pattern comes back. Towers show 1, 2 or 3 grains.',
   P: { n: 65 }, controls: [{ n: 'Grid width', k: 'n', min: 9, max: 97, st: 4, slow: true }],
-  live(P) { return `${P.n} × ${P.n} places with ${this.g.toLocaleString('en')} grains. Test "added to itself gives itself": ${this.ok ? 'correct' : 'failed'}.`; }, view: { yaw: 0, far: 1.0, walk: true }, poster: 'top', start(P) { return { p: [0, 1.7, 118], l: [0, 0], f: false }; },
+  live(P) { return `${P.n} × ${P.n} places with ${this.g.toLocaleString('en')} grains. Test "added to itself gives itself": ${this.ok ? 'correct' : 'failed'}.`; }, view: { yaw: 0, far: 1.0, walk: true }, start(P) { return { p: [0, 1.7, 118], l: [0, 0], f: false }; },
   look: { shine: .4, mirror: .06, grain: .10 }, ground: { y: 0, col: [.14, .20, .30] }, sky: { ...SKY.warm, fog: .0008 },
   make(K, P) {
     const n = P.n, W = n + 2, st = h => { let Q = [], N; const on = new Uint8Array(W * W); for (let j = 1; j <= n; j++) for (let i = 1; i <= n; i++) if (h[j * W + i] > 3) { Q.push(j * W + i); on[j * W + i] = 1; } while (Q.length) { N = []; for (const o of Q) { on[o] = 0; const k = h[o] >> 2; if (!k) continue; h[o] -= 4 * k; for (const d of [1, -1, W, -W]) { const p = o + d, x = p % W, y = p / W | 0; if (x < 1 || y < 1 || x > n || y > n) continue; h[p] += k; if (h[p] > 3 && !on[p]) { on[p] = 1; N.push(p); } } } Q = N; } return h; };
     const a = st(new Int32Array(W * W).fill(6)), e = st(a.map(v => 6 - v)), t = st(e.map(v => v * 2)), s = 190 / n, c = [null, [.20, .50, .56], [.93, .74, .40], [.82, .30, .20]]; this.ok = true; this.g = 0; for (let j = 1; j <= n; j++) for (let i = 1; i <= n; i++) { const o = j * W + i, h = e[o]; if (t[o] !== h) this.ok = false; this.g += h; if (h) K.box([(i - (n + 1) / 2) * s, h * s * .6, (j - (n + 1) / 2) * s], [s * .47, h * s * .6, s * .47], c[h]); }
-  },
-  tour: [['start', 'Each tower is one to three grains high. Nobody planned this city: one rule made it.'], ['top', 'From above you see triangles, lines and a large square in the middle. Larger grids show finer triangles.'], ['near', 'The triangles are related to circles that touch each other, as in plate 1.4.'], ['side', 'The plate gives no proven dimension for this pattern. The related circles have 1.30568.']]
+  }
 });
 
 WORLD({
@@ -130,8 +123,7 @@ WORLD({
     const h = 170, A = [[0, h * .62, 0, 1], ...[0, 1, 2].map(i => [Math.sin(i * 2.0944) * h * .577, -h * .2, Math.cos(i * 2.0944) * h * .577, i ? 0 : .35])], id = new Map(), X = [], T0 = [], nb = [], node = v => { const k = v.slice(0, 3).map(x => Math.round(x * 50)).join(); if (!id.has(k)) { id.set(k, X.length); X.push(v.slice(0, 3)); T0.push(v[3]); nb.push([]); } return id.get(k); }, c = pal([.12, .20, .55], [.28, .50, .78], [.92, .62, .50], [1, .72, .22], [1, .95, .70]), w = 1.15 * (1.45 ** (5 - P.l)) * .55;
     const go = (q, k) => { if (!k) { const n = q.map(node); for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) { nb[n[i]].push(n[j]); nb[n[j]].push(n[i]); const m = [0, 1, 2].map(s => (q[i][s] + q[j][s]) / 2), t = (q[i][3] + q[j][3]) / 2; K.rod(q[i], m, w, w, c((q[i][3] + t) / 2), .15); K.rod(m, q[j], w, w, c((q[j][3] + t) / 2), .15); } return; } const M = (a, b) => { const r = [0, 1, 2].map(s => (q[a][s] + q[b][s]) / 2); let t = 2 * q[a][3] + 2 * q[b][3]; for (let i = 0; i < 4; i++) if (i !== a && i !== b) t += q[i][3]; r.push(t / 6); return r; }; for (let a = 0; a < 4; a++) go(q.map((v, b) => a === b ? v : M(a, b)), k - 1); }; go(A, P.l);
     const r = RNG(3), n = 500, at = new Int32Array(n), to = new Int32Array(n); for (let i = 0; i < n; i++) { K.star(X[0], 3.2, [1, .85, .45], 3); to[i] = nb[0][r() * nb[0].length | 0]; } let f = 0; this.t = 0; K.live(dt => { if (!K.starObj) return; f += dt * 5; if (f >= 1) { f = 0; this.t++; for (let i = 0; i < n; i++) { at[i] = to[i]; const l = nb[at[i]]; to[i] = l[r() * l.length | 0]; } } const b = K.starObj.geometry.attributes.position.data; for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) b.array[i * 8 + k] = mix(X[at[i]][k], X[to[i]][k], f); b.needsUpdate = true; });
-  },
-  tour: [['start', 'The top corner is hot, and the colour shows how the heat spreads: yellow is hot, blue is cold.'], ['near', 'The sparks started at the top. At each crossing they choose a random way.'], ['in', 'They can only pass through single points between the small pyramids. These narrow places slow them down.'], ['side', 'Mathematicians can solve the heat equation exactly on this shape, although it has no smooth surface.']]
+  }
 });
 
 WORLD({
@@ -141,8 +133,7 @@ WORLD({
   P: { k: 5, r: '1 + xy + yz + zx' }, controls: [{ n: 'Size', k: 'k', min: 1, max: 6, st: 1, slow: true }, { n: 'Rule', k: 'r', opts: ['1 + xy + yz + zx', '1 + x + y + z'] }],
   live: P => `${(4 ** P.k).toLocaleString('en')} cells are flipped. Only 4 places notice it.`, flyOnly: true, view: { yaw: 215, up: 26, far: 1.25 },
   look: { shine: 1.0, mirror: .35, grain: 0 }, sky: { ...SKY.lab, a: [.06, .13, .15], b: [.04, .08, .11], fog: .0008 },
-  make(K, P) { const D = P.r.includes('xy') ? [[0, 0, 0], [1, 1, 0], [0, 1, 1], [1, 0, 1]] : [[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]], N = 2 ** P.k, c = pal([.10, .36, .46], [.22, .66, .66], [.82, .86, .70]); const go = (p, k) => { if (k < 0) { K.box(p, [.47, .47, .47], c((p[0] + p[1] + p[2]) / (1.8 * N))); return; } for (const d of D) go(V.add(p, d, 2 ** k), k - 1); }; go([0, 0, 0], P.k - 1); for (const d of D) { const p = V.mul(d, N); K.ball(p.map((v, i) => v + (d[i] ? .3 : -1.2 - N * .02)), .9 + N * .035, [1, .62, .18], 1.6); } K.fit(180, 'centre'); },
-  tour: [['start', 'Each block is a flipped cell. The glowing balls are the only places that notice the change.'], ['near', 'In the middle, every place has an even number of flipped neighbours, so nothing is seen there.'], ['side', 'To move one ball, you must build the next larger pattern. So errors travel very slowly.'], ['top', 'That is useful for a memory. The open question is if it also works at room temperature for a long time.']]
+  make(K, P) { const D = P.r.includes('xy') ? [[0, 0, 0], [1, 1, 0], [0, 1, 1], [1, 0, 1]] : [[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]], N = 2 ** P.k, c = pal([.10, .36, .46], [.22, .66, .66], [.82, .86, .70]); const go = (p, k) => { if (k < 0) { K.box(p, [.47, .47, .47], c((p[0] + p[1] + p[2]) / (1.8 * N))); return; } for (const d of D) go(V.add(p, d, 2 ** k), k - 1); }; go([0, 0, 0], P.k - 1); for (const d of D) { const p = V.mul(d, N); K.ball(p.map((v, i) => v + (d[i] ? .3 : -1.2 - N * .02)), .9 + N * .035, [1, .62, .18], 1.6); } K.fit(180, 'centre'); }
 });
 
 WORLD({
@@ -155,8 +146,7 @@ WORLD({
   make(K, P) {
     const L = 27, N = L ** 3, t = new Uint8Array(N), r = RNG(P.seed), go = (x, y, z, s, k) => { if (s === 1) return; const h = s / 3, o = [...Array(27).keys()]; for (let i = 0; i < P.m; i++) { const j = i + (r() * (27 - i) | 0); [o[i], o[j]] = [o[j], o[i]]; } for (let i = 0; i < 27; i++) { const q = o[i], a = x + (q % 3) * h, b = y + ((q / 3 | 0) % 3) * h, c = z + (q / 9 | 0) * h; if (i < P.m) { for (let u = 0; u < h; u++) for (let v = 0; v < h; v++) for (let w = 0; w < h; w++) t[a + u + L * (b + v + L * (c + w))] = k; } else go(a, b, c, h, k + 1); } }; go(0, 0, 0, L, 1); let pore = 0, wet = 0; const full = o => !t[o] || t[o] > P.s, c = pal([.30, .18, .10], [.52, .34, .20], [.70, .50, .32]);
     for (let o = 0; o < N; o++) { const x = o % L, y = (o / L | 0) % L, z = o / L / L | 0; if (t[o]) { pore++; if (t[o] > P.s) wet++; else continue; } if (x && y && z && x < L - 1 && y < L - 1 && z < L - 1 && full(o + 1) && full(o - 1) && full(o + L) && full(o - L) && full(o + L * L) && full(o - L * L)) continue; K.box([x, y, z], t[o] ? [.49, .49, .49] : [.5, .5, .5], t[o] ? [.14, .44, .74] : c(r())); } this.v = pore / N * 100; this.w = pore ? wet / pore * 100 : 0; K.fit(170, 'centre');
-  },
-  tour: [['start', 'A block of soil. Brown is solid, blue is water, and empty holes hold air.'], ['near', 'The large holes are already dry. Water stays in the small ones, where it holds more strongly.'], ['in', 'Roots and small animals use the large holes. Plants drink from the middle ones.'], ['side', 'Increase the suction after the tour. The water leaves one size of hole after the other.']]
+  }
 });
 
 WORLD({
@@ -164,13 +154,12 @@ WORLD({
   line: 'Walk around a tower that carries small copies of itself.',
   text: 'Many temples in the north of India have a high stone tower with smaller towers on its sides. The small towers look like the large one, and some carry still smaller ones. Builders did this about a thousand years ago, on purpose. After a few steps it stops, so it is fractal in idea only. This building is my sketch, not a real temple.',
   P: { r: .42, l: 3 }, controls: [{ n: 'Size of each copy', k: 'r', min: .3, max: .5, st: .02, slow: true }, { n: 'Levels', k: 'l', min: 1, max: 4, st: 1, slow: true }],
-  live(P) { return `${this.n.toLocaleString('en')} towers, from ${(96).toFixed(0)} m down to ${(96 * P.r ** (P.l - 1)).toFixed(1)} m.`; }, view: { yaw: 28, far: 1.5, walk: true }, poster: 3,
+  live(P) { return `${this.n.toLocaleString('en')} towers, from ${(96).toFixed(0)} m down to ${(96 * P.r ** (P.l - 1)).toFixed(1)} m.`; }, view: { yaw: 28, far: 1.5, walk: true }, 
   look: { shine: .12, mirror: .02, grain: .28, size: .7 }, ground: { y: 0, col: [.50, .34, .20] }, sky: { ...SKY.warm, sun: [.6, .42, .6], fog: .0008 },
   make(K, P) {
     let n = 0; const c = [[.72, .46, .28], [.80, .56, .34], [.88, .68, .44], [.94, .80, .58]], w = t => .25 * Math.pow(Math.max(1 - Math.pow(t, 2.3), 0), .62) + .035, go = (p, H, k) => { n++; const S = [30, 15, 8, 5][k]; for (let i = 0; i < S; i++) { const t = i / S, a = w(t) * H, y = p[1] + t * H * .9, h = H * .9 / S / 2, kk = c[k].map(v => v * (i % 2 ? .86 : 1)); K.box([p[0], y + h, p[2]], [a, h * (i % 2 ? 1 : 1.02), a * .76], kk); K.box([p[0], y + h, p[2]], [a * .76, h, a], kk); if (k < 2) K.box([p[0], y + h, p[2]], [a * .9, h * .8, a * .9], kk); } K.ball([p[0], p[1] + H * .925, p[2]], H * .05, c[Math.min(k + 1, 3)]); K.rod([p[0], p[1] + H * .95, p[2]], [p[0], p[1] + H * 1.03, p[2]], H * .012, H * .003, [.95, .76, .30], .1);
       if (k + 1 < P.l) for (const t of [0, .27, .52]) for (const [x, z] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = w(t) * H * 1.02; go([p[0] + x * a, p[1] + t * H * .9, p[2] + z * a], H * P.r * (1 - t * .35), k + 1); } }; K.box([0, 1.5, 0], [44, 1.5, 44], [.56, .38, .25]); K.box([0, 4.5, 0], [39, 1.5, 39], [.64, .44, .28]); go([0, 6, 0], 96, 0); for (let i = 0; i < 6; i++) K.box([0, 3 - i * .5 - .25 + .25, 44 + i * 1.2], [6, 3 - i * .5, .6], [.60, .42, .28]); this.n = n;
-  },
-  tour: [['start', 'A temple tower. Look at its sides: smaller towers grow out of it.'], ['near', 'Each small tower has the same curve and the same top as the large one.'], ['top', 'The plan is a square with steps. The copies stand on all four sides and at three heights.'], ['side', 'The builders repeated the idea three or four times. A mathematician would repeat it for ever.']]
+  }
 });
 
 WORLD({
@@ -178,12 +167,11 @@ WORLD({
   line: 'Walk in front of slots whose depths come from prime numbers.',
   text: 'A flat wall sends sound back like a mirror. These slots send it to all sides. Slot number n has a depth that follows n² divided by a prime number: only the remainder counts. A version with small diffusers inside the slots also exists. It mainly helps high tones; it is not a full fractal. All parts are 60 times larger than real ones.',
   P: { p: 7, n: 'nested' }, controls: [{ n: 'Prime number', k: 'p', opts: ['5', '7', '11', '13'] }, { n: 'Small ones inside', k: 'n', opts: ['nested', 'plain'] }],
-  poster: [-30, 6, 6, 10, 8, 46], live: P => `Depths for the prime ${P.p}: ${Array.from({ length: +P.p }, (_, i) => i * i % P.p).join(', ')}, and again.`, start: () => ({ p: [0, 1.7, 22], l: [-.75, .12], f: false }),
+  live: P => `Depths for the prime ${P.p}: ${Array.from({ length: +P.p }, (_, i) => i * i % P.p).join(', ')}, and again.`, start: () => ({ p: [0, 1.7, 22], l: [-.75, .12], f: false }),
   look: { shine: .6, mirror: .12, grain: .18, size: .5 }, ground: { y: 0, col: [.20, .11, .06], wet: .7 }, sky: { ...SKY.dusk, sun: [.35, .8, .45], light: [1.9, 1.45, 1.0], amb: [.62, .56, .56], stars: 0, fog: .0010 },
   make(K, P) {
     const p = +P.p, W = 3, H = 22, per = Math.round(114 / (p * W)), tot = per * p, x0 = -tot * W / 2, D = s => s / p * 20.6, wood = pal([.46, .25, .12], [.70, .44, .22], [.90, .68, .40]); for (const side of [-1, 1]) { const z0 = side * 34; for (let i = 0; i <= tot; i++) K.box([x0 + i * W, H / 2, z0 + side * 10.4], [.16, H / 2, 10.4], [.56, .34, .18]); for (let i = 0; i < tot; i++) { const s = i * i % p, d = D(s), x = x0 + (i + .5) * W, hz = (20.8 - d) / 2; K.box([x, H / 2, z0 + side * (d + hz)], [W / 2 - .16, H / 2, hz], wood(1 - s / p)); if (P.n === 'nested') { const w = (W - .4) / p; for (let j = 0; j < p; j++) { const e = (1 - (j * j % p) / p) * 1.4 + .05; K.box([x - W / 2 + .2 + (j + .5) * w, H / 2, z0 + side * (d - e / 2)], [w * .42, H / 2 - .2, e / 2], wood(.55 + .45 * (j * j % p) / p)); } } } K.box([0, H + .6, z0 + side * 10.4], [tot * W / 2 + 1, .6, 11], [.32, .18, .10]); }
     for (let i = -4; i <= 4; i++) { K.box([i * 13, H + 1.6, 0], [.7, .7, 34], [.40, .24, .13]); for (let j = -1; j < 2; j++) K.ball([i * 13, H - 2.5, j * 18], .7, [1, .80, .50], 3); } K.core = [[x0, 0, -54], [-x0, H, 54]];
-  },
-  tour: [['start', 'You stand in a hall, as small as a fingertip. Each slot in the wall has its own depth.'], [[-8, 4, 10, -14, 6, 46], 'The depths look random, but they come from square numbers. After one prime number of slots, the pattern repeats.'], [[12, 3, 24, 20, 8, 46], 'Sound comes back from each depth at another moment. So no single strong echo is left.'], [[-62, 46, -70, 0, 4, 10], 'Inside the slots you can see small copies. They scatter the high tones, which the large slots miss.']]
+  }
 });
 }
