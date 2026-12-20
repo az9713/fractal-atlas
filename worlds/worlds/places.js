@@ -3,7 +3,7 @@
 const NEW = { k: 'seed', set: () => Math.random() * 1e9 | 0 };
 
 WORLD({
-  id: 'basalt', title: 'Columns by the sea', plate: ['17.10', 't17-10', 'Basalt columns: cracks with one length'], group: 'Earth and sky',
+  id: 'basalt', climb: true, title: 'Columns by the sea', plate: ['17.10', 't17-10', 'Basalt columns: cracks with one length'], group: 'Earth and sky',
   line: 'Step down stone columns that cooled from lava.',
   text: 'When thick lava cools, it shrinks and cracks. The cracks move down and arrange themselves into columns, most of them with six sides. The plate keeps this example for a reason: all columns have nearly the same width. One main length means that it is not a fractal. This coast comes from a model, not from a map.',
   P: { n: .25, seed: 4 }, controls: [{ n: 'Disorder', k: 'n', min: 0, max: 1, st: .05, slow: true }, { b: 'New coast', ...NEW }],
@@ -17,7 +17,7 @@ WORLD({
 });
 
 WORLD({
-  id: 'cave', title: 'Cave with a lamp', plate: ['17.5', 't17-5', 'Cave systems'], group: 'Earth and sky',
+  id: 'cave', inside: 1, title: 'Cave with a lamp', plate: ['17.5', 't17-5', 'Cave systems'], group: 'Earth and sky',
   line: 'Find your way through dark passages that water made.',
   text: 'Rain water slowly dissolves limestone and makes passages. They branch and join. Counts on maps of real caves give dimensions between 1.23 and 1.67, and the value depends on how much of the cave people have seen. This cave follows a random growth pattern. It is not a map of a real one.',
   P: { n: 46, seed: 6 }, controls: [{ n: 'Rooms', k: 'n', min: 10, max: 70, st: 2, slow: true }, { b: 'New cave', ...NEW }], jump: ['n', 'seed'], 
@@ -137,7 +137,7 @@ WORLD({
   uniforms: { nb: P => P.b, br: P => P.r }, glsl: STUB + ' uniform float nb, br;',
   main: `const vec3 C0=vec3(${TET[0].map(v => v.toFixed(6))}),C1=vec3(${TET[1].map(v => v.toFixed(6))}),C2=vec3(${TET[2].map(v => v.toFixed(6))}),C3=vec3(${TET[3].map(v => v.toFixed(6))});
 void hit(vec3 o,vec3 d,vec3 c,inout float t,inout vec3 n){ vec3 m=o-c; float b=dot(m,d), q=dot(m,m)-br*br, h=b*b-q; if(h<0.) return; h=-b-sqrt(h); if(h>1e-4&&h<t){ t=h; n=(m+d*h)/br; } }
-void main(){ vec3 d=normalize(vD), o=eye; float k=0.; vec3 c=vec3(1.); for(int i=0;i<25;i++){ if(float(i)>nb) break; float t=1e9; vec3 n=vec3(0.); hit(o,d,C0,t,n); hit(o,d,C1,t,n); hit(o,d,C2,t,n); hit(o,d,C3,t,n); if(t>1e8) break; o+=d*t; d=reflect(d,n); o+=n*1e-4; k+=1.; }
+void main(){ vec3 d=normalize(vD), o=eye; float k=0.; vec3 c=vec3(1.); for(int i=0;i<25;i++){ if(float(i)>nb) break; float t=1e9; vec3 n=vec3(0.); hit(o,d,C0,t,n); hit(o,d,C1,t,n); hit(o,d,C2,t,n); hit(o,d,C3,t,n); if(i==0) put(t*unit); if(t>1e8) break; o+=d*t; d=reflect(d,n); o+=n*1e-4; k+=1.; }
   vec4 s=-vec4(dot(d,C0),dot(d,C1),dot(d,C2),dot(d,C3)); float m=max(max(s.x,s.y),max(s.z,s.w)); vec3 a=m==s.x?vec3(.95,.22,.12):m==s.y?vec3(.98,.72,.16):m==s.z?vec3(.08,.62,.60):vec3(.22,.28,.85);
   if(k<.5) c=sky(d)*1.2+.02*noise(d.xy*300.); else c=a*(.55+.6*pow(max(m/1.2247,0.),3.))*pow(.93,k)+light*.5*pow(max(dot(d,sun),0.),60.);
   if(k>nb-.5) c*=.06; gl_FragColor=vec4(fin(c,0.,d),1.); }`,
@@ -159,8 +159,8 @@ void main(){ vec3 d=normalize(vD), o=eye, T=vec3(1.), c=vec3(0.); float z=gap*.5
   for(int i=0;i<60;i++){ float t=1e9; vec3 n=vec3(0.,1.,0.); vec4 a=vec4(0.);
     if(d.y<0.){ float q=-o.y/d.y; if(q>1e-4){ t=q; vec2 m=(o+d*q).xz; float k=mod(floor(m.x)+floor(m.y+.5),2.); a=vec4(mix(vec3(.50,.20,.12),vec3(.88,.80,.66),k),0.); if(box2(m,vec2(4.,z+.2))>0.) a.rgb=vec3(.10,.10,.13); } }
     ball(o,d,vec3(-1.3,.55,0.),.55,vec3(.10,.46,.46),0.,t,n,a); ball(o,d,vec3(-.35,.28,.7),.28,vec3(.95,.60,.14),0.,t,n,a); ball(o,d,vec3(0.,3.5,0.),.22,vec3(1.,.82,.52),5.,t,n,a); ball(o,d,vec3(-2.6,3.1,0.),.14,vec3(1.,.50,.32),5.,t,n,a); ball(o,d,vec3(2.6,3.1,0.),.14,vec3(.50,.75,1.),5.,t,n,a); brick(o,d,vec3(-2.6,.5,-.1),vec3(.4,.5,.4),vec3(.72,.16,.14),t,n,a); brick(o,d,vec3(2.5,1.1,0.),vec3(.25,1.1,.25),vec3(.16,.22,.48),t,n,a);
-    float q=((d.z>0.?z:-z)-o.z)/d.z; if(q>1e-3&&q<t){ vec3 p=o+d*q; float b=box2(p.xy-vec2(0.,2.2),vec2(3.4,2.15)); if(b<0.){ T*=rho*vec3(.97,1.,.985); far+=q; o=p; d.z=-d.z; o.z+=d.z>0.?1e-3:-1e-3; if(max(T.r,T.g)<.004) break; continue; } if(b<.14){ t=q; n=vec3(0.,0.,d.z>0.?-1.:1.); a=vec4(.92,.66,.26,0.); } }
-    if(t>1e8){ c+=T*skyFull(d); break; }
+    float q=((d.z>0.?z:-z)-o.z)/d.z; if(q>1e-3&&q<t){ vec3 p=o+d*q; float b=box2(p.xy-vec2(0.,2.2),vec2(3.4,2.15)); if(b<0.){ if(i==0) put(q); T*=rho*vec3(.97,1.,.985); far+=q; o=p; d.z=-d.z; o.z+=d.z>0.?1e-3:-1e-3; if(max(T.r,T.g)<.004) break; continue; } if(b<.14){ t=q; n=vec3(0.,0.,d.z>0.?-1.:1.); a=vec4(.92,.66,.26,0.); } }
+    if(i==0) put(t); if(t>1e8){ c+=T*skyFull(d); break; }
     vec3 p=o+d*t; far+=t; if(a.w>0.){ c+=T*a.rgb*a.w; break; } vec3 L=vec3(0.,3.5,0.)-p, M=vec3(-2.6,3.1,0.)-p, N=vec3(2.6,3.1,0.)-p; float l=length(L), m1=length(M), m2=length(N), s=1., ao=1.; vec3 u=L/l; for(int j=0;j<2;j++){ vec3 C=j==0?vec3(-1.3,.55,0.):vec3(-.35,.28,.7); float R=j==0?.55:.28, w=dot(C-p,u); if(w>0.&&length(p-C)>R+.01){ float e=length(C-p-u*w); s*=smoothstep(R*.8,R*1.1,e); } if(n.y>.9) ao*=1.-.6*smoothstep(R*1.6,0.,length(p.xz-C.xz)); }
     vec3 I=vec3(1.,.82,.56)*9.*s*max(dot(n,u),0.)/(1.+l*l)+vec3(1.,.5,.32)*2.6*max(dot(n,M/m1),0.)/(1.+m1*m1)+vec3(.5,.75,1.)*2.6*max(dot(n,N/m2),0.)/(1.+m2*m2)+amb*.35*ao; vec3 r=reflect(d,n); c+=T*(a.rgb*I+vec3(1.,.85,.6)*s*pow(max(dot(r,u),0.),60.)*.8); break; }
   gl_FragColor=vec4(fin(c,0.,d),1.); }`,

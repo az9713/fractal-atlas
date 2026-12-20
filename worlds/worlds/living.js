@@ -169,7 +169,7 @@ WORLD({
 });
 
 WORLD({
-  id: 'vessels', title: 'Inside an artery', plate: ['13.2', 't13-2', "Blood vessels and Murray's cube law"], group: 'Living things',
+  id: 'vessels', inside: 1.8, title: 'Inside an artery', plate: ['13.2', 't13-2', "Blood vessels and Murray's cube law"], group: 'Living things',
   line: 'Follow an artery from the inside while it splits.',
   text: 'In 1926 Cecil Murray asked which blood vessel costs the body least. A narrow one needs much pumping, a wide one needs much blood. The best tree follows a cube law: the cubed radius of the parent is the sum of the cubed radii of the branches. Many real arteries are near this, but not all.',
   P: { x: 3 }, controls: [{ n: 'Exponent', k: 'x', min: 2, max: 5, st: .1, slow: true }], jump: ['x'],

@@ -62,6 +62,7 @@ vec3 plain(vec3 p,vec3 d,float t,float unit){                       // the groun
   return c;
 }
 float glass(vec2 p,float a,float u){ vec2 m=p*u, g=abs(fract(m/3.)-.5); float w=px*a/3.+.008; return smoothstep(.5-w*1.5,.5-w*.5,max(g.x,g.y))*(1.-smoothstep(10.,120.,a)); }
+void put(float m){ gl_FragDepthEXT=m>1e8?1.:clamp(1.00002-.100002*length(vD)/max(m,.1),0.,1.); }   // real depth for a distance m in metres along the ray, so that stones behind a wall stay hidden
 ${w.main || `void main(){
   vec3 d=normalize(vD), o=eye, c; float u=unit, zk=fract(zoom), ua=u/pow(3.,zk), tg=1e9, tGlass=1e9, st; vec4 tr; bool cloud=gFoot<-.5;
   if(gY>-1e5&&d.y<-1e-5){ tg=(gY-o.y)/d.y; if(tg<0.) tg=1e9; else { vec2 f=abs((o+d*tg).xz); if(max(f.x,f.y)<gFoot){ tGlass=tg; tg=1e9; } } }
@@ -72,7 +73,7 @@ ${w.main || `void main(){
     else { c=plain(p,d,tg,ua); if(zk>0.) c=mix(c,plain(p,d,tg,ua*3.),zk); c=fin(c,tg*u,d); } }   // while the size changes, blend the two textures
   else if(d.y<0.&&gFoot>0.) c=fin(skyC*.06,20.,d); else c=fin(skyFull(d),0.,d);
   if(tGlass<1e8&&(t<0.||tGlass<t)){ vec2 m=(o+d*tGlass).xz; float a=tGlass*u, l=mix(glass(m,a,ua),glass(m,a,ua*3.),zk), f=pow(1.+d.y,4.); c=mix(c,vec3(.72,.95,.92),.05+.28*l+.2*f); }
-  gl_FragColor=vec4(c,1.);
+  gl_FragColor=vec4(c,1.); put(t>0.?t*u:tg<1e8&&!cloud?tg*u:1e9);
 }`}`;
 
 const filmTime = text => Math.max(6, 2.4 + text.split(' ').length * .36);   // seconds for one shot of a film: time to read its caption
@@ -109,19 +110,32 @@ function Engine(canvas) {
   const down = (...k) => k.some(c => key[c]) ? 1 : 0;
   /* ---------- on a path ---------- A world with w.path = { n, at(i), flat, size } is walked from place to place: the visitor cannot fall, one short press is one step, and the view turns with the path.
      flat: half the length of the flat part of a step; size: from one step to the next. Between two steps the way follows a curve, so a corner is round. The steps that were visited glow. */
-  let rail = null;
+  let rail = null, Q = null, pend = null;                          // Q: the path in use. w.path belongs to the world; another world gets one from walks.js or walk.js when the visitor asks for it (Q.laid), and then rail.live tells if the visitor is on it
   const placeAt = s => {
-    const q = w.path, i = clamp(Math.round(s), 0, q.n), t = s - i, c = q.at(i), m = j => { const o = q.at(clamp(j, 0, q.n)); return [(o[0] + c[0]) / 2, (o[2] + c[2]) / 2]; }, a = m(i - 1), b = m(i + 1), u = t + .5, f = k => { const ck = c[k * 2]; return i === 0 || i === q.n ? mix(ck, (t < 0 ? a : b)[k], Math.abs(t) * 2) : (1 - u) ** 2 * a[k] + 2 * u * (1 - u) * ck + u * u * b[k]; };
+    const q = Q, i = clamp(Math.round(s), 0, q.n), t = s - i, c = q.at(i), m = j => { const o = q.at(clamp(j, 0, q.n)); return [(o[0] + c[0]) / 2, (o[2] + c[2]) / 2]; }, a = m(i - 1), b = m(i + 1), u = t + .5, f = k => { const ck = c[k * 2]; return i === 0 || i === q.n ? mix(ck, (t < 0 ? a : b)[k], Math.abs(t) * 2) : (1 - u) ** 2 * a[k] + 2 * u * (1 - u) * ck + u * u * b[k]; };
     const l = Math.floor(clamp(s, 0, q.n - 1e-6)), e = q.flat / q.size; return [f(0), mix(q.at(l)[1], q.at(l + 1)[1], smooth(e, 1 - e, s - l)), f(1)];
   };
   function laid() {                                               // the plates that mark the visited steps
-    const n = w.path.n + 1, g = new T.BoxGeometry(w.path.flat * 1.5, .06, w.path.flat * 1.5), m = new T.InstancedMesh(g, new T.MeshBasicMaterial({ color: 0xffc247, transparent: true, opacity: .62, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), n);
+    const n = Q.n + 1, k = Q.size / 2.6, g = Q.laid ? new T.BoxGeometry(1.2 * k, .05, .68 * Q.size) : new T.BoxGeometry(Q.flat * 1.5, .06, Q.flat * 1.5), m = new T.InstancedMesh(g, new T.MeshBasicMaterial({ color: 0xffc247, transparent: true, opacity: .62, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), n);
     m.frustumCulled = false; mat4.makeScale(0, 0, 0); for (let i = 0; i < n; i++) m.setMatrixAt(i, mat4); scene.add(m); return m;
   }
-  function mark(i) { if (rail.seen.has(i)) return; rail.seen.add(i); const p = w.path.at(i); rail.mesh.setMatrixAt(i, mat4.makeTranslation(p[0], p[1] + .04, p[2])); rail.mesh.instanceMatrix.needsUpdate = true; }
+  const spot = (i, dy) => { const p = Q.at(i); mat4.identity(); if (Q.laid) { const a = Q.at(Math.max(i - 1, 0)), b = Q.at(Math.min(i + 1, Q.n)); mat4.makeRotationY(Math.atan2(b[0] - a[0], b[2] - a[2])); } return mat4.setPosition(p[0], p[1] + dy, p[2]); };
+  function stones() {                                             // the steps of a path that was laid: on the ground they are flat stones, in the air they float
+    const k = Q.size / 2.6, air = w.flyOnly || w.climb, hi = air ? .3 * k : .5, m = new T.InstancedMesh(new T.BoxGeometry(1.7 * k, hi, .8 * Q.size), api.mat(`varying vec3 vW,vN; void main(){ vec3 n=normalize(vN),d=vW-cameraPosition; float t=length(d); vec3 c=vec3(.62,.60,.56)*(.86+.2*noise(vW.xz*5.)+.1*noise(vW.xz*17.)); c*=light*max(dot(n,sun),0.)*.8+amb*(.7+.3*n.y)+.16+.1*max(n.y,0.); gl_FragColor=vec4(fin(c,t,d/t),1.); }`, { vs: 'varying vec3 vW,vN; void main(){ vec4 w=instanceMatrix*vec4(position,1.); vW=w.xyz; vN=mat3(instanceMatrix)*normal; gl_Position=projectionMatrix*viewMatrix*w; }' }), Q.n + 1);
+    m.frustumCulled = false; for (let i = 0; i <= Q.n; i++) m.setMatrixAt(i, spot(i, (air ? 0 : .07) - hi / 2)); scene.add(m); return m;
+  }
+  function track(q) { untrack(); if (!q) return; Q = q; rail = { s: null, goal: 0, dir: 1, off: [0, 0, 0], auto: false, live: !q.laid, seen: new Set(), mesh: laid(), say: (i, side) => api.onstep && api.onstep(i, side) }; if (q.laid) rail.stones = stones(); }
+  function untrack() { if (rail) for (const m of [rail.mesh, rail.stones]) if (m) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); m.dispose(); } rail = Q = pend = null; }
+  /* Where to look on step s: along the next steps, and on a path that was laid also a little to the shape. */
+  function ahead(s, dir) {
+    const p = placeAt(s); let x = 0, z = 0, pitch = -.2; for (let j = 1; j <= 5; j++) { const e = placeAt(clamp(s + j * dir, 0, Q.n)), k = Math.hypot(e[0] - p[0], e[2] - p[2]); if (k > .2 * Q.size) { x += (e[0] - p[0]) / k; z += (e[2] - p[2]) / k; } }
+    if (Q.laid && !w.inside) { const B = box(), a = B.c[0] - p[0], b = B.c[2] - p[2], l = Math.hypot(a, b) || 1, k = smooth(.15, .6, l / B.R); if (Math.hypot(x, z) > .6) { const h = Math.hypot(x, z), t = Math.atan2(x, z), e = Math.atan2(a, b) - t, o = t + clamp(Math.atan2(Math.sin(e), Math.cos(e)) * .6, -.75, .75) * k; x = Math.sin(o) * h; z = Math.cos(o) * h; } if (w.flyOnly) pitch = mix(-.2, clamp(Math.atan2(B.c[1] - p[1] - EYE, l), -.6, .35), .5 * k); }
+    return { yaw: Math.atan2(-x, -z), pitch, ok: Math.hypot(x, z) > .6 };
+  }
+  function mark(i) { if (rail.seen.has(i)) return; rail.seen.add(i); rail.mesh.setMatrixAt(i, spot(i, Q.laid ? .1 : .04)); rail.mesh.instanceMatrix.needsUpdate = true; }
   function walk(dt) {
-    const q = w.path, r = rail;
-    if (r.s === null) { let b = 1e9; for (let i = 0; i <= q.n; i++) { const p = q.at(i), d = Math.hypot(p[0] - me.x, p[1] + EYE - me.y, p[2] - me.z); if (d < b) { b = d; r.s = r.goal = i; } } const p = placeAt(r.s); r.off = [me.x - p[0], me.y - p[1] - EYE, me.z - p[2]]; r.yaw = look.yaw; r.v = r.air = r.up = 0; r.idle = 9; r.own = 0; r.moved = false; mark(r.s); if (r.say) r.say(r.s, 0); }
+    const q = Q, r = rail;
+    if (r.s === null) { let b = 1e9; for (let i = 0; i <= q.n; i++) { const p = q.at(i), d = Math.hypot(p[0] - me.x, p[1] + EYE - me.y, p[2] - me.z); if (d < b) { b = d; r.s = r.goal = i; } } if (r.from >= 0) r.s = r.goal = r.from; r.from = -1; const p = placeAt(r.s); r.off = [me.x - p[0], me.y - p[1] - EYE, me.z - p[2]]; r.yaw = look.yaw; r.v = r.air = r.up = 0; r.idle = 9; r.own = 0; r.moved = false; mark(r.s); if (r.say) r.say(r.s, 0); }
     const A = Math.abs(input.y) > .3 ? -Math.sign(input.y) : 0, B = Math.abs(input.x) > .45 && !A ? input.x : 0, turn = down('KeyD', 'ArrowRight') - down('KeyA', 'ArrowLeft') + B; let f = down('KeyW', 'ArrowUp') - down('KeyS', 'ArrowDown') + A; if (f) r.auto = false; else if (r.auto) f = 1;
     if (turn) look.yaw -= turn * 1.9 * dt; const own = look.yaw - r.yaw; if (Math.abs(own) > 1e-5) { r.idle = 0; r.own += own; } else r.idle += dt;   // own: how far the visitor turned the head; idle: time since then
     if (f > 0 && !r.f && !r.auto && Math.abs(r.own) > 1) { const i = clamp(Math.round(r.s), 0, q.n), c = q.at(i), to = j => { if (j < 0 || j > q.n) return -2; const o = q.at(j); return (-Math.sin(look.yaw) * (o[0] - c[0]) - Math.cos(look.yaw) * (o[2] - c[2])) / q.size; }; if (to(i - r.dir) > to(i + r.dir) + .6) { r.dir = -r.dir; r.own = 0; } }   // from rest, W goes the way that the visitor looks
@@ -131,17 +145,16 @@ function Engine(canvas) {
     const left = r.goal - r.s, want = Math.sign(left) * Math.min(top, go && r.goal > 0 && r.goal < q.n ? top : Math.abs(left) * 3.2 + .05); r.v = mix(r.v, want, 1 - Math.exp(-dt * 9)); const o = Math.round(r.s), d = r.v * dt; r.s = Math.abs(left) <= Math.max(Math.abs(d), .004) ? r.goal : clamp(r.s + d, 0, q.n); if (r.s === r.goal) r.v = 0;
     const i = Math.round(r.s); if (i !== o) { mark(i); r.moved = true; const a = q.at(o), b = q.at(i); if (r.say) r.say(i, Math.round((Math.atan2(b[0] - a[0], b[2] - a[2]) / Math.PI * 2 + 4) % 4)); } if (r.auto && (r.dir > 0 ? r.s >= q.n : r.s <= 0)) r.auto = false;
     if (f >= 0 && (f || Math.abs(r.v) > .05) && r.idle > .9) { r.own *= Math.exp(-dt);                                       // look along the next steps, slowly, so that a corner does not throw the view around
-      const p = placeAt(r.s); let x = 0, z = 0; for (let j = 1; j <= 5; j++) { const e = placeAt(clamp(r.s + j * r.dir, 0, q.n)), k = Math.hypot(e[0] - p[0], e[2] - p[2]); if (k > .5) { x += (e[0] - p[0]) / k; z += (e[2] - p[2]) / k; } }
-      if (Math.hypot(x, z) > .6) { const e = Math.atan2(-x, -z) - look.yaw, t = Math.atan2(Math.sin(e), Math.cos(e)), m = Math.min(1.25, .7 * speed * run) * dt; look.yaw += clamp(t * (1 - Math.exp(-dt * 2.2)), -m, m); look.pitch = mix(look.pitch, -.2, 1 - Math.exp(-dt * .9)); }
+      const g = ahead(r.s, r.dir); if (g.ok) { const e = g.yaw - look.yaw, t = Math.atan2(Math.sin(e), Math.cos(e)), m = Math.min(1.25, .7 * speed * run) * dt; look.yaw += clamp(t * (1 - Math.exp(-dt * 2.2)), -m, m); look.pitch = mix(look.pitch, g.pitch, 1 - Math.exp(-dt * .9)); }
     }
     if (r.s >= q.n && r.moved && r.idle > .9) {                   // the end: turn around and see the whole way
-      const a = q.at(0), b = q.at(q.n), m = q.at(q.n >> 1), x = (a[0] + m[0]) / 2 - b[0], z = (a[2] + m[2]) / 2 - b[2], e = Math.atan2(-x, -z) - look.yaw, t = Math.atan2(Math.sin(e), Math.cos(e)); look.yaw += clamp(t * (1 - Math.exp(-dt * 1.4)), -1.1 * dt, 1.1 * dt); look.pitch = mix(look.pitch, -.3, 1 - Math.exp(-dt * 1.2));
+      const a = q.at(0), b = q.at(q.n), m = q.at(q.n >> 1), B = w.inside ? q.at(q.n - 6) : q.laid && box().c, x = (B ? B[0] : (a[0] + m[0]) / 2) - b[0], z = (B ? B[2] : (a[2] + m[2]) / 2) - b[2], e = Math.atan2(-x, -z) - look.yaw, t = Math.atan2(Math.sin(e), Math.cos(e)); look.yaw += clamp(t * (1 - Math.exp(-dt * 1.4)), -1.1 * dt, 1.1 * dt); look.pitch = mix(look.pitch, B ? clamp(Math.atan2(B[1] - b[1] - EYE, Math.hypot(x, z)), -.7, .5) : -.3, 1 - Math.exp(-dt * 1.2));
     }
     r.yaw = look.yaw; if (key.Space && r.air <= 0) r.up = 5; r.air += r.up * dt; r.up -= 18 * dt; if (r.air <= 0) r.air = r.up = 0;
     const k = still ? 0 : Math.exp(-dt * 4.5), p = placeAt(r.s), bob = still || r.air > 0 ? 0 : Math.abs(Math.sin(r.s * 3 * Math.PI)) * .06 * Math.min(1, Math.abs(r.v)); r.off = r.off.map(v => Math.abs(v) < .004 ? 0 : v * k); me.set(p[0] + r.off[0], p[1] + EYE + r.off[1] + bob + r.air, p[2] + r.off[2]); vel.set(0, 0, 0); onFloor = true;
   }
   function step(dt) {
-    if (rail && !flying) return walk(dt);
+    if (rail && Q.laid && flying) rail.live = rail.auto = false; if (rail && rail.live && !flying) return walk(dt);
     let f = down('KeyW', 'ArrowUp') - down('KeyS', 'ArrowDown') - input.y, r = down('KeyD', 'ArrowRight') - down('KeyA', 'ArrowLeft') + input.x; const m = Math.hypot(f, r); if (m > 1) { f /= m; r /= m; }
     const run = down('ShiftLeft', 'ShiftRight') || Math.hypot(input.x, input.y) > .95, cp = flying ? Math.cos(look.pitch) : 1;
     dirR.set(Math.cos(look.yaw), 0, -Math.sin(look.yaw)); dirF.set(-Math.sin(look.yaw) * cp, flying ? Math.sin(look.pitch) : 0, -Math.cos(look.yaw) * cp);
@@ -234,7 +247,8 @@ function Engine(canvas) {
       marchU.cx.value.set(e[0], e[1], e[2]).multiplyScalar(k * cam.aspect); marchU.cy.value.set(e[4], e[5], e[6]).multiplyScalar(k); marchU.cz.value.set(-e[8], -e[9], -e[10]);
       marchU.lamp.value = (w.lamp ?? .6) * (1 - smooth(1, 25, dist(me)));
     }
-    if (K) K.tick(me, dt); if (w.tick) w.tick(me, P); R.render(scene, cam); if (trip && trip.cut) cut(); hook(ms);
+    if (rail && Q.laid) rail.mesh.visible = rail.stones.visible = !trip;
+    if (K) K.tick(me, dt); if (w.tick) w.tick(me, P); R.render(scene, cam); if (trip && trip.cut) cut(); if (pend) { const f = pend; pend = null; f(); } hook(ms);
   }
   requestAnimationFrame(t => { last = t; frame(t); });
 
@@ -271,14 +285,16 @@ function Engine(canvas) {
     const q = trip; const to = q.to ?? q.i + 1; q.cut = false; q.to = undefined; if (to < q.shots.length) { if (q.snap) q.snap(canvas); shot(to); } else { q.done = true; api.tour(null); }
   }
   function ray(p, d, far, gap = .5) { let t = 0; for (let i = 0; i < 200 && t < far; i++) { const q = [p[0] + d[0] * t, p[1] + d[1] * t, p[2] + d[2] * t], e = at(...q); if (e < gap + .02) return { t, p: q, hit: true }; t += Math.max(e - gap, .03); } return { t: far }; }
-  function place() { zq = 0; if (rail) { rail.s = null; rail.auto = false; rail.dir = 1; } on = false; hopT = null; ease = 0; const s = w.start ? w.start(P) : viewStart(); if (K && w.de && s.f !== false) for (let i = 0; i < 60 && at(...s.p) < 1.2; i++) { s.p[0] += Math.sin(s.l[0]) * 2; s.p[2] += Math.cos(s.l[0]) * 2; } me.set(...s.p); if (w.height && !s.f) me.y = w.height(me.x, me.z) + EYE; look.yaw = s.l[0]; look.pitch = s.l[1]; vel.set(0, 0, 0); flying = !!(s.f || w.flyOnly); }
-  function make() { if (K) K.dispose(); K = Kit(scene, api, w, P); w.make(K, P); K.build(); if (rail) { rail.mesh.removeFromParent(); rail.mesh.geometry.dispose(); rail.mesh.material.dispose(); rail = null; } if (w.path) rail = { s: null, goal: 0, dir: 1, off: [0, 0, 0], auto: false, seen: new Set(), mesh: laid(), say: (i, side) => api.onstep && api.onstep(i, side) }; if (P.grow !== undefined && P.grow < 100) K.grow(P.grow / 100); if (!w.ownRange) w.range = w.flyOnly || w.view && !w.view.walk ? box().R * 1.9 : box().R * 1.7; }
+  function place() { zq = 0; if (rail) { rail.s = null; rail.auto = false; rail.dir = 1; rail.live = !Q.laid; } pend = null; on = false; hopT = null; ease = 0; const s = w.start ? w.start(P) : viewStart(); if (K && w.de && s.f !== false) for (let i = 0; i < 60 && at(...s.p) < 1.2; i++) { s.p[0] += Math.sin(s.l[0]) * 2; s.p[2] += Math.cos(s.l[0]) * 2; } me.set(...s.p); if (w.height && !s.f) me.y = w.height(me.x, me.z) + EYE; look.yaw = s.l[0]; look.pitch = s.l[1]; vel.set(0, 0, 0); flying = !!(s.f || w.flyOnly); api.home0 = me.toArray(); }
+  function make() { if (K) K.dispose(); K = Kit(scene, api, w, P); w.make(K, P); K.build(); track(w.path); if (P.grow !== undefined && P.grow < 100) K.grow(P.grow / 100); if (!w.ownRange) w.range = w.flyOnly || w.view && !w.view.walk ? box().R * 1.9 : box().R * 1.7; }
+  const fresh = () => { const D = w.P || {}; return !Object.keys(P).some(k => k === 'n' ? P.n !== (D.n || 0) : P[k] !== D[k]); };   // the world as it opens
   const api = {
     R, get K() { return K; }, get trip() { return trip; }, at, camAt,
+    box, floorAt: (x, z) => w.height ? w.height(x, z) : w.ground && !w.ground.cloud ? w.ground.y * w.unit : -1e9, home0: [0, 0, 0],
     /* Where the visitor is and looks, for a shared link; null while the size changes. On the shape, the link keeps the view but not the hold. */
     view() { if (anim) return null; let l = [look.yaw, look.pitch]; if (on || hopT) { const d = new T.Vector3(0, 0, -1).applyQuaternion(cam.quaternion); l = [Math.atan2(-d.x, -d.z), Math.asin(clamp(d.y, -.997, .997))]; } return { m: me.toArray(), l, f: flying || !!trip }; },
     /* Show one extra object in the world, or null to remove it. */
-    overlay(o) { if (extra) { extra.removeFromParent(); extra.geometry.dispose(); extra.material.dispose(); } extra = o && scene ? o : null; if (extra) { extra.renderOrder = 99; extra.frustumCulled = false; scene.add(extra); } },
+    overlay(o) { if (extra) { extra.removeFromParent(); extra.geometry.dispose(); extra.material.dispose(); } extra = o && scene ? o : null; if (extra) { extra.renderOrder = 99; if (marchU) extra.material.depthTest = false; extra.frustumCulled = false; scene.add(extra); } },
     /* say(i, text, seconds) tells which shot starts; say(-1, '', done) ends the film; done: the visitor saw all of it. snap(canvas) gets the last picture of a shot. The film needs the shape that it was made with, so a changed world is built again first. */
     tour(say, snap) {
       if (!say || trip) { const t = trip; if (t) { calm(); trip = null; flying = true; vel.set(0, 0, 0); if (rail) rail.s = null; if (t.say) t.say(-1, '', !!t.done); } return false; } const F = window.FILMS && window.FILMS[w.id]; if (!F || !F.length) return false;
@@ -292,7 +308,19 @@ function Engine(canvas) {
     set hook(f) { hook = f; }, /* hop on the shape, or let go. Gives true when the visitor is on it. */
     hop() { if (on) { release(); return false; } api.tour(null); return !anim && hop(); }, get on() { return on; }, get hopping() { return !!hopT; }, up, feet, near: () => near(feet),
     /* The walk along a path: null in other worlds and while the visitor flies. onstep(i, side) is called on each step. */
-    get path() { return rail && !flying && !trip && rail.s !== null ? { s: rail.s, n: w.path.n, seen: rail.seen.size, auto: rail.auto, moved: rail.moved } : null; }, autowalk(v) { if (rail) { rail.auto = v; if (v) rail.dir = rail.s >= w.path.n ? -1 : 1; } }, onstep: null,
+    get path() { return rail && rail.live && !flying && !trip && rail.s !== null ? { s: rail.s, n: Q.n, laid: !!Q.laid, size: Q.size, seen: rail.seen.size, auto: rail.auto, moved: rail.moved } : null; }, autowalk(v) { if (rail) { rail.auto = v; if (v) rail.dir = rail.s >= Q.n ? -1 : 1; } }, onstep: null, get way() { return Q; }, placeAt,
+    /* Go to the path: the nearest step, or the first one if the visitor never walked here. A long way is a dissolve, with snap(canvas) as in a film. auto: walk without a key. False: there is no room for a path. */
+    get laid() { return !!Q || fresh() && !!(window.WALKS && WALKS[w.id]); },
+    walk(auto, snap) {
+      if (anim) return false; if (trip) api.tour(null); release(); if (!Q) { let q = fresh() && window.WALKS ? layWalk(api, WALKS[w.id]) : null; if (!q || !q.free) q = layWalk(api, planWalk(api)); if (!q) return false; track(q); }
+      const r = rail; if (r.live && !flying && r.s !== null) { if (auto) api.autowalk(true); return true; }
+      pend = () => {
+        let i = 0, b = 1e9; if (r.seen.size || !Q.laid) for (let k = 0; k <= Q.n; k++) { const p = Q.at(k), d = Math.hypot(p[0] - me.x, p[1] + EYE - me.y, p[2] - me.z); if (d < b) { b = d; i = k; } } if (i === Q.n) r.dir = -1; else if (r.dir < 0 && !i) r.dir = 1;
+        const p = Q.at(i), far = Math.hypot(p[0] - me.x, p[1] + EYE - me.y, p[2] - me.z) > 12; if (far) { if (snap) snap(canvas); me.set(p[0], p[1] + EYE, p[2]); const g = ahead(i, r.dir); look.yaw = g.yaw; look.pitch = g.pitch; } vel.set(0, 0, 0); zq = 0; flying = false; r.live = true; r.s = null; r.from = i; walk(0); if (auto) api.autowalk(true);
+      }; return true;
+    },
+    /* For tests: stand on step i. */
+    stand(i) { const r = rail; r.s = r.goal = i; r.v = 0; r.off = [0, 0, 0]; r.auto = false; const g = ahead(i, 1); look.yaw = r.yaw = g.yaw; look.pitch = g.pitch; r.idle = 0; },
     setFly(v) { release(); if (rail) { if (!flying === !v) rail.auto = false; else { rail.s = null; rail.auto = false; } } flying = v || !!w.flyOnly; vel.set(0, 0, 0); return flying; },
     mat: (fs, o = {}) => new T.ShaderMaterial({ uniforms: { ...U, ...(o.u || {}) }, vertexShader: o.vs || 'varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }', fragmentShader: COMMON + fs, side: o.side ?? T.FrontSide, depthWrite: o.dw ?? true, depthTest: o.dt ?? true }),
     open(def, saved) {
@@ -303,8 +331,8 @@ function Engine(canvas) {
         const g = def.ground || {}, v = x => ({ value: x }), V = (a = [0, 0, 0]) => v(new T.Vector3(...a));
         marchU = { ...U, eye: V(), cx: V(), cy: V(), cz: V(), lo: V(), hi: V(), unit: v(1), zoom: v(0), gY: v(g.y ?? -1e6), gFoot: v(g.cloud ? -1 : g.foot || 0), gCol: V(g.col), wet: v(g.wet || 0), lamp: v(0), aoA: v(def.ao ? def.ao[0] : .02), aoB: v(def.ao ? def.ao[1] : .002) };
         for (const k in def.uniforms) marchU[k] = v(def.uniforms[k](P));
-        const m = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ uniforms: marchU, vertexShader: 'varying vec3 vD; uniform vec3 cx,cy,cz; void main(){ vD=cz+cx*position.x+cy*position.y; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: MARCH(def), depthTest: false, depthWrite: false }));
-        m.frustumCulled = false; scene.add(m); sync();
+        const m = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ uniforms: marchU, vertexShader: 'varying vec3 vD; uniform vec3 cx,cy,cz; void main(){ vD=cz+cx*position.x+cy*position.y; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: MARCH(def), depthFunc: T.AlwaysDepth }));
+        m.frustumCulled = false; m.renderOrder = -9; scene.add(m); sync();
       }
       if (def.build) def.build(scene, api, P); if (def.make) make();
       place();
@@ -314,11 +342,11 @@ function Engine(canvas) {
     shrink(d) {
       if (!w.shrink || anim) return null; const b = Math.round(P.n) + d; if (b < 0 || b > w.shrink) return null;
       if (d < 0 && !flying) for (let h = EYE; h < EYE * 3; h += .3) if (dist(tmp.set(me.x, me.y - EYE + h, me.z)) < RAD) { flying = true; break; }   // no room to stand up: grow around the eye
-      vel.set(0, 0, 0); anim = { a: P.n, b, t: 0 }; return b;
+      if (Q && Q.laid) { untrack(); if (w.flyOnly) flying = true; } vel.set(0, 0, 0); anim = { a: P.n, b, t: 0 }; return b;
     },
     /* A control changed: update the picture, and move the player out if the new shape closed around the player. */
-    changed(k) { if (w.make) { if (k === 'grow') K.grow(P.grow / 100); else if (!(w.soft && w.soft.includes(k))) make(); } if (w.fit) w.fit(P); sync(); if (w.change) w.change(k, P, api); if (w.jump && w.jump.includes(k)) api.home(); else if (on) { if (hopT) release(); else if (settle(feet, near, 40) > 1) release(); } else if (w.de) { for (let i = 0; i < 40 && dist(me) < .3; i++) me.addScaledVector(grad(me, .2), .5); if (dist(me) < .02) api.home(); } },
-    close() { api.overlay(null); on = false; hopT = null; if (trip) api.tour(null); if (K) { K.dispose(); K = null; } rail = null; if (scene) scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); if (w && w.close) w.close(); scene = marchU = w = null; for (const k in key) key[k] = false; input.x = input.y = input.up = 0; }
+    changed(k) { if (Q && Q.laid) { untrack(); if (w.flyOnly) flying = true; } if (w.make) { if (k === 'grow') K.grow(P.grow / 100); else if (!(w.soft && w.soft.includes(k))) make(); } if (w.fit) w.fit(P); sync(); if (w.change) w.change(k, P, api); if (w.jump && w.jump.includes(k)) api.home(); else if (on) { if (hopT) release(); else if (settle(feet, near, 40) > 1) release(); } else if (w.de) { for (let i = 0; i < 40 && dist(me) < .3; i++) me.addScaledVector(grad(me, .2), .5); if (dist(me) < .02) api.home(); } },
+    close() { api.overlay(null); on = false; hopT = null; if (trip) api.tour(null); if (K) { K.dispose(); K = null; } rail = Q = pend = null; if (scene) scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); if (w && w.close) w.close(); scene = marchU = w = null; for (const k in key) key[k] = false; input.x = input.y = input.up = 0; }
   };
   return api;
 }
