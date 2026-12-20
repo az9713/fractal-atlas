@@ -18,6 +18,7 @@ These are the scripts used while building and checking the atlas: test runners, 
 | `film/grid.cjs` | Puts the pictures from the paths test on contact sheets (`$S/film/g*.jpg`). |
 | `film/look.cjs <out> [--new] [ids]` | Eight pictures along each walk, eight worlds on one sheet. |
 | `film/sheet.cjs` | General contact sheet maker for a folder of pictures. |
+| `film/feet.cjs [ids] [tries]` | Presses New and Walk for me, and lists where the feet are not on the shape (strides over gaps are marked). |
 | `visitor/qa_visitor.cjs` | Clicks through the built pages the way a visitor would (after `node source/build.mjs`). |
 
 Run the speed-sensitive tests on their own, with nothing else busy on the computer.
