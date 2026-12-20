@@ -1,0 +1,7 @@
+const __ROOT=require('path').resolve(__dirname,'../../..'), __SCR=process.env.S||require('path').join(require('os').tmpdir(),'atlas');
+// plans every walk again with the visitor's time budget, one world at a time: ms, or NO WAY
+const { chromium } = require(process.env.PW); (async () => { const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }), root = 'file://'+__ROOT+'/worlds/index.html', p = await (await b.newContext({ viewport: { width: 640, height: 400 } })).newPage(); let id = '', bad = 0; p.on('pageerror', e => { bad++; console.log(id, 'ERR', e.message); });
+  await p.goto(root); const all = await p.evaluate(() => Object.keys(FILMS).filter(i => !WORLDS[i].path)), T = [];
+  for (id of all) { await p.goto('about:blank'); await p.goto(root + '#' + id); await p.waitForFunction(id => window.engine && engine.world && engine.world.id === id && document.getElementById('wait').hidden, id, { timeout: 90000 });
+    const r = await p.evaluate(() => { const old = WALKS[engine.world.id]; delete WALKS[engine.world.id]; const t = performance.now(), P = planWalk(engine); return { ms: Math.round(performance.now() - t), k: P && P.k, n: P ? P.p.length : 0, had: !!old }; }); T.push([id, r]); if (!r.k) { bad++; console.log(id, 'NO WAY'); } }
+  T.sort((a, b) => b[1].ms - a[1].ms); console.log(all.length, 'worlds, bad', bad); for (const [i, r] of T.slice(0, 16)) console.log(i, JSON.stringify(r)); await b.close(); process.exit(bad ? 1 : 0); })();

@@ -1,0 +1,4 @@
+const __ROOT=require('path').resolve(__dirname,'../../..'), __SCR=process.env.S||require('path').join(require('os').tmpdir(),'atlas');
+const { chromium } = require(process.env.PW);
+(async () => { const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }), p = await b.newPage(); await p.goto('file://'+__ROOT+'/worlds/index.html#mirror-room'); await p.waitForFunction(() => window.engine && engine.world && document.getElementById('wait').hidden);
+  console.log(await p.evaluate(() => { const o = []; for (let z = -3; z <= 3.01; z += .5) { let s = z.toFixed(1).padStart(5) + ' '; for (let x = -4; x <= 4.01; x += .5) s += Math.min(engine.at(x, .4, z), engine.at(x, 1, z), engine.at(x, 1.7, z)).toFixed(1).padStart(5); o.push(s); } return o.join('\n'); })); await b.close(); })();

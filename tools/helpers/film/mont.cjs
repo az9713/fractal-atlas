@@ -1,0 +1,3 @@
+// node mont.cjs out.jpg files...: pictures side by side, 3 in a row
+const { chromium } = require(process.env.PW), fs = require('fs'); const [o, ...f] = process.argv.slice(2);
+(async () => { const b = await chromium.launch({ channel: 'chrome', headless: true }), p = await b.newPage({ viewport: { width: 1920, height: 400 * Math.ceil(f.length / 3) } }); await p.setContent('<body style="margin:0;background:#000;display:flex;flex-wrap:wrap;font:bold 16px sans-serif;color:#ff0">' + f.map(x => `<div style="position:relative"><img width=640 height=400 src="data:image/jpeg;base64,${fs.readFileSync(x, 'base64')}"><span style="position:absolute;left:6px;top:4px">${x}</span></div>`).join('')); await p.screenshot({ path: o, type: 'jpeg', quality: 85 }); await b.close(); })();

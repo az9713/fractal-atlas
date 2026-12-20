@@ -1,0 +1,7 @@
+const __ROOT=require('path').resolve(__dirname,'../../..'), __SCR=process.env.S||require('path').join(require('os').tmpdir(),'atlas');
+const { chromium } = require(process.env.PW);
+(async()=>{ const b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist']}); const p=await b.newPage({viewport:{width:960,height:600}}); const er=[]; p.on('pageerror',e=>er.push(e.message));
+await p.goto('file://'+__ROOT+'/worlds/index.html'); const ids=await p.$$eval('.panel',a=>a.map(x=>x.hash.slice(1)));
+for(const id of ids){ await p.evaluate(i=>{location.hash=i},id); await p.waitForFunction(i=>window.engine&&engine.world&&engine.world.id===i&&document.getElementById('wait').hidden,id,{timeout:60000});
+ console.log(await p.evaluate(()=>{const w=engine.world,t=performance.now();let n=0;if(w.de){for(;n<20000;n++)w.de(...[0,1,2].map(k=>w.lo[k]+(w.hi[k]-w.lo[k])*Math.random()),engine.P)}const us=(performance.now()-t)/20;const K=engine.K;return [w.id,w.plate[0],w.group,w.de?'de':'-',w.height?'height':'-',w.de?us.toFixed(1)+'us':'',w.unit,w.lo?w.lo.map(v=>v.toFixed(0))+'|'+w.hi.map(v=>v.toFixed(0)):'',K?'rods '+K.rods.n+' boxes '+K.boxes.n+' keys '+Object.keys(K).join(','):'', 'ctl '+(w.controls||[]).map(c=>c.k+(c.b?'(b)':c.opts?'('+c.opts+')':'('+c.min+'..'+c.max+(c.slow?' slow':'')+')')).join(';'),'soft '+(w.soft||''),'change '+!!w.change,'P '+JSON.stringify(engine.P)].join(' · ')})); }
+console.log('errors',er); await b.close(); })();

@@ -1,0 +1,4 @@
+const { chromium } = require(process.env.PW),fs=require('fs');const V={};for(const f of fs.readdirSync('source/topics')){let r;try{new Function('ATLAS','window',fs.readFileSync('source/topics/'+f,'utf8'))({topic:t=>{r=t}},{})}catch(e){};if(r)V[r.id]=r}
+(async()=>{const b=await chromium.launch({channel:'chrome',headless:true}),p=await b.newPage();await p.goto('file://'+process.cwd()+'/worlds/index.html');await p.waitForSelector('.panel');const L=await p.evaluate(()=>Object.values(WORLDS).map(w=>({id:w.id,pl:w.plate[0],line:w.line,t:w.tour.map(x=>x[1]),s:Math.round(w.tour.reduce((a,x)=>a+5.5+x[1].split(' ').length*.34,0))})));
+for(const w of L){const t=V[w.pl];console.log(w.id,w.pl,(t&&t.verdict?t.verdict.answer:t&&t.status),w.s+'s |',w.line)}
+for(const i of ['nautilus','sunflower','basalt','murmuration','snowflake','cauliflower','foam','ammonite'])console.log('\n'+i+': '+L.find(w=>w.id===i).t.join(' // '));await b.close()})()

@@ -1,0 +1,11 @@
+const __ROOT=require('path').resolve(__dirname,'../../..'), __SCR=process.env.S||require('path').join(require('os').tmpdir(),'atlas');
+// node strip.cjs outdir W H [ids]  two pictures of each shot, from the real film player
+const {chromium}=require(process.env.PW),fs=require('fs');const [,,out,W,H,only]=process.argv;fs.mkdirSync(out,{recursive:true});
+(async()=>{const b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--disable-frame-rate-limit','--disable-gpu-vsync']});const root='file://'+__ROOT+'/worlds/index.html';
+const F=require(__ROOT+'/worlds/films.js');const ids=only?only.split(','):Object.keys(F);let k=0;
+const work=async()=>{const p=await b.newPage({viewport:{width:+W,height:+H}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto(root);await p.addStyleTag({content:'#stage>:not(canvas,#wait){display:none!important}'});
+while(k<ids.length){const id=ids[k++];try{await p.evaluate(i=>{location.hash=i},id);await p.waitForFunction(i=>window.engine&&engine.world&&engine.world.id===i&&document.getElementById('wait').hidden,id,{timeout:90000});
+const n=await p.evaluate(()=>{engine.quality(1);engine.tour(()=>{});engine.hold(true);return engine.trip.shots.length});let bad=[];
+for(let i=0;i<n;i++)for(const [j,f] of [[0,.12],[1,.88]]){const r=await p.evaluate(async([i,f])=>{const q=engine.trip;while(q.i<i)engine.next();q.t=q.T*f;q.due=0;const pic=await new Promise(r=>{let c=0;engine.hook=()=>{if(++c<3)return;engine.hook=()=>{};const v=document.createElement('canvas');v.width=innerWidth;v.height=innerHeight;v.getContext('2d').drawImage(document.getElementById('c'),0,0,v.width,v.height);r(v.toDataURL('image/jpeg',.75))}});let m=9;for(let u=0;u<=40;u++){const c=engine.camAt(q.shots[i][1],u/40,(q.shots[i][2]||{}).wide);m=Math.min(m,engine.at(...c.p))}return [m,pic]},[i,f]);if(j&&r[0]<.15)bad.push(i+':'+r[0].toFixed(2));fs.writeFileSync(`${out}/${id}-${i*2+j}.jpg`,Buffer.from(r[1].split(',')[1],'base64'));}
+if(bad.length)console.log(id,'goes through something',bad.join(' '));}catch(e){console.log(id,'FAIL',e.message.slice(0,200))}}};
+await Promise.all([work(),work(),work(),work()]);await b.close();console.log('strips',ids.length)})();
