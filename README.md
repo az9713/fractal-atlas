@@ -14,7 +14,7 @@ The map on the home page is part of the idea. It is a fractal: ten discs in a ri
 
 ## Fractal worlds: walk inside 75 plates in 3D
 
-[**Open the 3D gallery →**](https://az9713.github.io/fractal-atlas/worlds/) &nbsp;·&nbsp; [**How the 3D worlds were made, with the mathematics →**](https://az9713.github.io/fractal-atlas/docs/fractal-worlds.html)
+[**Open the 3D gallery →**](https://az9713.github.io/fractal-atlas/worlds/) &nbsp;·&nbsp; [**How the 3D worlds were made, with the mathematics →**](https://az9713.github.io/fractal-atlas/docs/fractal-worlds.html) &nbsp;·&nbsp; [**How fractal is each world? →**](https://az9713.github.io/fractal-atlas/docs/how-fractal.html)
 
 Click a picture to enter that world in your browser. You need WebGL 2; there is nothing to install. Each world shows one plate. Some of them are not fractals, and the text in the world says so.
 

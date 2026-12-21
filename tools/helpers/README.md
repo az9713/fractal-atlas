@@ -26,3 +26,14 @@ Run the speed-sensitive tests on their own, with nothing else busy on the comput
 ## The others
 
 `film/` holds the scripts used to study and tune the walks (views, slopes, thickness, sound, starting places). `misc/` holds checks of the home page, sharing pictures, citations and plates. The `p*.py`, `fix*.py` and `edit*.py` files are one-off edits that have already been applied to the source; they are kept as a record and would not apply again.
+
+## The page "How fractal is each world?"
+
+`misc/fractalness/` makes `docs/how-fractal.html`. `comments.cjs` holds the group, the flags and the comment of each world; add one line there for each new world, or `make.cjs` stops with the missing ids. From the repo root:
+
+```
+PW=<playwright> node tools/helpers/misc/fractalness/get.cjs $TMPDIR/data.json
+node tools/helpers/misc/fractalness/make.cjs $TMPDIR/data.json docs/how-fractal.html
+```
+
+`get.cjs` reads each world from the gallery and joins the verdict, status and dimension of its plate and its row in `docs/fractal-worlds.html`. `box.cjs` prints the box counts of the 12-fold dragon that figure 2 uses.

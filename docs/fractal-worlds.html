@@ -52,7 +52,7 @@ mjx-container:not([display="true"]){display:inline-block;max-width:100%;overflow
 <body>
 <main>
 <h1>From flat plates to 3D fractal worlds</h1>
-<p class="lead">Seventy-three plates of the fractal atlas are now places that you can walk or fly through. Sections 1 to 12 explain the first six worlds in full. <a href="#kit">Section 13</a> explains the method of the other worlds, and <a href="#all">section 14</a> lists all 67 of them.</p>
+<p class="lead">Seventy-five plates of the fractal atlas are now places that you can walk or fly through. Sections 1 to 12 explain the first six worlds in full. <a href="#kit">Section 13</a> explains the method of the other worlds, and <a href="#all">section 14</a> lists all 69 of them.</p>
 <p><a class="go" href="../worlds/">Open the 3D gallery</a> <a href="https://az9713.github.io/fractal-atlas/">Fractal atlas</a> &nbsp; <a href="https://github.com/az9713/fractal-atlas/tree/main/worlds">Source code</a></p>
 
 <ol class="toc">
@@ -69,7 +69,7 @@ mjx-container:not([display="true"]){display:inline-block;max-width:100%;overflow
 <li><a href="#body">Give the visitor a body</a></li>
 <li><a href="#trust">What is proved and what is not</a></li>
 <li><a href="#kit">Worlds made of parts</a></li>
-<li><a href="#all">The 67 new worlds</a></li>
+<li><a href="#all">The 69 new worlds</a></li>
 </ol>
 
 <h2 id="idea">1. What changes between plate and world</h2>
@@ -365,7 +365,7 @@ $$v=m\,\min\bigl(30,\;\max(1.1\,D,\;0.004)\bigr)\ \text{m/s},\tag{11.2}$$
 <p>The same script compared the sponge formulas with the digit rule at 300,000 random points for each of five settings. It found no difference. It also compared the two upright cuts of the Tetrabrot with the Mandelbrot set at 100,000 heights and offsets, and found no difference. You can run it with <code>node docs/check-fractal-worlds.cjs</code>.</p>
 <h3>Other limits</h3>
 <ul>
-<li>Each world is a finite stage of its fractal: at most 10 levels, 10 to 48 steps, or waves no shorter than 5.5 m. No computer draws the limit set.</li>
+<li>Each world is a finite stage of its fractal: at most 10 levels, 10 to 48 steps, or waves no shorter than 5.5 m. No computer draws the limit set. <a href="how-fractal.html">How fractal is each world?</a> sorts all the worlds by how close they come, and says which of them are not fractals at all.</li>
 <li>Sections 1 to 12 give all the formulas for the first six shapes, and the main formulas for light and movement. It does not give these decoration formulas: the smooth noise, the sky and clouds, the ground texture and its reflections, the glass floor, the material colours, and the water. They are in <code>engine.js</code> and the files in <code>worlds/worlds/</code>.</li>
 <li>The colours, sky, desert and sea are design choices. They are not part of the mathematics.</li>
 <li>The atlas claims no dimension for the Mandelbox or for the quaternion Julia set, and neither does this page.</li>
@@ -403,7 +403,7 @@ $$d\approx\frac{|z|\ln|z|}{2\sqrt{|z_a|^2+|z_b|^2}}.\tag{13.6}$$
 <h3>Light for parts</h3>
 <p>The sun takes one picture of the parts, 4,096 × 4,096 pixels, that stores depth. A point is in shadow if the picture shows something nearer to the sun; eight samples make the edge soft. For dark corners, the program stores how full space is on a 48 × 48 × 48 grid, and how much lies above each cell. These two steps replace (10.2) and (10.3). The rest of the light is close to (10.4).</p>
 
-<h2 id="all">14. The 67 new worlds</h2>
+<h2 id="all">14. The 69 new worlds</h2>
 <p>One row gives one world: what the program computes, and which number the atlas supports. Read the last column with care. It says if a number is proved, measured or only numerical, and if it belongs to the plane or to space. Some of these worlds are <strong>not fractals</strong>. The atlas gives that verdict on purpose, and the worlds keep it. Each world uses one plate; no world mixes two.</p>
 <h3 id="all-grown">Grown by chance or by contact</h3>
 <p>These worlds start with one part and add parts by a rule. The rule is short. The shape is not in the rule: it appears. <em>Aggregation</em> means that grains stick where they touch. The random walk of one grain is drawn with steps of random direction, long steps far from the cluster and short steps near it.</p>
