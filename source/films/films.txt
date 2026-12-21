@@ -519,3 +519,10 @@ quantum-carpet
 [{"f":[[-60,46,30],[-30,40,44],[0,36,52]],"at":[10,4,86]}] | At one third of the revival time the wave is exactly three copies of the box. The glowing line marks that moment: three ridges side by side.
 [{"f":[[-46,11,112],[-30,9,120],[-12,8,126]],"at":[24,3,140]}] | Between the simple times the edge of the wave is rough at every size. Its graph has dimension 3/2: a fractal made by plain quantum mechanics.
 [{"f":[[0,90,300],[0,170,400],[0,240,470]],"at":[0,0,-40]}] | Light does the same behind a grating: the Talbot carpet, seen in 1836. Mark a time, and walk to it.
+
+dragon
+[{"f":[[60,400,420],[30,350,330],[0,310,250]],"at":[0,0,10]}] | A strip of card, folded in half twelve times and opened so that every crease is a right angle. From above it is the dragon curve.
+[{"f":[[10,60,-60],[-14,24,-100],[-24,11,-112]],"at":[-36,3,-126]}] | This corner is the first fold, in the middle of the strip. The two halves leave it at a right angle, and each half is the same shape, folded once less.
+[{"f":[[-120,30,-40],[-80,22,-80],[-50,16,-110]],"at":[-36,2,-120]}] | The strip never runs along itself. It only touches itself at corners, so it can fill the plane without crossing. | {"k":"c","v":[2,2]}
+[{"f":[[160,120,120],[80,90,40],[20,70,-20]],"at":[-60,0,-80]}] | Four colours, four copies of the strip folded ten times. Each is turned by a right angle against the next. | {"k":"c","v":[2,2]}
+[{"f":[[-60,40,-160],[-40,160,40],[0,330,330]],"at":[0,0,0]}] | With more folds the strip fills a patch of the plane, dimension 2, and the edge of the patch has dimension about 1.52. Real paper stops at about 7 folds.
