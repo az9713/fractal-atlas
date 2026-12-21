@@ -65,6 +65,7 @@ module.exports = {
   diffusers: ['C', ['few'], 'The standard Schroeder diffuser, depth $n^2 \\bmod p$, is not fractal. The nested version adds one smaller copy: two or three levels at most.'],
   cave: ['C', [], 'Maps of real caves give 1.23 to 1.67 over limited ranges. The world\'s cave is generated, not a map.'],
   biofilm: ['C', ['2d'], 'Walkers on a grid. The value 1.71 belongs to the flat random-walker model, not to a measured biofilm.'],
+  frost: ['C', ['few'], 'A model of how frost grows, not of real frost. It grows on a plane, so the plane value fits: plain DLA has $D\\approx1.71$ (numerical). With noise reduction it makes six-armed feathers like real frost; for those the dimension is not a fixed constant, and on this pane the mass–radius slope is about 1.66. Real window frost branches only a few times, and no fractal dimension has been measured for it. About 12,600 cells give $\\tfrac1D\\log_{10}N\\approx2.5$ decades.'],
   lightning: ['C', ['2d'], 'Flat photographs give 1.2 to 1.35, and the dielectric breakdown model gives about 1.7 in the plane. The world grows in space, toward the ground.'],
   'dust-bunny': ['C', [], 'Clusters of fibres joined like soot: 1.4 on a plane and 1.8 in space belong to the model. No measurement of real fluff was found.'],
   canopy: ['C', [], 'Laser maps from aircraft show power-law gap sizes in real forests (about 1.83). That is a law for sizes, not a fractal shape, and the model is not fitted.'],

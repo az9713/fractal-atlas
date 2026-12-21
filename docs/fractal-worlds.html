@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="How 75 flat plates of the fractal atlas became 3D worlds that you can walk or fly through, with the main formulas that the code uses.">
+<meta name="description" content="How 76 flat plates of the fractal atlas became 3D worlds that you can walk or fly through, with the main formulas that the code uses.">
 <title>From flat plates to 3D fractal worlds: the mathematics</title>
 <script>
 window.MathJax = {
@@ -52,7 +52,7 @@ mjx-container:not([display="true"]){display:inline-block;max-width:100%;overflow
 <body>
 <main>
 <h1>From flat plates to 3D fractal worlds</h1>
-<p class="lead">Seventy-five plates of the fractal atlas are now places that you can walk or fly through. Sections 1 to 12 explain the first six worlds in full. <a href="#kit">Section 13</a> explains the method of the other worlds, and <a href="#all">section 14</a> lists all 69 of them.</p>
+<p class="lead">Seventy-six plates of the fractal atlas are now places that you can walk or fly through. Sections 1 to 12 explain the first six worlds in full. <a href="#kit">Section 13</a> explains the method of the other worlds, and <a href="#all">section 14</a> lists all 70 of them.</p>
 <p><a class="go" href="../worlds/">Open the 3D gallery</a> <a href="https://az9713.github.io/fractal-atlas/">Fractal atlas</a> &nbsp; <a href="https://github.com/az9713/fractal-atlas/tree/main/worlds">Source code</a></p>
 
 <ol class="toc">
@@ -69,7 +69,7 @@ mjx-container:not([display="true"]){display:inline-block;max-width:100%;overflow
 <li><a href="#body">Give the visitor a body</a></li>
 <li><a href="#trust">What is proved and what is not</a></li>
 <li><a href="#kit">Worlds made of parts</a></li>
-<li><a href="#all">The 69 new worlds</a></li>
+<li><a href="#all">The 70 new worlds</a></li>
 </ol>
 
 <h2 id="idea">1. What changes between plate and world</h2>
@@ -403,7 +403,7 @@ $$d\approx\frac{|z|\ln|z|}{2\sqrt{|z_a|^2+|z_b|^2}}.\tag{13.6}$$
 <h3>Light for parts</h3>
 <p>The sun takes one picture of the parts, 4,096 × 4,096 pixels, that stores depth. A point is in shadow if the picture shows something nearer to the sun; eight samples make the edge soft. For dark corners, the program stores how full space is on a 48 × 48 × 48 grid, and how much lies above each cell. These two steps replace (10.2) and (10.3). The rest of the light is close to (10.4).</p>
 
-<h2 id="all">14. The 69 new worlds</h2>
+<h2 id="all">14. The 70 new worlds</h2>
 <p>One row gives one world: what the program computes, and which number the atlas supports. Read the last column with care. It says if a number is proved, measured or only numerical, and if it belongs to the plane or to space. Some of these worlds are <strong>not fractals</strong>. The atlas gives that verdict on purpose, and the worlds keep it. Each world uses one plate; no world mixes two.</p>
 <h3 id="all-grown">Grown by chance or by contact</h3>
 <p>These worlds start with one part and add parts by a rule. The rule is short. The shape is not in the rule: it appears. <em>Aggregation</em> means that grains stick where they touch. The random walk of one grain is drawn with steps of random direction, long steps far from the cluster and short steps near it.</p>
@@ -413,6 +413,7 @@ $$d\approx\frac{|z|\ln|z|}{2\sqrt{|z_a|^2+|z_b|^2}}.\tag{13.6}$$
 <tr><td><a href="../worlds/#soot">Soot</a><br><a href="https://az9713.github.io/fractal-atlas/#t5-2">plate 5.2</a></td><td>Equal clusters join in pairs, ten times: $2^{10}=1{,}024$ balls. Each pair has random directions and a random offset. The second cluster moves along a straight line until two balls are one diameter apart.</td><td>1.7 to 1.9 for fresh soot.</td></tr>
 <tr><td><a href="../worlds/#space-dust">Dust that makes planets</a><br><a href="https://az9713.github.io/fractal-atlas/#t7-6">plate 7.6</a></td><td>The same pairing with $2^{11}=2{,}048$ grains, or single grains that hit one cluster along straight lines.</td><td>About 1.9 for cluster and cluster, about 3 for grain and cluster.</td></tr>
 <tr><td><a href="../worlds/#dla">Grown by random walkers</a><br><a href="https://az9713.github.io/fractal-atlas/#t3-2">plate 3.2</a></td><td>9,000 walkers, one after the other. Each stops at the first contact.</td><td>1.71 is for the plane. The world measures its own cluster: the slope of $\ln N(R)$ against $\ln R$, for 6% to 60% of the walkers.</td></tr>
+<tr><td><a href="../worlds/#frost">Frost on a window</a><br><a href="https://az9713.github.io/fractal-atlas/#t12-2">plate 12.2</a></td><td>Diffusion-limited aggregation on the triangular lattice of ice, with the noise reduction $m$ of the plate (6 at the start): a cell freezes at its $m$-th hit. Growth stops 200 cells from the seed, at about 12,600 cells. Far from the ice a walker jumps as far as a coarse map of distances allows. Each cell is a hexagonal pillar 1.2 m wide, from 1.8 m high near the seed to 0.3 m at the tips, and the visitor walks along the longest branch.</td><td>A model. Plain DLA has $D\approx1.71$ on a plane, numerical; for feathers grown with noise reduction the dimension is not a fixed constant. No dimension has been measured for real window frost. The world shows its own mass–radius slope, about 1.66 at the start.</td></tr>
 <tr><td><a href="../worlds/#metal-trees">Forest of metal</a><br><a href="https://az9713.github.io/fractal-atlas/#t5-3">plate 5.3</a></td><td>9,000 walkers above a flat plate, with a small pull down at each step.</td><td>1.6 to 1.75 was measured for thin zinc deposits. It is not a value for this 3D model.</td></tr>
 <tr><td><a href="../worlds/#dust-bunny">Under the bed</a><br><a href="https://az9713.github.io/fractal-atlas/#t20-8">plate 20.8</a></td><td>Three clusters of 256 fibres each, joined in pairs like soot. One fibre is a short curved chain.</td><td>1.4 on a plane and 1.8 in space belong to the model. No measurement of real fluff was found.</td></tr>
 <tr><td><a href="../worlds/#biofilm">City of bacteria</a><br><a href="https://az9713.github.io/fractal-atlas/#t18-10">plate 18.10</a></td><td>Walkers on a square grid of 240 × 240 places. They stick with probability $1.05-\text{food}$. Each place then gets a heap of cells.</td><td>1.71 belongs to the flat model, not to a measured biofilm.</td></tr>

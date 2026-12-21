@@ -525,6 +525,13 @@ const FILMS = {
     ["The strip never runs along itself. It only touches itself at corners, so it can fill the plane without crossing.",{"f":[[-120,30,-40],[-80,22,-80],[-50,16,-110]],"at":[-36,2,-120]},{"k":"c","v":[2,2]}],
     ["Four colours, four copies of the strip folded ten times. Each is turned by a right angle against the next.",{"f":[[160,120,120],[80,90,40],[20,70,-20]],"at":[-60,0,-80]},{"k":"c","v":[2,2]}],
     ["With more folds the strip fills a patch of the plane, dimension 2, and the edge of the patch has dimension about 1.52. Real paper stops at about 7 folds.",{"f":[[-60,40,-160],[-40,160,40],[0,330,330]],"at":[0,0,0]}]
+  ],
+  'frost': [
+    ["Frost grown on a cold pane, one wandering walker at a time. It has six arms, along the six directions of an ice crystal.",{"f":[[0,430,390],[0,370,310],[0,330,250]],"at":[0,0,0]}],
+    ["The seed. Every cell froze where a walker touched the ice. The oldest ice, here, is the thickest.",{"f":[[16,8,-16],[6,6,-4],[-2,5,4]],"at":[-12,0,18]}],
+    ["The side branches leave the stem at fixed angles, set by the crystal. With noise reduction, ice grows into feathers like real frost.",{"f":[[-20,30,110],[-40,22,95],[-60,17,86]],"at":[-86,0,118]}],
+    ["The tips catch most walkers, so they grow fastest. Here the ice is youngest and thinnest.",{"f":[[-118,20,182],[-130,15,174],[-139,12,169]],"at":[-156,0,157]}],
+    ["This is a model. Plain DLA has dimension about 1.71, from simulations. No fractal dimension has been measured for real window frost.",{"f":[[-150,40,150],[-60,180,220],[0,340,290]],"at":[0,0,0]}]
   ]
 };
 if (typeof module !== 'undefined') module.exports = FILMS; else window.FILMS = FILMS;

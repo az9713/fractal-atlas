@@ -8,7 +8,7 @@ const { chromium } = require(process.env.PW || 'playwright'), assert = require('
   const cap = (p, i) => p.waitForFunction(i => engine.trip && engine.trip.i === i && document.getElementById('capt').textContent === engine.trip.shots[i][0], i, { timeout: 5000 }), finish = p => p.evaluate(() => { while (engine.trip) engine.next(); });
 
   /* every world */
-  let p = await open(''); const ids = await p.evaluate(() => Object.keys(WORLDS)); assert.equal(ids.length, 75); await p.context().close();
+  let p = await open(''); const ids = await p.evaluate(() => Object.keys(WORLDS)); assert.equal(ids.length, 76); await p.context().close();
   for (const id of ids) { const F = FILMS[id]; assert(F && F.length === 5, id + ' has no film'); for (const s of F) assert(s[0].length > 20 && s[0].split(' ').length <= 32, id + ': caption too short or too long: ' + s[0]); }
   let k = 0; const work = async () => {
     const q = await open(''); while (k < ids.length) {
@@ -41,9 +41,9 @@ const { chromium } = require(process.env.PW || 'playwright'), assert = require('
   /* a changed world is put back before its film, with its sliders */
   await p.evaluate(() => { location.hash = 'menger-sponge'; }); await ready(p, 'menger-sponge'); const lv = await p.evaluate(() => { const v = engine.P.level; engine.P.level = v === 2 ? 3 : 2; engine.changed('level'); return v; }); await p.keyboard.press('KeyT'); await finish(p); assert.equal(await p.evaluate(() => engine.P.level), lv); await p.context().close();
   /* links: from the gallery, with an address, and from the atlas address */
-  p = await open(''); await p.waitForSelector('.play'); assert.equal(await p.locator('.play').count(), 75); await p.locator('.play[href="#tour-bread"]').click(); await ready(p, 'bread'); assert(await on(p)); await p.goto(root.replace('worlds/index.html', 'index.html') + '#tour-cave'); await p.waitForURL(/worlds\/index\.html/); await ready(p, 'cave'); assert(await on(p));
+  p = await open(''); await p.waitForSelector('.play'); assert.equal(await p.locator('.play').count(), 76); await p.locator('.play[href="#tour-bread"]').click(); await ready(p, 'bread'); assert(await on(p)); await p.goto(root.replace('worlds/index.html', 'index.html') + '#tour-cave'); await p.waitForURL(/worlds\/index\.html/); await ready(p, 'cave'); assert(await on(p));
   /* gallery search and groups */
-  await p.goto(root); await p.waitForSelector('.cell'); const n = () => p.locator('#gal .cell:visible, .cell:visible').count(), all = await n(); await p.fill('#q', 'snow'); assert(await n() >= 1 && await n() < all); await p.fill('#q', 'zzz'); assert.equal(await n(), 0); await p.fill('#q', ''); assert.equal(await n(), all); let sum = 0; for (const g of (await p.$$('#groups button')).slice(1)) { await g.click(); sum += await n(); } assert.equal(sum, 75); await p.context().close();
+  await p.goto(root); await p.waitForSelector('.cell'); const n = () => p.locator('#gal .cell:visible, .cell:visible').count(), all = await n(); await p.fill('#q', 'snow'); assert(await n() >= 1 && await n() < all); await p.fill('#q', 'zzz'); assert.equal(await n(), 0); await p.fill('#q', ''); assert.equal(await n(), all); let sum = 0; for (const g of (await p.$$('#groups button')).slice(1)) { await g.click(); sum += await n(); } assert.equal(sum, 76); await p.context().close();
   /* reduced motion: one still picture for each shot */
   p = await open('#tour-coral', { reducedMotion: 'reduce' }); await ready(p, 'coral'); const pos = await p.evaluate(() => new Promise(r => { const s = new Set(); let i = 0; const f = () => { s.add(engine.me.toArray().join()); ++i < 40 ? requestAnimationFrame(f) : r(s.size); }; requestAnimationFrame(f); })); assert(pos <= 2, 'reduced motion: the camera moves'); await p.context().close();
   /* the buttons at the top stay in one row with the longer name */
