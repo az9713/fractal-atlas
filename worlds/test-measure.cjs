@@ -1,6 +1,6 @@
 // node test-measure.cjs  Box counts of shapes with a known dimension, links from plates to worlds, and shared links of plates and worlds. Works on Windows, macOS and Linux.
 const { execSync } = require('child_process'), path = require('path'), fs = require('fs'), assert = require('assert'), Measure = require('./measure.js'), Link = require('./link.js');
-const { chromium } = require(path.join(execSync('npm root -g').toString().trim(), 'playwright'));
+const { chromium } = require(process.env.PW || path.join(execSync('npm root -g').toString().trim(), 'playwright'));
 const near = (v, t, e, n) => { console.log('  ', n, v.toFixed(3), 'expected', t.toFixed(3)); assert(Math.abs(v - t) <= e, `${n}: ${v}, expected ${t}`); };
 const count = (job, o = {}) => { const j = Measure.start({ lo: [-1, -1, -1], L: 2, base: 2, depth: 7, ...job }); while (!j.run(1e3)); const lv = j.levels(); return { j, lv, f: Measure.fit(lv, { L: job.L || 2, ...o }) }; };
 (async () => {

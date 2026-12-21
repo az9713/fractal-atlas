@@ -511,6 +511,13 @@ const FILMS = {
     ["The whole object has four dimensions. Slide through them, and the mountain changes its form.",{"o":[[0,0,0,5,14,170],[0,0,0,50,10,145]]},{"wide":1,"k":"w","v":[0,0.45]}],
     ["Cut it anywhere, and small Mandelbrot sets appear in the cut. It is full of them.",{"o":[[-19.05,29,14.39,32.85,53.71,31.09],[-25.39,38.67,19.19,6.85,47.71,6.48]]}],
     ["Few people have ever seen this shape. Fly along its cliffs, and turn the dimension that you cannot see.",{"o":[[30.63,6.32,30.79,29.05,-2.11,15.55],[15.31,3.16,15.39,53.05,6,64.78],[0,0,0,75.05,8,148.98]]}]
+  ],
+  'quantum-carpet': [
+    ["This land is one quantum particle. It starts in the bright ridge at the front: a narrow box in the middle of a well with hard walls.",{"f":[[70,70,-340],[50,52,-300],[34,40,-262]],"at":[0,8,-150]}],
+    ["Walk forward and time passes. The box spreads, bounces off the walls and comes back as a weave of crossing channels.",{"f":[[24,26,-235],[14,24,-150],[4,24,-60],[-6,26,30]],"at":[-20,0,240]}],
+    ["At one third of the revival time the wave is exactly three copies of the box. The glowing line marks that moment: three ridges side by side.",{"f":[[-60,46,30],[-30,40,44],[0,36,52]],"at":[10,4,86]}],
+    ["Between the simple times the edge of the wave is rough at every size. Its graph has dimension 3/2: a fractal made by plain quantum mechanics.",{"f":[[-46,11,112],[-30,9,120],[-12,8,126]],"at":[24,3,140]}],
+    ["Light does the same behind a grating: the Talbot carpet, seen in 1836. Mark a time, and walk to it.",{"f":[[0,90,300],[0,170,400],[0,240,470]],"at":[0,0,-40]}]
   ]
 };
 if (typeof module !== 'undefined') module.exports = FILMS; else window.FILMS = FILMS;
